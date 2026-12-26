@@ -275,7 +275,7 @@ public final class O_0036 extends O_0352 implements com.google.common.base.O_002
         return this.upperBound.endpoint();
     }
 
-    @Override // com.google.common.base.O_0021
+    // com.google.common.base.O_0021
     @Deprecated
     public boolean apply(Comparable comparable) {
         return contains(comparable);

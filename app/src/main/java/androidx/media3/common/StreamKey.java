@@ -61,11 +61,11 @@ public final class StreamKey implements Comparable<StreamKey>, Parcelable {
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
         int i = this.periodIndex;
-        if (i != null) {
+        if (i != 0) {
             bundle.putInt(FIELD_PERIOD_INDEX, i);
         }
         int i2 = this.groupIndex;
-        if (i2 != null) {
+        if (i2 != 0) {
             bundle.putInt(FIELD_GROUP_INDEX, i2);
         }
         int i3 = this.streamIndex;
@@ -95,11 +95,11 @@ public final class StreamKey implements Comparable<StreamKey>, Parcelable {
     @Override // java.lang.Comparable
     public int compareTo(StreamKey streamKey) {
         int i = this.periodIndex - streamKey.periodIndex;
-        if (i != null) {
+        if (i != 0) {
             return i;
         }
         int i2 = this.groupIndex - streamKey.groupIndex;
-        return i2 == null ? this.streamIndex - streamKey.streamIndex : i2;
+        return i2 == 0 ? this.streamIndex - streamKey.streamIndex : i2;
     }
 
     public StreamKey(Parcel parcel) {

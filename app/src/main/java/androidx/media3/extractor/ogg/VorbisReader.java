@@ -77,7 +77,7 @@ final class VorbisReader extends StreamReader {
     @Override // androidx.media3.extractor.ogg.StreamReader
     public void onSeekEnd(long j) {
         super.onSeekEnd(j);
-        this.seenFirstAudioPacket = j != null;
+        this.seenFirstAudioPacket = j != 0;
         VorbisUtil.VorbisIdHeader vorbisIdHeader = this.vorbisIdHeader;
         this.previousPacketBlockSize = vorbisIdHeader != null ? vorbisIdHeader.blockSize0 : 0;
     }

@@ -141,7 +141,7 @@ public final class O_0005 extends AbstractList implements RandomAccess, Serializ
         return Integer.valueOf(this.array[this.start + i]);
     }
 
-    @Override // java.util.AbstractList, java.util.List
+    // java.util.AbstractList, java.util.List
     public Integer set(int i, Integer num) {
         O_0007.O_0008(i, size());
         int[] iArr = this.array;

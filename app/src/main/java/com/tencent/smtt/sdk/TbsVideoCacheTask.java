@@ -33,8 +33,8 @@ public class TbsVideoCacheTask {
         String str;
         DexLoader dexLoaderC;
         if (this.d == null) {
-            f.a(true).a(this.a, false, false);
-            s sVarA = f.a(true).a();
+            com.tencent.smtt.sdk.f.a(true).a(this.a, false, false);
+            s sVarA = com.tencent.smtt.sdk.f.a(true).a();
             if (sVarA != null) {
                 dexLoaderC = sVarA.c();
             } else {

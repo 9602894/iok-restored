@@ -40,7 +40,7 @@ public class FocusHighlightHelper {
 
         private float getScale(Resources resources) {
             int i = this.mScaleIndex;
-            if (i == null) {
+            if (i == 0) {
                 return 1.0f;
             }
             return resources.getFraction(FocusHighlightHelper.getResId(i), 1, 1);
@@ -241,11 +241,11 @@ public class FocusHighlightHelper {
     }
 
     public static boolean isValidZoomIndex(int i) {
-        return i == null || getResId(i) > 0;
+        return i == 0 || getResId(i) > 0;
     }
 
     public static void setupBrowseItemFocusHighlight(ItemBridgeAdapter itemBridgeAdapter, int i, boolean z) {
-        if (i != null || z) {
+        if (i != 0 || z) {
             itemBridgeAdapter.setFocusHighlight(new BrowseItemFocusHighlight(i, z));
         } else {
             itemBridgeAdapter.setFocusHighlight(null);

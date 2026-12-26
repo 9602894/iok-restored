@@ -10,7 +10,7 @@ public abstract class O_0002 implements Collection, p_0119.O_0001 {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.Collection
+    // java.util.Collection
     public boolean addAll(Collection<Object> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
@@ -34,7 +34,7 @@ public abstract class O_0002 implements Collection, p_0119.O_0001 {
         return false;
     }
 
-    @Override // java.util.Collection
+    // java.util.Collection
     public boolean containsAll(Collection<? extends Object> elements) {
         kotlin.jvm.internal.O_0007.O_0005(elements, "elements");
         if (elements.isEmpty()) {
@@ -61,12 +61,12 @@ public abstract class O_0002 implements Collection, p_0119.O_0001 {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.Collection
+    // java.util.Collection
     public boolean removeAll(Collection<? extends Object> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.Collection
+    // java.util.Collection
     public boolean retainAll(Collection<? extends Object> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
@@ -95,7 +95,7 @@ public abstract class O_0002 implements Collection, p_0119.O_0001 {
         return string;
     }
 
-    @Override // java.util.Collection
+    // java.util.Collection
     public <T> T[] toArray(T[] array) {
         kotlin.jvm.internal.O_0007.O_0005(array, "array");
         return (T[]) kotlin.jvm.internal.O_0007.O_0012(this, array);

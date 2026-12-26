@@ -324,7 +324,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
     }
 
     public FragmentManager() {
-        final byte b = 0 == true ? 1 : 0;
+        final byte b = 0 != 0 ? 1 : 0;
         this.mOnConfigurationChangedListener = new Consumer() { // from class: androidx.fragment.app.O_0006
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */

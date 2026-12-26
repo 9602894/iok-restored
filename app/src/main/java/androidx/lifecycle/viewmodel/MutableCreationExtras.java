@@ -6,7 +6,7 @@ import kotlin.jvm.internal.O_0007;
 /* JADX INFO: loaded from: classes.dex */
 public final class MutableCreationExtras extends CreationExtras {
     public MutableCreationExtras() {
-        this(null, 1, 0 == true ? 1 : 0);
+        this(null, 1, 0 != 0 ? 1 : 0);
     }
 
     @Override // androidx.lifecycle.viewmodel.CreationExtras

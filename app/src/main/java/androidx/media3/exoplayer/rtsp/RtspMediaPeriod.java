@@ -92,7 +92,7 @@ final class RtspMediaPeriod implements MediaPeriod {
         public void onLoadCanceled(RtpDataLoadable rtpDataLoadable, long j, long j2, boolean z) {
         }
 
-        @Override // androidx.media3.exoplayer.upstream.Loader.Callback
+        // androidx.media3.exoplayer.upstream.Loader.Callback
         public final /* synthetic */ void onLoadStarted(Loader.Loadable loadable, long j, long j2, int i) {
             O_0007.O_0001(this, loadable, j, j2, i);
         }
@@ -684,7 +684,7 @@ final class RtspMediaPeriod implements MediaPeriod {
             }
         }
         this.trackSelected = true;
-        if (j != null) {
+        if (j != 0) {
             this.requestedSeekPositionUs = j;
             this.pendingSeekPositionUs = j;
             this.pendingSeekPositionUsForTcpRetry = j;

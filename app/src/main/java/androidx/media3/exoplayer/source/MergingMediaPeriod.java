@@ -82,7 +82,7 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         this.periodsWithTimeOffsets = new boolean[mediaPeriodArr.length];
         for (int i = 0; i < mediaPeriodArr.length; i++) {
             long j = jArr[i];
-            if (j != null) {
+            if (j != 0) {
                 this.periodsWithTimeOffsets[i] = true;
                 this.periods[i] = new TimeOffsetMediaPeriod(mediaPeriodArr[i], j);
             }
@@ -319,7 +319,7 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
                     this.streamPeriodIndices.put(sampleStream2, Integer.valueOf(i4));
                     z = true;
                 } else if (iArr[i5] == i4) {
-                    Assertions.checkState(sampleStreamArr3[i5] == 0);
+                    Assertions.checkState(sampleStreamArr3[i5] == null);
                 }
             }
             if (z) {

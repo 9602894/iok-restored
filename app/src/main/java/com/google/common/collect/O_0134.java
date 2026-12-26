@@ -22,7 +22,7 @@ public final class O_0134 extends O_0067 implements Serializable {
         return "DiscreteDomain.longs()";
     }
 
-    @Override // com.google.common.collect.O_0067
+    // com.google.common.collect.O_0067
     public long distance(Long l, Long l2) {
         long jLongValue = l2.longValue() - l.longValue();
         if (l2.longValue() > l.longValue() && jLongValue < 0) {
@@ -44,7 +44,7 @@ public final class O_0134 extends O_0067 implements Serializable {
         return Long.MIN_VALUE;
     }
 
-    @Override // com.google.common.collect.O_0067
+    // com.google.common.collect.O_0067
     @CheckForNull
     public Long next(Long l) {
         long jLongValue = l.longValue();
@@ -54,7 +54,7 @@ public final class O_0134 extends O_0067 implements Serializable {
         return Long.valueOf(jLongValue + 1);
     }
 
-    @Override // com.google.common.collect.O_0067
+    // com.google.common.collect.O_0067
     public Long offset(Long l, long j) {
         O_0039.O_0008(j);
         long jLongValue = l.longValue() + j;
@@ -64,7 +64,7 @@ public final class O_0134 extends O_0067 implements Serializable {
         return Long.valueOf(jLongValue);
     }
 
-    @Override // com.google.common.collect.O_0067
+    // com.google.common.collect.O_0067
     @CheckForNull
     public Long previous(Long l) {
         long jLongValue = l.longValue();

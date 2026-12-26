@@ -163,7 +163,7 @@ public final /* synthetic */ class O_0004 implements com.quickjs.O_0019, Interpo
                 }
                 return string;
             } catch (Throwable th3) {
-                if (r2 != null) {
+                if (r2 != 0) {
                     r2.disconnect();
                 }
                 throw th3;
@@ -172,7 +172,7 @@ public final /* synthetic */ class O_0004 implements com.quickjs.O_0019, Interpo
             return string;
         } catch (Throwable th4) {
             r2 = strO_0004;
-            if (r2 != null) {
+            if (r2 != 0) {
                 r2.disconnect();
             }
             throw th4;

@@ -55,14 +55,14 @@ public final class CodecSpecificDataUtil {
                     }
                 }
             } else {
-                if (i2 == null) {
+                if (i2 == 0) {
                     return InputDeviceCompat.SOURCE_DPAD;
                 }
                 if (i2 == 1) {
                     return 514;
                 }
             }
-        } else if (i2 == null) {
+        } else if (i2 == 0) {
             return 257;
         }
         return -1;

@@ -37,7 +37,7 @@ public final class MutableObjectLongMap<K> extends ObjectLongMap<K> {
             int i6 = (i3 & 7) << 3;
             long j = ((jArr[i5 + 1] << (64 - i6)) & ((-i6) >> 63)) | (jArr[i5] >>> i6);
             long j2 = j & ((~j) << 7) & (-9187201950435737472L);
-            if (j2 != null) {
+            if (j2 != 0) {
                 return (i3 + (Long.numberOfTrailingZeros(j2) >> 3)) & i2;
             }
             i4 += 8;
@@ -285,7 +285,7 @@ public final class MutableObjectLongMap<K> extends ObjectLongMap<K> {
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
                         int i4 = (i << 3) + i3;
-                        if (predicate.invoke(this.keys[i4], Long.valueOf(this.values[i4])).booleanValue()) {
+                        if (predicate.invoke((K) this.keys[i4], Long.valueOf(this.values[i4])).booleanValue()) {
                             removeValueAt(i4);
                         }
                     }

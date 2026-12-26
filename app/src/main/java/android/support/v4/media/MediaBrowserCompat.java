@@ -851,7 +851,7 @@ public final class MediaBrowserCompat {
                 public void run() {
                     boolean zBindService;
                     MediaBrowserImplBase mediaBrowserImplBase = MediaBrowserImplBase.this;
-                    if (mediaBrowserImplBase.mState == null) {
+                    if (mediaBrowserImplBase.mState == 0) {
                         return;
                     }
                     mediaBrowserImplBase.mState = 2;

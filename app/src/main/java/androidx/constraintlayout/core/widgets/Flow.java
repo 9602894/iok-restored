@@ -292,7 +292,7 @@ public class Flow extends VirtualLayout {
             }
             if (Flow.this.mVerticalAlign != 3 || constraintWidget7.hasBaseline()) {
                 constraintWidget = constraintWidget7;
-                break;
+                return;
             }
             int i14 = 0;
             while (true) {

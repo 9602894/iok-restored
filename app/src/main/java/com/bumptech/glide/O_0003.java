@@ -258,13 +258,13 @@ public abstract class O_0003 {
                     }
                 }
                 lValueOf = null;
-                break;
+                return;
             }
             lValueOf = null;
-            break;
+            return;
         }
         lValueOf = null;
-        break;
+        return;
         if (lValueOf == null || lValueOf.longValue() != lValueOf.intValue()) {
             return null;
         }

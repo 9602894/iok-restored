@@ -10,7 +10,7 @@ public final class O_0017 extends kotlin.jvm.internal.O_0012 implements Function
         super(1);
     }
 
-    @Override // kotlin.jvm.functions.Function1
+    // kotlin.jvm.functions.Function1
     public final O_0018 invoke(kotlin.coroutines.O_0012 o_0012) {
         if (o_0012 instanceof O_0018) {
             return (O_0018) o_0012;

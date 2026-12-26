@@ -141,7 +141,7 @@ public final class O_0021 implements List, Serializable, RandomAccess, p_0119.O_
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List, java.util.Collection
+    // java.util.List, java.util.Collection
     public <T> T[] toArray(T[] array) {
         kotlin.jvm.internal.O_0007.O_0005(array, "array");
         return (T[]) kotlin.jvm.internal.O_0007.O_0012(this, array);

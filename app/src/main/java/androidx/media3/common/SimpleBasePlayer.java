@@ -1389,12 +1389,12 @@ public abstract class SimpleBasePlayer extends BasePlayer {
             return -1;
         }
         if (!obj.equals(obj2)) {
-            if (i == null) {
+            if (i == 0) {
                 return 1;
             }
             return i == 1 ? 2 : 3;
         }
-        if (i != null || getContentPositionMsInternal(state, window) <= getContentPositionMsInternal(state2, window)) {
+        if (i != 0 || getContentPositionMsInternal(state, window) <= getContentPositionMsInternal(state2, window)) {
             return (i == 1 && z) ? 2 : -1;
         }
         return 0;

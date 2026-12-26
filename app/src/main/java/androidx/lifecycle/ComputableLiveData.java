@@ -20,7 +20,7 @@ public abstract class ComputableLiveData<T> {
     public final Runnable refreshRunnable;
 
     public ComputableLiveData() {
-        this(null, 1, 0 == true ? 1 : 0);
+        this(null, 1, 0 != 0 ? 1 : 0);
     }
 
     @VisibleForTesting

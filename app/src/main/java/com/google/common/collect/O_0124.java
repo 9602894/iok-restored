@@ -22,7 +22,7 @@ public final class O_0124 extends O_0067 implements Serializable {
         return "DiscreteDomain.integers()";
     }
 
-    @Override // com.google.common.collect.O_0067
+    // com.google.common.collect.O_0067
     public long distance(Integer num, Integer num2) {
         return ((long) num2.intValue()) - ((long) num.intValue());
     }
@@ -37,7 +37,7 @@ public final class O_0124 extends O_0067 implements Serializable {
         return Integer.MIN_VALUE;
     }
 
-    @Override // com.google.common.collect.O_0067
+    // com.google.common.collect.O_0067
     @CheckForNull
     public Integer next(Integer num) {
         int iIntValue = num.intValue();
@@ -47,13 +47,13 @@ public final class O_0124 extends O_0067 implements Serializable {
         return Integer.valueOf(iIntValue + 1);
     }
 
-    @Override // com.google.common.collect.O_0067
+    // com.google.common.collect.O_0067
     public Integer offset(Integer num, long j) {
         O_0039.O_0008(j);
         return Integer.valueOf(com.bumptech.glide.O_0003.O_0002(num.longValue() + j));
     }
 
-    @Override // com.google.common.collect.O_0067
+    // com.google.common.collect.O_0067
     @CheckForNull
     public Integer previous(Integer num) {
         int iIntValue = num.intValue();

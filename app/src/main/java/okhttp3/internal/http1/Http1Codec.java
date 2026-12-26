@@ -198,7 +198,7 @@ public final class Http1Codec implements HttpCodec {
                 return -1L;
             }
             long j2 = this.bytesRemainingInChunk;
-            if (j2 == null || j2 == -1) {
+            if (j2 == 0 || j2 == -1) {
                 readChunkSize();
                 if (!this.hasMoreChunks) {
                     return -1L;
@@ -297,7 +297,7 @@ public final class Http1Codec implements HttpCodec {
                 throw new IllegalStateException("closed");
             }
             long j2 = this.bytesRemaining;
-            if (j2 == null) {
+            if (j2 == 0) {
                 return -1L;
             }
             long j3 = super.read(buffer, Math.min(j2, j));

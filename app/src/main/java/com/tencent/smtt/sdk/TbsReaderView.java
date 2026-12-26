@@ -214,8 +214,8 @@ public class TbsReaderView extends FrameLayout {
 
     public static boolean a(Context context) {
         if (!f) {
-            f.a(true).a(context.getApplicationContext(), true, false);
-            f = f.a(false).b();
+            com.tencent.smtt.sdk.f.a(true).a(context.getApplicationContext(), true, false);
+            f = com.tencent.smtt.sdk.f.a(false).b();
         }
         return f;
     }

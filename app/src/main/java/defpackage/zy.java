@@ -750,7 +750,7 @@ public class zy {
                 @Override // java.lang.Runnable
                 public void run() {
                     Toast.makeText(this.val$context, new StringBuffer().append("服务异常：").append(this.val$e.getMessage()).toString(), 0).show();
-                    if (zy.isMainDialogOpen == null || !zy.isMainDialogOpen.isShowing()) {
+                    if (zy.isMainDialogOpen == false || !zy.isMainDialogOpen.isShowing()) {
                         return;
                     }
                     zy.isMainDialogOpen.dismiss();
@@ -1422,7 +1422,7 @@ public class zy {
                             }
                             fileOutputStream.write(bArr2, 0, i);
                             j += (long) i;
-                            zy.showReceiveProgress(str3, zy.isPaused.format(jAvailable <= ((long) 0) ? 0 : (j / jAvailable) * 100));
+                            defpackage.zy.showReceiveProgress(str3, defpackage.zy.isPaused.format(jAvailable <= ((long) 0) ? 0 : (j / jAvailable) * 100));
                         }
                         fileOutputStream.flush();
                         fileOutputStream.close();

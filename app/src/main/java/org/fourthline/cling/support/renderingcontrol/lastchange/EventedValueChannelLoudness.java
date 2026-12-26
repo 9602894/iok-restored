@@ -33,7 +33,7 @@ public class EventedValueChannelLoudness extends EventedValue<ChannelLoudness> {
         super(entryArr);
     }
 
-    @Override // org.fourthline.cling.support.lastchange.EventedValue
+    // org.fourthline.cling.support.lastchange.EventedValue
     /* JADX INFO: renamed from: valueOf, reason: avoid collision after fix types in other method */
     public ChannelLoudness valueOf2(Map.Entry<String, String>[] entryArr) {
         Channel channelValueOf = null;

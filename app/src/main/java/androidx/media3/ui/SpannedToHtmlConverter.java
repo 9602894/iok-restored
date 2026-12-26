@@ -85,7 +85,7 @@ final class SpannedToHtmlConverter {
         /* JADX INFO: Access modifiers changed from: private */
         public static /* synthetic */ int lambda$static$0(SpanInfo spanInfo, SpanInfo spanInfo2) {
             int iCompare = Integer.compare(spanInfo2.end, spanInfo.end);
-            if (iCompare != null) {
+            if (iCompare != 0) {
                 return iCompare;
             }
             int iCompareTo = spanInfo.openingTag.compareTo(spanInfo2.openingTag);
@@ -95,7 +95,7 @@ final class SpannedToHtmlConverter {
         /* JADX INFO: Access modifiers changed from: private */
         public static /* synthetic */ int lambda$static$1(SpanInfo spanInfo, SpanInfo spanInfo2) {
             int iCompare = Integer.compare(spanInfo2.start, spanInfo.start);
-            if (iCompare != null) {
+            if (iCompare != 0) {
                 return iCompare;
             }
             int iCompareTo = spanInfo2.openingTag.compareTo(spanInfo.openingTag);

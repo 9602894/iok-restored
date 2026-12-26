@@ -283,7 +283,7 @@ public final class O_0002 implements O_0005 {
                 cursorO_0001 = null;
             } catch (Throwable th2) {
                 
-                if (r5 != null) {
+                if (r5 != 0) {
                     r5.close();
                 }
                 throw th2;
@@ -316,7 +316,7 @@ public final class O_0002 implements O_0005 {
             return inputStreamOpenInputStream;
         } catch (Throwable th3) {
             r5 = (int) (r6);
-            if (r5 != null) {
+            if (r5 != 0) {
                 r5.close();
             }
             throw th3;

@@ -188,7 +188,7 @@ public class OkHttpDataSource extends BaseDataSource implements HttpDataSource {
         long j = this.bytesToRead;
         if (j != -1) {
             long j2 = j - this.bytesRead;
-            if (j2 == null) {
+            if (j2 == 0) {
                 return -1;
             }
             i2 = (int) Math.min(i2, j2);

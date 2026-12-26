@@ -23,7 +23,7 @@ public abstract class O_0038 extends AbstractCollection implements O_0098 {
         return true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    // java.util.AbstractCollection, java.util.Collection
     @CanIgnoreReturnValue
     public final boolean addAll(Collection<Object> collection) {
         collection.getClass();
@@ -113,7 +113,7 @@ public abstract class O_0038 extends AbstractCollection implements O_0098 {
         return remove(obj, 1) > 0;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    // java.util.AbstractCollection, java.util.Collection
     @CanIgnoreReturnValue
     public final boolean removeAll(Collection<?> collection) {
         if (collection instanceof O_0098) {
@@ -122,7 +122,7 @@ public abstract class O_0038 extends AbstractCollection implements O_0098 {
         return elementSet().removeAll(collection);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    // java.util.AbstractCollection, java.util.Collection
     @CanIgnoreReturnValue
     public final boolean retainAll(Collection<?> collection) {
         collection.getClass();

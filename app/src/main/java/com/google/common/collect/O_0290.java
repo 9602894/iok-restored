@@ -71,7 +71,7 @@ public final class O_0290 extends O_0059 {
             }
         }
         int iCompareTo = numValueOf.compareTo(numValueOf2);
-        if (iCompareTo != null) {
+        if (iCompareTo != 0) {
             return iCompareTo;
         }
         throw new AssertionError();

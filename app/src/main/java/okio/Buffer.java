@@ -290,7 +290,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
 
     public final long completeSegmentByteCount() {
         long j = this.size;
-        if (j == null) {
+        if (j == 0) {
             return 0L;
         }
         Segment segment = this.head.prev;
@@ -325,7 +325,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
             return false;
         }
         long j2 = 0;
-        if (j == null) {
+        if (j == 0) {
             return true;
         }
         Segment segment = this.head;
@@ -527,7 +527,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
     @Override // okio.BufferedSource
     public byte readByte() {
         long j = this.size;
-        if (j == null) {
+        if (j == 0) {
             throw new IllegalStateException("size == 0");
         }
         Segment segment = this.head;
@@ -862,7 +862,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
             return readUtf8Line(jIndexOf);
         }
         long j = this.size;
-        if (j != null) {
+        if (j != 0) {
             return readUtf8(j);
         }
         return null;
@@ -1332,7 +1332,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
     @Override // okio.BufferedSink
     public Buffer writeDecimalLong(long j) {
         boolean z;
-        if (j == null) {
+        if (j == 0) {
             return writeByte(48);
         }
         int i = 1;
@@ -1380,7 +1380,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         Segment segmentWritableSegment = writableSegment(i);
         byte[] bArr = segmentWritableSegment.data;
         int i2 = segmentWritableSegment.limit + i;
-        while (j != null) {
+        while (j != 0) {
             i2--;
             bArr[i2] = DIGITS[(int) (j % 10)];
             j /= 10;
@@ -1395,7 +1395,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
 
     @Override // okio.BufferedSink
     public Buffer writeHexadecimalUnsignedLong(long j) {
-        if (j == null) {
+        if (j == 0) {
             return writeByte(48);
         }
         int iNumberOfTrailingZeros = (Long.numberOfTrailingZeros(Long.highestOneBit(j)) / 4) + 1;
@@ -1592,7 +1592,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         if (j > 2147483647L) {
             throw new IllegalArgumentException(O_0001.O_0010("byteCount > Integer.MAX_VALUE: ", j));
         }
-        if (j == null) {
+        if (j == 0) {
             return "";
         }
         Segment segment = this.head;

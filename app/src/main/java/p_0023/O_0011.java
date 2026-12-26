@@ -490,7 +490,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -508,7 +508,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         jSONObject = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
@@ -541,7 +541,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -614,7 +614,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields2 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -677,14 +677,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -1409,7 +1409,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -1427,7 +1427,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -1459,7 +1459,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -1532,7 +1532,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields3 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -1595,14 +1595,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -2327,7 +2327,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -2345,7 +2345,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -2377,7 +2377,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -2450,7 +2450,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields4 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -2513,14 +2513,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -3245,7 +3245,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -3263,7 +3263,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -3295,7 +3295,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -3368,7 +3368,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields5 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -3431,14 +3431,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -4163,7 +4163,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -4181,7 +4181,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -4213,7 +4213,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -4286,7 +4286,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields6 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -4349,14 +4349,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -5081,7 +5081,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -5099,7 +5099,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -5131,7 +5131,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -5204,7 +5204,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields7 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -5267,14 +5267,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -5999,7 +5999,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -6017,7 +6017,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -6049,7 +6049,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -6122,7 +6122,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields8 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -6185,14 +6185,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -6917,7 +6917,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -6935,7 +6935,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -6967,7 +6967,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -7040,7 +7040,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields9 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -7103,14 +7103,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -7835,7 +7835,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -7853,7 +7853,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -7885,7 +7885,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -7958,7 +7958,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields10 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -8021,14 +8021,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -8753,7 +8753,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -8771,7 +8771,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -8803,7 +8803,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -8876,7 +8876,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields11 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -8939,14 +8939,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -9671,7 +9671,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -9689,7 +9689,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -9721,7 +9721,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -9794,7 +9794,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields12 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -9857,14 +9857,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -10589,7 +10589,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -10607,7 +10607,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -10639,7 +10639,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -10712,7 +10712,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields13 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -10775,14 +10775,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -11507,7 +11507,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -11525,7 +11525,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -11557,7 +11557,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -11630,7 +11630,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields14 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -11693,14 +11693,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -12425,7 +12425,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -12443,7 +12443,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -12475,7 +12475,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -12548,7 +12548,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields15 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -12611,14 +12611,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -13343,7 +13343,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -13361,7 +13361,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -13393,7 +13393,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -13466,7 +13466,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields16 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -13529,14 +13529,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -14261,7 +14261,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -14279,7 +14279,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -14311,7 +14311,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -14384,7 +14384,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields17 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -14447,14 +14447,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -15179,7 +15179,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -15197,7 +15197,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -15229,7 +15229,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -15302,7 +15302,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields18 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -15365,14 +15365,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -16097,7 +16097,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -16115,7 +16115,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -16147,7 +16147,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -16220,7 +16220,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields19 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -16283,14 +16283,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -17015,7 +17015,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -17033,7 +17033,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -17065,7 +17065,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -17138,7 +17138,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields110 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -17201,14 +17201,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -17933,7 +17933,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -17951,7 +17951,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -17983,7 +17983,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -18056,7 +18056,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields111 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -18119,14 +18119,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -18851,7 +18851,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -18869,7 +18869,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -18901,7 +18901,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -18974,7 +18974,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields112 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -19037,14 +19037,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -19769,7 +19769,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -19787,7 +19787,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -19819,7 +19819,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -19892,7 +19892,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields113 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -19955,14 +19955,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -20687,7 +20687,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -20705,7 +20705,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -20737,7 +20737,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -20810,7 +20810,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields114 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -20873,14 +20873,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -21605,7 +21605,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -21623,7 +21623,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -21655,7 +21655,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -21728,7 +21728,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields115 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -21791,14 +21791,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -22523,7 +22523,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -22541,7 +22541,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -22573,7 +22573,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -22646,7 +22646,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields116 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -22709,14 +22709,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -23441,7 +23441,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -23459,7 +23459,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -23491,7 +23491,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -23564,7 +23564,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields117 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -23627,14 +23627,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -24359,7 +24359,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -24377,7 +24377,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -24409,7 +24409,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -24482,7 +24482,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields118 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -24545,14 +24545,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -25277,7 +25277,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -25295,7 +25295,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -25327,7 +25327,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -25400,7 +25400,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields119 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -25463,14 +25463,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -26195,7 +26195,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -26213,7 +26213,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -26245,7 +26245,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -26318,7 +26318,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields1110 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -26381,14 +26381,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -27113,7 +27113,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v1, types: [java.net.HttpURLConnection] */
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
-            public final Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
+            public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 HttpURLConnection httpURLConnection;
                 InputStream inputStream;
                 JSONObject jSONObject;
@@ -27131,7 +27131,7 @@ public abstract class O_0011 {
                     case 1:
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
-                        var r6 = 0;
+                        HttpURLConnection r6 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -27163,7 +27163,7 @@ public abstract class O_0011 {
                                             map = null;
                                         }
                                         if (map != null) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : (java.util.Set<Map.Entry>) map.entrySet()) {
                                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                                             }
                                         }
@@ -27236,7 +27236,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields1111 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                while (r2.hasNext()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -27299,14 +27299,14 @@ public abstract class O_0011 {
                                 if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th5;
+                                throw new RuntimeException(th5);
                             }
                         } catch (Throwable th6) {
-                            r6 = strO_0004;
+                            r6 = httpURLConnection;
                             if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th6;
+                            throw new RuntimeException(th6);
                         }
                         break;
                     case 2:
@@ -27915,7 +27915,7 @@ public abstract class O_0011 {
             for (int i3 = 0; i3 < bArrO_0014.length; i3++) {
                 bArr[i3] = (byte) (bArrO_0014[i3] ^ bArrO_0012[i3]);
             }
-            if (i2 == null) {
+            if (i2 == 0) {
                 return new String(bArr, str3);
             }
             if (i2 == 1) {

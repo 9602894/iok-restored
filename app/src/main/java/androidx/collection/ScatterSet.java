@@ -162,7 +162,7 @@ public abstract class ScatterSet<E> {
             if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
                 int i2 = 8 - ((~(i - length)) >>> 31);
                 for (int i3 = 0; i3 < i2; i3++) {
-                    if ((255 & j) < 128 && !predicate.invoke(objArr[(i << 3) + i3]).booleanValue()) {
+                    if ((255 & j) < 128 && !predicate.invoke((E) objArr[(i << 3) + i3]).booleanValue()) {
                         return false;
                     }
                     j >>= 8;
@@ -373,7 +373,7 @@ public abstract class ScatterSet<E> {
                 int i2 = 8 - ((~(i - length)) >>> 31);
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
-                        block.invoke(objArr[(i << 3) + i3]);
+                        block.invoke((E) objArr[(i << 3) + i3]);
                     }
                     j >>= 8;
                 }
@@ -502,7 +502,7 @@ public abstract class ScatterSet<E> {
                 if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
                     int i2 = 8 - ((~(i - length)) >>> 31);
                     for (int i3 = 0; i3 < i2; i3++) {
-                        if ((255 & j) < 128 && predicate.invoke(objArr[(i << 3) + i3]).booleanValue()) {
+                        if ((255 & j) < 128 && predicate.invoke((E) objArr[(i << 3) + i3]).booleanValue()) {
                             return true;
                         }
                         j >>= 8;
@@ -535,7 +535,7 @@ public abstract class ScatterSet<E> {
                 if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
                     int i4 = 8 - ((~(i2 - length)) >>> 31);
                     for (int i5 = 0; i5 < i4; i5++) {
-                        if ((255 & j) < 128 && predicate.invoke(objArr[(i2 << 3) + i5]).booleanValue()) {
+                        if ((255 & j) < 128 && predicate.invoke((E) objArr[(i2 << 3) + i5]).booleanValue()) {
                             i3++;
                         }
                         j >>= 8;
@@ -633,7 +633,7 @@ public abstract class ScatterSet<E> {
         int length = jArr.length - 2;
         if (length < 0) {
             sbO_0018.append(charSequence);
-            break;
+            return sbO_0018.toString();
         }
         int i2 = 0;
         int i3 = 0;

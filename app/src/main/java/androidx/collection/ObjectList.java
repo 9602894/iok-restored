@@ -151,7 +151,7 @@ public abstract class ObjectList<E> {
         Object[] objArr = this.content;
         int i = this._size;
         for (int i2 = 0; i2 < i; i2++) {
-            r = operation.invoke(r, objArr[i2]);
+            r = operation.invoke(r, (E) objArr[i2]);
         }
         return r;
     }
@@ -161,7 +161,7 @@ public abstract class ObjectList<E> {
         Object[] objArr = this.content;
         int i = this._size;
         for (int i2 = 0; i2 < i; i2++) {
-            r = operation.invoke(Integer.valueOf(i2), r, objArr[i2]);
+            r = operation.invoke(Integer.valueOf(i2), r, (E) objArr[i2]);
         }
         return r;
     }
@@ -175,7 +175,7 @@ public abstract class ObjectList<E> {
             if (-1 >= i) {
                 return r;
             }
-            r = operation.invoke(objArr[i], r);
+            r = operation.invoke((E) objArr[i], r);
         }
     }
 
@@ -188,7 +188,7 @@ public abstract class ObjectList<E> {
             if (-1 >= i) {
                 return r;
             }
-            r = operation.invoke(Integer.valueOf(i), objArr[i], r);
+            r = operation.invoke(Integer.valueOf(i), (E) objArr[i], r);
         }
     }
 
@@ -197,7 +197,7 @@ public abstract class ObjectList<E> {
         Object[] objArr = this.content;
         int i = this._size;
         for (int i2 = 0; i2 < i; i2++) {
-            block.invoke(objArr[i2]);
+            block.invoke((E) objArr[i2]);
         }
     }
 
@@ -206,7 +206,7 @@ public abstract class ObjectList<E> {
         Object[] objArr = this.content;
         int i = this._size;
         for (int i2 = 0; i2 < i; i2++) {
-            block.invoke(Integer.valueOf(i2), objArr[i2]);
+            block.invoke(Integer.valueOf(i2), (E) objArr[i2]);
         }
     }
 
@@ -219,7 +219,7 @@ public abstract class ObjectList<E> {
             if (-1 >= i) {
                 return;
             } else {
-                block.invoke(objArr[i]);
+                block.invoke((E) objArr[i]);
             }
         }
     }
@@ -233,7 +233,7 @@ public abstract class ObjectList<E> {
             if (-1 >= i) {
                 return;
             } else {
-                block.invoke(Integer.valueOf(i), objArr[i]);
+                block.invoke(Integer.valueOf(i), (E) objArr[i]);
             }
         }
     }
@@ -301,7 +301,7 @@ public abstract class ObjectList<E> {
         Object[] objArr = this.content;
         int i = this._size;
         for (int i2 = 0; i2 < i; i2++) {
-            if (predicate.invoke(objArr[i2]).booleanValue()) {
+            if (predicate.invoke((E) objArr[i2]).booleanValue()) {
                 return i2;
             }
         }
@@ -317,7 +317,7 @@ public abstract class ObjectList<E> {
             if (-1 >= i) {
                 return -1;
             }
-        } while (!predicate.invoke(objArr[i]).booleanValue());
+        } while (!predicate.invoke((E) objArr[i]).booleanValue());
         return i;
     }
 
@@ -374,7 +374,7 @@ public abstract class ObjectList<E> {
         O_0007.O_0005(predicate, "predicate");
         Object[] objArr = this.content;
         for (int i = this._size - 1; -1 < i; i--) {
-            if (predicate.invoke(objArr[i]).booleanValue()) {
+            if (predicate.invoke((E) objArr[i]).booleanValue()) {
                 return true;
             }
         }
@@ -394,7 +394,7 @@ public abstract class ObjectList<E> {
         Object[] objArr = this.content;
         int i = this._size;
         for (int i2 = 0; i2 < i; i2++) {
-            if (predicate.invoke(objArr[i2]).booleanValue()) {
+            if (predicate.invoke((E) objArr[i2]).booleanValue()) {
                 return true;
             }
         }
@@ -407,7 +407,7 @@ public abstract class ObjectList<E> {
         int i = this._size;
         int i2 = 0;
         for (int i3 = 0; i3 < i; i3++) {
-            if (predicate.invoke(objArr[i3]).booleanValue()) {
+            if (predicate.invoke((E) objArr[i3]).booleanValue()) {
                 i2++;
             }
         }

@@ -143,7 +143,7 @@ public abstract class LiveData<T> {
                 return;
             }
             observerWrapper.mLastVersion = i2;
-            observerWrapper.mObserver.onChanged((Object) this.mData);
+            observerWrapper.mObserver.onChanged((T) this.mData);
         }
     }
 

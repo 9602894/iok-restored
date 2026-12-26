@@ -12,7 +12,7 @@ public final class MarginLayoutParamsCompat {
     @Deprecated
     public static int getLayoutDirection(@NonNull ViewGroup.MarginLayoutParams marginLayoutParams) {
         int layoutDirection = marginLayoutParams.getLayoutDirection();
-        if (layoutDirection == null || layoutDirection == 1) {
+        if (layoutDirection == 0 || layoutDirection == 1) {
             return layoutDirection;
         }
         return 0;

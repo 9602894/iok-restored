@@ -145,7 +145,7 @@ class l {
                 } else {
                     fileInputStream = null;
                 }
-                if (r0 != null) {
+                if (r0 != 0) {
                     try {
                         r0.close();
                     } catch (IOException e9) {

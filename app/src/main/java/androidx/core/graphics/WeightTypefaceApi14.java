@@ -55,7 +55,7 @@ final class WeightTypefaceApi14 {
                     sparseArray = new SparseArray<>(4);
                     longSparseArray.put(nativeInstance, sparseArray);
                 } else {
-                    Typeface typeface2 = sparseArray.get(i2 == true ? 1 : 0);
+                    Typeface typeface2 = sparseArray.get(i2 != 0 ? 1 : 0);
                     if (typeface2 != null) {
                         return typeface2;
                     }
@@ -64,7 +64,7 @@ final class WeightTypefaceApi14 {
                 if (bestFontFromFamily == null) {
                     bestFontFromFamily = platformTypefaceCreate(typeface, i, z);
                 }
-                sparseArray.put(i2 == true ? 1 : 0, bestFontFromFamily);
+                sparseArray.put(i2 != 0 ? 1 : 0, bestFontFromFamily);
                 return bestFontFromFamily;
             } catch (Throwable th) {
                 throw th;

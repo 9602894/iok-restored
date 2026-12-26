@@ -258,7 +258,7 @@ public class DebugTextViewHelper {
     }
 
     private static String getVideoFrameProcessingOffsetAverageString(long j, int i) {
-        return i == null ? "N/A" : String.valueOf((long) (j / ((double) i)));
+        return i == 0 ? "N/A" : String.valueOf((long) (j / ((double) i)));
     }
 
     @UnstableApi

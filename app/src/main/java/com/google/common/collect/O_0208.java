@@ -15,7 +15,7 @@ public abstract class O_0208 extends O_0160 implements Collection {
         return delegate().add(obj);
     }
 
-    @Override // java.util.Collection
+    // java.util.Collection
     @CanIgnoreReturnValue
     public boolean addAll(Collection<Object> collection) {
         return delegate().addAll(collection);
@@ -31,7 +31,7 @@ public abstract class O_0208 extends O_0160 implements Collection {
         return delegate().contains(obj);
     }
 
-    @Override // java.util.Collection
+    // java.util.Collection
     public boolean containsAll(Collection<?> collection) {
         return delegate().containsAll(collection);
     }
@@ -55,13 +55,13 @@ public abstract class O_0208 extends O_0160 implements Collection {
         return delegate().remove(obj);
     }
 
-    @Override // java.util.Collection
+    // java.util.Collection
     @CanIgnoreReturnValue
     public boolean removeAll(Collection<?> collection) {
         return delegate().removeAll(collection);
     }
 
-    @Override // java.util.Collection
+    // java.util.Collection
     @CanIgnoreReturnValue
     public boolean retainAll(Collection<?> collection) {
         return delegate().retainAll(collection);
@@ -147,7 +147,7 @@ public abstract class O_0208 extends O_0160 implements Collection {
         return delegate().toArray();
     }
 
-    @Override // java.util.Collection
+    // java.util.Collection
     @CanIgnoreReturnValue
     public <T> T[] toArray(T[] tArr) {
         return (T[]) delegate().toArray(tArr);

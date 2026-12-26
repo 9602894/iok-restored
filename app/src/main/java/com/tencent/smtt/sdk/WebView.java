@@ -329,7 +329,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
 
     @Deprecated
     public static void disablePlatformNotifications() {
-        if (u.a().b()) {
+        if (com.tencent.smtt.sdk.u.a().b()) {
             return;
         }
         com.tencent.smtt.utils.j.a("android.webkit.WebView", "disablePlatformNotifications");
@@ -337,7 +337,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
 
     @Deprecated
     public static void enablePlatformNotifications() {
-        if (u.a().b()) {
+        if (com.tencent.smtt.sdk.u.a().b()) {
             return;
         }
         com.tencent.smtt.utils.j.a("android.webkit.WebView", "enablePlatformNotifications");
@@ -345,14 +345,14 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
 
     @Deprecated
     public static String findAddress(String str) {
-        if (u.a().b()) {
+        if (com.tencent.smtt.sdk.u.a().b()) {
             return null;
         }
         return android.webkit.WebView.findAddress(str);
     }
 
     private void g() {
-        if (!this.j && this.a != null) {
+        if (!this.j && this.a != 0) {
             j();
         }
         if (this.c) {
@@ -391,7 +391,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
         }
         String str = "tbs_core_version:" + QbSdk.getTbsVersionForCrash(context) + ";tbs_sdk_version:44286;";
         StringBuilder sb = new StringBuilder();
-        sb.append(f.a(true).f());
+        sb.append(com.tencent.smtt.sdk.f.a(true).f());
         sb.append("\n");
         sb.append(str);
         if (!TbsShareManager.isThirdPartyApp(context) && (map = QbSdk.o) != null && map.containsKey(TbsCoreSettings.TBS_SETTINGS_WEAPP_ID_KEY) && QbSdk.o.containsKey(TbsCoreSettings.TBS_SETTINGS_WEAPP_NAME_KEY)) {
@@ -409,7 +409,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
         }
         String str = "tbs_core_version:" + QbSdk.getTbsVersionForCrash(context) + ";tbs_sdk_version:44286;";
         StringBuilder sb = new StringBuilder();
-        sb.append(f.a(true).e());
+        sb.append(com.tencent.smtt.sdk.f.a(true).e());
         sb.append("\n");
         sb.append(str);
         if (!TbsShareManager.isThirdPartyApp(context) && (map = QbSdk.o) != null && map.containsKey(TbsCoreSettings.TBS_SETTINGS_WEAPP_ID_KEY) && QbSdk.o.containsKey(TbsCoreSettings.TBS_SETTINGS_WEAPP_NAME_KEY)) {
@@ -421,7 +421,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
     }
 
     public static PackageInfo getCurrentWebViewPackage() {
-        if (u.a().b() || Build.VERSION.SDK_INT < 26) {
+        if (com.tencent.smtt.sdk.u.a().b() || Build.VERSION.SDK_INT < 26) {
             return null;
         }
         try {
@@ -434,7 +434,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
 
     @Deprecated
     public static synchronized Object getPluginList() {
-        if (u.a().b()) {
+        if (com.tencent.smtt.sdk.u.a().b()) {
             return null;
         }
         return com.tencent.smtt.utils.j.a("android.webkit.WebView", "getPluginList");
@@ -446,7 +446,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
 
     public static boolean getTbsNeedReboot() {
         c();
-        return f.a(true).g();
+        return com.tencent.smtt.sdk.f.a(true).g();
     }
 
     public static int getTbsSDKVersion(Context context) {
@@ -504,11 +504,11 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
             public void run() {
                 boolean zIsX5CoreSandboxMode;
                 Bundle sdkQBStatisticsInfo;
-                if (WebView.this.j || WebView.this.a == null) {
+                if (WebView.this.j || WebView.this.a == 0) {
                     return;
                 }
                 synchronized (WebView.this) {
-                    if (!WebView.this.j && WebView.this.a != null) {
+                    if (!WebView.this.j && WebView.this.a != 0) {
                         WebView.this.j = true;
                         String string = "";
                         String string2 = "";
@@ -592,7 +592,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
     }
 
     public static void setWebContentsDebuggingEnabled(boolean z) {
-        u uVarA = u.a();
+        u uVarA = com.tencent.smtt.sdk.u.a();
         if (uVarA != null && uVarA.b()) {
             uVarA.c().a(z);
             return;
@@ -1267,7 +1267,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
     @Override // android.view.ViewGroup, android.view.View
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        if (this.j || this.a == null) {
+        if (this.j || this.a == 0) {
             return;
         }
         j();
@@ -1323,7 +1323,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
             super.onVisibilityChanged(view, i2);
             return;
         }
-        if (i2 != 0 && !this.j && this.a != null) {
+        if (i2 != 0 && !this.j && this.a != 0) {
             j();
         }
         super.onVisibilityChanged(view, i2);
@@ -1766,7 +1766,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
         a aVar;
         android.webkit.WebChromeClient systemWebChromeClient = null;
         if (this.c) {
-            this.d.setWebChromeClient(webChromeClient != null ? new h(u.a().a(true).i(), this, webChromeClient) : null);
+            this.d.setWebChromeClient(webChromeClient != null ? new h(com.tencent.smtt.sdk.u.a().a(true).i(), this, webChromeClient) : null);
         } else {
             if (webChromeClient == null) {
                 aVar = this.e;
@@ -1810,7 +1810,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
      */
     public void setWebViewClient(WebViewClient webViewClient) {
         if (this.c) {
-            this.d.setWebViewClient(webViewClient != null ? new i(u.a().a(true).j(), this, webViewClient) : null);
+            this.d.setWebViewClient(webViewClient != null ? new i(com.tencent.smtt.sdk.u.a().a(true).j(), this, webViewClient) : null);
         } else {
             this.e.setWebViewClient(webViewClient != null ? new SystemWebViewClient(this, webViewClient) : null);
         }
@@ -1992,7 +1992,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
 
     private void b(Context context) {
         long jCurrentTimeMillis = System.currentTimeMillis();
-        u uVarA = u.a();
+        u uVarA = com.tencent.smtt.sdk.u.a();
         uVarA.a(context);
         this.h.b(System.currentTimeMillis() - jCurrentTimeMillis);
         this.c = uVarA.b();
@@ -2007,12 +2007,12 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
                         TbsLog.d("TbsNeedReboot", "WebView.updateNeeeRebootStatus--mAppContext == null");
                         return;
                     }
-                    f fVarA = f.a(true);
+                    f fVarA = com.tencent.smtt.sdk.f.a(true);
                     if (f.b) {
                         TbsLog.d("TbsNeedReboot", "WebView.updateNeeeRebootStatus--needReboot = true");
                         return;
                     }
-                    l lVarA = l.a(WebView.i);
+                    l lVarA = com.tencent.smtt.sdk.l.a(WebView.i);
                     int iC = lVarA.c();
                     TbsLog.d("TbsNeedReboot", "WebView.updateNeeeRebootStatus--installStatus = " + iC);
                     if (iC == 2) {
@@ -2028,12 +2028,12 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
                         fVarA.a(String.valueOf(lVarA.c("copy_core_ver")));
                         fVarA.b(true);
                     } else {
-                        if (u.a().b()) {
+                        if (com.tencent.smtt.sdk.u.a().b()) {
                             return;
                         }
                         if (iC == 3 || iB == 3) {
                             TbsLog.d("TbsNeedReboot", "WebView.updateNeeeRebootStatus--setTbsNeedReboot true");
-                            fVarA.a(String.valueOf(f.d()));
+                            fVarA.a(String.valueOf(com.tencent.smtt.sdk.f.d()));
                             fVarA.b(true);
                         }
                     }
@@ -2142,9 +2142,9 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
                 addView(this.e, new FrameLayout.LayoutParams(-1, -1));
                 setDownloadListener(null);
                 TbsLog.writeLogToDisk();
-                m.a(context);
+                com.tencent.smtt.sdk.m.a(context);
             } else {
-                IX5WebViewBase iX5WebViewBaseA = u.a().a(true).a(context);
+                IX5WebViewBase iX5WebViewBaseA = com.tencent.smtt.sdk.u.a().a(true).a(context);
                 this.d = iX5WebViewBaseA;
                 if (iX5WebViewBaseA == null || iX5WebViewBaseA.getView() == null) {
                     TbsLog.e("WebView", "sys WebView: failed to createTBSWebview", true);
@@ -2169,14 +2169,14 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
                         th.printStackTrace();
                     }
                     TbsLog.writeLogToDisk();
-                    m.a(context);
+                    com.tencent.smtt.sdk.m.a(context);
                 } else {
                     TbsLog.i("WebView", "X5 WebView Created Success!!");
                     this.d.getView().setFocusableInTouchMode(true);
                     a(attributeSet);
                     addView(this.d.getView(), new FrameLayout.LayoutParams(-1, -1));
                     this.d.setDownloadListener(new b(this, null, this.c));
-                    this.d.getX5WebViewExtension().setWebViewClientExtension(new X5ProxyWebViewClientExtension(u.a().a(true).k()) { // from class: com.tencent.smtt.sdk.WebView.1
+                    this.d.getX5WebViewExtension().setWebViewClientExtension(new X5ProxyWebViewClientExtension(com.tencent.smtt.sdk.u.a().a(true).k()) { // from class: com.tencent.smtt.sdk.WebView.1
                         @Override // com.tencent.smtt.export.external.extension.proxy.ProxyWebViewClientExtension, com.tencent.smtt.export.external.extension.interfaces.IX5WebViewClientExtension
                         public void invalidate() {
                         }
@@ -2196,7 +2196,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
             } catch (Throwable th2) {
                 th2.printStackTrace();
             }
-            if ((TbsConfig.APP_QQ.equals(this.g.getApplicationInfo().packageName) || TbsConfig.APP_WX.equals(this.g.getApplicationInfo().packageName)) && f.a(true).i()) {
+            if ((TbsConfig.APP_QQ.equals(this.g.getApplicationInfo().packageName) || TbsConfig.APP_WX.equals(this.g.getApplicationInfo().packageName)) && com.tencent.smtt.sdk.f.a(true).i()) {
                 setLayerType(1, null);
             }
             if (this.d != null) {
@@ -2268,7 +2268,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void a(boolean z) {
-        if (!this.j && this.a != null) {
+        if (!this.j && this.a != 0) {
             j();
         }
         if (!this.c) {

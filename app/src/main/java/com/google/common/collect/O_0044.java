@@ -497,7 +497,7 @@ public class O_0044 extends AbstractMap implements Serializable {
             if (i2 > iO_0001) {
                 iO_0008 = O_0008(iO_0001, O_0039.O_0028(iO_0001), iO_0035, i);
                 iO_0001 = iO_0008;
-                break;
+                return;
             }
             Object obj5 = this.f3471O_0001;
             Objects.requireNonNull(obj5);

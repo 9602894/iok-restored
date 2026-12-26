@@ -10,7 +10,7 @@ public final class O_0013 extends kotlin.jvm.internal.O_0012 implements Function
         super(2);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    // kotlin.jvm.functions.Function2
     public final O_0004 invoke(O_0004 acc, O_0012 element) {
         O_0009 o_0009;
         kotlin.jvm.internal.O_0007.O_0005(acc, "acc");

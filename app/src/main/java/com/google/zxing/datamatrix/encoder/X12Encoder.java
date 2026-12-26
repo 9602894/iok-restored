@@ -9,7 +9,7 @@ final class X12Encoder extends C40Encoder {
             char currentChar = encoderContext.getCurrentChar();
             encoderContext.pos++;
             encodeChar(currentChar, sb);
-            if (sb.length() % 3 == null) {
+            if (sb.length() % 3 == 0) {
                 C40Encoder.writeNextTriplet(encoderContext, sb);
                 if (HighLevelEncoder.lookAheadTest(encoderContext.getMessage(), encoderContext.pos, getEncodingMode()) != getEncodingMode()) {
                     encoderContext.signalEncoderChange(0);

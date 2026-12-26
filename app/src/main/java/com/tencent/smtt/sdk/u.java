@@ -101,7 +101,7 @@ class u {
         String str2;
         if (!this.d || QbSdk.isEnableX5WithoutRestart()) {
             TbsLog.i("X5CoreEngine", "init", "#1# Start init");
-            f fVarA = f.a(true);
+            f fVarA = com.tencent.smtt.sdk.f.a(true);
             fVarA.a(context, false, false);
             TbsLog.i("X5CoreEngine", "init", "#2# SDKEngine init finish");
             StringBuilder sb = new StringBuilder();

@@ -111,7 +111,7 @@ public class ViewTransition {
             if (i3 == 3) {
                 this.hold_at_100 = true;
             }
-            this.mDpositionDt = i == null ? Float.MAX_VALUE : 1.0f / i;
+            this.mDpositionDt = i == 0 ? Float.MAX_VALUE : 1.0f / i;
             mutate();
         }
 
@@ -201,7 +201,7 @@ public class ViewTransition {
             int i;
             this.reverse = z;
             if (z && (i = this.mUpDuration) != -1) {
-                this.mDpositionDt = i == null ? Float.MAX_VALUE : 1.0f / i;
+                this.mDpositionDt = i == 0 ? Float.MAX_VALUE : 1.0f / i;
             }
             this.mVtController.invalidate();
             this.mLastRender = System.nanoTime();
@@ -463,7 +463,7 @@ public class ViewTransition {
                 }
             };
         }
-        if (i == null) {
+        if (i == 0) {
             return new AccelerateDecelerateInterpolator();
         }
         if (i == 1) {
@@ -545,12 +545,12 @@ public class ViewTransition {
     public boolean supports(int i) {
         int i2 = this.mOnStateTransition;
         if (i2 == 1) {
-            return i == null;
+            return i == 0;
         }
         if (i2 == 2) {
             return i == 1;
         }
-        return i2 == 3 && i == null;
+        return i2 == 3 && i == 0;
     }
 
     public String toString() {

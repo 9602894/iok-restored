@@ -33,7 +33,7 @@ public final class RepeatModeUtil {
     }
 
     public static boolean isRepeatModeEnabled(int i, int i2) {
-        if (i == null) {
+        if (i == 0) {
             return true;
         }
         if (i != 1) {

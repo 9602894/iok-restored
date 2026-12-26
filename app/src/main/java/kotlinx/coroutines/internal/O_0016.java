@@ -11,13 +11,13 @@ public final class O_0016 extends kotlin.jvm.internal.O_0012 implements Function
         super(2);
     }
 
-    @Override // kotlin.jvm.functions.Function2
+    // kotlin.jvm.functions.Function2
     public final Object invoke(Object obj, kotlin.coroutines.O_0012 o_0012) {
         if (!(o_0012 instanceof O_0091)) {
             return obj;
         }
         Integer num = obj instanceof Integer ? (Integer) obj : null;
         int iIntValue = num != null ? num.intValue() : 1;
-        return iIntValue == null ? o_0012 : Integer.valueOf(iIntValue + 1);
+        return iIntValue == 0 ? o_0012 : Integer.valueOf(iIntValue + 1);
     }
 }

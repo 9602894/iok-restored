@@ -148,7 +148,7 @@ class m {
     }
 
     private int q(Context context) {
-        boolean z = l.a(context).d() == 1;
+        boolean z = com.tencent.smtt.sdk.l.a(context).d() == 1;
         boolean zA = TbsDownloader.a(context);
         if (z) {
             return zA ? TbsListener.ErrorCode.DECOUPLE_INCURUPDATE_SUCCESS : TbsListener.ErrorCode.INCRUPDATE_INSTALL_SUCCESS;
@@ -202,14 +202,14 @@ class m {
             w(context);
             TbsLog.i("TbsInstaller", "after renameTbsCoreShareDir");
             TbsLog.i("TbsInstaller", "is thirdapp and not chmod");
-            l.a(context).a(0);
-            l.a(context).b(0);
-            l.a(context).d(0);
-            l.a(context).a("incrupdate_retry_num", 0);
-            l.a(context).c(0, 3);
-            l.a(context).a("");
-            l.a(context).a("tpatch_num", 0);
-            l.a(context).c(-1);
+            com.tencent.smtt.sdk.l.a(context).a(0);
+            com.tencent.smtt.sdk.l.a(context).b(0);
+            com.tencent.smtt.sdk.l.a(context).d(0);
+            com.tencent.smtt.sdk.l.a(context).a("incrupdate_retry_num", 0);
+            com.tencent.smtt.sdk.l.a(context).c(0, 3);
+            com.tencent.smtt.sdk.l.a(context).a("");
+            com.tencent.smtt.sdk.l.a(context).a("tpatch_num", 0);
+            com.tencent.smtt.sdk.l.a(context).c(-1);
             l.set(0);
             n = 0;
         } catch (Throwable th) {
@@ -229,8 +229,8 @@ class m {
         try {
             v(context);
             x(context);
-            l.a(context).b(0, -1);
-            l.a(context).a("tpatch_num", 0);
+            com.tencent.smtt.sdk.l.a(context).b(0, -1);
+            com.tencent.smtt.sdk.l.a(context).a("tpatch_num", 0);
             l.set(0);
         } catch (Exception e) {
             e.printStackTrace();
@@ -290,8 +290,8 @@ class m {
         if (fileE != null) {
             FileUtil.a(fileE, false);
         }
-        l.a(context).c(0, 5);
-        l.a(context).c(-1);
+        com.tencent.smtt.sdk.l.a(context).c(0, 5);
+        com.tencent.smtt.sdk.l.a(context).c(-1);
         QbSdk.a(context, "TbsInstaller::clearNewTbsCore forceSysWebViewInner!");
     }
 
@@ -618,18 +618,18 @@ class m {
 
     public void l(Context context) {
         TbsLog.i("TbsInstaller", "TbsInstaller--cleanStatusAndTmpDir");
-        l.a(context).a(0);
-        l.a(context).b(0);
-        l.a(context).d(0);
-        l.a(context).a("incrupdate_retry_num", 0);
+        com.tencent.smtt.sdk.l.a(context).a(0);
+        com.tencent.smtt.sdk.l.a(context).b(0);
+        com.tencent.smtt.sdk.l.a(context).d(0);
+        com.tencent.smtt.sdk.l.a(context).a("incrupdate_retry_num", 0);
         if (TbsDownloader.a(context)) {
             return;
         }
-        l.a(context).c(0, -1);
-        l.a(context).a("");
-        l.a(context).a("copy_retry_num", 0);
-        l.a(context).c(-1);
-        l.a(context).a(0, -1);
+        com.tencent.smtt.sdk.l.a(context).c(0, -1);
+        com.tencent.smtt.sdk.l.a(context).a("");
+        com.tencent.smtt.sdk.l.a(context).a("copy_retry_num", 0);
+        com.tencent.smtt.sdk.l.a(context).c(-1);
+        com.tencent.smtt.sdk.l.a(context).a(0, -1);
         FileUtil.a(e(context, 0), true);
         FileUtil.a(e(context, 1), true);
     }
@@ -681,7 +681,7 @@ class m {
         }
         TbsLog.i("TbsInstaller", "setTmpFolderCoreToRead call #03");
         e(context, true);
-        l.a(context).b(TbsDownloadConfig.getInstance(context).mPreferences.getInt(TbsDownloadConfig.TbsConfigKey.KEY_TBS_DOWNLOAD_V, 0), 1);
+        com.tencent.smtt.sdk.l.a(context).b(TbsDownloadConfig.getInstance(context).mPreferences.getInt(TbsDownloadConfig.TbsConfigKey.KEY_TBS_DOWNLOAD_V, 0), 1);
     }
 
     private boolean g(Context context, int i2) {
@@ -825,7 +825,7 @@ class m {
             File file2 = new File(file, "tbs_sdk_extension_dex.jar");
             File file3 = new File(file, "tbs_sdk_extension_dex.dex");
             new DexClassLoader(file2.getAbsolutePath(), file.getAbsolutePath(), null, context.getClassLoader());
-            String strA = d.a(context, file3.getAbsolutePath());
+            String strA = com.tencent.smtt.sdk.d.a(context, file3.getAbsolutePath());
             if (TextUtils.isEmpty(strA)) {
                 TbsLogReport.getInstance(context).setInstallErrorCode(TbsListener.ErrorCode.DEXOAT_EXCEPTION, "can not find oat command");
                 return false;
@@ -911,7 +911,7 @@ class m {
             TbsLog.i("TbsInstaller", "enableTbsCoreFromUnzip", "locked=" + zTryLock);
             if (zTryLock) {
                 try {
-                    int iC = l.a(context).c();
+                    int iC = com.tencent.smtt.sdk.l.a(context).c();
                     TbsLog.i("TbsInstaller", "TbsInstaller-enableTbsCoreFromUnzip installStatus=" + iC);
                     int iA = a(false, context);
                     if (iC == 2) {
@@ -1021,9 +1021,9 @@ class m {
                     if (i2 != 5 && i2 != 3) {
                         if (g(context) > 0) {
                             try {
-                                if (l.a(context).d() != 1) {
+                                if (com.tencent.smtt.sdk.l.a(context).d() != 1) {
                                     if (i2 != 1 && i2 != 2 && i2 != 4 && i2 != 0) {
-                                        int iC = l.a(context).c("incrupdate_retry_num");
+                                        int iC = com.tencent.smtt.sdk.l.a(context).c("incrupdate_retry_num");
                                         if (iC > 5) {
                                             TbsLog.i("TbsInstaller", "TbsInstaller-installLocalTesCoreExInThread exceed incrupdate num");
                                             String string = bundle.getString("old_apk_location");
@@ -1049,7 +1049,7 @@ class m {
                                             QbSdk.setTBSInstallingStatus(false);
                                             return;
                                         }
-                                        l.a(context).a("incrupdate_retry_num", iC + 1);
+                                        com.tencent.smtt.sdk.l.a(context).a("incrupdate_retry_num", iC + 1);
                                         File fileO = o(context);
                                         if (fileO != null && new File(fileO, "x5.tbs").exists()) {
                                             TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-550);
@@ -1111,7 +1111,7 @@ class m {
                     int iC2 = c(context, bundle);
                     TbsLog.i("TbsInstaller", "TbsInstaller-installLocalTesCoreExInThread doTpatch result is " + iC2);
                     if (iC2 == 1) {
-                        l.a(context).a("tpatch_num", l.a(context).c("tpatch_num") + 1);
+                        com.tencent.smtt.sdk.l.a(context).a("tpatch_num", com.tencent.smtt.sdk.l.a(context).c("tpatch_num") + 1);
                     }
                     lock.unlock();
                     c();
@@ -1288,7 +1288,7 @@ class m {
             TbsLog.i("TbsInstaller", "TbsInstaller-enableTbsCoreFromTpatch Locked =" + zTryLock);
             if (zTryLock) {
                 try {
-                    int iB = l.a(context).b("tpatch_status");
+                    int iB = com.tencent.smtt.sdk.l.a(context).b("tpatch_status");
                     int iA = a(false, context);
                     TbsLog.i("TbsInstaller", "TbsInstaller-enableTbsCoreFromTpatch copyStatus =" + iB);
                     TbsLog.i("TbsInstaller", "TbsInstaller-enableTbsCoreFromTpatch tbsCoreInstalledVer =" + iA);
@@ -1339,7 +1339,7 @@ class m {
     public void a(Context context, int i2) {
         TbsLog.i("TbsInstaller", "setTmpFolderCoreToRead call #01 ");
         e(context, true);
-        l.a(context).c(i2, 2);
+        com.tencent.smtt.sdk.l.a(context).c(i2, 2);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1398,9 +1398,9 @@ class m {
         reentrantLock.lock();
         try {
             try {
-                int iC = l.a(context2).c("copy_core_ver");
+                int iC = com.tencent.smtt.sdk.l.a(context2).c("copy_core_ver");
                 String str4 = "";
-                int iB = l.a(context2).b("copy_status");
+                int iB = com.tencent.smtt.sdk.l.a(context2).b("copy_status");
                 if (iC == i2) {
                     QbSdk.n.onInstallFinish(TbsListener.ErrorCode.COPY_INSTALL_SUCCESS);
                     TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-528);
@@ -1420,7 +1420,7 @@ class m {
                     c();
                     return;
                 }
-                int iB2 = l.a(context2).b();
+                int iB2 = com.tencent.smtt.sdk.l.a(context2).b();
                 if ((iB2 > 0 && i2 > iB2) || (iC > 0 && i2 > iC)) {
                     l(context2);
                 }
@@ -1447,7 +1447,7 @@ class m {
                     return;
                 }
                 if (iB == 0) {
-                    int iC2 = l.a(context2).c("copy_retry_num");
+                    int iC2 = com.tencent.smtt.sdk.l.a(context2).c("copy_retry_num");
                     if (iC2 > 2) {
                         TbsLogReport.getInstance(context2).setInstallErrorCode(TbsListener.ErrorCode.EXCEED_COPY_RETRY_NUM, "exceed copy retry num!");
                         TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-530);
@@ -1456,7 +1456,7 @@ class m {
                         c();
                         return;
                     }
-                    l.a(context2).a("copy_retry_num", iC2 + 1);
+                    com.tencent.smtt.sdk.l.a(context2).a("copy_retry_num", iC2 + 1);
                 }
                 File fileN = n(context);
                 File fileE = e(context2, 1);
@@ -1471,7 +1471,7 @@ class m {
                             TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-536);
                         }
                     } else {
-                        l.a(context2).a(i2, 0);
+                        com.tencent.smtt.sdk.l.a(context2).a(i2, 0);
                         com.tencent.smtt.utils.q qVar = new com.tencent.smtt.utils.q();
                         qVar.a(fileN);
                         long jCurrentTimeMillis = System.currentTimeMillis();
@@ -1582,7 +1582,7 @@ class m {
                                             TbsLog.i("TbsInstaller", "TbsInstaller-copyTbsCoreInThread success!");
                                             TbsLog.i("TbsInstaller", "setTmpFolderCoreToRead call #04");
                                             e5(context2, true);
-                                            l.a(context2).a(i2, 1);
+                                            com.tencent.smtt.sdk.l.a(context2).a(i2, 1);
                                             if (this.j) {
                                                 tbsLogReport = TbsLogReport.getInstance(context2);
                                                 str2 = "continueInstallWithout core success";
@@ -1644,7 +1644,7 @@ class m {
                                         TbsLog.i("TbsInstaller", "TbsInstaller-copyTbsCoreInThread success!");
                                         TbsLog.i("TbsInstaller", "setTmpFolderCoreToRead call #04");
                                         e6(context2, true);
-                                        l.a(context2).a(i2, 1);
+                                        com.tencent.smtt.sdk.l.a(context2).a(i2, 1);
                                         if (this.j) {
                                             tbsLogReport = TbsLogReport.getInstance(context2);
                                             str2 = "continueInstallWithout core success";
@@ -1715,7 +1715,7 @@ class m {
                             TbsLog.i("TbsInstaller", "TbsInstaller-copyTbsCoreInThread success!");
                             TbsLog.i("TbsInstaller", "setTmpFolderCoreToRead call #04");
                             e(context2, true);
-                            l.a(context2).a(i2, 1);
+                            com.tencent.smtt.sdk.l.a(context2).a(i2, 1);
                             if (this.j) {
                                 tbsLogReport = TbsLogReport.getInstance(context2);
                                 str2 = "continueInstallWithout core success";
@@ -1735,7 +1735,7 @@ class m {
                             editorEdit3.commit();
                         } else {
                             TbsLog.i("TbsInstaller", "TbsInstaller-copyTbsCoreInThread fail!");
-                            l.a(context2).a(i2, 2);
+                            com.tencent.smtt.sdk.l.a(context2).a(i2, 2);
                             FileUtil.a(fileE, false);
                             TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-534);
                             TbsLogReport.getInstance(context2).setInstallErrorCode(TbsListener.ErrorCode.COPY_FAIL, "copy fail!");
@@ -1747,7 +1747,7 @@ class m {
                     TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-537);
                     try {
                         FileUtil.a(file, false);
-                        l.a(context2).a(0, -1);
+                        com.tencent.smtt.sdk.l.a(context2).a(0, -1);
                     } catch (Exception e9) {
                         TbsLog.e8("TbsInstaller", "[TbsInstaller-copyTbsCoreInThread] delete dstTmpDir throws exception:" + e9.getMessage() + "," + e9.getCause());
                     }
@@ -1835,8 +1835,8 @@ class m {
         ReentrantLock reentrantLock = h;
         reentrantLock.lock();
         try {
-            int iC = l.a(context).c("copy_core_ver");
-            int iB2 = l.a(context).b();
+            int iC = com.tencent.smtt.sdk.l.a(context).c("copy_core_ver");
+            int iB2 = com.tencent.smtt.sdk.l.a(context).b();
             try {
                 TbsLog.i("TbsInstaller", "TbsInstaller-installTbsCoreInThread tbsCoreCopyVer =" + iC);
                 TbsLog.i("TbsInstaller", "TbsInstaller-installTbsCoreInThread tbsCoreInstallVer =" + iB2);
@@ -1844,7 +1844,7 @@ class m {
                 if ((iB2 > 0 && i2 > iB2) || (iC > 0 && i2 > iC)) {
                     l(context);
                 }
-                int iC2 = l.a(context).c();
+                int iC2 = com.tencent.smtt.sdk.l.a(context).c();
                 int iG = g(context);
                 TbsLog.i("TbsInstaller", "TbsInstaller-installTbsCoreInThread installStatus1=" + iC2);
                 TbsLog.i("TbsInstaller", "TbsInstaller-installTbsCoreInThread tbsCoreInstalledVer=" + iG);
@@ -1867,7 +1867,7 @@ class m {
                     TbsLog.i("TbsInstaller", "STEP 2/2 begin installation.....", true);
                     TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-509);
                     if (z) {
-                        int iC3 = l.a(context).c("unzip_retry_num");
+                        int iC3 = com.tencent.smtt.sdk.l.a(context).c("unzip_retry_num");
                         if (iC3 > 10) {
                             TbsLogReport.getInstance(context).setInstallErrorCode(TbsListener.ErrorCode.EXCEED_UNZIP_RETRY_NUM, "exceed unzip retry num!");
                             y(context);
@@ -1886,10 +1886,10 @@ class m {
                                 return;
                             }
                         }
-                        l.a(context).b(iC3 + 1);
+                        com.tencent.smtt.sdk.l.a(context).b(iC3 + 1);
                     }
                     if (str == null) {
-                        strD = l.a(context).d("install_apk_path");
+                        strD = com.tencent.smtt.sdk.l.a(context).d("install_apk_path");
                         if (strD == null) {
                             TbsLogReport.getInstance(context).setInstallErrorCode(TbsListener.ErrorCode.APK_PATH_ERROR, "apk path is null!");
                             TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-511);
@@ -1931,8 +1931,8 @@ class m {
                                 return;
                             }
                         }
-                        l.a(context).a("install_apk_path", strD);
-                        l.a(context).c(iB, 0);
+                        com.tencent.smtt.sdk.l.a(context).a("install_apk_path", strD);
+                        com.tencent.smtt.sdk.l.a(context).c(iB, 0);
                         TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-548);
                         if (!mVar.b(context, new File(strD))) {
                             TbsLogReport.getInstance(context).setInstallErrorCode(TbsListener.ErrorCode.UNZIP_OTHER_ERROR, "unzipTbsApk failed");
@@ -1951,12 +1951,12 @@ class m {
                             }
                         }
                         if (z) {
-                            int iB3 = l.a(context).b("unlzma_status");
+                            int iB3 = com.tencent.smtt.sdk.l.a(context).b("unlzma_status");
                             if (iB3 > 5) {
                                 TbsLogReport.getInstance(context).setInstallErrorCode(TbsListener.ErrorCode.EXCEED_LZMA_RETRY_NUM, "exceed unlzma retry num!");
                                 TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-553);
                                 y(context);
-                                k.b(context);
+                                com.tencent.smtt.sdk.k.b(context);
                                 Map<String, Object> map = TbsDownloadConfig.getInstance(context).mSyncMap;
                                 Boolean bool = Boolean.TRUE;
                                 map.put(TbsDownloadConfig.TbsConfigKey.KEY_NEEDDOWNLOAD, bool);
@@ -1976,7 +1976,7 @@ class m {
                                     return;
                                 }
                             }
-                            l.a(context).d(iB3 + 1);
+                            com.tencent.smtt.sdk.l.a(context).d(iB3 + 1);
                         }
                         TbsLog.i("TbsInstaller", "unlzma begin");
                         int i4 = TbsDownloadConfig.getInstance().mPreferences.getInt(TbsDownloadConfig.TbsConfigKey.KEY_RESPONSECODE, 0);
@@ -2031,7 +2031,7 @@ class m {
                             }
                         }
                         TbsLog.i("TbsInstaller", "unlzma finished");
-                        l.a(context).c(iB, 1);
+                        com.tencent.smtt.sdk.l.a(context).c(iB, 1);
                     } catch (Throwable th) {
                         try {
                             h.unlock();
@@ -2053,7 +2053,7 @@ class m {
                 }
                 if (i3 < 2) {
                     if (z) {
-                        int iC4 = l.a(context).c("dexopt_retry_num");
+                        int iC4 = com.tencent.smtt.sdk.l.a(context).c("dexopt_retry_num");
                         if (iC4 > 10) {
                             TbsLogReport.getInstance(context).setInstallErrorCode(TbsListener.ErrorCode.EXCEED_DEXOPT_RETRY_NUM, "exceed dexopt retry num!");
                             TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-514);
@@ -2072,7 +2072,7 @@ class m {
                                 return;
                             }
                         }
-                        l.a(context).a(iC4 + 1);
+                        com.tencent.smtt.sdk.l.a(context).a(iC4 + 1);
                     }
                     TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-549);
                     if (!mVar.g(context, 0)) {
@@ -2091,7 +2091,7 @@ class m {
                             return;
                         }
                     }
-                    l.a(context).c(iB, 2);
+                    com.tencent.smtt.sdk.l.a(context).c(iB, 2);
                     TbsLog.i("TbsInstaller", "STEP 2/2 installation completed! you can restart!", true);
                     TbsLog.i("TbsInstaller", "STEP 2/2 installation completed! you can restart! version:" + i2);
                     TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-516);
@@ -2228,11 +2228,11 @@ class m {
             ReentrantLock reentrantLock = h;
             if (reentrantLock.tryLock()) {
                 try {
-                    iC = l.a(context).c();
-                    iB = l.a(context).b();
-                    strD = l.a(context).d("install_apk_path");
-                    iC2 = l.a(context).c("copy_core_ver");
-                    iB2 = l.a(context).b("copy_status");
+                    iC = com.tencent.smtt.sdk.l.a(context).c();
+                    iB = com.tencent.smtt.sdk.l.a(context).b();
+                    strD = com.tencent.smtt.sdk.l.a(context).d("install_apk_path");
+                    iC2 = com.tencent.smtt.sdk.l.a(context).c("copy_core_ver");
+                    iB2 = com.tencent.smtt.sdk.l.a(context).b("copy_status");
                     reentrantLock.unlock();
                 } catch (Throwable th) {
                     h.unlock();

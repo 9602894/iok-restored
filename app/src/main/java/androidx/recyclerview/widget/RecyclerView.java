@@ -2187,12 +2187,12 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
 
         public boolean willBindInTime(int i, long j, long j2) {
             long j3 = getScrapDataForType(i).mBindRunningAverageNs;
-            return j3 == null || j + j3 < j2;
+            return j3 == 0 || j + j3 < j2;
         }
 
         public boolean willCreateInTime(int i, long j, long j2) {
             long j3 = getScrapDataForType(i).mCreateRunningAverageNs;
-            return j3 == null || j + j3 < j2;
+            return j3 == 0 || j + j3 < j2;
         }
     }
 
@@ -5899,7 +5899,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             }
             if (z) {
                 if (zCanScrollVertically) {
-                    iCanScrollHorizontally = (iCanScrollHorizontally == true ? 1 : 0) | 2;
+                    iCanScrollHorizontally = (iCanScrollHorizontally != 0 ? 1 : 0) | 2;
                 }
                 startNestedScroll(iCanScrollHorizontally, 1);
                 int i8 = this.mMaxFlingVelocity;

@@ -81,7 +81,7 @@ public abstract class O_0027 extends O_0062 implements List, RandomAccess {
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.List
+    // java.util.List
     @CanIgnoreReturnValue
     @DoNotCall("Always throws UnsupportedOperationException")
     @Deprecated
@@ -203,7 +203,7 @@ public abstract class O_0027 extends O_0062 implements List, RandomAccess {
     }
 
     public static <E> O_0027 asImmutableList(Object[] objArr, int i) {
-        return i == null ? of() : new O_0248(objArr, i);
+        return i == 0 ? of() : new O_0248(objArr, i);
     }
 
     public static <E> O_0027 of(E e) {
@@ -224,7 +224,7 @@ public abstract class O_0027 extends O_0062 implements List, RandomAccess {
         if (i3 == size()) {
             return this;
         }
-        return i3 == null ? of() : subListUnchecked(i, i2);
+        return i3 == 0 ? of() : subListUnchecked(i, i2);
     }
 
     @Override // java.util.List

@@ -4055,7 +4055,7 @@ public class ExifInterface {
     }
 
     public void rotate(int i) {
-        if (i % 90 != null) {
+        if (i % 90 != 0) {
             throw new IllegalArgumentException("degree should be a multiple of 90");
         }
         int attributeInt = getAttributeInt(TAG_ORIENTATION, 1);

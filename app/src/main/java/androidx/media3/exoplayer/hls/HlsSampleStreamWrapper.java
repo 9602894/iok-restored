@@ -1087,7 +1087,7 @@ final class HlsSampleStreamWrapper implements Loader.Callback<Chunk>, Loader.Rel
         }
         if (!this.chunkSource.hasIndependentSegments()) {
             hlsMediaChunk = null;
-            break;
+            return;
         }
         int i = 0;
         while (true) {

@@ -35,7 +35,7 @@ public abstract class MotionKey implements TypedValues {
 
     public abstract void addValues(HashMap<String, SplineSet> map);
 
-    @Override // 
+
     /* JADX INFO: renamed from: clone, reason: merged with bridge method [inline-methods] */
     public abstract MotionKey mo37clone();
 

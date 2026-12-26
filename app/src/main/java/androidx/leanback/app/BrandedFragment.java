@@ -178,7 +178,7 @@ public class BrandedFragment extends Fragment {
     /* JADX WARN: Multi-variable type inference failed */
     public void setTitleView(View view) {
         this.mTitleView = view;
-        if (view == 0) {
+        if (view == null) {
             this.mTitleViewAdapter = null;
             this.mTitleHelper = null;
             return;

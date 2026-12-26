@@ -160,7 +160,7 @@ public final class OnBackPressedDispatcher<E> {
     }
 
     public OnBackPressedDispatcher() {
-        this(null, 1, 0 == true ? 1 : 0);
+        this(null, 1, 0 != 0 ? 1 : 0);
     }
 
     @MainThread

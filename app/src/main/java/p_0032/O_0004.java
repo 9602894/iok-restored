@@ -16,7 +16,7 @@ public final class O_0004 extends FilterInputStream {
 
     public final long O_0001(long j) {
         int i = this.f826O_0001;
-        if (i == null) {
+        if (i == 0) {
             return -1L;
         }
         return (i == Integer.MIN_VALUE || j <= ((long) i)) ? j : i;

@@ -210,14 +210,14 @@ class PlaybackControlsPresenter extends ControlBarPresenter {
     }
 
     public int getChildMarginBigger(Context context) {
-        if (sChildMarginBigger == null) {
+        if (sChildMarginBigger == 0) {
             sChildMarginBigger = context.getResources().getDimensionPixelSize(androidx.leanback.R.dimen.lb_playback_controls_child_margin_bigger);
         }
         return sChildMarginBigger;
     }
 
     public int getChildMarginBiggest(Context context) {
-        if (sChildMarginBiggest == null) {
+        if (sChildMarginBiggest == 0) {
             sChildMarginBiggest = context.getResources().getDimensionPixelSize(androidx.leanback.R.dimen.lb_playback_controls_child_margin_biggest);
         }
         return sChildMarginBiggest;

@@ -30,7 +30,7 @@ public abstract class O_0003 extends RecyclerView.Adapter {
 
     public abstract int O_0001();
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    // androidx.recyclerview.widget.RecyclerView.Adapter
     /* JADX INFO: renamed from: O_0002, reason: merged with bridge method [inline-methods] */
     public void onBindViewHolder(O_0001 o_0001, int i) {
         String str = (String) this.f1320O_0002.get(i);

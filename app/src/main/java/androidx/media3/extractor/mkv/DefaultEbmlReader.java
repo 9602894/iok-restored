@@ -66,7 +66,7 @@ final class DefaultEbmlReader implements EbmlReader {
     }
 
     private static String readString(ExtractorInput extractorInput, int i) {
-        if (i == null) {
+        if (i == 0) {
             return "";
         }
         byte[] bArr = new byte[i];

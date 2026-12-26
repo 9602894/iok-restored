@@ -71,7 +71,7 @@ public final class O_0099 extends O_0049 implements NavigableMap {
     }
 
     public static O_0099 O_0002(final Comparator comparator, boolean z, Map.Entry[] entryArr, int i) {
-        if (i == null) {
+        if (i == 0) {
             return emptyMap(comparator);
         }
         if (i == 1) {
@@ -223,7 +223,7 @@ public final class O_0099 extends O_0049 implements NavigableMap {
     }
 
     public final O_0099 O_0006(int i, int i2) {
-        if (i == null && i2 == size()) {
+        if (i == 0 && i2 == size()) {
             return this;
         }
         return i == i2 ? emptyMap(comparator()) : new O_0099(this.f3570O_0005.getSubSet(i, i2), this.f3571O_0009.subList(i, i2));

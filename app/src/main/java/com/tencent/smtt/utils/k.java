@@ -53,7 +53,7 @@ public class k {
         }
         StringBuilder sb = new StringBuilder();
         String strA = a();
-        String strG = b.g(context);
+        String strG = com.tencent.smtt.utils.b.g(context);
         String strC = c(context);
         String strReplace = b(context).replace("-", "");
         if (strA != null && strA.length() > 0) {

@@ -2433,7 +2433,7 @@ public class ViewCompat {
         if (view instanceof NestedScrollingChild2) {
             return ((NestedScrollingChild2) view).dispatchNestedPreScroll(i, i2, iArr, iArr2, i3);
         }
-        if (i3 == null) {
+        if (i3 == 0) {
             return dispatchNestedPreScroll(view, i, i2, iArr, iArr2);
         }
         return false;

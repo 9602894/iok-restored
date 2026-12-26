@@ -192,7 +192,7 @@ public class QbSdk {
 
     public static String b() {
         Object objInvokeStaticMethod;
-        u uVarA = u.a();
+        u uVarA = com.tencent.smtt.sdk.u.a();
         if (uVarA == null || !uVarA.b() || (objInvokeStaticMethod = uVarA.c().b().invokeStaticMethod("com.tencent.tbs.tbsshell.WebCoreProxy", "getGUID", new Class[0], new Object[0])) == null || !(objInvokeStaticMethod instanceof String)) {
             return null;
         }
@@ -277,7 +277,7 @@ public class QbSdk {
         BufferedInputStream bufferedInputStream = null;
         FileInputStream fileInputStream = null;
         try {
-            BufferedInputStream bufferedInputStream2 = new BufferedInputStream(new FileInputStream(new File(m.a().n(context), "tbs.conf")));
+            BufferedInputStream bufferedInputStream2 = new BufferedInputStream(new FileInputStream(new File(com.tencent.smtt.sdk.m.a().n(context), "tbs.conf")));
             try {
                 Properties properties = new Properties();
                 properties.load(bufferedInputStream2);
@@ -293,7 +293,7 @@ public class QbSdk {
                     } catch (Exception unused) {
                     }
                     try {
-                        FileInputStream fileInputStream2 = new FileInputStream(new File(m.o(context), "tbs_extension.conf"));
+                        FileInputStream fileInputStream2 = new FileInputStream(new File(com.tencent.smtt.sdk.m.o(context), "tbs_extension.conf"));
                         try {
                             Properties properties2 = new Properties();
                             properties2.load(fileInputStream2);
@@ -386,7 +386,7 @@ public class QbSdk {
         try {
             if (new WebView(context).getWebViewClientExtension() != null) {
                 try {
-                    u uVarA = u.a();
+                    u uVarA = com.tencent.smtt.sdk.u.a();
                     if (uVarA != null && uVarA.b()) {
                         uVarA.c().a(context, z2);
                     }
@@ -426,7 +426,7 @@ public class QbSdk {
 
     @Deprecated
     public static void closeFileReader(Context context) {
-        u uVarA = u.a();
+        u uVarA = com.tencent.smtt.sdk.u.a();
         uVarA.a(context);
         if (uVarA.b()) {
             uVarA.c().p();
@@ -434,7 +434,7 @@ public class QbSdk {
     }
 
     public static String closeNetLogAndSavaToLocal() {
-        u uVarA = u.a();
+        u uVarA = com.tencent.smtt.sdk.u.a();
         if (uVarA != null && uVarA.b()) {
             try {
                 Object objInvokeStaticMethod = uVarA.c().b().invokeStaticMethod("com.tencent.smtt.livelog.NetLogManager", "closeNetLogAndSavaToLocal", new Class[0], new Object[0]);
@@ -453,7 +453,7 @@ public class QbSdk {
 
     public static boolean createMiniQBShortCut(Context context, String str, String str2, Drawable drawable) {
         u uVarA;
-        if (context != null && !TbsDownloader.getOverSea(context) && !isMiniQBShortCutExist(context, str, str2) && (uVarA = u.a()) != null && uVarA.b()) {
+        if (context != null && !TbsDownloader.getOverSea(context) && !isMiniQBShortCutExist(context, str, str2) && (uVarA = com.tencent.smtt.sdk.u.a()) != null && uVarA.b()) {
             Bitmap bitmap = drawable instanceof BitmapDrawable ? ((BitmapDrawable) drawable).getBitmap() : null;
             DexLoader dexLoaderB = uVarA.c().b();
             TbsLog.e("QbSdk", "qbsdk createMiniQBShortCut");
@@ -472,7 +472,7 @@ public class QbSdk {
 
     public static boolean deleteMiniQBShortCut(Context context, String str, String str2) {
         u uVarA;
-        return (context == null || TbsDownloader.getOverSea(context) || (uVarA = u.a()) == null || !uVarA.b() || uVarA.c().b().invokeStaticMethod("com.tencent.tbs.tbsshell.WebCoreProxy", "deleteMiniQBShortCut", new Class[]{Context.class, String.class, String.class}, context, str, str2) == null) ? false : true;
+        return (context == null || TbsDownloader.getOverSea(context) || (uVarA = com.tencent.smtt.sdk.u.a()) == null || !uVarA.b() || uVarA.c().b().invokeStaticMethod("com.tencent.tbs.tbsshell.WebCoreProxy", "deleteMiniQBShortCut", new Class[]{Context.class, String.class, String.class}, context, str, str2) == null) ? false : true;
     }
 
     @Deprecated
@@ -501,7 +501,7 @@ public class QbSdk {
     }
 
     public static void fileInfoDetect(Context context, String str, android.webkit.ValueCallback<String> valueCallback) {
-        u uVarA = u.a();
+        u uVarA = com.tencent.smtt.sdk.u.a();
         if (uVarA == null || !uVarA.b()) {
             return;
         }
@@ -626,14 +626,14 @@ public class QbSdk {
                 d = bundle.getString("tbs_librarypath");
                 return true;
             }
-            str = "getJarFilesAndLibraryPath bundle is null and coreverison is " + m.a().a(true, context);
+            str = "getJarFilesAndLibraryPath bundle is null and coreverison is " + com.tencent.smtt.sdk.m.a().a(true, context);
         }
         TbsLog.i("QbSdk", str);
         return false;
     }
 
     public static String getMiniQBVersion(Context context) {
-        u uVarA = u.a();
+        u uVarA = com.tencent.smtt.sdk.u.a();
         uVarA.a(context);
         if (uVarA.b()) {
             return uVarA.c().f();
@@ -678,26 +678,26 @@ public class QbSdk {
     }
 
     public static int getTbsVersion(Context context) {
-        return m.a().g(context);
+        return com.tencent.smtt.sdk.m.a().g(context);
     }
 
     public static int getTbsVersionForCrash(Context context) {
         if (a) {
             return 0;
         }
-        int iH = m.a().h(context);
-        if (iH == null && l.a(context).c() == 3) {
+        int iH = com.tencent.smtt.sdk.m.a().h(context);
+        if (iH == 0 && com.tencent.smtt.sdk.l.a(context).c() == 3) {
             g(context);
         }
         return iH;
     }
 
     public static int getTmpDirTbsVersion(Context context) {
-        if (l.a(context).c() == 2) {
-            return m.a().d(context, 0);
+        if (com.tencent.smtt.sdk.l.a(context).c() == 2) {
+            return com.tencent.smtt.sdk.m.a().d(context, 0);
         }
-        if (l.a(context).b("copy_status") == 1) {
-            return m.a().d(context, 1);
+        if (com.tencent.smtt.sdk.l.a(context).b("copy_status") == 1) {
+            return com.tencent.smtt.sdk.m.a().d(context, 1);
         }
         return 0;
     }
@@ -710,10 +710,10 @@ public class QbSdk {
         if (context.getApplicationContext() != null) {
             context = context.getApplicationContext();
         }
-        int iG = m.a().g(context);
+        int iG = com.tencent.smtt.sdk.m.a().g(context);
         if (iG > 0) {
             int loadErrorCode = TbsCoreLoadStat.getLoadErrorCode();
-            if (loadErrorCode == -1 && u.a().b()) {
+            if (loadErrorCode == -1 && com.tencent.smtt.sdk.u.a().b()) {
                 strO_0009 = "core load success";
             } else {
                 StringBuilder sbO_0016 = O_0001.O_0016(iG, loadErrorCode, "Core Exist version is ", ", error code: ", ", detail: ");
@@ -742,14 +742,14 @@ public class QbSdk {
     public static void initForinitAndNotLoadSo(Context context) {
         String str;
         if (r == null) {
-            File fileN = m.a().n(context);
+            File fileN = com.tencent.smtt.sdk.m.a().n(context);
             if (fileN == null) {
                 str = "QbSdk initForinitAndNotLoadSo optDir == null";
             } else {
                 File file = new File(fileN, "tbs_sdk_extension_dex.jar");
                 if (file.exists()) {
                     String absolutePath = fileN.getAbsolutePath();
-                    u.a().b(context);
+                    com.tencent.smtt.sdk.u.a().b(context);
                     com.tencent.smtt.utils.n.a(context);
                     r = new DexLoader(file.getParent(), context, new String[]{file.getAbsolutePath()}, absolutePath, getSettings()).loadClass("com.tencent.tbs.sdk.extension.TbsSDKExtension");
                     return;
@@ -801,7 +801,7 @@ public class QbSdk {
             }
         };
         if (TbsShareManager.isThirdPartyApp(context)) {
-            m.a().b(context, f.a == 0);
+            com.tencent.smtt.sdk.m.a().b(context, f.a == 0);
         }
         TbsDownloader.needDownload(context, false, false, true, new TbsDownloader.TbsDownloaderCallback() { // from class: com.tencent.smtt.sdk.QbSdk.4
             @Override // com.tencent.smtt.sdk.TbsDownloader.TbsDownloaderCallback
@@ -839,7 +839,7 @@ public class QbSdk {
 
     @Deprecated
     public static void installLocalTbsCore(Context context, int i2, String str) {
-        m.a().a(context, str, i2);
+        com.tencent.smtt.sdk.m.a().a(context, str, i2);
     }
 
     public static boolean intentDispatch(WebView webView, Intent intent, String str, String str2) {
@@ -861,7 +861,7 @@ public class QbSdk {
             map.put("ChannelID", str3);
             map.put("PosID", "14004");
             if (MttLoader.loadUrl(context, "miniqb://home".equals(str) ? "qb://navicard/addCard?cardId=168&cardName=168" : str, map, "QbSdk.startMiniQBToLoadUrl", null) != 0) {
-                u uVarA = u.a();
+                u uVarA = com.tencent.smtt.sdk.u.a();
                 if (uVarA != null && uVarA.b() && uVarA.c().a(context, str, null, str2, null) == 0) {
                     return true;
                 }
@@ -900,7 +900,7 @@ public class QbSdk {
     public static boolean isMiniQBShortCutExist(Context context, String str, String str2) {
         u uVarA;
         Object objInvokeStaticMethod;
-        if (context == null || TbsDownloader.getOverSea(context) || (uVarA = u.a()) == null || !uVarA.b() || (objInvokeStaticMethod = uVarA.c().b().invokeStaticMethod("com.tencent.tbs.tbsshell.WebCoreProxy", "isMiniQBShortCutExist", new Class[]{Context.class, String.class}, context, str)) == null) {
+        if (context == null || TbsDownloader.getOverSea(context) || (uVarA = com.tencent.smtt.sdk.u.a()) == null || !uVarA.b() || (objInvokeStaticMethod = uVarA.c().b().invokeStaticMethod("com.tencent.tbs.tbsshell.WebCoreProxy", "isMiniQBShortCutExist", new Class[]{Context.class, String.class}, context, str)) == null) {
             return false;
         }
         Boolean bool = Boolean.FALSE;
@@ -927,17 +927,17 @@ public class QbSdk {
         if (getIsSysWebViewForcedByOuter()) {
             return false;
         }
-        return u.a().b();
+        return com.tencent.smtt.sdk.u.a().b();
     }
 
     public static boolean isX5DisabledSync(Context context) {
-        if (l.a(context).c() == 2) {
+        if (com.tencent.smtt.sdk.l.a(context).c() == 2) {
             return false;
         }
         if (!d(context)) {
             return true;
         }
-        int iG = m.a().g(context);
+        int iG = com.tencent.smtt.sdk.m.a().g(context);
         Object obj = s;
         Class cls = Integer.TYPE;
         Object objA = com.tencent.smtt.utils.j.a(obj, "isX5DisabledSync", (Class<?>[]) new Class[]{cls, cls}, Integer.valueOf(iG), 44286);
@@ -990,7 +990,7 @@ public class QbSdk {
     }
 
     public static void openNetLog(String str) {
-        u uVarA = u.a();
+        u uVarA = com.tencent.smtt.sdk.u.a();
         if (uVarA == null || !uVarA.b()) {
             return;
         }
@@ -1082,7 +1082,7 @@ public class QbSdk {
     }
 
     public static void setNetLogEncryptionKey(String str) {
-        u uVarA = u.a();
+        u uVarA = com.tencent.smtt.sdk.u.a();
         if (uVarA == null || !uVarA.b()) {
             return;
         }
@@ -1093,7 +1093,7 @@ public class QbSdk {
     }
 
     public static void setNewDnsHostList(String str) {
-        u uVarA = u.a();
+        u uVarA = com.tencent.smtt.sdk.u.a();
         if (uVarA == null || !uVarA.b()) {
             return;
         }
@@ -1124,7 +1124,7 @@ public class QbSdk {
     }
 
     public static void setTbsInstallerCallback(a aVar) {
-        m.a().a(aVar);
+        com.tencent.smtt.sdk.m.a().a(aVar);
     }
 
     public static void setTbsListener(TbsListener tbsListener) {
@@ -1152,7 +1152,7 @@ public class QbSdk {
         if (context == null) {
             return -100;
         }
-        u uVarA = u.a();
+        u uVarA = com.tencent.smtt.sdk.u.a();
         uVarA.a(context);
         if (!uVarA.b()) {
             TbsCoreLoadStat.getInstance().a(context, 502);
@@ -1190,7 +1190,7 @@ public class QbSdk {
             try {
                 String str2 = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).packageName;
                 if (str2 == TbsConfig.APP_WX || str2 == TbsConfig.APP_QQ) {
-                    u uVarA = u.a();
+                    u uVarA = com.tencent.smtt.sdk.u.a();
                     if (uVarA != null && uVarA.b() && (objInvokeStaticMethod = uVarA.c().b().invokeStaticMethod("com.tencent.smtt.webkit.WebViewList", "getCurrentMainWebviewJustForQQandWechat", new Class[0], new Object[0])) != null) {
                         webView = (WebView) ((IX5WebViewBase) objInvokeStaticMethod).getView().getParent();
                     }
@@ -1205,7 +1205,7 @@ public class QbSdk {
         if (context == null) {
             return false;
         }
-        u uVarA = u.a();
+        u uVarA = com.tencent.smtt.sdk.u.a();
         uVarA.a(context);
         if (map != null && "5".equals(map.get("PosID")) && uVarA.b()) {
         }
@@ -1221,7 +1221,7 @@ public class QbSdk {
     }
 
     public static void uploadNetLog(String str) {
-        u uVarA = u.a();
+        u uVarA = com.tencent.smtt.sdk.u.a();
         if (uVarA == null || !uVarA.b()) {
             return;
         }
@@ -1293,12 +1293,12 @@ public class QbSdk {
             if (r != null) {
                 return true;
             }
-            File fileN = m.a().n(context);
+            File fileN = com.tencent.smtt.sdk.m.a().n(context);
             if (fileN == null) {
                 TbsLog.e("QbSdk", "QbSdk initForX5DisableConfig (false) optDir == null");
                 return false;
             }
-            File file = new File(m.a().n(context), "tbs_sdk_extension_dex.jar");
+            File file = new File(com.tencent.smtt.sdk.m.a().n(context), "tbs_sdk_extension_dex.jar");
             if (!file.exists()) {
                 TbsCoreLoadStat.getInstance().a(context, TbsListener.ErrorCode.INFO_MISS_SDKEXTENSION_JAR_OLD, new Exception("initForX5DisableConfig failure -- tbs_sdk_extension_dex.jar is not exist!"));
                 return false;
@@ -1306,7 +1306,7 @@ public class QbSdk {
             String absolutePath = fileN.getAbsolutePath();
             TbsLog.i("QbSdk", "QbSdk init optDirExtension #3 is " + absolutePath);
             TbsLog.i("QbSdk", "new DexLoader #4 dexFile is " + file.getAbsolutePath());
-            u.a().b(context);
+            com.tencent.smtt.sdk.u.a().b(context);
             com.tencent.smtt.utils.n.a(context);
             r = new DexLoader(file.getParent(), context, new String[]{file.getAbsolutePath()}, absolutePath, getSettings()).loadClass("com.tencent.tbs.sdk.extension.TbsSDKExtension");
             if (!isEnableSensitiveApi() && com.tencent.smtt.utils.j.a(r, "isSuiteableGetSensitative", (Class<?>[]) new Class[0], new Object[0]) == null) {
@@ -1328,7 +1328,7 @@ public class QbSdk {
         }
         F = true;
         TbsLog.i("QbSdk", "QbSdk - preload_x5_check -- process:" + context.getApplicationInfo().processName + "; thread:" + Thread.currentThread().getName());
-        int iG = m.a().g(context);
+        int iG = com.tencent.smtt.sdk.m.a().g(context);
         if (iG <= 0) {
             return;
         }
@@ -1365,7 +1365,7 @@ public class QbSdk {
             TbsDownloader.c(context);
             FileUtil.a(getTbsFolderDir(context), false, "core_share_decouple");
             TbsLog.i("QbSdk", "delete downloaded apk success", true);
-            m.b();
+            com.tencent.smtt.sdk.m.b();
             File file = new File(context.getFilesDir(), TbsExtensionFunctionManager.BUGLY_SWITCH_FILE_NAME);
             if (file.exists()) {
                 file.delete();
@@ -1449,7 +1449,7 @@ public class QbSdk {
                     com.tencent.smtt.utils.r.a().a("preinit_finish");
                     if (QbSdk.j) {
                         com.tencent.smtt.utils.r.a().a("create_webview_start");
-                        v vVarC = u.a().c();
+                        v vVarC = com.tencent.smtt.sdk.u.a().c();
                         if (vVarC != null) {
                             vVarC.a(context);
                         }
@@ -1467,12 +1467,12 @@ public class QbSdk {
             Thread thread = new Thread() { // from class: com.tencent.smtt.sdk.QbSdk.2
                 @Override // java.lang.Thread, java.lang.Runnable
                 public void run() {
-                    int iA = m.a().a(true, context);
+                    int iA = com.tencent.smtt.sdk.m.a().a(true, context);
                     TbsDownloader.setAppContext(context);
                     TbsLog.i("QbSdk", "QbSdk preinit ver is " + iA);
-                    m.a().b(context, f.a == 0);
+                    com.tencent.smtt.sdk.m.a().b(context, f.a == 0);
                     TbsLog.i("QbSdk", "preInit", "#2-1# prepare initAndLoadSo");
-                    u uVarA = u.a();
+                    u uVarA = com.tencent.smtt.sdk.u.a();
                     uVarA.a(context);
                     QbSdk.f(context);
                     TbsLog.i("QbSdk", "preInit", "#2-3# X5CoreEngine init finish");
@@ -1512,7 +1512,7 @@ public class QbSdk {
             if (r != null) {
                 return true;
             }
-            File fileN = m.a().n(context);
+            File fileN = com.tencent.smtt.sdk.m.a().n(context);
             if (fileN == null) {
                 TbsLog.e("QbSdk", "QbSdk initExtension (false) optDir == null");
                 return false;
@@ -1523,7 +1523,7 @@ public class QbSdk {
                 return false;
             }
             TbsLog.i("QbSdk", "new DexLoader #3 dexFile is " + file.getAbsolutePath());
-            u.a().b(context);
+            com.tencent.smtt.sdk.u.a().b(context);
             com.tencent.smtt.utils.n.a(context);
             r = new DexLoader(file.getParent(), context, new String[]{file.getAbsolutePath()}, fileN.getAbsolutePath(), getSettings()).loadClass("com.tencent.tbs.sdk.extension.TbsSDKExtension");
             if (isEnableSensitiveApi() || com.tencent.smtt.utils.j.a(r, "isSuiteableGetSensitative", (Class<?>[]) new Class[0], new Object[0]) != null) {
@@ -1552,7 +1552,7 @@ public class QbSdk {
             TbsLog.e("QbSdk", "isSuiteableGetSensitative check failed,can not use x5");
             return false;
         }
-        m.a().b(context, f.a == 0);
+        com.tencent.smtt.sdk.m.a().b(context, f.a == 0);
         if (d(context)) {
             return TbsDownloader.isTbsCoreDisabledBySwitch(context.getApplicationContext(), i2);
         }
@@ -1585,12 +1585,12 @@ public class QbSdk {
             e(context);
         }
         try {
-            File fileN = m.a().n(context);
+            File fileN = com.tencent.smtt.sdk.m.a().n(context);
             if (fileN == null) {
                 TbsCoreLoadStat.getInstance().a(context, 312, new Throwable("QbSdk.init (false) TbsCoreShareDir is null"));
                 return false;
             }
-            int iA = m.a().a(true, context);
+            int iA = com.tencent.smtt.sdk.m.a().a(true, context);
             int i2 = p;
             if (i2 != 0 && i2 != iA) {
                 r = null;
@@ -1623,11 +1623,11 @@ public class QbSdk {
             if (r != null && s != null) {
                 return true;
             }
-            File fileN2 = m.a().n(context);
+            File fileN2 = com.tencent.smtt.sdk.m.a().n(context);
             File file = new File(fileN2, "tbs_sdk_extension_dex.jar");
             if (!file.exists()) {
                 try {
-                    int iG = m.a().g(context);
+                    int iG = com.tencent.smtt.sdk.m.a().g(context);
                     if (iG > 0) {
                         File file2 = new File(file.getParentFile(), "tbs_jars_fusion_dex.jar");
                         TbsCoreLoadStat.getInstance().a(context, 403, new Throwable("[loadMsg] extension is miss, fusion exist is " + file2.exists() + ", core is " + iG + ", dexPath is " + file.getPath()));
@@ -1642,7 +1642,7 @@ public class QbSdk {
             String absolutePath = fileN.getAbsolutePath();
             TbsLog.i("QbSdk", "init", "optDirExtension #1 is " + absolutePath);
             TbsLog.i("QbSdk", "init", "new DexLoader #1 dexFile is " + file.getAbsolutePath());
-            u.a().b(context);
+            com.tencent.smtt.sdk.u.a().b(context);
             com.tencent.smtt.utils.n.a(context);
             r = new DexLoader(file.getParent(), context, new String[]{file.getAbsolutePath()}, absolutePath, getSettings()).loadClass("com.tencent.tbs.sdk.extension.TbsSDKExtension");
             if (!isEnableSensitiveApi() && com.tencent.smtt.utils.j.a(r, "isSuiteableGetSensitative", (Class<?>[]) new Class[0], new Object[0]) == null) {
@@ -1663,9 +1663,9 @@ public class QbSdk {
         boolean z4;
         Object objA;
         TbsLog.i("QbSdk", "canLoadX5", "#1# installTbsCoreIfNeeded");
-        m.a().b(context, f.a == 0);
+        com.tencent.smtt.sdk.m.a().b(context, f.a == 0);
         int disabledCoreVersion = TbsPVConfig.getInstance(context).getDisabledCoreVersion();
-        int iG = m.a().g(context);
+        int iG = com.tencent.smtt.sdk.m.a().g(context);
         TbsLog.i("QbSdk", "canLoadX5", "#1-1# disabledCoreVersion is " + disabledCoreVersion + " localCoreVersion is " + iG);
         if (disabledCoreVersion != 0 && disabledCoreVersion == iG) {
             TbsLog.e("QbSdk", "canLoadX5", "#2-1# force use sys by remote switch");

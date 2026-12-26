@@ -155,7 +155,7 @@ public abstract class X5Downloader implements ProgressListener {
         h();
         TbsLog.i("X5Downloader", "download and verify x5 finished, prepare to install");
         if (this.f.exists()) {
-            m.a().a(this.a, this.f.getAbsolutePath(), this.i);
+            com.tencent.smtt.sdk.m.a().a(this.a, this.f.getAbsolutePath(), this.i);
         }
         TbsLog.i("X5Downloader", "download and install finished.");
         onFinished();

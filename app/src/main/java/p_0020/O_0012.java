@@ -42,7 +42,7 @@ public final class O_0012 implements O_0004, p_0004.O_0012 {
     public int read(byte[] bArr, int i) {
         ByteBuffer byteBuffer = this.f591O_0001;
         int iMin = Math.min(i, byteBuffer.remaining());
-        if (iMin == null) {
+        if (iMin == 0) {
             return -1;
         }
         byteBuffer.get(bArr, 0, iMin);

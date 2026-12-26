@@ -739,7 +739,7 @@ public final class MediaPeriodQueue {
                 boolean z2 = next == this.reading && !next.info.isFollowedByTransitionToSameStream && (j2 == Long.MIN_VALUE || j2 >= rendererTime);
                 boolean z3 = next == this.prewarming && (j3 == Long.MIN_VALUE || j3 >= rendererTime);
                 int iRemoveAfter = removeAfter(next);
-                if (iRemoveAfter != null) {
+                if (iRemoveAfter != 0) {
                     return iRemoveAfter;
                 }
                 long j5 = mediaPeriodInfo.durationUs;

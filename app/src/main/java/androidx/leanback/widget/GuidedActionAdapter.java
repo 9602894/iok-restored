@@ -213,7 +213,7 @@ public class GuidedActionAdapter extends RecyclerView.Adapter {
 
     /* JADX WARN: Multi-variable type inference failed */
     private void setupListeners(EditText editText) {
-        if (editText != 0) {
+        if (editText != null) {
             editText.setPrivateImeOptions("escapeNorth");
             editText.setOnEditorActionListener(this.mActionEditListener);
             if (editText instanceof ImeKeyMonitor) {

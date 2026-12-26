@@ -73,13 +73,13 @@ public final class O_0009 implements O_0004, Serializable {
         return true;
     }
 
-    @Override // kotlin.coroutines.O_0004
+    // kotlin.coroutines.O_0004
     public <R> R fold(R r, Function2<? super R, ? super O_0012, ? extends R> operation) {
         kotlin.jvm.internal.O_0007.O_0005(operation, "operation");
-        return operation.invoke(this.left.fold(r, operation), this.element);
+        return operation.invoke((R) this.left.fold(r, operation), this.element);
     }
 
-    @Override // kotlin.coroutines.O_0004
+    // kotlin.coroutines.O_0004
     public <E extends O_0012> E get(O_0014 key) {
         kotlin.jvm.internal.O_0007.O_0005(key, "key");
         O_0009 o_0009 = this;

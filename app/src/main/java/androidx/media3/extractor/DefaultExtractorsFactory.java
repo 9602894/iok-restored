@@ -125,7 +125,7 @@ public final class DefaultExtractorsFactory implements ExtractorsFactory {
                 list.add(new Ac4Extractor());
                 break;
             case 2:
-                list.add(new AdtsExtractor(((this.adtsFlags | (this.constantBitrateSeekingEnabled ? 1 : 0)) == true ? 1 : 0) | (this.constantBitrateSeekingAlwaysEnabled ? 2 : 0)));
+                list.add(new AdtsExtractor(((this.adtsFlags | (this.constantBitrateSeekingEnabled ? 1 : 0)) != 0 ? 1 : 0) | (this.constantBitrateSeekingAlwaysEnabled ? 2 : 0)));
                 break;
             case 3:
                 list.add(new AmrExtractor(this.amrFlags | (this.constantBitrateSeekingEnabled ? 1 : 0) | (this.constantBitrateSeekingAlwaysEnabled ? 2 : 0)));

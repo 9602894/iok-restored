@@ -109,7 +109,7 @@ public final class MinimalEncoder {
                 }
                 return c <= 127 ? c - '`' : c;
             }
-            if (c != null) {
+            if (c != 0) {
                 if (i == 0 && c <= 3) {
                     return c - 1;
                 }
@@ -209,7 +209,7 @@ public final class MinimalEncoder {
                     arrayList.add(Byte.valueOf((byte) getC40Value(z, shiftValue2, cCharAt, i)));
                 }
             }
-            if (arrayList.size() % 3 != null) {
+            if (arrayList.size() % 3 != 0) {
                 arrayList.add((byte) 0);
             }
             byte[] bArr = new byte[(arrayList.size() / 3) * 2];
@@ -710,7 +710,7 @@ public final class MinimalEncoder {
             } else {
                 i2 += 2;
             }
-            if (i2 % 3 == null || ((i2 - 2) % 3 == null && i3 + 1 == input.length())) {
+            if (i2 % 3 == 0 || ((i2 - 2) % 3 == 0 && i3 + 1 == input.length())) {
                 iArr[0] = (i3 - i) + 1;
                 return (int) Math.ceil(((double) i2) / 3.0d);
             }

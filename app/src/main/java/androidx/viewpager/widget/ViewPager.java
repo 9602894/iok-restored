@@ -918,7 +918,7 @@ public class ViewPager extends ViewGroup {
         View viewFindFocus = findFocus();
         if (viewFindFocus == this) {
             viewFindFocus = null;
-            break;
+            return;
         }
         if (viewFindFocus != null) {
             ViewParent parent = viewFindFocus.getParent();
@@ -1336,7 +1336,7 @@ public class ViewPager extends ViewGroup {
         ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() { // from class: androidx.viewpager.widget.ViewPager.4
             private final Rect mTempRect = new Rect();
 
-            @Override // androidx.core.view.OnApplyWindowInsetsListener
+            // androidx.core.view.OnApplyWindowInsetsListener
             public WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat windowInsetsCompat) {
                 WindowInsetsCompat windowInsetsCompatOnApplyWindowInsets = ViewCompat.onApplyWindowInsets(view, windowInsetsCompat);
                 if (windowInsetsCompatOnApplyWindowInsets.isConsumed()) {

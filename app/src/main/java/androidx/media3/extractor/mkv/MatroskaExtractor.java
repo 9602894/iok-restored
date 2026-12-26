@@ -3576,7 +3576,7 @@ public class MatroskaExtractor implements Extractor {
                                 break;
                             }
                             int unsignedIntToInt = this.scratch.readUnsignedIntToInt();
-                            if (i5 % 2 == null) {
+                            if (i5 % 2 == 0) {
                                 this.encryptionSubsampleDataBuffer.putShort((short) (unsignedIntToInt - i6));
                             } else {
                                 this.encryptionSubsampleDataBuffer.putInt(unsignedIntToInt - i6);

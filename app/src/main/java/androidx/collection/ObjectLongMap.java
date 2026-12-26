@@ -70,7 +70,7 @@ public abstract class ObjectLongMap<K> {
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
                         int i4 = (i << 3) + i3;
-                        if (!predicate.invoke(objArr[i4], Long.valueOf(jArr[i4])).booleanValue()) {
+                        if (!predicate.invoke((K) objArr[i4], Long.valueOf(jArr[i4])).booleanValue()) {
                             return false;
                         }
                     }
@@ -227,7 +227,7 @@ public abstract class ObjectLongMap<K> {
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
                         int i4 = (i << 3) + i3;
-                        block.invoke(objArr[i4], Long.valueOf(jArr[i4]));
+                        block.invoke((K) objArr[i4], Long.valueOf(jArr[i4]));
                     }
                     j >>= 8;
                 }
@@ -288,7 +288,7 @@ public abstract class ObjectLongMap<K> {
                 int i2 = 8 - ((~(i - length)) >>> 31);
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
-                        block.invoke(objArr[(i << 3) + i3]);
+                        block.invoke((K) objArr[(i << 3) + i3]);
                     }
                     j >>= 8;
                 }
@@ -497,7 +497,7 @@ public abstract class ObjectLongMap<K> {
                     for (int i3 = 0; i3 < i2; i3++) {
                         if ((255 & j) < 128) {
                             int i4 = (i << 3) + i3;
-                            if (predicate.invoke(objArr[i4], Long.valueOf(jArr[i4])).booleanValue()) {
+                            if (predicate.invoke((K) objArr[i4], Long.valueOf(jArr[i4])).booleanValue()) {
                                 return true;
                             }
                         }
@@ -533,7 +533,7 @@ public abstract class ObjectLongMap<K> {
                     for (int i5 = 0; i5 < i4; i5++) {
                         if ((255 & j) < 128) {
                             int i6 = (i2 << 3) + i5;
-                            if (predicate.invoke(objArr[i6], Long.valueOf(jArr[i6])).booleanValue()) {
+                            if (predicate.invoke((K) objArr[i6], Long.valueOf(jArr[i6])).booleanValue()) {
                                 i3++;
                             }
                         }
@@ -589,7 +589,7 @@ public abstract class ObjectLongMap<K> {
             int length = jArr3.length - 2;
             if (length < 0) {
                 sbO_0019.append(postfix);
-                break;
+                return sbO_0019.toString();
             }
             int i4 = 0;
             int i5 = 0;
@@ -657,7 +657,7 @@ public abstract class ObjectLongMap<K> {
         int length = jArr3.length - 2;
         if (length < 0) {
             sbO_0018.append(charSequence);
-            break;
+            return sbO_0018.toString();
         }
         int i2 = 0;
         int i3 = 0;
@@ -722,7 +722,7 @@ public abstract class ObjectLongMap<K> {
         int length = jArr2.length - 2;
         if (length < 0) {
             sbO_0019.append(postfix);
-            break;
+            return sbO_0019.toString();
         }
         int i2 = 0;
         int i3 = 0;
@@ -786,7 +786,7 @@ public abstract class ObjectLongMap<K> {
         int length = jArr2.length - 2;
         if (length < 0) {
             sbO_0019.append(charSequence);
-            break;
+            return sbO_0019.toString();
         }
         int i2 = 0;
         int i3 = 0;
@@ -844,7 +844,7 @@ public abstract class ObjectLongMap<K> {
         int length = jArr2.length - 2;
         if (length < 0) {
             sbO_0019.append(charSequence);
-            break;
+            return sbO_0019.toString();
         }
         int i = 0;
         int i2 = 0;
@@ -901,7 +901,7 @@ public abstract class ObjectLongMap<K> {
         int length = jArr2.length - 2;
         if (length < 0) {
             sbO_0019.append((CharSequence) "");
-            break;
+            return sbO_0019.toString();
         }
         int i = 0;
         int i2 = 0;
@@ -959,7 +959,7 @@ public abstract class ObjectLongMap<K> {
         int length = jArr2.length - 2;
         if (length < 0) {
             sb.append((CharSequence) "");
-            break;
+            return sb.toString();
         }
         int i = 0;
         int i2 = 0;
@@ -1016,7 +1016,7 @@ public abstract class ObjectLongMap<K> {
         int length = jArr2.length - 2;
         if (length < 0) {
             sb.append((CharSequence) "");
-            break;
+            return sb.toString();
         }
         int i = 0;
         int i2 = 0;

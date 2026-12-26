@@ -27,7 +27,7 @@ public final class HttpUtil {
 
     @Nullable
     public static String buildRangeRequestHeader(long j, long j2) {
-        if (j == null && j2 == -1) {
+        if (j == 0 && j2 == -1) {
             return null;
         }
         StringBuilder sbO_0022 = p_0008.O_0001.O_0022(j, BytesRange.PREFIX, "-");

@@ -26,7 +26,7 @@ public final class O_0092 extends O_0059 implements Serializable {
                 return 0;
             }
             int iCompare = comparatorArr[i].compare(obj, obj2);
-            if (iCompare != null) {
+            if (iCompare != 0) {
                 return iCompare;
             }
             i++;

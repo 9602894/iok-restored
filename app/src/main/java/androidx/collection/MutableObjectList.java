@@ -574,7 +574,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         if (i3 <= i4) {
             while (true) {
                 objArr[i3 - i2] = objArr[i3];
-                if (predicate.invoke(objArr[i3]).booleanValue()) {
+                if (predicate.invoke((E) objArr[i3]).booleanValue()) {
                     i2++;
                 }
                 if (i3 == i4) {

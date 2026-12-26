@@ -14,7 +14,7 @@ public abstract class O_0008 extends O_0002 implements List {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    @Override // java.util.List
+    // java.util.List
     public boolean addAll(int i, Collection<Object> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }

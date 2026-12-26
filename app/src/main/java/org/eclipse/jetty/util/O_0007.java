@@ -195,10 +195,10 @@ public abstract class O_0007 {
     public static long O_0022(long j, long j2) {
         p_0050.O_0003.O_0009(CmcdData.OBJECT_TYPE_AUDIO_ONLY, j);
         p_0050.O_0003.O_0009("b", j2);
-        if (j == null) {
+        if (j == 0) {
             return j2;
         }
-        if (j2 == null) {
+        if (j2 == 0) {
             return j;
         }
         int iNumberOfTrailingZeros = Long.numberOfTrailingZeros(j);
@@ -404,7 +404,7 @@ public abstract class O_0007 {
             return j3;
         }
         long j4 = j * j2;
-        return (j == null || j4 / j == j2) ? j4 : j3;
+        return (j == 0 || j4 / j == j2) ? j4 : j3;
     }
 
     public static Context O_0038(Context context, String str) {

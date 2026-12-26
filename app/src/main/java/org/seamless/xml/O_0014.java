@@ -17,7 +17,7 @@ public abstract class O_0014 extends HashMap implements NamespaceContext {
         if (str.equals("")) {
             return getDefaultNamespaceURI();
         }
-        return get(str) != 0 ? (String) get(str) : "";
+        return get(str) != null ? (String) get(str) : "";
     }
 
     @Override // javax.xml.namespace.NamespaceContext

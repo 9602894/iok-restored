@@ -32,7 +32,7 @@ public abstract class O_0062 extends AbstractCollection implements Serializable 
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    // java.util.AbstractCollection, java.util.Collection
     @CanIgnoreReturnValue
     @DoNotCall("Always throws UnsupportedOperationException")
     @Deprecated
@@ -90,7 +90,7 @@ public abstract class O_0062 extends AbstractCollection implements Serializable 
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    // java.util.AbstractCollection, java.util.Collection
     @CanIgnoreReturnValue
     @DoNotCall("Always throws UnsupportedOperationException")
     @Deprecated
@@ -98,7 +98,7 @@ public abstract class O_0062 extends AbstractCollection implements Serializable 
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    // java.util.AbstractCollection, java.util.Collection
     @CanIgnoreReturnValue
     @DoNotCall("Always throws UnsupportedOperationException")
     @Deprecated
@@ -120,7 +120,7 @@ public abstract class O_0062 extends AbstractCollection implements Serializable 
         return new O_0231(toArray());
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
+    // java.util.AbstractCollection, java.util.Collection
     @CanIgnoreReturnValue
     public final <T> T[] toArray(T[] tArr) {
         tArr.getClass();

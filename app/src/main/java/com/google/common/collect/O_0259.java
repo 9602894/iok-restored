@@ -33,7 +33,7 @@ public final class O_0259 extends O_0059 implements Serializable {
         return this.elementOrder + ".lexicographical()";
     }
 
-    @Override // java.util.Comparator
+    // java.util.Comparator
     public int compare(Iterable<Object> iterable, Iterable<Object> iterable2) {
         Iterator<Object> it = iterable.iterator();
         Iterator<Object> it2 = iterable2.iterator();
@@ -42,7 +42,7 @@ public final class O_0259 extends O_0059 implements Serializable {
                 return 1;
             }
             int iCompare = this.elementOrder.compare(it.next(), it2.next());
-            if (iCompare != null) {
+            if (iCompare != 0) {
                 return iCompare;
             }
         }

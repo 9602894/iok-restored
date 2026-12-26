@@ -446,7 +446,7 @@ public abstract class LongSet {
             int length = jArr2.length - 2;
             if (length < 0) {
                 sbO_0021.append(postfix);
-                break;
+                return sbO_0021.toString();
             }
             int i4 = 0;
             int i5 = 0;
@@ -509,7 +509,7 @@ public abstract class LongSet {
         int length = jArr2.length - 2;
         if (length < 0) {
             sbO_0018.append(charSequence);
-            break;
+            return sbO_0018.toString();
         }
         int i3 = 0;
         int i4 = 0;
@@ -600,7 +600,7 @@ public abstract class LongSet {
         int length = jArr2.length - 2;
         if (length < 0) {
             sbO_0021.append(postfix);
-            break;
+            return sbO_0021.toString();
         }
         int i2 = 0;
         int i3 = 0;
@@ -648,7 +648,7 @@ public abstract class LongSet {
         int length = jArr2.length - 2;
         if (length < 0) {
             sbO_0021.append(charSequence);
-            break;
+            return sbO_0021.toString();
         }
         int i2 = 0;
         int i3 = 0;
@@ -702,7 +702,7 @@ public abstract class LongSet {
         int length = jArr2.length - 2;
         if (length < 0) {
             sbO_0021.append(charSequence);
-            break;
+            return sbO_0021.toString();
         }
         int i = 0;
         int i2 = 0;
@@ -756,7 +756,7 @@ public abstract class LongSet {
         int length = jArr2.length - 2;
         if (length < 0) {
             sbO_0021.append((CharSequence) "");
-            break;
+            return sbO_0021.toString();
         }
         int i = 0;
         int i2 = 0;
@@ -811,7 +811,7 @@ public abstract class LongSet {
         int length = jArr2.length - 2;
         if (length < 0) {
             sb.append((CharSequence) "");
-            break;
+            return sb.toString();
         }
         int i = 0;
         int i2 = 0;
@@ -865,7 +865,7 @@ public abstract class LongSet {
         int length = jArr2.length - 2;
         if (length < 0) {
             sb.append((CharSequence) "");
-            break;
+            return sb.toString();
         }
         int i = 0;
         int i2 = 0;

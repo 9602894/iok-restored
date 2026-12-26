@@ -280,7 +280,7 @@ public final class O_0109 extends AbstractMap implements ConcurrentMap, Serializ
         return segmentFor(iHash).put(obj, iHash, obj2, false);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
+    // java.util.AbstractMap, java.util.Map
     public void putAll(Map<Object, Object> map) {
         for (Map.Entry<Object, Object> entry : map.entrySet()) {
             put(entry.getKey(), entry.getValue());

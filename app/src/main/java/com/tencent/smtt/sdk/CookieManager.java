@@ -10,7 +10,7 @@ public class CookieManager {
     public static String LOGTAG = "CookieManager";
     private static CookieManager c;
     CopyOnWriteArrayList<b> a;
-    a b = a.MODE_NONE;
+    a b = com.tencent.smtt.sdk.a.MODE_NONE;
     private boolean d = false;
 
     public enum a {

@@ -930,7 +930,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
                     typedArrayObtainStyledAttributes = null;
                 } catch (Throwable th) {
                     
-                    if (r2 != null) {
+                    if (r2 != 0) {
                         r2.recycle();
                     }
                     throw th;

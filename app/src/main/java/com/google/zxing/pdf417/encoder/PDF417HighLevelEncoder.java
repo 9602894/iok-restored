@@ -280,7 +280,7 @@ final class PDF417HighLevelEncoder {
                     } else {
                         int iDetermineConsecutiveTextCount = determineConsecutiveTextCount(noECIInput, i3);
                         if (iDetermineConsecutiveTextCount >= 5 || iDetermineConsecutiveDigitCount == length) {
-                            if (i4 != null) {
+                            if (i4 != 0) {
                                 sb.append((char) 900);
                                 iEncodeText = 0;
                                 i4 = 0;
@@ -293,7 +293,7 @@ final class PDF417HighLevelEncoder {
                                 iDetermineConsecutiveBinaryCount = 1;
                             }
                             byte[] bytes = z ? null : noECIInput.subSequence(i3, i3 + iDetermineConsecutiveBinaryCount).toString().getBytes(charset);
-                            if ((!(bytes == null && iDetermineConsecutiveBinaryCount == 1) && (bytes == null || bytes.length != 1)) || i4 != null) {
+                            if ((!(bytes == 0 && iDetermineConsecutiveBinaryCount == 1) && (bytes == 0 || bytes.length != 1)) || i4 != 0) {
                                 if (z) {
                                     encodeMultiECIBinary(noECIInput, i3, i3 + iDetermineConsecutiveBinaryCount, i4, sb);
                                 } else {
@@ -378,7 +378,7 @@ final class PDF417HighLevelEncoder {
             int i6 = i + i5;
             if (!eCIInput.isECI(i6)) {
                 char cCharAt = eCIInput.charAt(i6);
-                if (i4 == null) {
+                if (i4 == 0) {
                     if (isAlphaUpper(cCharAt)) {
                         if (cCharAt == ' ') {
                             sb2.append((char) 26);

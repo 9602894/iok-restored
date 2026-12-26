@@ -706,7 +706,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         } else {
             z2 = zIsFormatSupported;
             z = true;
-            break;
+            return;
         }
         int i4 = z2 ? 4 : 3;
         if (z2 && mediaCodecInfo.isSeamlessAdaptationSupported(format)) {

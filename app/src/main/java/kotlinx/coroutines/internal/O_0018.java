@@ -46,7 +46,7 @@ public abstract class O_0018 {
             obj = o_0004.fold(0, f4157O_0002);
             kotlin.jvm.internal.O_0007.O_0002(obj);
         }
-        if (obj == 0) {
+        if (obj == null) {
             return f4156O_0001;
         }
         if (obj instanceof Integer) {

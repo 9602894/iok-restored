@@ -506,7 +506,7 @@ public class ConstraintWidget {
                             linearSystem.addEquality(solverVariableCreateObjectVariable4, solverVariableCreateObjectVariable3, iMin, 5);
                             linearSystem.addLowerThan(solverVariableCreateObjectVariable4, solverVariableCreateObjectVariable3, iMin, 8);
                         }
-                        i26 = i26 == true ? 1 : 0;
+                        i26 = i26 != 0 ? 1 : 0;
                         solverVariableCreateObjectVariable5 = solverVariableCreateObjectVariable5;
                         solverVariableCreateObjectVariable4 = solverVariableCreateObjectVariable4;
                         z13 = z12;
@@ -526,7 +526,7 @@ public class ConstraintWidget {
                         SolverVariable solverVariable3 = solverVariableCreateObjectVariable;
                         SolverVariable solverVariable4 = solverVariableCreateObjectVariable2;
                         ArrayRow arrayRowCreateRow = linearSystem.createRow();
-                        i26 = (i26 == true ? 1 : 0) == true ? 1 : 0;
+                        i26 = (i26 != 0 ? 1 : 0) != 0 ? 1 : 0;
                         solverVariableCreateObjectVariable6 = solverVariableCreateObjectVariable6;
                         i12 = i11;
                         solverVariableCreateObjectVariable5 = solverVariableCreateObjectVariable5;
@@ -538,7 +538,7 @@ public class ConstraintWidget {
                         z13 = z12;
                         z4 = z4;
                     } else {
-                        i26 = i26 == true ? 1 : 0;
+                        i26 = i26 != 0 ? 1 : 0;
                         solverVariableCreateObjectVariable5 = solverVariableCreateObjectVariable5;
                         solverVariableCreateObjectVariable4 = solverVariableCreateObjectVariable4;
                         solverVariableCreateObjectVariable6 = solverVariableCreateObjectVariable6;
@@ -1083,7 +1083,7 @@ public class ConstraintWidget {
                     linearSystem.addEquality(solverVariableCreateObjectVariable4, solverVariableCreateObjectVariable3, iMin, 5);
                     linearSystem.addLowerThan(solverVariableCreateObjectVariable4, solverVariableCreateObjectVariable3, iMin, 8);
                 }
-                i26 = i26 == true ? 1 : 0;
+                i26 = i26 != 0 ? 1 : 0;
                 solverVariableCreateObjectVariable5 = solverVariableCreateObjectVariable5;
                 solverVariableCreateObjectVariable4 = solverVariableCreateObjectVariable4;
                 z13 = z12;
@@ -1103,7 +1103,7 @@ public class ConstraintWidget {
                 SolverVariable solverVariable5 = solverVariableCreateObjectVariable;
                 SolverVariable solverVariable6 = solverVariableCreateObjectVariable2;
                 ArrayRow arrayRowCreateRow2 = linearSystem.createRow();
-                i26 = (i26 == true ? 1 : 0) == true ? 1 : 0;
+                i26 = (i26 != 0 ? 1 : 0) != 0 ? 1 : 0;
                 solverVariableCreateObjectVariable6 = solverVariableCreateObjectVariable6;
                 i12 = i11;
                 solverVariableCreateObjectVariable5 = solverVariableCreateObjectVariable5;
@@ -1115,7 +1115,7 @@ public class ConstraintWidget {
                 z13 = z12;
                 z4 = z4;
             } else {
-                i26 = i26 == true ? 1 : 0;
+                i26 = i26 != 0 ? 1 : 0;
                 solverVariableCreateObjectVariable5 = solverVariableCreateObjectVariable5;
                 solverVariableCreateObjectVariable4 = solverVariableCreateObjectVariable4;
                 solverVariableCreateObjectVariable6 = solverVariableCreateObjectVariable6;

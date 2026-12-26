@@ -505,7 +505,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
     }
 
     private static int delimiterLength(int i) {
-        return (i == null || i == 3) ? 1 : 2;
+        return (i == 0 || i == 3) ? 1 : 2;
     }
 
     private static Charset getCharset(int i) {

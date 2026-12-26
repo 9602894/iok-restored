@@ -59,7 +59,7 @@ public final class O_0012 extends kotlin.jvm.internal.O_0012 implements Function
                     }
                 } else {
                     o_0005 = null;
-                    break;
+                    return;
                 }
             } else if (i <= i2) {
                 while (true) {
@@ -86,7 +86,7 @@ public final class O_0012 extends kotlin.jvm.internal.O_0012 implements Function
                 }
             } else {
                 o_0005 = null;
-                break;
+                return;
             }
         } else {
             int size = list.size();
@@ -103,7 +103,7 @@ public final class O_0012 extends kotlin.jvm.internal.O_0012 implements Function
             int iO_0025 = O_0014.O_0025($receiver, str5, i, false);
             if (iO_0025 < 0) {
                 o_0005 = null;
-                break;
+                return;
             }
             o_0005 = new p_0048.O_0005(Integer.valueOf(iO_0025), str5);
         }

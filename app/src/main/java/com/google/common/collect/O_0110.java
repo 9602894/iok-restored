@@ -57,7 +57,7 @@ public abstract class O_0110 extends O_0160 implements Map {
         return delegate().put(obj, obj2);
     }
 
-    @Override // java.util.Map
+    // java.util.Map
     public void putAll(Map<Object, Object> map) {
         delegate().putAll(map);
     }

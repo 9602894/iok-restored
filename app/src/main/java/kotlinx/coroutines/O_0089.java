@@ -15,7 +15,7 @@ public final class O_0089 extends O_0042 {
         O_0007 o_0007 = o_0010O_0015 instanceof O_0007 ? (O_0007) o_0010O_0015 : null;
         if (o_0007 == null) {
             z = false;
-            break;
+            return;
         }
         O_0042 o_0042O_0012 = o_0007.O_0012();
         while (!o_0042O_0012.O_0004()) {

@@ -1290,7 +1290,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         boolean z;
         if (!(view instanceof ViewGroup)) {
             z = false;
-            break;
+            return;
         }
         ViewGroup viewGroup = (ViewGroup) view;
         int childCount = viewGroup.getChildCount() - 1;

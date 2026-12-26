@@ -52,7 +52,7 @@ public final class O_0126 extends O_0046 {
         return System.identityHashCode(this);
     }
 
-    @Override // com.google.common.collect.O_0046
+    // com.google.common.collect.O_0046
     public boolean isLessThan(Comparable<?> comparable) {
         return true;
     }

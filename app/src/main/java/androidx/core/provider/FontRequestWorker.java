@@ -43,7 +43,7 @@ class FontRequestWorker {
             i = 0;
             for (FontsContractCompat.FontInfo fontInfo : fonts) {
                 int resultCode = fontInfo.getResultCode();
-                if (resultCode != null) {
+                if (resultCode != 0) {
                     if (resultCode < 0) {
                         return -3;
                     }

@@ -105,7 +105,7 @@ public class DLNAHeaders extends UpnpHeaders {
                 } else {
                     for (String str : entry.getValue()) {
                         DLNAHeader dLNAHeaderNewInstance = DLNAHeader.newInstance(byHttpName, str);
-                        if (dLNAHeaderNewInstance == null || dLNAHeaderNewInstance.getValue() == 0) {
+                        if (dLNAHeaderNewInstance == null || dLNAHeaderNewInstance.getValue() == null) {
                             log.log(Level.FINE, "Ignoring known but non-parsable header (value violates the UDA specification?) '{0}': {1}", new Object[]{byHttpName.getHttpName(), str});
                         } else {
                             addParsedValue(byHttpName, dLNAHeaderNewInstance);

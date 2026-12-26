@@ -29,7 +29,7 @@ public final class O_0018 extends O_0013 implements Serializable {
         return this.elementEquivalence + ".pairwise()";
     }
 
-    @Override // com.google.common.base.O_0013
+    // com.google.common.base.O_0013
     public boolean doEquivalent(Iterable<Object> iterable, Iterable<Object> iterable2) {
         Iterator<Object> it = iterable.iterator();
         Iterator<Object> it2 = iterable2.iterator();
@@ -41,7 +41,7 @@ public final class O_0018 extends O_0013 implements Serializable {
         return (it.hasNext() || it2.hasNext()) ? false : true;
     }
 
-    @Override // com.google.common.base.O_0013
+    // com.google.common.base.O_0013
     public int doHash(Iterable<Object> iterable) {
         Iterator<Object> it = iterable.iterator();
         int iHash = 78721;

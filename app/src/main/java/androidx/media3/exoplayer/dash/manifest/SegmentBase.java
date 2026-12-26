@@ -84,7 +84,7 @@ public abstract class SegmentBase {
         public long getSegmentNum(long j, long j2) {
             long firstSegmentNum = getFirstSegmentNum();
             long segmentCount = getSegmentCount(j2);
-            if (segmentCount == null) {
+            if (segmentCount == 0) {
                 return firstSegmentNum;
             }
             if (this.segmentTimeline == null) {

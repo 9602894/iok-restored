@@ -12,13 +12,13 @@ public final class O_0011 implements O_0004, Serializable {
         return INSTANCE;
     }
 
-    @Override // kotlin.coroutines.O_0004
+    // kotlin.coroutines.O_0004
     public <R> R fold(R r, Function2<? super R, ? super O_0012, ? extends R> operation) {
         kotlin.jvm.internal.O_0007.O_0005(operation, "operation");
         return r;
     }
 
-    @Override // kotlin.coroutines.O_0004
+    // kotlin.coroutines.O_0004
     public <E extends O_0012> E get(O_0014 key) {
         kotlin.jvm.internal.O_0007.O_0005(key, "key");
         return null;

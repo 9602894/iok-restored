@@ -121,7 +121,7 @@ public class ListRowPresenter extends RowPresenter {
                         this.itemTask = SelectItemViewHolderTask.this.mItemTask;
                     }
 
-                    @Override // androidx.leanback.widget.ViewHolderTask
+                    // androidx.leanback.widget.ViewHolderTask
                     public void run(RecyclerView.ViewHolder viewHolder2) {
                         this.itemTask.run(((ItemBridgeAdapter.ViewHolder) viewHolder2).getViewHolder());
                     }

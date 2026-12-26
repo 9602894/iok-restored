@@ -277,7 +277,7 @@ public final class O_0009 extends O_0002 implements p_0024.O_0005, p_0024.O_0011
     @Override // p_0106.O_0002, p_0024.O_0016
     public final int O_0016(p_0024.O_0008 o_0008, p_0024.O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001) {
         int iO_0016 = super.O_0016(o_0008, o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001);
-        if (iO_0016 == null && ((o_0008 != null && ((p_0024.O_0001) o_0008).O_0021()) || (o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001 != null && ((p_0024.O_0001) o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001).O_0021()))) {
+        if (iO_0016 == 0 && ((o_0008 != 0 && ((p_0024.O_0001) o_0008).O_0021()) || (o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001 != 0 && ((p_0024.O_0001) o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001).O_0021()))) {
             synchronized (this) {
                 try {
                     this.f1781O_0018 = false;
@@ -354,7 +354,7 @@ public final class O_0009 extends O_0002 implements p_0024.O_0005, p_0024.O_0011
                 o_00012.O_0041(iWrite);
             }
         }
-        if (iWrite == null && ((p_0024.O_0001) o_0008).O_0021()) {
+        if (iWrite == 0 && ((p_0024.O_0001) o_0008).O_0021()) {
             synchronized (this) {
                 try {
                     this.f1781O_0018 = false;

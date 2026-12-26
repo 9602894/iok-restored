@@ -33,7 +33,7 @@ public class EventedValueChannelMute extends EventedValue<ChannelMute> {
         super(entryArr);
     }
 
-    @Override // org.fourthline.cling.support.lastchange.EventedValue
+    // org.fourthline.cling.support.lastchange.EventedValue
     /* JADX INFO: renamed from: valueOf, reason: avoid collision after fix types in other method */
     public ChannelMute valueOf2(Map.Entry<String, String>[] entryArr) {
         Channel channelValueOf = null;

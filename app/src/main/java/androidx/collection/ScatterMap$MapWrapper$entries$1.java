@@ -54,7 +54,7 @@ public final class ScatterMap$MapWrapper$entries$1<K, V> implements Set<Map.Entr
         return this.this$0.isEmpty();
     }
 
-    @Override // java.util.Set, java.util.Collection, java.lang.Iterable
+    // java.util.Set, java.util.Collection, java.lang.Iterable
     public Iterator<Map.Entry<K, V>> iterator() {
         return org.eclipse.jetty.util.O_0007.O_0040(new ScatterMap$MapWrapper$entries$1$iterator$1(this.this$0, null));
     }

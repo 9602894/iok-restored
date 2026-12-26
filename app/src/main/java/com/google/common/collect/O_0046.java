@@ -69,7 +69,7 @@ public abstract class O_0046 implements Comparable, Serializable {
 
     public abstract O_0046 withUpperBoundType(O_0045 o_0045, O_0067 o_0067);
 
-    @Override // java.lang.Comparable
+    // java.lang.Comparable
     public int compareTo(O_0046 o_0046) {
         if (o_0046 == belowAll()) {
             return 1;

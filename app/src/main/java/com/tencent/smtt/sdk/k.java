@@ -58,7 +58,7 @@ class k {
         this.g = applicationContext;
         this.v = TbsLogReport.getInstance(applicationContext).tbsLogInfo();
         this.u = "tbs_downloading_" + this.g.getPackageName();
-        File fileO = m.o(this.g);
+        File fileO = com.tencent.smtt.sdk.m.o(this.g);
         this.k = fileO;
         if (fileO == null) {
             throw new NullPointerException("TbsCorePrivateDir is null!");
@@ -92,14 +92,14 @@ class k {
                 TbsLog.i(TbsDownloader.LOGTAG, "downloadSuccess RESPONSECODE_TPATCH bundle is null ");
             } else {
                 TbsLog.i(TbsDownloader.LOGTAG, "downloadSuccess RESPONSECODE_TPATCH bundle is " + bundleA);
-                m.a().b(this.g, bundleA);
+                com.tencent.smtt.sdk.m.a().b(this.g, bundleA);
             }
         } else if (i > 10000) {
             b();
             tbsDownloadConfig.mSyncMap.put(TbsDownloadConfig.TbsConfigKey.KEY_NEEDDOWNLOAD, Boolean.TRUE);
             tbsDownloadConfig.commit();
         } else {
-            m.a().a(this.g, new File(this.k, "x5.tbs").getAbsolutePath(), tbsDownloadConfig.mPreferences.getInt(TbsDownloadConfig.TbsConfigKey.KEY_TBS_DOWNLOAD_V, 0));
+            com.tencent.smtt.sdk.m.a().a(this.g, new File(this.k, "x5.tbs").getAbsolutePath(), tbsDownloadConfig.mPreferences.getInt(TbsDownloadConfig.TbsConfigKey.KEY_TBS_DOWNLOAD_V, 0));
         }
         a(this.g);
     }
@@ -340,8 +340,8 @@ class k {
     }
 
     public Bundle a(int i) {
-        File fileN = m.a().n(this.g);
-        int iG = m.a().g(this.g);
+        File fileN = com.tencent.smtt.sdk.m.a().n(this.g);
+        int iG = com.tencent.smtt.sdk.m.a().g(this.g);
         File file = new File(this.k, "x5.tbs");
         String absolutePath = file.exists() ? file.getAbsolutePath() : null;
         if (absolutePath == null) {
@@ -349,7 +349,7 @@ class k {
             return null;
         }
         int i2 = TbsDownloadConfig.getInstance(this.g).mPreferences.getInt(TbsDownloadConfig.TbsConfigKey.KEY_TBS_DOWNLOAD_V, 0);
-        File fileE = m.a().e(this.g, 5);
+        File fileE = com.tencent.smtt.sdk.m.a().e(this.g, 5);
         Bundle bundle = new Bundle();
         bundle.putInt("operation", i);
         bundle.putInt("old_core_ver", iG);
@@ -363,8 +363,8 @@ class k {
     }
 
     public void b(int i) {
-        if (m.a().p(this.g)) {
-            m.a().c();
+        if (com.tencent.smtt.sdk.m.a().p(this.g)) {
+            com.tencent.smtt.sdk.m.a().c();
             try {
                 File file = new File(this.k, "x5.tbs");
                 int iA = com.tencent.smtt.utils.a.a(this.g, file);
@@ -388,8 +388,8 @@ class k {
 
     public static void b(Context context) {
         try {
-            m.a();
-            File fileO = m.o(context);
+            com.tencent.smtt.sdk.m.a();
+            File fileO = com.tencent.smtt.sdk.m.o(context);
             new File(fileO, "x5.tbs").delete();
             new File(fileO, "x5.tbs.temp").delete();
         } catch (Exception unused) {
@@ -462,12 +462,12 @@ class k {
     public static void a(Context context) {
         try {
             TbsLog.i(TbsDownloader.LOGTAG, "clearDecoupleDirOld #00");
-            File fileA = m.a().a(context, context.getDir("tbs_64", 0));
+            File fileA = com.tencent.smtt.sdk.m.a().a(context, context.getDir("tbs_64", 0));
             FileUtil.b(fileA);
             if (fileA != null) {
                 TbsLog.i(TbsDownloader.LOGTAG, "clearDecoupleDirOld dir is " + fileA.getAbsolutePath());
             }
-            File fileA2 = m.a().a(context, context.getDir("tbs", 0));
+            File fileA2 = com.tencent.smtt.sdk.m.a().a(context, context.getDir("tbs", 0));
             FileUtil.b(fileA2);
             if (fileA2 != null) {
                 TbsLog.i(TbsDownloader.LOGTAG, "clearDecoupleDirOld dir is " + fileA2.getAbsolutePath());

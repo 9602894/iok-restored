@@ -323,7 +323,7 @@ public class ImageRenderer extends BaseRenderer {
     private boolean shouldForceRender() {
         boolean z = getState() == 2;
         int i = this.firstFrameState;
-        if (i == null) {
+        if (i == 0) {
             return z;
         }
         if (i == 1) {
@@ -357,7 +357,7 @@ public class ImageRenderer extends BaseRenderer {
     @Override // androidx.media3.exoplayer.Renderer
     public boolean isReady() {
         int i = this.firstFrameState;
-        return i == 3 || (i == null && this.readyToOutputTiles);
+        return i == 3 || (i == 0 && this.readyToOutputTiles);
     }
 
     public boolean maybeInitializeProcessingPipeline() {

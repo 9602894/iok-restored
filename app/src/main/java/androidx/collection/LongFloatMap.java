@@ -584,7 +584,7 @@ public abstract class LongFloatMap {
             int length = jArr3.length - 2;
             if (length < 0) {
                 sbO_0019.append(postfix);
-                break;
+                return sbO_0019.toString();
             }
             int i4 = 0;
             int i5 = 0;
@@ -652,7 +652,7 @@ public abstract class LongFloatMap {
         int length = jArr3.length - 2;
         if (length < 0) {
             sbO_0018.append(charSequence);
-            break;
+            return sbO_0018.toString();
         }
         int i2 = 0;
         int i3 = 0;
@@ -720,7 +720,7 @@ public abstract class LongFloatMap {
         int length = jArr2.length - 2;
         if (length < 0) {
             sbO_0019.append(postfix);
-            break;
+            return sbO_0019.toString();
         }
         int i2 = 0;
         int i3 = 0;
@@ -782,7 +782,7 @@ public abstract class LongFloatMap {
         int length = jArr2.length - 2;
         if (length < 0) {
             sbO_0019.append(charSequence2);
-            break;
+            return sbO_0019.toString();
         }
         int i2 = 0;
         int i3 = 0;
@@ -841,7 +841,7 @@ public abstract class LongFloatMap {
         int length = jArr2.length - 2;
         if (length < 0) {
             sbO_0019.append(charSequence);
-            break;
+            return sbO_0019.toString();
         }
         int i = 0;
         int i2 = 0;
@@ -898,7 +898,7 @@ public abstract class LongFloatMap {
         int length = jArr2.length - 2;
         if (length < 0) {
             sbO_0019.append((CharSequence) "");
-            break;
+            return sbO_0019.toString();
         }
         int i = 0;
         int i2 = 0;
@@ -956,7 +956,7 @@ public abstract class LongFloatMap {
         int length = jArr2.length - 2;
         if (length < 0) {
             sb.append((CharSequence) "");
-            break;
+            return sb.toString();
         }
         int i = 0;
         int i2 = 0;
@@ -1013,7 +1013,7 @@ public abstract class LongFloatMap {
         int length = jArr2.length - 2;
         if (length < 0) {
             sb.append((CharSequence) "");
-            break;
+            return sb.toString();
         }
         int i = 0;
         int i2 = 0;

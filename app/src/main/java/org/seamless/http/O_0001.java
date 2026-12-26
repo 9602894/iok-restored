@@ -123,7 +123,7 @@ public class O_0001 implements Map {
         return this.map.keySet();
     }
 
-    @Override // java.util.Map
+    // java.util.Map
     public void putAll(Map<? extends String, ? extends List<String>> map) {
         for (Map.Entry<? extends String, ? extends List<String>> entry : map.entrySet()) {
             put(entry.getKey(), (List) entry.getValue());
@@ -209,7 +209,7 @@ public class O_0001 implements Map {
         return this.map.get(O_0001((String) obj));
     }
 
-    @Override // java.util.Map
+    // java.util.Map
     public List put(String str, List list) {
         return this.map.put(O_0001(str), list);
     }

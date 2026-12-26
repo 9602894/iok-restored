@@ -405,7 +405,7 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
                         int i4 = (i << 3) + i3;
-                        if (predicate.invoke(objArr[i4]).booleanValue()) {
+                        if (predicate.invoke((E) objArr[i4]).booleanValue()) {
                             removeElementAt(i4);
                         }
                     }

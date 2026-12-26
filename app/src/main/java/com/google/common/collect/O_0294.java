@@ -25,7 +25,7 @@ public final class O_0294 extends O_0132 {
         this.this$0.remove(this.restriction);
     }
 
-    @Override // com.google.common.collect.O_0132
+    // com.google.common.collect.O_0132
     public boolean contains(Comparable<?> comparable) {
         return this.restriction.contains(comparable) && this.this$0.contains(comparable);
     }

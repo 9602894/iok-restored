@@ -160,7 +160,7 @@ public final class O_0001 implements O_0019, p_0004.O_0006, O_0043, O_0004, O_00
         while (i2 < i && (i3 = ((InputStream) this.f841O_0002).read(bArr, i2, i - i2)) != -1) {
             i2 += i3;
         }
-        if (i2 == null && i3 == -1) {
+        if (i2 == 0 && i3 == -1) {
             throw new O_0013();
         }
         return i2;

@@ -32,7 +32,7 @@ public final class O_0167 implements Comparable<O_0167>, java.io.Serializable, c
         final String str = "KEY";
         final int i = 0;
         O_0167 o_0167 = new O_0167(str, i) { // from class: com.google.common.collect.O_0360
-            @Override // com.google.common.collect.O_0167, com.google.common.base.O_0004
+            // com.google.common.collect.O_0167, com.google.common.base.O_0004
             @CheckForNull
             public Object apply(Map.Entry<?, ?> entry) {
                 return entry.getKey();
@@ -42,7 +42,7 @@ public final class O_0167 implements Comparable<O_0167>, java.io.Serializable, c
         final String str2 = "VALUE";
         final int i2 = 1;
         O_0167 o_01672 = new O_0167(str2, i2) { // from class: com.google.common.collect.O_0361
-            @Override // com.google.common.collect.O_0167, com.google.common.base.O_0004
+            // com.google.common.collect.O_0167, com.google.common.base.O_0004
             @CheckForNull
             public Object apply(Map.Entry<?, ?> entry) {
                 return entry.getValue();

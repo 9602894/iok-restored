@@ -85,7 +85,7 @@ final class LocaleListCompatWrapper implements LocaleListInterface {
         }
         if (z) {
             iFindFirstMatchIndex = findFirstMatchIndex(EN_LATN);
-            if (iFindFirstMatchIndex == null) {
+            if (iFindFirstMatchIndex == 0) {
                 return 0;
             }
             if (iFindFirstMatchIndex >= Integer.MAX_VALUE) {

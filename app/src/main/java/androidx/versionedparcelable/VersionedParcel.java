@@ -526,7 +526,7 @@ public abstract class VersionedParcel {
     public void writeException(Exception exc, int i) {
         int i2;
         setOutputField(i);
-        if (exc == 0) {
+        if (exc == null) {
             writeNoException();
             return;
         }
@@ -904,7 +904,7 @@ public abstract class VersionedParcel {
 
     /* JADX WARN: Multi-variable type inference failed */
     public <T> void writeArray(T[] tArr) {
-        if (tArr == 0) {
+        if (tArr == null) {
             writeInt(-1);
             return;
         }

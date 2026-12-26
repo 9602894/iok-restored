@@ -732,7 +732,7 @@ public final class DefaultAudioSink<T> implements AudioSink {
     @RequiresApi(34)
     private static int getDeviceIdFromContext(Context context) {
         int deviceId = context.getDeviceId();
-        if (deviceId == null || deviceId == -1) {
+        if (deviceId == 0 || deviceId == -1) {
             return -1;
         }
         return deviceId;

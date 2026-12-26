@@ -28,23 +28,23 @@ public final class O_0105 extends O_0067 implements Serializable {
         return "DiscreteDomain.bigIntegers()";
     }
 
-    @Override // com.google.common.collect.O_0067
+    // com.google.common.collect.O_0067
     public long distance(BigInteger bigInteger, BigInteger bigInteger2) {
         return bigInteger2.subtract(bigInteger).max(f3499O_0002).min(f3500O_0003).longValue();
     }
 
-    @Override // com.google.common.collect.O_0067
+    // com.google.common.collect.O_0067
     public BigInteger next(BigInteger bigInteger) {
         return bigInteger.add(BigInteger.ONE);
     }
 
-    @Override // com.google.common.collect.O_0067
+    // com.google.common.collect.O_0067
     public BigInteger offset(BigInteger bigInteger, long j) {
         O_0039.O_0008(j);
         return bigInteger.add(BigInteger.valueOf(j));
     }
 
-    @Override // com.google.common.collect.O_0067
+    // com.google.common.collect.O_0067
     public BigInteger previous(BigInteger bigInteger) {
         return bigInteger.subtract(BigInteger.ONE);
     }

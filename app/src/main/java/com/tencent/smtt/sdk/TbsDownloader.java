@@ -121,7 +121,7 @@ public class TbsDownloader {
                                             if (fileLockA != null) {
                                                 boolean z2 = message.arg1 == 1;
                                                 if (TbsDownloader.b(false, z2, false, true)) {
-                                                    if (z2 && m.a().b(TbsDownloader.c, TbsDownloadConfig.getInstance(TbsDownloader.c).mPreferences.getInt(TbsDownloadConfig.TbsConfigKey.KEY_TBS_DOWNLOAD_V, 0))) {
+                                                    if (z2 && com.tencent.smtt.sdk.m.a().b(TbsDownloader.c, com.tencent.smtt.sdk.TbsDownloadConfig.getInstance(TbsDownloader.c).mPreferences.getInt(com.tencent.smtt.sdk.TbsDownloadConfig.TbsConfigKey.KEY_TBS_DOWNLOAD_V, 0))) {
                                                         TbsLog.i(TbsDownloader.LOGTAG, "needStartDownload, but try local install core firstly");
                                                         QbSdk.n.onDownloadFinish(122);
                                                         QbSdk.n.onInstallFinish(243);
@@ -171,7 +171,7 @@ public class TbsDownloader {
                                     break;
                                 case 102:
                                     TbsLog.i(TbsDownloader.LOGTAG, "[TbsDownloader.handleMessage] MSG_REPORT_DOWNLOAD_STAT");
-                                    int iK = m.a().k(TbsDownloader.c);
+                                    int iK = com.tencent.smtt.sdk.m.a().k(TbsDownloader.c);
                                     TbsLog.i(TbsDownloader.LOGTAG, "[TbsDownloader.handleMessage] localTbsVersion=" + iK);
                                     TbsDownloader.g.b(iK);
                                     TbsLogReport.getInstance(TbsDownloader.c).dailyReport();
@@ -179,7 +179,7 @@ public class TbsDownloader {
                                 case 103:
                                     TbsLog.i(TbsDownloader.LOGTAG, "[TbsDownloader.handleMessage] MSG_CONTINUEINSTALL_TBSCORE");
                                     if (message.arg1 == 0) {
-                                        m.a().a((Context) message.obj, true);
+                                        com.tencent.smtt.sdk.m.a().a((Context) message.obj, true);
                                     }
                                     break;
                             }
@@ -244,7 +244,7 @@ public class TbsDownloader {
     }
 
     private static void g() {
-        File fileO = m.o(c);
+        File fileO = com.tencent.smtt.sdk.m.o(c);
         if (fileO == null) {
             return;
         }
@@ -262,11 +262,11 @@ public class TbsDownloader {
     }
 
     public static int getCoreShareDecoupleCoreVersion() {
-        return m.a().f(c);
+        return com.tencent.smtt.sdk.m.a().f(c);
     }
 
     public static int getCoreShareDecoupleCoreVersionByContext(Context context) {
-        return m.a().f(context);
+        return com.tencent.smtt.sdk.m.a().f(context);
     }
 
     public static int getNextPostInterval(Context context) {
@@ -301,7 +301,7 @@ public class TbsDownloader {
     }
 
     private static void h() {
-        File file = new File(m.o(c), "switch_disable_check");
+        File file = new File(com.tencent.smtt.sdk.m.o(c), "switch_disable_check");
         if (file.exists()) {
             return;
         }
@@ -330,7 +330,7 @@ public class TbsDownloader {
     }
 
     public static boolean isTbsCoreDisabledBySwitch(Context context, int i2) {
-        return new File(m.o(context), O_0001.O_0005(i2, "tbs_switch_disable_")).exists();
+        return new File(com.tencent.smtt.sdk.m.o(context), O_0001.O_0005(i2, "tbs_switch_disable_")).exists();
     }
 
     public static boolean needDownload(Context context, boolean z) {
@@ -342,7 +342,7 @@ public class TbsDownloader {
         if (TbsShareManager.isThirdPartyApp(c) || a(c)) {
             return false;
         }
-        return System.currentTimeMillis() - TbsDownloadConfig.getInstance(c).mPreferences.getLong(TbsDownloadConfig.TbsConfigKey.KEY_LAST_DOWNLOAD_DECOUPLE_CORE, 0L) >= TbsDownloadConfig.getInstance(c).getRetryInterval() * 1000 && (i2 = TbsDownloadConfig.getInstance(c).mPreferences.getInt(TbsDownloadConfig.TbsConfigKey.KEY_DECOUPLECOREVERSION, 0)) > 0 && i2 != m.a().f(c) && TbsDownloadConfig.getInstance(c).mPreferences.getInt(TbsDownloadConfig.TbsConfigKey.KEY_TBS_DOWNLOAD_V, 0) != i2;
+        return System.currentTimeMillis() - com.tencent.smtt.sdk.TbsDownloadConfig.getInstance(c).mPreferences.getLong(com.tencent.smtt.sdk.TbsDownloadConfig.TbsConfigKey.KEY_LAST_DOWNLOAD_DECOUPLE_CORE, 0L) >= com.tencent.smtt.sdk.TbsDownloadConfig.getInstance(c).getRetryInterval() * 1000 && (i2 = com.tencent.smtt.sdk.TbsDownloadConfig.getInstance(c).mPreferences.getInt(com.tencent.smtt.sdk.TbsDownloadConfig.TbsConfigKey.KEY_DECOUPLECOREVERSION, 0)) > 0 && i2 != com.tencent.smtt.sdk.m.a().f(c) && com.tencent.smtt.sdk.TbsDownloadConfig.getInstance(c).mPreferences.getInt(com.tencent.smtt.sdk.TbsDownloadConfig.TbsConfigKey.KEY_TBS_DOWNLOAD_V, 0) != i2;
     }
 
     public static void pauseDownload() {
@@ -514,7 +514,7 @@ public class TbsDownloader {
     public static void c(Context context) {
         TbsDownloadConfig.getInstance(context).clear();
         TbsLogReport.getInstance(context).clear();
-        k.b(context);
+        com.tencent.smtt.sdk.k.b(context);
         context.getSharedPreferences("tbs_extension_config", 4).edit().clear().commit();
         context.getSharedPreferences("tbs_preloadx5_check_cfg_file", 4).edit().clear().commit();
     }
@@ -562,8 +562,8 @@ public class TbsDownloader {
             QbSdk.n.onDownloadFinish(TbsListener.ErrorCode.NEEDDOWNLOAD_STATIC_INSTALLING);
             return;
         }
-        m.a().b(context, f.a == null);
-        int iB = m.a().b(context);
+        com.tencent.smtt.sdk.m.a().b(context, com.tencent.smtt.sdk.f.a == null);
+        int iB = com.tencent.smtt.sdk.m.a().b(context);
         TbsLog.i(LOGTAG, "[TbsDownloader.needDownload],renameRet=" + iB);
         if (iB < 0) {
             tbsDownloadConfig.setDownloadInterruptCode(-128);
@@ -615,7 +615,7 @@ public class TbsDownloader {
         }
         JSONObject jSONObject = new JSONObject();
         try {
-            if (l.a(c).c("tpatch_num") >= 5) {
+            if (com.tencent.smtt.sdk.l.a(c).c("tpatch_num") >= 5) {
                 jSONObject.put("REQUEST_TPATCH", 0);
             } else if (TbsShareManager.isThirdPartyApp(c)) {
                 jSONObject.put("REQUEST_TPATCH", 2);
@@ -632,14 +632,14 @@ public class TbsDownloader {
             }
             jSONObject.put("PROTOCOLVERSION", i2);
             if (TbsShareManager.isThirdPartyApp(c)) {
-                iK = m.a().k(c);
+                iK = com.tencent.smtt.sdk.m.a().k(c);
             } else {
-                int iG = z3 ? m.a().g(c) : m.a().k(c);
-                if (iG == 0 && m.a().j(c)) {
+                int iG = z3 ? com.tencent.smtt.sdk.m.a().g(c) : com.tencent.smtt.sdk.m.a().k(c);
+                if (iG == 0 && com.tencent.smtt.sdk.m.a().j(c)) {
                     if (TbsConfig.APP_QQ.equals(c.getApplicationInfo().packageName)) {
                         TbsPVConfig.releaseInstance();
                         if (TbsPVConfig.getInstance(c).getLocalCoreVersionMoreTimes() == 1) {
-                            iG = m.a().g(c);
+                            iG = com.tencent.smtt.sdk.m.a().g(c);
                         } else {
                             iG = -1;
                         }
@@ -648,7 +648,7 @@ public class TbsDownloader {
                     }
                 }
                 TbsLog.i(LOGTAG, "[TbsDownloader.postJsonData] tbsLocalVersion=" + iG + " isDownloadForeground=" + z2);
-                if (z2 && !m.a().j(c)) {
+                if (z2 && !com.tencent.smtt.sdk.m.a().j(c)) {
                     iG = 0;
                 }
                 iK = iG;
@@ -696,7 +696,7 @@ public class TbsDownloader {
                 } else {
                     jSONObject.put("STATUS", 0);
                 }
-                int iF = m.a().f(c);
+                int iF = com.tencent.smtt.sdk.m.a().f(c);
                 jSONObject.put("TBSDV", iK % 10000);
                 jSONObject.put("TBSBACKUPV", iF);
             }
@@ -738,7 +738,7 @@ public class TbsDownloader {
             return false;
         }
         TbsLog.i(LOGTAG, "[TbsDownloader.sendRequest]isQuery: " + z + " forDecoupleCore is " + z3);
-        if (m.a().c(c)) {
+        if (com.tencent.smtt.sdk.m.a().c(c)) {
             TbsLog.i(LOGTAG, "[TbsDownloader.sendRequest] -- isTbsLocalInstalled!");
             tbsDownloadConfig.setDownloadInterruptCode(-132);
             return false;
@@ -846,8 +846,8 @@ public class TbsDownloader {
         tbsDownloadConfig.setDownloadInterruptCode(-100);
         TbsLog.initIfNeed(context);
         TbsLog.i(LOGTAG, "needDownload,process=" + QbSdk.getCurrentProcessName(context) + "stack=" + Log.getStackTraceString(new Throwable()));
-        m.a().b(context, f.a == null);
-        int iB = m.a().b(context);
+        com.tencent.smtt.sdk.m.a().b(context, com.tencent.smtt.sdk.f.a == null);
+        int iB = com.tencent.smtt.sdk.m.a().b(context);
         TbsLog.i(LOGTAG, "[TbsDownloader.needDownload],renameRet=" + iB);
         if (iB != 0) {
             TbsLogReport.TbsLogInfo tbsLogInfo = TbsLogReport.getInstance(context).tbsLogInfo();
@@ -903,7 +903,7 @@ public class TbsDownloader {
         boolean z4 = (zContains || TbsShareManager.isThirdPartyApp(context)) ? tbsDownloadConfig.mPreferences.getBoolean(TbsDownloadConfig.TbsConfigKey.KEY_NEEDDOWNLOAD, false) : true;
         TbsLog.i(LOGTAG, "[TbsDownloader.needDownload]#4,needDownload=" + z4 + ",hasNeedDownloadKey=" + zContains);
         if (!z4) {
-            int iK = m.a().k(c);
+            int iK = com.tencent.smtt.sdk.m.a().k(c);
             TbsLog.i(LOGTAG, "[TbsDownloader.needDownload]#7,tbsLocalVersion=" + iK + ",needSendRequest=" + zA);
             if (zA || iK <= 0) {
                 d.removeMessages(103);
@@ -925,7 +925,7 @@ public class TbsDownloader {
     }
 
     private static void a(int i2) {
-        File file = new File(m.o(c), O_0001.O_0005(i2, "tbs_switch_disable_"));
+        File file = new File(com.tencent.smtt.sdk.m.o(c), O_0001.O_0005(i2, "tbs_switch_disable_"));
         if (file.exists()) {
             return;
         }
@@ -1085,16 +1085,16 @@ public class TbsDownloader {
             long j5 = jCurrentTimeMillis - j2;
             long j6 = retryInterval * 1000;
             if (j5 <= j6) {
-                if (emergentCoreVersion > m.a().g(c) && emergentCoreVersion > i3) {
+                if (emergentCoreVersion > com.tencent.smtt.sdk.m.a().g(c) && emergentCoreVersion > i3) {
                     sb = O_0001.O_0017(emergentCoreVersion, "emergentCoreVersion is ", " getTbsCoreInstalledVerInNolock is ");
-                    sb.append(m.a().g(c));
+                    sb.append(com.tencent.smtt.sdk.m.a().g(c));
                     sb.append(" responseCoreVersion is ");
                     sb.append(i3);
                 } else if (TbsShareManager.isThirdPartyApp(c) && j3 > 0 && jCurrentTimeMillis - j3 > j6 && j4 < 11) {
                     string = "needSendRequest  true  #3";
                 } else if (TbsShareManager.isThirdPartyApp(c) && QbSdk.getTbsVersion(c) == 0 && !d()) {
                     TbsLog.i(LOGTAG, "needSendRequest  true  #4");
-                    m.a().d(c);
+                    com.tencent.smtt.sdk.m.a().d(c);
                     z3 = true;
                     string2 = null;
                 } else {
@@ -1284,12 +1284,12 @@ public class TbsDownloader {
                 int i11 = TbsDownloadConfig.getInstance(c).mPreferences.getInt(TbsDownloadConfig.TbsConfigKey.KEY_TBS_DOWNLOAD_V, 0);
                 if (i11 > i5) {
                     g.b();
-                    m.a().l(c);
+                    com.tencent.smtt.sdk.m.a().l(c);
                 }
                 if (TbsShareManager.isThirdPartyApp(c)) {
                     z4 = false;
                 } else {
-                    int iD = m.a().d(c, 0);
+                    int iD = com.tencent.smtt.sdk.m.a().d(c, 0);
                     z4 = iD >= i5;
                     TbsLog.i(LOGTAG, "tmpCoreVersion is " + iD + " tbsDownloadVersion is" + i5);
                 }
@@ -1333,7 +1333,7 @@ public class TbsDownloader {
                 if (strOptString2 != null) {
                     tbsDownloadConfig.mSyncMap.put(TbsDownloadConfig.TbsConfigKey.KEY_TBSAPK_MD5, strOptString2);
                 }
-                if (z2 || !z3 || !m.a().b(c, i5)) {
+                if (z2 || !z3 || !com.tencent.smtt.sdk.m.a().b(c, i5)) {
                     if (!z) {
                         tbsDownloadConfig.setDownloadInterruptCode(-216);
                     }

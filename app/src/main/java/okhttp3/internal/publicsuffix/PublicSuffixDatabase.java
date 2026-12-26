@@ -142,7 +142,7 @@ public final class PublicSuffixDatabase {
         }
         if (length <= 1) {
             strBinarySearchBytes2 = null;
-            break;
+            return;
         }
         byte[][] bArr2 = (byte[][]) bArr.clone();
         int i3 = 0;

@@ -495,7 +495,7 @@ public final class Util {
 
     @Nullable
     public static String getAdaptiveMimeTypeForContentType(int i) {
-        if (i == null) {
+        if (i == 0) {
             return MimeTypes.APPLICATION_MPD;
         }
         if (i == 1) {
@@ -554,7 +554,7 @@ public final class Util {
     @UnstableApi
     @Deprecated
     public static int getAudioContentTypeForStreamType(int i) {
-        if (i != null) {
+        if (i != 0) {
             if (i == 1 || i == 2 || i == 4 || i == 5 || i == 8) {
                 return 4;
             }
@@ -606,7 +606,7 @@ public final class Util {
 
     @UnstableApi
     public static int getAudioUsageForStreamType(int i) {
-        if (i == null) {
+        if (i == 0) {
             return 2;
         }
         if (i == 1) {
@@ -630,7 +630,7 @@ public final class Util {
 
     @UnstableApi
     public static String getAuxiliaryTrackTypeString(int i) {
-        if (i == null) {
+        if (i == 0) {
             return "undefined";
         }
         if (i == 1) {
@@ -899,7 +899,7 @@ public final class Util {
 
     @UnstableApi
     public static String getFormatSupportString(int i) {
-        if (i == null) {
+        if (i == 0) {
             return "NO";
         }
         if (i == 1) {
@@ -1702,7 +1702,7 @@ public final class Util {
             gregorianCalendar.set(14, new BigDecimal("0." + matcher.group(8)).movePointRight(3).intValue());
         }
         long timeInMillis = gregorianCalendar.getTimeInMillis();
-        return i != null ? timeInMillis - (((long) i) * 60000) : timeInMillis;
+        return i != 0 ? timeInMillis - (((long) i) * 60000) : timeInMillis;
     }
 
     @UnstableApi
@@ -1842,7 +1842,7 @@ public final class Util {
 
     @UnstableApi
     public static long scaleLargeValue(long j, long j2, long j3, RoundingMode roundingMode) {
-        if (j == null || j2 == 0) {
+        if (j == 0 || j2 == 0) {
             return 0L;
         }
         if (j3 >= j2 && j3 % j2 == 0) {
@@ -1851,7 +1851,7 @@ public final class Util {
         if (j3 < j2 && j2 % j3 == 0) {
             return O_0007.O_0030(j, O_0007.O_0016(j2, j3, RoundingMode.UNNECESSARY));
         }
-        if (j3 < j || j3 % j != null) {
+        if (j3 < j || j3 % j != 0) {
             return (j3 >= j || j % j3 != 0) ? scaleLargeValueFallback(j, j2, j3, roundingMode) : O_0007.O_0030(j2, O_0007.O_0016(j, j3, RoundingMode.UNNECESSARY));
         }
         return O_0007.O_0016(j2, O_0007.O_0016(j3, j, RoundingMode.UNNECESSARY), roundingMode);
@@ -1888,11 +1888,11 @@ public final class Util {
         int i;
         int size = list.size();
         long[] jArr = new long[size];
-        if (j == null) {
+        if (j == 0) {
             return jArr;
         }
         int i2 = 0;
-        if (j2 >= j && j2 % j == null) {
+        if (j2 >= j && j2 % j == 0) {
             long jO_0016 = O_0007.O_0016(j2, j, RoundingMode.UNNECESSARY);
             while (i2 < size) {
                 jArr[i2] = O_0007.O_0016(list.get(i2).longValue(), jO_0016, roundingMode);
@@ -1931,12 +1931,12 @@ public final class Util {
 
     @UnstableApi
     public static void scaleLargeValuesInPlace(long[] jArr, long j, long j2, RoundingMode roundingMode) {
-        if (j == null) {
+        if (j == 0) {
             Arrays.fill(jArr, 0L);
             return;
         }
         int i = 0;
-        if (j2 >= j && j2 % j == null) {
+        if (j2 >= j && j2 % j == 0) {
             long jO_0016 = O_0007.O_0016(j2, j, RoundingMode.UNNECESSARY);
             while (i < jArr.length) {
                 jArr[i] = O_0007.O_0016(jArr[i], jO_0016, roundingMode);
@@ -2083,7 +2083,7 @@ public final class Util {
                 i++;
             }
         }
-        if (i == null) {
+        if (i == 0) {
             return str;
         }
         int i3 = length - (i * 2);

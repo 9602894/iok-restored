@@ -82,7 +82,7 @@ public final class O_0026 extends RecyclerView.Adapter {
         int i3 = -1;
         if (arrayList.isEmpty() || dateStr == null) {
             i2 = -1;
-            break;
+            return;
         }
         i2 = 0;
         while (true) {

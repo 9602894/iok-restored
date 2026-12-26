@@ -19,7 +19,7 @@ public final class O_0328 extends AbstractList implements Serializable, RandomAc
     @Override // java.util.AbstractList, java.util.List
     public Object get(int i) {
         org.eclipse.jetty.util.O_0007.O_0008(i, size());
-        return i == null ? this.first : this.rest[i - 1];
+        return i == 0 ? this.first : this.rest[i - 1];
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List

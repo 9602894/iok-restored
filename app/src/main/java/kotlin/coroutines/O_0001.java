@@ -10,7 +10,7 @@ public abstract class O_0001 implements O_0012 {
         this.key = o_0014;
     }
 
-    @Override // kotlin.coroutines.O_0004
+    // kotlin.coroutines.O_0004
     public <R> R fold(R r, Function2<? super R, ? super O_0012, ? extends R> operation) {
         kotlin.jvm.internal.O_0007.O_0005(operation, "operation");
         return operation.invoke(r, this);

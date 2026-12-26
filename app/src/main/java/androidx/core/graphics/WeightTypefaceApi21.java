@@ -90,13 +90,13 @@ final class WeightTypefaceApi21 {
                     sparseArray = new SparseArray<>(4);
                     longSparseArray.put(nativeInstance, sparseArray);
                 } else {
-                    Typeface typeface2 = sparseArray.get(i2 == true ? 1 : 0);
+                    Typeface typeface2 = sparseArray.get(i2 != 0 ? 1 : 0);
                     if (typeface2 != null) {
                         return typeface2;
                     }
                 }
                 Typeface typefaceCreate = z == typeface.isItalic() ? create(nativeCreateWeightAlias(nativeInstance, i)) : create(nativeCreateFromTypefaceWithExactStyle(nativeInstance, i, z));
-                sparseArray.put(i2 == true ? 1 : 0, typefaceCreate);
+                sparseArray.put(i2 != 0 ? 1 : 0, typefaceCreate);
                 return typefaceCreate;
             } catch (Throwable th) {
                 throw th;

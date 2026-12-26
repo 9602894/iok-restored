@@ -200,7 +200,7 @@ public class Detector {
         int dimensionForVersion = provisionalVersionForDimension.getDimensionForVersion() - 7;
         if (provisionalVersionForDimension.getAlignmentPatternCenters().length <= 0) {
             alignmentPatternFindAlignmentInRegion = null;
-            break;
+            return;
         }
         float x = bottomLeft.getX() + (topRight.getX() - topLeft.getX());
         float y = bottomLeft.getY() + (topRight.getY() - topLeft.getY());

@@ -47,7 +47,7 @@ public class SlidingPercentileBandwidthStatistic implements BandwidthStatistic {
         for (Sample sample : this.sortedSamples) {
             double d4 = d2 + (sample.weight / 2.0d);
             if (d4 >= d) {
-                if (j == null) {
+                if (j == 0) {
                     return sample.bitrate;
                 }
                 return j + ((long) (((d - d3) * (sample.bitrate - j)) / (d4 - d3)));
