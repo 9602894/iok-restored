@@ -17,7 +17,12 @@ jadx 反编译输出：5936 个 Java 文件、合并后的资源、assets 与 ar
   `resources/`，移除原签名文件，Manifest 清理，补齐 Gradle Wrapper。
 - **反编译错误修复**：`??` 未知类型、非法转义、接口静态初始化、
   bridge synthetic 重复方法、泛型类型变量缺失、包私有类跨包访问、
-  `Handler.Callback` 遮蔽等系统性问题已批量修复（持续迭代中）。
+  `Handler.Callback` 遮蔽等系统性问题已批量修复。后续又系统性修复了
+  约 3800 处控制流/异常流错误（未声明异常、不可达 catch/代码、
+  变量未初始化、缺失 return、final 重复赋值等）：未受检异常多以
+  `try { ... } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }`
+  包裹或恢复方法 `throws` 声明。本地 `javac`（JDK 17 + android-35）
+  全量编译已清零（0 errors）。
 - **构建配置**：compileSdk 35（原 Manifest 为 35），minSdk 21，
   targetSdk 29 保持不变，Java 17，JDK 脱糖。库代码全部以反编译源码
   形式包含在 `app/src/main/java`，仅注解类库与脱糖运行时为外部
@@ -38,6 +43,11 @@ GitHub Actions 工作流 `.github/workflows/build.yml` 会在 push 与手动
 
 - 原始变量名、注释、Kotlin 源码形态不可恢复；控制流平坦化未做
   语义级还原，仅保证可读性与可编译性方向的修复。
-- 部分 jadx 反编译错误（变量类型复用、异常变量作用域等）仍在
-  逐批修复中，构建状态以 Actions 最新运行为准。
+- 部分 jadx 空构造器只补了 `super(...)`，原构造体逻辑（字段赋值、
+  `setContentView` 等）已在反编译中丢失，运行时可能出现空指针或
+  功能缺失（如 tvbox 的部分 dialog）。
+- 个别缺失的反编译方法以返回 `null` 的 stub 补齐（如 p_0023 中
+  部分 JS 桥接方法）；部分修复为按上下文推断，未经字节码逐一确认。
+- 构建状态以 Actions 最新运行为准；本地 javac 清零不等于 dex/
+  desugar/打包必然成功。
 - 仅包含 arm64-v8a 原生库，与原包一致。
