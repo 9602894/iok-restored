@@ -441,7 +441,7 @@ public final class O_0005 {
 
     public final HashMap O_0008() {
         HashMap map = new HashMap();
-        for (String str : this.f3972O_0010.keySet()) {
+        for (String str : (String) this.f3972O_0010.keySet()) {
             map.put(str, ((List) this.f3972O_0010.get(str)).get(0));
         }
         return map;

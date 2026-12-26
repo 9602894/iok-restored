@@ -376,7 +376,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         }
         map.putAll(this.requestProperties.getSnapshot());
         map.putAll(dataSpec.httpRequestHeaders);
-        for (Map.Entry entry : map.entrySet()) {
+        for (Map.Entry entry : (Entry) map.entrySet()) {
             directExecutorAllowed.addHeader((String) entry.getKey(), (String) entry.getValue());
         }
         if (dataSpec.httpBody != null && !map.containsKey("Content-Type")) {

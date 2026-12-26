@@ -102,7 +102,7 @@ public abstract class O_0029 implements O_0088 {
     @CanIgnoreReturnValue
     public boolean putAll(O_0088 o_0088) {
         boolean zPut = false;
-        for (Map.Entry entry : o_0088.entries()) {
+        for (Map.Entry entry : (Entry) o_0088.entries()) {
             zPut |= put(entry.getKey(), entry.getValue());
         }
         return zPut;

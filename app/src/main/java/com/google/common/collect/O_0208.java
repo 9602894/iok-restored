@@ -112,7 +112,7 @@ public abstract class O_0208 extends O_0160 implements Collection {
         }
         Iterator<Object> it = iterator();
         while (it.hasNext()) {
-            tArr[i] = it.next();
+            tArr[i] = (T) it.next();
             i++;
         }
         if (tArr.length > size) {

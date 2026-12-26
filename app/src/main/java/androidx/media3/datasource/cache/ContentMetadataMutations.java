@@ -35,7 +35,7 @@ public class ContentMetadataMutations {
 
     public Map<String, Object> getEditedValues() {
         HashMap map = new HashMap(this.editedValues);
-        for (Map.Entry entry : map.entrySet()) {
+        for (Map.Entry entry : (Entry) map.entrySet()) {
             Object value = entry.getValue();
             if (value instanceof byte[]) {
                 byte[] bArr = (byte[]) value;

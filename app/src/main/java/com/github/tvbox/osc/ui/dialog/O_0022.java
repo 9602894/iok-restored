@@ -8,6 +8,8 @@ import org.fourthline.cling.model.meta.Device;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0022 extends O_0003 implements View.OnClickListener, p_0010.O_0009, p_0007.O_0011, p_0007.O_0015, p_0037.O_0008 {
+    public O_0022(LivePlayActivity arg0) {}
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public p_0037.O_0010 f3114O_0001;

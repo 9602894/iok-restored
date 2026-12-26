@@ -106,13 +106,13 @@ public final class O_0006 implements p_0107.O_0002, O_0003 {
             p_0048.O_0005 o_0005 = new p_0048.O_0005(sb.toString(), kotlinName.concat(".Companion"));
             map3.put(o_0005.getFirst(), o_0005.getSecond());
         }
-        for (Map.Entry entry : f4019O_0002.entrySet()) {
+        for (Map.Entry entry : (Entry) f4019O_0002.entrySet()) {
             Class cls = (Class) entry.getKey();
             int iIntValue = ((Number) entry.getValue()).intValue();
             map3.put(cls.getName(), "kotlin.Function" + iIntValue);
         }
         LinkedHashMap linkedHashMap = new LinkedHashMap(O_0040.O_0025(map3.size()));
-        for (Map.Entry entry2 : map3.entrySet()) {
+        for (Map.Entry entry2 : (Entry) map3.entrySet()) {
             linkedHashMap.put(entry2.getKey(), kotlin.text.O_0014.O_0028((String) entry2.getValue()));
         }
     }

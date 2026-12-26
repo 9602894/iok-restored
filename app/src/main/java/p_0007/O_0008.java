@@ -4,6 +4,8 @@ import org.fourthline.cling.support.lastchange.EventedValue;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0008 implements O_0017 {
+    public O_0008(int arg0) {}
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public final /* synthetic */ int f84O_0001;

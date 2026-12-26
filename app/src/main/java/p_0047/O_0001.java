@@ -467,7 +467,7 @@ public abstract class O_0001 {
             }
             p_0074.O_0001 o_0001 = new p_0074.O_0001();
             if (map != null) {
-                for (String str4 : map.keySet()) {
+                for (String str4 : (String) map.keySet()) {
                     o_0001.put(str4, (String) map.get(str4));
                 }
                 responseExecute = ((p_0105.O_0001) new p_0105.O_0001(str).headers(o_0001)).execute();
@@ -736,7 +736,7 @@ public abstract class O_0001 {
         }
         map2 = map;
         if (map2 != null) {
-            for (Map.Entry entry : map2.entrySet()) {
+            for (Map.Entry entry : (Entry) map2.entrySet()) {
                 uRLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
             }
         }

@@ -5,6 +5,8 @@ import org.fourthline.cling.model.types.ServiceType;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0003 extends AndroidUpnpServiceConfiguration {
+    public O_0003(int arg0) {}
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public final /* synthetic */ int f64O_0001;

@@ -90,6 +90,6 @@ public final class BackgroundThreadStateHandler<T> {
         Assertions.checkState(Looper.myLooper() == this.foregroundHandler.getLooper());
         this.pendingOperations++;
         runInBackground(new O_0005(this, o_00042, 1));
-        updateStateInForeground(o_0004.apply(this.foregroundState));
+        updateStateInForeground((T) o_0004.apply(this.foregroundState));
     }
 }

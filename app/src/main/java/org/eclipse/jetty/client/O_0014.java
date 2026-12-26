@@ -134,7 +134,7 @@ public final class O_0014 extends org.eclipse.jetty.util.component.O_0003 implem
 
     @Override // org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
     public final void doStop() {
-        for (O_0013 o_0013 : this.f4230O_0010.values()) {
+        for (O_0013 o_0013 : (O_0013) this.f4230O_0010.values()) {
             synchronized (o_0013) {
                 try {
                     Iterator it = o_0013.f4242O_0002.iterator();

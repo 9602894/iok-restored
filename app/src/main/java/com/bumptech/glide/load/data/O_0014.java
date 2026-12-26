@@ -110,7 +110,7 @@ public final class O_0014 implements O_0005 {
         }
         try {
             HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
-            for (Map.Entry entry : map.entrySet()) {
+            for (Map.Entry entry : (Entry) map.entrySet()) {
                 httpURLConnection.addRequestProperty((String) entry.getKey(), (String) entry.getValue());
             }
             int i2 = this.f2908O_0002;

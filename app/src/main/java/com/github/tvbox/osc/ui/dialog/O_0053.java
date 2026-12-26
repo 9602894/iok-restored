@@ -10,6 +10,8 @@ import org.greenrobot.eventbus.ThreadMode;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0053 extends O_0003 {
+    public O_0053(LivePlayActivity arg0) {}
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public EditText f3180O_0001;

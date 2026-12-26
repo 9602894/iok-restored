@@ -20,6 +20,8 @@ import javax.swing.SwingUtilities;
 
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class O_0017 extends org.seamless.swing.O_0001 {
+    public O_0017(MainController arg0, List<O_0002> arg1) {}
+
     private final JButton clearButton;
     private final JButton configureButton;
     private final JButton copyButton;

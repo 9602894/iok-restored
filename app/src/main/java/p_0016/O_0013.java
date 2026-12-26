@@ -154,7 +154,7 @@ public final class O_0013 {
         sbO_0020.append(this.f442O_0002);
         sbO_0020.append(", sortedSizes=(");
         HashMap map = this.f443O_0003;
-        for (Map.Entry entry : map.entrySet()) {
+        for (Map.Entry entry : (Entry) map.entrySet()) {
             sbO_0020.append(entry.getKey());
             sbO_0020.append('[');
             sbO_0020.append(entry.getValue());

@@ -146,7 +146,7 @@ public class AnnotationLocalServiceBinder implements LocalServiceBinder {
             FieldStateVariableAccessor fieldStateVariableAccessor = new FieldStateVariableAccessor(field2);
             map.put(new AnnotationStateVariableBinder(upnpStateVariable2, upnpStateVariable2.name().length() == 0 ? toUpnpStateVariableName(field2.getName()) : upnpStateVariable2.name(), fieldStateVariableAccessor, set).createStateVariable(), fieldStateVariableAccessor);
         }
-        for (Method method : O_0007.O_0025(cls, UpnpStateVariable.class)) {
+        for (Method method : (Method) O_0007.O_0025(cls, UpnpStateVariable.class)) {
             String strO_0020 = O_0007.O_0020(method.getName());
             if (strO_0020 == null) {
                 throw new LocalServiceBindingException("Annotated method is not a getter method (: " + method);

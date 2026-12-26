@@ -583,7 +583,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         }
         map2.putAll(this.requestProperties.getSnapshot());
         map2.putAll(map);
-        for (Map.Entry entry : map2.entrySet()) {
+        for (Map.Entry entry : (Entry) map2.entrySet()) {
             httpURLConnectionOpenConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
         }
         String strBuildRangeRequestHeader = HttpUtil.buildRangeRequestHeader(j, j2);

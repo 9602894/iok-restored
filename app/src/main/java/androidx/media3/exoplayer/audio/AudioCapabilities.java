@@ -178,7 +178,7 @@ public final class AudioCapabilities {
             }
         }
         O_0066 o_0066Builder = O_0027.builder();
-        for (Map.Entry entry : map.entrySet()) {
+        for (Map.Entry entry : (Entry) map.entrySet()) {
             o_0066Builder.O_0006(new AudioProfile(((Integer) entry.getKey()).intValue(), (Set<Integer>) entry.getValue()));
         }
         return o_0066Builder.O_0002();

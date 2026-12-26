@@ -2,6 +2,8 @@ package com.google.common.collect;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0081 extends O_0121 {
+    public O_0081(O_0049 arg0, int arg1, Object arg2) {}
+
     static final O_0081 INSTANCE = new O_0081(O_0049.of(), 0, null);
     private static final long serialVersionUID = 0;
 

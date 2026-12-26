@@ -94,7 +94,7 @@ public final class O_0012 implements Closeable {
             if (O_0001(p_0074.O_0008.DATE) == null) {
                 O_0003(printWriter, "Date", simpleDateFormat.format(new Date()));
             }
-            for (Map.Entry entry : this.f3985O_0005.entrySet()) {
+            for (Map.Entry entry : (Entry) this.f3985O_0005.entrySet()) {
                 O_0003(printWriter, (String) entry.getKey(), (String) entry.getValue());
             }
             if (O_0001("connection") == null) {

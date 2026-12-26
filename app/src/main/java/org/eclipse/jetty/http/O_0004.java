@@ -4,6 +4,8 @@ import androidx.media3.exoplayer.rtsp.RtspHeaders;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0004 extends p_0015.O_0008 {
+    public O_0004(int arg0) {}
+
 
     /* JADX INFO: renamed from: O_0005, reason: collision with root package name */
     public static final O_0004 f4332O_0005;

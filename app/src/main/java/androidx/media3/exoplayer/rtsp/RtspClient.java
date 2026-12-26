@@ -354,7 +354,7 @@ final class RtspClient implements Closeable {
             Assertions.checkStateNotNull(this.lastRequest);
             O_0034 o_0034AsMultiMap = this.lastRequest.headers.asMultiMap();
             HashMap map = new HashMap();
-            for (String str : o_0034AsMultiMap.keySet()) {
+            for (String str : (String) o_0034AsMultiMap.keySet()) {
                 if (!str.equals(RtspHeaders.CSEQ) && !str.equals("User-Agent") && !str.equals(RtspHeaders.SESSION) && !str.equals(RtspHeaders.AUTHORIZATION)) {
                     map.put(str, (String) O_0039.O_0017(o_0034AsMultiMap.get((Object) str)));
                 }

@@ -156,7 +156,7 @@ public class OkHttpDataSource extends BaseDataSource implements HttpDataSource {
         }
         map.putAll(this.requestProperties.getSnapshot());
         map.putAll(dataSpec.httpRequestHeaders);
-        for (Map.Entry entry : map.entrySet()) {
+        for (Map.Entry entry : (Entry) map.entrySet()) {
             builderUrl.header((String) entry.getKey(), (String) entry.getValue());
         }
         String strBuildRangeRequestHeader = HttpUtil.buildRangeRequestHeader(j, j2);

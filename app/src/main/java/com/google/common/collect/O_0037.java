@@ -80,7 +80,7 @@ public final class O_0037 extends AbstractCollection {
                     return super.remove(obj);
                 } catch (UnsupportedOperationException unused) {
                     Map map = this.f3469O_0002;
-                    for (Map.Entry entry : map.entrySet()) {
+                    for (Map.Entry entry : (Entry) map.entrySet()) {
                         if (com.bumptech.glide.O_0006.O_0010(obj, entry.getValue())) {
                             map.remove(entry.getKey());
                             return true;
@@ -103,7 +103,7 @@ public final class O_0037 extends AbstractCollection {
                 } catch (UnsupportedOperationException unused) {
                     HashSet hashSet = new HashSet();
                     Map map = this.f3469O_0002;
-                    for (Map.Entry entry : map.entrySet()) {
+                    for (Map.Entry entry : (Entry) map.entrySet()) {
                         if (collection.contains(entry.getValue())) {
                             hashSet.add(entry.getKey());
                         }
@@ -125,7 +125,7 @@ public final class O_0037 extends AbstractCollection {
                 } catch (UnsupportedOperationException unused) {
                     HashSet hashSet = new HashSet();
                     Map map = this.f3469O_0002;
-                    for (Map.Entry entry : map.entrySet()) {
+                    for (Map.Entry entry : (Entry) map.entrySet()) {
                         if (collection.contains(entry.getValue())) {
                             hashSet.add(entry.getKey());
                         }

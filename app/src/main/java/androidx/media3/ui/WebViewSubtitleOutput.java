@@ -343,7 +343,7 @@ final class WebViewSubtitleOutput extends FrameLayout implements SubtitleView.Ou
         sb.append("</div></body></html>");
         StringBuilder sb2 = new StringBuilder();
         sb2.append("<html><head><style>");
-        for (String str7 : map4.keySet()) {
+        for (String str7 : (String) map4.keySet()) {
             sb2.append(str7);
             sb2.append("{");
             sb2.append((String) map4.get(str7));

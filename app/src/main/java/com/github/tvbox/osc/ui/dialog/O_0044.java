@@ -8,6 +8,8 @@ import com.player.ku9pz.R;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0044 extends O_0003 implements View.OnClickListener {
+    public O_0044(LivePlayActivity arg0, int arg1) {}
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public O_0137 f3311O_0001;

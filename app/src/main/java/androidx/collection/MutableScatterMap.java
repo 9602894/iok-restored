@@ -290,7 +290,7 @@ public final class MutableScatterMap<K, V> extends ScatterMap<K, V> {
     /* JADX WARN: Multi-variable type inference failed */
     public final void plusAssign(O_0005 pair) {
         O_0007.O_0005(pair, "pair");
-        set(pair.getFirst(), pair.getSecond());
+        set((K) pair.getFirst(), pair.getSecond());
     }
 
     public final V put(K k, V v) {
@@ -309,7 +309,7 @@ public final class MutableScatterMap<K, V> extends ScatterMap<K, V> {
     public final void putAll(O_0005[] pairs) {
         O_0007.O_0005(pairs, "pairs");
         for (O_0005 o_0005 : pairs) {
-            set(o_0005.component1(), o_0005.component2());
+            set((K) o_0005.component1(), o_0005.component2());
         }
     }
 
@@ -451,7 +451,7 @@ public final class MutableScatterMap<K, V> extends ScatterMap<K, V> {
     public final void putAll(Iterable<? extends O_0005> pairs) {
         O_0007.O_0005(pairs, "pairs");
         for (O_0005 o_0005 : pairs) {
-            set(o_0005.component1(), o_0005.component2());
+            set((K) o_0005.component1(), o_0005.component2());
         }
     }
 
@@ -479,7 +479,7 @@ public final class MutableScatterMap<K, V> extends ScatterMap<K, V> {
         Iterator it = pairs.iterator();
         while (it.hasNext()) {
             O_0005 o_0005 = (O_0005) it.next();
-            set(o_0005.component1(), o_0005.component2());
+            set((K) o_0005.component1(), o_0005.component2());
         }
     }
 
@@ -488,7 +488,7 @@ public final class MutableScatterMap<K, V> extends ScatterMap<K, V> {
         O_0007.O_0005(keys, "keys");
         Iterator it = keys.iterator();
         while (it.hasNext()) {
-            remove(it.next());
+            remove((K) it.next());
         }
     }
 
@@ -520,7 +520,7 @@ public final class MutableScatterMap<K, V> extends ScatterMap<K, V> {
                 int i2 = 8 - ((~(i - length)) >>> 31);
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
-                        remove(objArr[(i << 3) + i3]);
+                        remove((K) objArr[(i << 3) + i3]);
                     }
                     j >>= 8;
                 }
@@ -588,7 +588,7 @@ public final class MutableScatterMap<K, V> extends ScatterMap<K, V> {
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
                         int i4 = (i << 3) + i3;
-                        set(objArr[i4], objArr2[i4]);
+                        set((K) objArr[i4], objArr2[i4]);
                     }
                     j >>= 8;
                 }
@@ -610,7 +610,7 @@ public final class MutableScatterMap<K, V> extends ScatterMap<K, V> {
         Object[] objArr = keys.content;
         int i = keys._size;
         for (int i2 = 0; i2 < i; i2++) {
-            remove(objArr[i2]);
+            remove((K) objArr[i2]);
         }
     }
 }

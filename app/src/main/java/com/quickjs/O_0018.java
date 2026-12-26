@@ -2,6 +2,8 @@ package com.quickjs;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0018 extends JSObject {
+    public O_0018(O_0017 arg0, long arg1, int arg2, double arg3, long arg4) {}
+
     @Override // com.quickjs.JSObject
     public final Object O_0001(O_0021 o_0021, String str) {
         throw new UnsupportedOperationException();

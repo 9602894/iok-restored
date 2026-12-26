@@ -136,7 +136,7 @@ public final class SavedStateHandle {
             mapO_0020 = Collections.singletonMap(next.getKey(), next.getValue());
             O_0007.O_0006(mapO_0020, "with(entries.iterator().…ingletonMap(key, value) }");
         }
-        for (Map.Entry entry : mapO_0020.entrySet()) {
+        for (Map.Entry entry : (Entry) mapO_0020.entrySet()) {
             this$0.set((String) entry.getKey(), ((SavedStateRegistry.SavedStateProvider) entry.getValue()).saveState());
         }
         Set<String> setKeySet = this$0.regular.keySet();

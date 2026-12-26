@@ -98,7 +98,7 @@ public final /* synthetic */ class O_0004 implements com.quickjs.O_0019, Interpo
                             map = null;
                         }
                         if (map != null) {
-                            for (Map.Entry entry : map.entrySet()) {
+                            for (Map.Entry entry : (Entry) map.entrySet()) {
                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                             }
                         }

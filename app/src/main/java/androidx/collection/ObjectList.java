@@ -536,7 +536,7 @@ public abstract class ObjectList<E> {
         Object[] objArr = elements.content;
         int i = elements._size;
         for (int i2 = 0; i2 < i; i2++) {
-            if (!contains(objArr[i2])) {
+            if (!contains((E) objArr[i2])) {
                 return false;
             }
         }

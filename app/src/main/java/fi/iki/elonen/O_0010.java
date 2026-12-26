@@ -5,6 +5,8 @@ import java.io.IOException;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0010 extends FilterOutputStream {
+    public O_0010(OutputStream arg0) {}
+
     public final void O_0001() throws IOException {
         this.out.write("0\r\n\r\n".getBytes());
     }

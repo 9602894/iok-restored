@@ -51,6 +51,8 @@ import org.json.JSONObject;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0005 extends O_0004 {
+    public O_0005(int arg0) {}
+
 
     /* JADX INFO: renamed from: O_0017, reason: collision with root package name */
     public static int f1062O_0017 = 9978;
@@ -121,7 +123,7 @@ public final class O_0005 extends O_0004 {
     public static JSONObject O_0010() throws JSONException {
         JSONObject jSONObject = new JSONObject();
         JSONArray jSONArray = new JSONArray();
-        for (O_0010 o_0010 : p_0023.O_0001.f1339O_0015) {
+        for (O_0010 o_0010 : (O_0010) p_0023.O_0001.f1339O_0015) {
             JSONObject jSONObject2 = new JSONObject();
             jSONObject2.put("groupName", o_0010.f960O_0001);
             jSONObject2.put("groupNamePath", o_0010.f961O_0002);
@@ -238,7 +240,7 @@ public final class O_0005 extends O_0004 {
                         if (objArrProxyInvoke.length > 3) {
                             try {
                                 HashMap map = (HashMap) objArrProxyInvoke[3];
-                                for (String str6 : map.keySet()) {
+                                for (String str6 : (String) map.keySet()) {
                                     o_0012.f3985O_0005.put(str6, (String) map.get(str6));
                                 }
                             } catch (Throwable th) {
@@ -349,7 +351,7 @@ public final class O_0005 extends O_0004 {
                         }
                     }
                     o_0005.O_0010(map3);
-                    for (O_0009 o_00094 : this.f1067O_0004) {
+                    for (O_0009 o_00094 : (O_0009) this.f1067O_0004) {
                         if (o_00094.O_0002(o_0005, strTrim)) {
                             return o_00094.O_0001(strTrim, o_0005.O_0008());
                         }
@@ -358,7 +360,7 @@ public final class O_0005 extends O_0004 {
                         HashMap mapO000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001 = o_0005.O_0008();
                         if (strTrim.equals("/upload")) {
                             String str13 = (String) mapO000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001.get("path");
-                            for (String str14 : map3.keySet()) {
+                            for (String str14 : (String) map3.keySet()) {
                                 if (str14.startsWith("files-")) {
                                     String str15 = (String) mapO000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001.get(str14);
                                     File file2 = new File((String) map3.get(str14));

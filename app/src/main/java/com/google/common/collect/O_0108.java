@@ -6,6 +6,8 @@ import java.util.Objects;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class O_0108 extends O_0230 {
+    public O_0108(int arg0) {}
+
 
     /* JADX INFO: renamed from: O_0006, reason: collision with root package name */
     public Object[] f3556O_0006;

@@ -377,7 +377,7 @@ public final class O_0008 extends AbstractPlayer implements MPVLib.EventObserver
         Log.e("MPVPlayer", "setDataSource: " + map);
         if (map != null && !map.isEmpty()) {
             StringBuilder sb = new StringBuilder();
-            for (Map.Entry entry : map.entrySet()) {
+            for (Map.Entry entry : (Entry) map.entrySet()) {
                 sb.append((String) entry.getKey());
                 sb.append(": ");
                 sb.append((String) entry.getValue());

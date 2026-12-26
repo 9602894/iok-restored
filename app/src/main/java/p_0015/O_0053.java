@@ -77,7 +77,7 @@ public final class O_0053 implements O_0007, com.bumptech.glide.load.data.O_0006
             ArrayList arrayList = new ArrayList();
             Iterator it = o_0004O_0002.f2855O_0001.O_0001(cls).iterator();
             while (it.hasNext()) {
-                for (Class cls4 : o_0004O_0002.f2857O_0003.O_0022((Class) it.next(), cls2)) {
+                for (Class cls4 : (Class) o_0004O_0002.f2857O_0003.O_0022((Class) it.next(), cls2)) {
                     if (!o_0004O_0002.f2860O_0009.O_0003(cls4, cls3).isEmpty() && !arrayList.contains(cls4)) {
                         arrayList.add(cls4);
                     }

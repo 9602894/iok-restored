@@ -9,6 +9,8 @@ import com.player.ku9pz.R;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0016 extends O_0003 implements View.OnClickListener, View.OnLongClickListener {
+    public O_0016(CrashActivity arg0) {}
+
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         System.exit(0);

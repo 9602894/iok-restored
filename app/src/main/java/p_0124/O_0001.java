@@ -24,7 +24,7 @@ public abstract class O_0001 {
             } else {
                 sb.append("?");
             }
-            for (Map.Entry entry : linkedHashMap.entrySet()) {
+            for (Map.Entry entry : (Entry) linkedHashMap.entrySet()) {
                 Iterator it = ((List) entry.getValue()).iterator();
                 while (it.hasNext()) {
                     String strEncode = URLEncoder.encode((String) it.next(), "UTF-8");

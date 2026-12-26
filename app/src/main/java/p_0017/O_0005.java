@@ -6,6 +6,8 @@ import p_0032.O_0013;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0005 extends O_0013 {
+    public O_0005(int arg0) {}
+
 
     /* JADX INFO: renamed from: O_0006, reason: collision with root package name */
     public O_0025 f453O_0006;

@@ -52,7 +52,7 @@ public final class O_0002 implements O_0021 {
             case 1:
                 Integer num = (Integer) obj;
                 Resources.Theme theme = (Resources.Theme) o_0013.O_0003(p_0031.O_0003.f652O_0002);
-                return (O_0010) (new O_0018(new p_0043.O_0002(num), new O_0008(theme, theme != null ? theme.getResources() : ((Context) this.f477O_0003).getResources(), this.f476O_0002, num.intValue())));
+                return (O_0010) (new O_0018(new p_0043.O_0002(num), new O_0008(theme, theme != null ? theme.getResources() : ((Context) this.f477O_0003).getResources(), (O_0010) this.f476O_0002, num.intValue())));
             case 2:
                 Integer num2 = (Integer) obj;
                 Resources resources = (Resources) this.f476O_0002;

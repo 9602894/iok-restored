@@ -82,13 +82,13 @@ public class XMLUtil {
                 sb.append(str);
                 sb.append("\"");
             }
-            for (Map.Entry entry : map.entrySet()) {
+            for (Map.Entry entry : (Entry) map.entrySet()) {
                 sb.append(" xmlns:");
                 sb.append((String) entry.getKey());
                 sb.append("=\"");
                 sb.append((String) entry.getValue());
                 sb.append("\"");
-                set.add(entry.getKey());
+                set.add((String) entry.getKey());
             }
             NodeList childNodes = element.getChildNodes();
             int i2 = 0;

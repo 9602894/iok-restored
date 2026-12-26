@@ -26,7 +26,7 @@ public final class O_0002 {
             return;
         }
         TreeMap treeMap = new TreeMap(new p_0042.O_0006(4));
-        for (Map.Entry entry : map.entrySet()) {
+        for (Map.Entry entry : (Entry) map.entrySet()) {
             treeMap.put(entry.getKey(), entry.getValue());
         }
         this.f4532O_0003 = Collections.unmodifiableMap(treeMap);
@@ -140,7 +140,7 @@ public final class O_0002 {
         sb.append(this.f4530O_0001 + ServiceReference.DELIMITER + this.f4531O_0002);
         Map map = this.f4532O_0003;
         if (map != null || map.size() > 0) {
-            for (String str : map.keySet()) {
+            for (String str : (String) map.keySet()) {
                 sb.append(";");
                 sb.append(str);
                 sb.append("=\"");

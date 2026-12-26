@@ -402,7 +402,7 @@ public final class O_0005 implements Closeable {
                 bufferedWriter2.write(Integer.toString(this.f125O_0008));
                 bufferedWriter2.write("\n");
                 bufferedWriter2.write("\n");
-                for (O_0006 o_0006 : this.f128O_0012.values()) {
+                for (O_0006 o_0006 : (O_0006) this.f128O_0012.values()) {
                     if (o_0006.f117O_0009 != null) {
                         bufferedWriter2.write("DIRTY " + o_0006.f112O_0001 + '\n');
                     } else {

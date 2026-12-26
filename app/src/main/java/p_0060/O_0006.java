@@ -6,6 +6,8 @@ import kotlin.jvm.functions.Function2;
 
 /* JADX INFO: loaded from: classes.dex */
 public final /* synthetic */ class O_0006 implements Function2 {
+    public O_0006(LivePlayActivity arg0) {}
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public final /* synthetic */ LivePlayActivity f1081O_0001;

@@ -56,7 +56,7 @@ public final class BundleCollectionUtil {
     public static <T> SparseArray<T> fromBundleSparseArray(O_0004 o_0004, SparseArray<Bundle> sparseArray) {
         SparseArray<T> sparseArray2 = (SparseArray<T>) new SparseArray(sparseArray.size());
         for (int i = 0; i < sparseArray.size(); i++) {
-            sparseArray2.put(sparseArray.keyAt(i), o_0004.apply(sparseArray.valueAt(i)));
+            sparseArray2.put(sparseArray.keyAt(i), (T) o_0004.apply(sparseArray.valueAt(i)));
         }
         return sparseArray2;
     }

@@ -44,7 +44,7 @@ public abstract class O_0038 extends AbstractCollection implements O_0098 {
             if (o_0098.isEmpty()) {
                 return false;
             }
-            for (O_0097 o_0097 : o_0098.entrySet()) {
+            for (O_0097 o_0097 : (O_0097) o_0098.entrySet()) {
                 add(o_0097.getElement(), o_0097.getCount());
             }
         }

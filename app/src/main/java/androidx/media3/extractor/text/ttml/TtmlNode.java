@@ -344,7 +344,7 @@ public final class TtmlNode {
                 arrayList2.add(new Cue.Builder().setBitmap(bitmapDecodeByteArray).setPosition(ttmlRegion.position).setPositionAnchor(0).setLine(ttmlRegion.line, 0).setLineAnchor(ttmlRegion.lineAnchor).setSize(ttmlRegion.width).setBitmapHeight(ttmlRegion.height).setVerticalType(ttmlRegion.verticalType).build());
             }
         }
-        for (Map.Entry entry : treeMap.entrySet()) {
+        for (Map.Entry entry : (Entry) treeMap.entrySet()) {
             TtmlRegion ttmlRegion2 = (TtmlRegion) Assertions.checkNotNull(map2.get(entry.getKey()));
             Cue.Builder builder = (Cue.Builder) entry.getValue();
             cleanUpText((SpannableStringBuilder) Assertions.checkNotNull(builder.getText()));

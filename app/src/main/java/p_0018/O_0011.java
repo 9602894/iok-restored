@@ -17,7 +17,7 @@ public final class O_0011 implements O_0014 {
 
     public final HashMap O_0001() {
         HashMap map = new HashMap();
-        for (Map.Entry entry : this.f502O_0002.entrySet()) {
+        for (Map.Entry entry : (Entry) this.f502O_0002.entrySet()) {
             List list = (List) entry.getValue();
             StringBuilder sb = new StringBuilder();
             int size = list.size();

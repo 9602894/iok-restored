@@ -12,6 +12,8 @@ import xyz.doikki.videoplayer.render.MeasureHelper;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0002 extends SurfaceView implements IRenderView, SurfaceHolder.Callback {
+    public O_0002(Context arg0) {}
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public MeasureHelper f1046O_0001;

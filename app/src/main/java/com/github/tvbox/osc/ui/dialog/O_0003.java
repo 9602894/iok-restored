@@ -11,6 +11,10 @@ import xyz.doikki.videoplayer.util.CutoutUtil;
 
 /* JADX INFO: loaded from: classes.dex */
 public class O_0003 extends Dialog {
+    public O_0003(Context arg0, int arg1) {}
+
+    public O_0003(LivePlayActivity arg0, int arg1) {}
+
     public O_0003(Context context) {
         super(context, R.style.CustomDialogStyle);
     }

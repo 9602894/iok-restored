@@ -620,7 +620,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$setAdPlaybackStates$0(O_0049 o_0049, Timeline timeline) {
         AdPlaybackState adPlaybackState;
-        for (SharedMediaPeriod sharedMediaPeriod : this.mediaPeriods.values()) {
+        for (SharedMediaPeriod sharedMediaPeriod : (SharedMediaPeriod) this.mediaPeriods.values()) {
             AdPlaybackState adPlaybackState2 = (AdPlaybackState) o_0049.get(sharedMediaPeriod.periodUid);
             if (adPlaybackState2 != null) {
                 sharedMediaPeriod.updateAdPlaybackState(adPlaybackState2);

@@ -13,7 +13,7 @@ public final class O_0339 implements Serializable {
         this.elements = new Object[size];
         this.counts = new int[size];
         int i = 0;
-        for (O_0097 o_0097 : o_0098.entrySet()) {
+        for (O_0097 o_0097 : (O_0097) o_0098.entrySet()) {
             this.elements[i] = o_0097.getElement();
             this.counts[i] = o_0097.getCount();
             i++;

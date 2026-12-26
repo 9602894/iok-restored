@@ -21,7 +21,7 @@ public class O_0173 {
     public final void O_0001(O_0173 o_0173) {
         AbstractMap abstractMap = o_0173.f3534O_0001;
         if (abstractMap != null) {
-            for (Map.Entry entry : abstractMap.entrySet()) {
+            for (Map.Entry entry : (Entry) abstractMap.entrySet()) {
                 O_0009(entry.getKey(), ((O_0128) entry.getValue()).O_0002());
             }
         }

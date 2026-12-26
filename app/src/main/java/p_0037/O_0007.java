@@ -5,6 +5,8 @@ import com.orhanobut.hawk.Hawk;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0007 extends p_0044.O_0003 {
+    public O_0007(LivePlayActivity arg0, ArrayList arg1) {}
+
     @Override // p_0044.O_0003
     public final int O_0001() {
         return p_0023.O_0018.O_0004().O_0003();

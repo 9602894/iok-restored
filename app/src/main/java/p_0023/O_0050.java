@@ -79,7 +79,7 @@ public abstract class O_0050 {
             if (linkedHashMap2 == null || linkedHashMap2.isEmpty()) {
                 it = it3;
             } else {
-                for (String str2 : linkedHashMap2.keySet()) {
+                for (String str2 : (String) linkedHashMap2.keySet()) {
                     JsonArray jsonArray3 = new JsonArray();
                     O_0053 o_0053 = (O_0053) linkedHashMap2.get(str2);
                     LinkedHashMap linkedHashMap3 = o_0053.f1570O_0003;

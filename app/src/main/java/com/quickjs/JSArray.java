@@ -6,6 +6,8 @@ import org.json.JSONObject;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class JSArray extends JSObject {
+    public JSArray(O_0017 arg0, long arg1, int arg2, double arg3, long arg4) {}
+
     public JSArray(O_0017 o_0017, JSONArray jSONArray) {
         super(o_0017, o_0017.f3855O_0001.f3869O_0003._initNewJSArray(o_0017.f3856O_0002));
         if (jSONArray == null) {

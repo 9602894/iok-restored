@@ -698,7 +698,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         Object[] objArr = elements.content;
         int i = elements._size;
         for (int i2 = 0; i2 < i; i2++) {
-            remove(objArr[i2]);
+            remove((E) objArr[i2]);
         }
     }
 
@@ -708,7 +708,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         int i = this._size;
         Object[] objArr = this.content;
         for (int i2 = i - 1; -1 < i2; i2--) {
-            if (!elements.contains(objArr[i2])) {
+            if (!elements.contains((E) objArr[i2])) {
                 removeAt(i2);
             }
         }
@@ -742,7 +742,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
                 int i2 = 8 - ((~(i - length)) >>> 31);
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
-                        add(objArr[(i << 3) + i3]);
+                        add((E) objArr[(i << 3) + i3]);
                     }
                     j >>= 8;
                 }
@@ -774,7 +774,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
                 int i2 = 8 - ((~(i - length)) >>> 31);
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
-                        remove(objArr[(i << 3) + i3]);
+                        remove((E) objArr[(i << 3) + i3]);
                     }
                     j >>= 8;
                 }
@@ -875,7 +875,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         O_0007.O_0005(elements, "elements");
         Iterator it = elements.iterator();
         while (it.hasNext()) {
-            remove(it.next());
+            remove((E) it.next());
         }
     }
 
@@ -953,7 +953,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         O_0007.O_0005(elements, "elements");
         Iterator it = elements.iterator();
         while (it.hasNext()) {
-            add(it.next());
+            add((E) it.next());
         }
     }
 

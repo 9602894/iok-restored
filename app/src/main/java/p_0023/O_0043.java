@@ -145,7 +145,7 @@ public final class O_0043 extends WebView {
             str = query != null ? str.substring(0, str.indexOf("#")) + "&time=" + System.currentTimeMillis() + "#" + fragment + str2 : str.substring(0, str.indexOf("#")) + "?time=" + System.currentTimeMillis() + "#" + fragment + str2;
         }
         if (map != null) {
-            for (String str3 : map.keySet()) {
+            for (String str3 : (String) map.keySet()) {
                 if ("User-Agent".equalsIgnoreCase(str3)) {
                     getSettings().setUserAgentString((String) map.get(str3));
                 }

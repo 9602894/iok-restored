@@ -2,6 +2,8 @@ package kotlinx.coroutines;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0064 extends kotlinx.coroutines.internal.O_0011 {
+    public O_0064(O_0008 arg0, Object arg1) {}
+
 
     /* JADX INFO: renamed from: O_0006, reason: collision with root package name */
     public ThreadLocal f4124O_0006;

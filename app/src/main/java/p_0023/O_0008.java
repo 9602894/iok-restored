@@ -86,13 +86,13 @@ public final class O_0008 extends SQLiteOpenHelper {
         if (set != null && !set.isEmpty()) {
             return set;
         }
-        for (Map.Entry entry : map.entrySet()) {
+        for (Map.Entry entry : (Entry) map.entrySet()) {
             String str2 = (String) entry.getKey();
             if (str.contains(str2) || str2.contains(str)) {
                 return (Set) entry.getValue();
             }
         }
-        for (Map.Entry entry2 : map.entrySet()) {
+        for (Map.Entry entry2 : (Entry) map.entrySet()) {
             for (String str3 : (Set) entry2.getValue()) {
                 if (str.contains(str3) || str3.contains(str)) {
                     return (Set) entry2.getValue();
@@ -140,7 +140,7 @@ public final class O_0008 extends SQLiteOpenHelper {
             try {
                 writableDatabase.beginTransaction();
                 int i = 0;
-                for (Map.Entry entry : map2.entrySet()) {
+                for (Map.Entry entry : (Entry) map2.entrySet()) {
                     String[] strArrSplit = ((String) entry.getKey()).split("_");
                     if (strArrSplit.length >= 2) {
                         String str = strArrSplit[0];

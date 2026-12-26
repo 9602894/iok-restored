@@ -5,6 +5,8 @@ import javax.net.ssl.X509TrustManager;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0001 implements X509TrustManager {
+    public O_0001(int arg0) {}
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public final /* synthetic */ int f872O_0001;

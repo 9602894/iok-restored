@@ -5,6 +5,8 @@ import java.io.IOException;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0001 extends ByteArrayOutputStream {
+    public O_0001(int arg0) {}
+
     public byte[] O_0001() {
         return this.buf;
     }

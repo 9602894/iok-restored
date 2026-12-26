@@ -346,7 +346,7 @@ public final class O_0001 {
         jsonObject.addProperty("isLocalData", Boolean.TRUE);
         JsonArray jsonArray2 = new JsonArray();
         JsonArray jsonArray3 = new JsonArray();
-        for (String str : linkedHashMap.keySet()) {
+        for (String str : (String) linkedHashMap.keySet()) {
             JsonArray jsonArray4 = (JsonArray) linkedHashMap.get(str);
             JsonObject jsonObject2 = new JsonObject();
             jsonObject2.addProperty("channelName", str);

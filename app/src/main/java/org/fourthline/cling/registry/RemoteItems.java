@@ -36,7 +36,7 @@ class RemoteItems extends RegistryItems<RemoteDevice, RemoteGENASubscription> {
                 map.put(registryItem.getKey(), registryItem.getItem());
             }
         }
-        for (RemoteDevice remoteDevice : map.values()) {
+        for (RemoteDevice remoteDevice : (RemoteDevice) map.values()) {
             if (log.isLoggable(Level.FINE)) {
                 log.fine("Removing expired: " + remoteDevice);
             }

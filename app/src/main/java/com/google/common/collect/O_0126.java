@@ -4,6 +4,8 @@ import java.util.NoSuchElementException;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0126 extends O_0046 {
+    public O_0126(String arg0) {}
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public static final O_0126 f3497O_0001 = new O_0126("");

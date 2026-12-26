@@ -6,6 +6,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0041 extends RecyclerView.ViewHolder {
+    public O_0041(View arg0) {}
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public TextView f1167O_0001;

@@ -66,7 +66,7 @@ public final class O_0021 implements p_0032.O_0007 {
     }
 
     public void O_0003() {
-        for (p_0038.O_0003 o_0003 : p_0032.O_0016.O_0005((Set) this.f2948O_0003)) {
+        for (p_0038.O_0003 o_0003 : (O_0003) p_0032.O_0016.O_0005((Set) this.f2948O_0003)) {
             if (!o_0003.O_0012() && !o_0003.O_0009()) {
                 o_0003.clear();
                 if (this.f2947O_0002) {

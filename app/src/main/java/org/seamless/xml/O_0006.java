@@ -4,6 +4,8 @@ import org.fourthline.cling.support.messagebox.parser.MessageElement;
 
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class O_0006 extends O_0005 {
+    public O_0006(O_0009 arg0) {}
+
     final /* synthetic */ O_0009 this$0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

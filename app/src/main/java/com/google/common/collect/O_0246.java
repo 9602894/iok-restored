@@ -7,6 +7,12 @@ import java.util.SortedSet;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0246 extends O_0189 implements SortedSet {
+    public O_0246(SortedSet arg0, O_0021 arg1) {}
+
+    public O_0246(SortedSet arg0, O_0020 arg1) {}
+
+    public O_0246(Set arg0, O_0021 arg1) {}
+
     @Override // java.util.SortedSet
     public final Comparator comparator() {
         return ((SortedSet) this.f3688O_0001).comparator();

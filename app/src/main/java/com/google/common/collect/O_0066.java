@@ -2,6 +2,8 @@ package com.google.common.collect;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0066 extends O_0230 {
+    public O_0066(int arg0) {}
+
     public O_0066() {
         super(4);
     }

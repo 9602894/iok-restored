@@ -154,7 +154,7 @@ public abstract class O_0039 {
         if (obj instanceof O_0098) {
             O_0098 o_00982 = (O_0098) obj;
             if (o_0098.size() == o_00982.size() && o_0098.entrySet().size() == o_00982.entrySet().size()) {
-                for (O_0097 o_0097 : o_00982.entrySet()) {
+                for (O_0097 o_0097 : (O_0097) o_00982.entrySet()) {
                     if (o_0098.count(o_0097.getElement()) != o_0097.getCount()) {
                         return false;
                     }
@@ -468,7 +468,7 @@ public abstract class O_0039 {
         StringBuilder sb = new StringBuilder((int) Math.min(((long) size) * 8, IjkMediaMeta.AV_CH_STEREO_RIGHT));
         sb.append('{');
         boolean z = true;
-        for (Map.Entry entry : map.entrySet()) {
+        for (Map.Entry entry : (Entry) map.entrySet()) {
             if (!z) {
                 sb.append(", ");
             }

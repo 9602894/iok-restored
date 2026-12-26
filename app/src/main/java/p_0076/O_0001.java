@@ -21,6 +21,8 @@ import xyz.doikki.videoplayer.exo.ExoMediaPlayer;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0001 extends ExoMediaPlayer {
+    public O_0001(Context arg0) {}
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public String f980O_0001;

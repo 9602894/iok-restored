@@ -8,6 +8,8 @@ import java.util.Properties;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class O_0005 extends O_0008 {
+    public O_0005(URL arg0, boolean arg1) {}
+
 
     /* JADX INFO: renamed from: O_0012, reason: collision with root package name */
     public static final p_0034.O_0006 f2012O_0012;

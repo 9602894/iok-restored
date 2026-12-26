@@ -8,6 +8,8 @@ import java.util.ArrayList;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0014 extends p_0044.O_0003 {
+    public O_0014(LivePlayActivity arg0, ArrayList arg1) {}
+
 
     /* JADX INFO: renamed from: O_0005, reason: collision with root package name */
     public com.github.tvbox.osc.ui.dialog.O_0060 f1117O_0005;

@@ -2,6 +2,8 @@ package p_0123;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0006 extends O_0002 implements O_0001 {
+    public O_0006(int arg0, int arg1, int arg2) {}
+
 
     /* JADX INFO: renamed from: O_0006, reason: collision with root package name */
     public static final O_0006 f1699O_0006 = new O_0006(1, 0, 1);

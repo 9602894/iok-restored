@@ -5,6 +5,8 @@ import java.util.Comparator;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0006 implements Comparator {
+    public O_0006(int arg0) {}
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public final /* synthetic */ int f1061O_0001;

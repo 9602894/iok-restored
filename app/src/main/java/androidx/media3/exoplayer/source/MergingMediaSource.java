@@ -232,7 +232,7 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
     public void releasePeriod(MediaPeriod mediaPeriod) {
         if (this.clipDurations) {
             ClippingMediaPeriod clippingMediaPeriod = (ClippingMediaPeriod) mediaPeriod;
-            for (Map.Entry entry : this.clippedMediaPeriods.entries()) {
+            for (Map.Entry entry : (Entry) this.clippedMediaPeriods.entries()) {
                 if (((ClippingMediaPeriod) entry.getValue()).equals(clippingMediaPeriod)) {
                     this.clippedMediaPeriods.remove(entry.getKey(), entry.getValue());
                     break;

@@ -42,7 +42,7 @@ public final class O_0029 {
         try {
             ArrayList arrayList = new ArrayList();
             boolean z = false;
-            for (O_0026 o_0026 : this.f532O_0001) {
+            for (O_0026 o_0026 : (O_0026) this.f532O_0001) {
                 if (this.f534O_0003.contains(o_0026)) {
                     z = true;
                 } else if (o_0026.f527O_0001.isAssignableFrom(cls) && o_0026.f528O_0002.isAssignableFrom(cls2)) {
@@ -74,7 +74,7 @@ public final class O_0029 {
         ArrayList arrayList;
         try {
             arrayList = new ArrayList();
-            for (O_0026 o_0026 : this.f532O_0001) {
+            for (O_0026 o_0026 : (O_0026) this.f532O_0001) {
                 if (!this.f534O_0003.contains(o_0026) && o_0026.f527O_0001.isAssignableFrom(cls)) {
                     this.f534O_0003.add(o_0026);
                     arrayList.add(o_0026.f529O_0003.O_0011(this));
@@ -91,7 +91,7 @@ public final class O_0029 {
     public final synchronized ArrayList O_0006(Class cls) {
         ArrayList arrayList;
         arrayList = new ArrayList();
-        for (O_0026 o_0026 : this.f532O_0001) {
+        for (O_0026 o_0026 : (O_0026) this.f532O_0001) {
             if (!arrayList.contains(o_0026.f528O_0002) && o_0026.f527O_0001.isAssignableFrom(cls)) {
                 arrayList.add(o_0026.f528O_0002);
             }

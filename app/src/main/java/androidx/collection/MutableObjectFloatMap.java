@@ -247,7 +247,7 @@ public final class MutableObjectFloatMap<K> extends ObjectFloatMap<K> {
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
                         int i4 = (i << 3) + i3;
-                        set(objArr[i4], fArr[i4]);
+                        set((K) objArr[i4], fArr[i4]);
                     }
                     j >>= 8;
                 }
@@ -390,7 +390,7 @@ public final class MutableObjectFloatMap<K> extends ObjectFloatMap<K> {
         O_0007.O_0005(keys, "keys");
         Iterator it = keys.iterator();
         while (it.hasNext()) {
-            remove(it.next());
+            remove((K) it.next());
         }
     }
 
@@ -410,7 +410,7 @@ public final class MutableObjectFloatMap<K> extends ObjectFloatMap<K> {
                 int i2 = 8 - ((~(i - length)) >>> 31);
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
-                        remove(objArr[(i << 3) + i3]);
+                        remove((K) objArr[(i << 3) + i3]);
                     }
                     j >>= 8;
                 }

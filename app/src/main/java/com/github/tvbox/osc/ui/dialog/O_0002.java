@@ -18,6 +18,8 @@ import org.json.JSONObject;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0002 extends O_0003 implements View.OnClickListener {
+    public O_0002(LivePlayActivity arg0) {}
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public CustomRecyclerView f3034O_0001;

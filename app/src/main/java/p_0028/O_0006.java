@@ -35,7 +35,7 @@ public final class O_0006 {
         if (cls2.isAssignableFrom(cls)) {
             return O_0005.f707O_0002;
         }
-        for (O_0003 o_0003 : this.f706O_0001) {
+        for (O_0003 o_0003 : (O_0003) this.f706O_0001) {
             if (o_0003.f703O_0001.isAssignableFrom(cls) && cls2.isAssignableFrom(o_0003.f704O_0002)) {
                 return o_0003.f705O_0003;
             }
@@ -49,7 +49,7 @@ public final class O_0006 {
             arrayList.add(cls2);
             return arrayList;
         }
-        for (O_0003 o_0003 : this.f706O_0001) {
+        for (O_0003 o_0003 : (O_0003) this.f706O_0001) {
             if ((o_0003.f703O_0001.isAssignableFrom(cls) && cls2.isAssignableFrom(o_0003.f704O_0002)) && !arrayList.contains(o_0003.f704O_0002)) {
                 arrayList.add(o_0003.f704O_0002);
             }

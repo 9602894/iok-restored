@@ -156,7 +156,7 @@ public class O_0003 extends org.eclipse.jetty.util.component.O_0001 implements O
             p_0034.O_0005 o_0005 = (p_0034.O_0005) f2040O_0016;
             o_0005.O_0015(size + " threads could not be stopped", new Object[0]);
             if (size == 1 || o_0005.O_0004()) {
-                for (Thread thread : this.f2044O_0006.f4465O_0002) {
+                for (Thread thread : (Thread) this.f2044O_0006.f4465O_0002) {
                     ((p_0034.O_0005) f2040O_0016).O_0013("Couldn't stop " + thread, new Object[0]);
                     for (StackTraceElement stackTraceElement : thread.getStackTrace()) {
                         ((p_0034.O_0005) f2040O_0016).O_0013(" at " + stackTraceElement, new Object[0]);

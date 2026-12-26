@@ -752,7 +752,7 @@ public final class HlsInterstitialsAdsLoader implements AdsLoader {
     @Nullable
     private RunnableAtPosition getNextAssetResolution(Object obj, long j) {
         final TreeMap treeMap = (TreeMap) Assertions.checkNotNull(this.unresolvedAssetLists.get(obj));
-        for (final Long l : treeMap.keySet()) {
+        for (final Long l : (Long) treeMap.keySet()) {
             if (treeMap.size() == 1 || j <= l.longValue()) {
                 final AssetListData assetListData = (AssetListData) Assertions.checkNotNull((AssetListData) treeMap.get(l));
                 return new RunnableAtPosition(l.longValue(), assetListData.targetDurationUs, new Runnable() { // from class: androidx.media3.exoplayer.hls.O_0002

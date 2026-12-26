@@ -454,7 +454,7 @@ public final class O_0006 {
                 }
                 return;
             }
-            for (Map.Entry entry : concurrentHashMap.entrySet()) {
+            for (Map.Entry entry : (Entry) concurrentHashMap.entrySet()) {
                 if (cls.isAssignableFrom((Class) entry.getKey()) && (value = entry.getValue()) != null) {
                     O_0007(o_0015, value, o_0007 == null || Looper.getMainLooper() == Looper.myLooper());
                 }

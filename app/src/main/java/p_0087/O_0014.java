@@ -4,6 +4,8 @@ import java.util.Properties;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0014 extends O_0009 {
+    public O_0014(O_0002 arg0, O_0001 arg1, O_0021 arg2) {}
+
 
     /* JADX INFO: renamed from: O_0030, reason: collision with root package name */
     public static final p_0034.O_0006 f1904O_0030;

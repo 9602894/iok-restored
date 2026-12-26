@@ -4,6 +4,8 @@ import java.util.Arrays;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0350 extends O_0079 {
+    public O_0350(int arg0) {}
+
 
     /* JADX INFO: renamed from: O_0007, reason: collision with root package name */
     public transient long[] f3656O_0007;

@@ -15,6 +15,8 @@ import org.fourthline.cling.model.ServiceReference;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0002 extends O_0008 {
+    public O_0002(URL arg0, URLConnection arg1) {}
+
 
     /* JADX INFO: renamed from: O_0012, reason: collision with root package name */
     public static final p_0034.O_0006 f2001O_0012;

@@ -10,6 +10,8 @@ import java.io.InputStream;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0004 extends O_0002 {
+    public O_0004(int arg0, Uri arg1, ContentResolver arg2) {}
+
 
     /* JADX INFO: renamed from: O_0005, reason: collision with root package name */
     public static final UriMatcher f2913O_0005;

@@ -6,6 +6,8 @@ import java.util.ArrayList;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0060 extends O_0003 {
+    public O_0060(LivePlayActivity arg0) {}
+
 
     /* JADX INFO: renamed from: O_0003, reason: collision with root package name */
     public static final ArrayList f3306O_0003 = new ArrayList();
