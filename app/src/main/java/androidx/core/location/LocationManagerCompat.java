@@ -1086,7 +1086,7 @@ public final class LocationManagerCompat {
         SimpleArrayMap<Object, Object> simpleArrayMap = GnssListenersHolder.sGnssStatusListeners;
         synchronized (simpleArrayMap) {
             try {
-                final GpsStatusTransport gpsStatusTransport = (GpsStatusTransport) simpleArrayMap.get(callback);
+                GpsStatusTransport gpsStatusTransport = (GpsStatusTransport) simpleArrayMap.get(callback);
                 if (gpsStatusTransport == null) {
                     gpsStatusTransport = new GpsStatusTransport(locationManager, callback);
                 } else {

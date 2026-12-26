@@ -348,7 +348,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
             return null;
         }
         try {
-            return find(obj, false);
+            return (K) (find(obj, false));
         } catch (ClassCastException unused) {
             return null;
         }

@@ -21922,7 +21922,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         StringBuilder sb2 = null;
         String strM231 = null;
         String str11 = null;
-        final int iM284 = 0;
+        int iM284 = 0;
         StringBuilder sb3 = null;
         String str12 = null;
         String str13 = null;
@@ -25574,7 +25574,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     } else {
                         r4 = r8;
                         iM552 = C0013.m152("ۡۡۢ");
-                        r8 = r4;
+                        r8 = (int) (r4);
                     }
                     break;
                 case 1749731:
@@ -26064,7 +26064,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                         r8 = 7;
                     } else {
                         iM552 = C0013.m152("ۡۡۢ");
-                        r8 = r4;
+                        r8 = (int) (r4);
                     }
                     break;
                 case 1753477:

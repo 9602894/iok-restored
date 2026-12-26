@@ -690,7 +690,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -711,10 +715,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -727,17 +731,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -748,16 +752,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -768,16 +772,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -785,11 +789,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -800,11 +804,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -815,27 +819,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -844,20 +848,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -866,11 +870,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -878,16 +882,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -895,39 +899,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -1424,7 +1428,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -1605,7 +1608,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -1626,10 +1633,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -1642,17 +1649,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -1663,16 +1670,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -1683,16 +1690,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -1700,11 +1707,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -1715,11 +1722,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -1730,27 +1737,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -1759,20 +1766,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -1781,11 +1788,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -1793,16 +1800,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -1810,39 +1817,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -2339,7 +2346,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -2520,7 +2526,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -2541,10 +2551,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -2557,17 +2567,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -2578,16 +2588,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -2598,16 +2608,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -2615,11 +2625,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -2630,11 +2640,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -2645,27 +2655,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -2674,20 +2684,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -2696,11 +2706,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -2708,16 +2718,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -2725,39 +2735,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -3254,7 +3264,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -3435,7 +3444,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -3456,10 +3469,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -3472,17 +3485,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -3493,16 +3506,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -3513,16 +3526,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -3530,11 +3543,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -3545,11 +3558,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -3560,27 +3573,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -3589,20 +3602,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -3611,11 +3624,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -3623,16 +3636,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -3640,39 +3653,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -4169,7 +4182,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -4350,7 +4362,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -4371,10 +4387,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -4387,17 +4403,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -4408,16 +4424,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -4428,16 +4444,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -4445,11 +4461,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -4460,11 +4476,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -4475,27 +4491,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -4504,20 +4520,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -4526,11 +4542,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -4538,16 +4554,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -4555,39 +4571,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -5084,7 +5100,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -5265,7 +5280,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -5286,10 +5305,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -5302,17 +5321,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -5323,16 +5342,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -5343,16 +5362,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -5360,11 +5379,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -5375,11 +5394,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -5390,27 +5409,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -5419,20 +5438,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -5441,11 +5460,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -5453,16 +5472,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -5470,39 +5489,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -5999,7 +6018,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -6180,7 +6198,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -6201,10 +6223,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -6217,17 +6239,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -6238,16 +6260,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -6258,16 +6280,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -6275,11 +6297,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -6290,11 +6312,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -6305,27 +6327,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -6334,20 +6356,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -6356,11 +6378,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -6368,16 +6390,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -6385,39 +6407,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -6914,7 +6936,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -7095,7 +7116,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -7116,10 +7141,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -7132,17 +7157,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -7153,16 +7178,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -7173,16 +7198,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -7190,11 +7215,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -7205,11 +7230,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -7220,27 +7245,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -7249,20 +7274,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -7271,11 +7296,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -7283,16 +7308,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -7300,39 +7325,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -7829,7 +7854,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -8010,7 +8034,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -8031,10 +8059,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -8047,17 +8075,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -8068,16 +8096,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -8088,16 +8116,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -8105,11 +8133,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -8120,11 +8148,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -8135,27 +8163,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -8164,20 +8192,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -8186,11 +8214,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -8198,16 +8226,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -8215,39 +8243,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -8744,7 +8772,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -8925,7 +8952,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -8946,10 +8977,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -8962,17 +8993,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -8983,16 +9014,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -9003,16 +9034,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -9020,11 +9051,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -9035,11 +9066,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -9050,27 +9081,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -9079,20 +9110,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -9101,11 +9132,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -9113,16 +9144,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -9130,39 +9161,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -9659,7 +9690,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -9840,7 +9870,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -9861,10 +9895,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -9877,17 +9911,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -9898,16 +9932,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -9918,16 +9952,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -9935,11 +9969,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -9950,11 +9984,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -9965,27 +9999,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -9994,20 +10028,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -10016,11 +10050,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -10028,16 +10062,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -10045,39 +10079,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -10574,7 +10608,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -10755,7 +10788,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -10776,10 +10813,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -10792,17 +10829,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -10813,16 +10850,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -10833,16 +10870,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -10850,11 +10887,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -10865,11 +10902,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -10880,27 +10917,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -10909,20 +10946,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -10931,11 +10968,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -10943,16 +10980,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -10960,39 +10997,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -11489,7 +11526,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -11670,7 +11706,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -11691,10 +11731,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -11707,17 +11747,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -11728,16 +11768,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -11748,16 +11788,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -11765,11 +11805,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -11780,11 +11820,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -11795,27 +11835,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -11824,20 +11864,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -11846,11 +11886,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -11858,16 +11898,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -11875,39 +11915,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -12404,7 +12444,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -12585,7 +12624,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -12606,10 +12649,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -12622,17 +12665,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -12643,16 +12686,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -12663,16 +12706,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -12680,11 +12723,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -12695,11 +12738,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -12710,27 +12753,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -12739,20 +12782,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -12761,11 +12804,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -12773,16 +12816,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -12790,39 +12833,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -13319,7 +13362,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -13500,7 +13542,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -13521,10 +13567,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -13537,17 +13583,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -13558,16 +13604,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -13578,16 +13624,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -13595,11 +13641,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -13610,11 +13656,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -13625,27 +13671,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -13654,20 +13700,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -13676,11 +13722,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -13688,16 +13734,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -13705,39 +13751,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -14234,7 +14280,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -14415,7 +14460,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -14436,10 +14485,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -14452,17 +14501,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -14473,16 +14522,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -14493,16 +14542,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -14510,11 +14559,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -14525,11 +14574,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -14540,27 +14589,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -14569,20 +14618,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -14591,11 +14640,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -14603,16 +14652,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -14620,39 +14669,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -15149,7 +15198,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -15330,7 +15378,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -15351,10 +15403,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -15367,17 +15419,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -15388,16 +15440,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -15408,16 +15460,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -15425,11 +15477,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -15440,11 +15492,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -15455,27 +15507,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -15484,20 +15536,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -15506,11 +15558,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -15518,16 +15570,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -15535,39 +15587,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -16064,7 +16116,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -16245,7 +16296,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -16266,10 +16321,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -16282,17 +16337,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -16303,16 +16358,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -16323,16 +16378,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -16340,11 +16395,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -16355,11 +16410,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -16370,27 +16425,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -16399,20 +16454,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -16421,11 +16476,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -16433,16 +16488,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -16450,39 +16505,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -16979,7 +17034,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -17160,7 +17214,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -17181,10 +17239,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -17197,17 +17255,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -17218,16 +17276,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -17238,16 +17296,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -17255,11 +17313,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -17270,11 +17328,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -17285,27 +17343,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -17314,20 +17372,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -17336,11 +17394,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -17348,16 +17406,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -17365,39 +17423,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -17894,7 +17952,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -18075,7 +18132,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -18096,10 +18157,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -18112,17 +18173,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -18133,16 +18194,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -18153,16 +18214,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -18170,11 +18231,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -18185,11 +18246,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -18200,27 +18261,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -18229,20 +18290,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -18251,11 +18312,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -18263,16 +18324,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -18280,39 +18341,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -18809,7 +18870,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -18990,7 +19050,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -19011,10 +19075,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -19027,17 +19091,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -19048,16 +19112,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -19068,16 +19132,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -19085,11 +19149,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -19100,11 +19164,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -19115,27 +19179,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -19144,20 +19208,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -19166,11 +19230,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -19178,16 +19242,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -19195,39 +19259,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -19724,7 +19788,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -19905,7 +19968,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -19926,10 +19993,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -19942,17 +20009,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -19963,16 +20030,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -19983,16 +20050,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -20000,11 +20067,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -20015,11 +20082,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -20030,27 +20097,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -20059,20 +20126,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -20081,11 +20148,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -20093,16 +20160,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -20110,39 +20177,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -20639,7 +20706,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -20820,7 +20886,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -20841,10 +20911,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -20857,17 +20927,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -20878,16 +20948,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -20898,16 +20968,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -20915,11 +20985,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -20930,11 +21000,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -20945,27 +21015,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -20974,20 +21044,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -20996,11 +21066,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -21008,16 +21078,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -21025,39 +21095,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -21554,7 +21624,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -21735,7 +21804,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -21756,10 +21829,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -21772,17 +21845,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -21793,16 +21866,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -21813,16 +21886,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -21830,11 +21903,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -21845,11 +21918,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -21860,27 +21933,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -21889,20 +21962,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -21911,11 +21984,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -21923,16 +21996,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -21940,39 +22013,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -22469,7 +22542,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -22650,7 +22722,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -22671,10 +22747,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -22687,17 +22763,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -22708,16 +22784,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -22728,16 +22804,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -22745,11 +22821,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -22760,11 +22836,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -22775,27 +22851,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -22804,20 +22880,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -22826,11 +22902,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -22838,16 +22914,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -22855,39 +22931,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -23384,7 +23460,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -23565,7 +23640,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -23586,10 +23665,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -23602,17 +23681,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -23623,16 +23702,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -23643,16 +23722,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -23660,11 +23739,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -23675,11 +23754,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -23690,27 +23769,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -23719,20 +23798,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -23741,11 +23820,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -23753,16 +23832,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -23770,39 +23849,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -24299,7 +24378,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -24480,7 +24558,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -24501,10 +24583,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -24517,17 +24599,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -24538,16 +24620,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -24558,16 +24640,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -24575,11 +24657,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -24590,11 +24672,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -24605,27 +24687,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -24634,20 +24716,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -24656,11 +24738,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -24668,16 +24750,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -24685,39 +24767,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -25214,7 +25296,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -25395,7 +25476,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -25416,10 +25501,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -25432,17 +25517,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -25453,16 +25538,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -25473,16 +25558,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -25490,11 +25575,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -25505,11 +25590,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -25520,27 +25605,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -25549,20 +25634,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -25571,11 +25656,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -25583,16 +25668,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -25600,39 +25685,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -26129,7 +26214,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -26310,7 +26394,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -26331,10 +26419,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -26347,17 +26435,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -26368,16 +26456,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -26388,16 +26476,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -26405,11 +26493,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -26420,11 +26508,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -26435,27 +26523,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -26464,20 +26552,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -26486,11 +26574,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -26498,16 +26586,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -26515,39 +26603,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
@@ -27044,7 +27132,6 @@ public abstract class O_0011 {
                         String strO_0004 = jSArray.O_0004(0);
                         String strO_00042 = jSArray.O_0011() > 1 ? jSArray.O_0004(1) : "GET";
                         var r6 = 0;
-                        jSONObject2 = null;
                         JSONObject jSONObject2 = null;
                         JSObject jSObjectO_0013 = jSArray.O_0011() > 2 ? jSArray.O_0013(2) : null;
                         String strO_00043 = jSArray.O_0011() > 3 ? jSArray.O_0004(3) : null;
@@ -27225,7 +27312,11 @@ public abstract class O_0011 {
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        String string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
+                        java.io.OutputStreamWriter stringWriter = null;
+                        java.io.Closeable closeableVar = null;
+                        java.io.OutputStreamWriter writer0 = null;
+                        java.io.OutputStreamWriter writer1 = null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -27246,10 +27337,10 @@ public abstract class O_0011 {
                                             }
                                         }
                                         httpURLConnection3.connect();
-                                        string = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
+                                        stringWriter = new OutputStreamWriter(httpURLConnection3.getOutputStream(), "UTF-8");
                                         try {
-                                            string.write(strO_00044);
-                                            string.flush();
+                                            stringWriter.write(strO_00044);
+                                            stringWriter.flush();
                                             InputStream inputStream2 = httpURLConnection3.getInputStream();
                                             try {
                                                 bufferedReader = new BufferedReader(new InputStreamReader(inputStream2, "UTF-8"));
@@ -27262,17 +27353,17 @@ public abstract class O_0011 {
                                                         } else {
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                             httpURLConnection3.disconnect();
                                                             string2 = stringBuffer.toString();
                                                             httpURLConnection3.disconnect();
                                                             bufferedReader.close();
                                                             inputStream2.close();
-                                                            string.close();
+                                                            stringWriter.close();
                                                         }
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         e8.printStackTrace();
@@ -27283,16 +27374,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         string = string;
                                                         O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
@@ -27303,16 +27394,16 @@ public abstract class O_0011 {
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != null) {
-                                                            O_00042.close();
+                                                        if (closeableVar != null) {
+                                                            closeableVar.close();
                                                         }
-                                                        if (string != null) {
-                                                            string.close();
+                                                        if (stringWriter != null) {
+                                                            stringWriter.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
-                                                        O_00042 = inputStream2;
+                                                        closeableVar = inputStream2;
                                                         
                                                         if (httpURLConnection2 == null) {
                                                             try {
@@ -27320,11 +27411,11 @@ public abstract class O_0011 {
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != null) {
-                                                                    O_00042.close();
+                                                                if (closeableVar != null) {
+                                                                    closeableVar.close();
                                                                 }
-                                                                if (string != null) {
-                                                                    string.close();
+                                                                if (stringWriter != null) {
+                                                                    stringWriter.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
@@ -27335,11 +27426,11 @@ public abstract class O_0011 {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != null) {
-                                                                O_00042.close();
+                                                            if (closeableVar != null) {
+                                                                closeableVar.close();
                                                             }
-                                                            if (string != null) {
-                                                                string.close();
+                                                            if (stringWriter != null) {
+                                                                stringWriter.close();
                                                             }
                                                             break;
                                                         }
@@ -27350,27 +27441,27 @@ public abstract class O_0011 {
                                             } catch (IOException e11) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
-                                                O_00042 = inputStream2;
+                                                closeableVar = inputStream2;
                                                 
                                             }
                                         } catch (IOException e13) {
                                             bufferedReader = null;
-                                            r1 = string;
+                                            writer1 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r1;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer1;
                                             e13.printStackTrace();
                                             O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
@@ -27379,20 +27470,20 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
                                             
                                             bufferedReader = null;
-                                            r0 = string;
+                                            writer0 = stringWriter;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
-                                            string = r0;
+                                            closeableVar = bufferedReader;
+                                            stringWriter = writer0;
                                             O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
                                             e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
@@ -27401,11 +27492,11 @@ public abstract class O_0011 {
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != null) {
-                                                O_00042.close();
+                                            if (closeableVar != null) {
+                                                closeableVar.close();
                                             }
-                                            if (string != null) {
-                                                string.close();
+                                            if (stringWriter != null) {
+                                                stringWriter.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
@@ -27413,16 +27504,16 @@ public abstract class O_0011 {
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
-                                            O_00042 = bufferedReader;
+                                            closeableVar = bufferedReader;
                                             if (httpURLConnection2 == null) {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             } else {
@@ -27430,39 +27521,39 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != null) {
-                                                    O_00042.close();
+                                                if (closeableVar != null) {
+                                                    closeableVar.close();
                                                 }
-                                                if (string != null) {
-                                                    string.close();
+                                                if (stringWriter != null) {
+                                                    stringWriter.close();
                                                 }
                                                 break;
                                             }
                                             throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        r1 = 0;
+                                        r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
                                         
-                                        r0 = 0;
+                                        r0 = null;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        string = 0;
+                                        stringWriter = null;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
                                     
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    O_00042 = 0;
-                                    string = 0;
+                                    closeableVar = null;
+                                    stringWriter = null;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {

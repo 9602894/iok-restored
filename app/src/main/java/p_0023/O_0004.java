@@ -130,7 +130,7 @@ public final /* synthetic */ class O_0004 implements com.quickjs.O_0019, Interpo
                                 key = "null";
                             }
                             if (value.size() <= 1) {
-                                value = value.get(0);
+                                value = (List) (value.get(0));
                             }
                             jSONObject2.put(key, value);
                         }

@@ -6424,7 +6424,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
         TextView textView2;
         String str3;
         LivePlayActivity livePlayActivity2 = null;
-        final O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1 = null;
+        O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1 = null;
         ImageView imageView3 = null;
         TextView textView3 = null;
         EditText editText2 = null;

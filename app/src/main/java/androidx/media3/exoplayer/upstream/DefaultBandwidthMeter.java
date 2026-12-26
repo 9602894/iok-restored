@@ -1788,13 +1788,13 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 57:
             case 113:
             case 116:
-            case TbsListener.ErrorCode.APK_PATH_ERROR /* 202 */:
-            case TbsListener.ErrorCode.CREATE_TEMP_CONF_ERROR /* 225 */:
+            case (byte) 202:
+            case (byte) 225:
                 return new int[]{1, 2, 0, 0, 2, 2};
             case 1:
                 return new int[]{1, 4, 2, 3, 4, 1};
             case 2:
-            case TbsListener.ErrorCode.APK_INVALID /* 204 */:
+            case (byte) 204:
                 return new int[]{4, 4, 3, 4, 2, 2};
             case 3:
             case 41:
@@ -1802,15 +1802,15 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 5:
                 return new int[]{1, 1, 1, 2, 2, 2};
             case 6:
-            case 165:
+            case (byte) 165:
                 return new int[]{2, 3, 2, 3, 2, 2};
             case 7:
                 return new int[]{3, 4, 4, 3, 2, 2};
             case 8:
             case 63:
-            case 162:
-            case 186:
-            case 190:
+            case (byte) 162:
+            case (byte) 186:
+            case (byte) 190:
                 return new int[]{4, 2, 2, 2, 2, 2};
             case 9:
                 return new int[]{2, 2, 2, 2, 1, 2};
@@ -1821,8 +1821,8 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 93:
             case 102:
             case 127:
-            case 145:
-            case 188:
+            case (byte) 145:
+            case (byte) 188:
                 return new int[]{0, 0, 0, 0, 0, 2};
             case 12:
                 return new int[]{0, 3, 1, 1, 3, 0};
@@ -1831,47 +1831,47 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 14:
             case 51:
             case 121:
-            case IjkMediaMeta.FF_PROFILE_H264_HIGH_444 /* 144 */:
-            case 172:
-            case 195:
-            case 224:
+            case (byte) 144:
+            case (byte) 172:
+            case (byte) 195:
+            case (byte) 224:
                 return new int[]{0, 2, 2, 2, 2, 2};
             case 15:
             case 55:
-            case 128:
-            case 194:
+            case (byte) 128:
+            case (byte) 194:
                 return new int[]{4, 2, 3, 3, 2, 2};
             case 16:
             case 106:
-            case TbsListener.ErrorCode.COPY_TMPDIR_ERROR /* 214 */:
+            case (byte) 214:
                 return new int[]{1, 1, 1, 1, 2, 2};
             case 18:
                 return new int[]{2, 1, 3, 2, 4, 2};
             case 19:
                 return new int[]{0, 0, 1, 0, 1, 2};
             case 20:
-            case 187:
-            case TbsListener.ErrorCode.APK_VERSION_ERROR /* 203 */:
-            case TbsListener.ErrorCode.UNZIP_IO_ERROR /* 206 */:
+            case (byte) 187:
+            case (byte) 203:
+            case (byte) 206:
                 return new int[]{4, 3, 4, 4, 2, 2};
             case 21:
-            case 175:
-            case 191:
+            case (byte) 175:
+            case (byte) 191:
                 return new int[]{0, 0, 0, 0, 1, 2};
             case 22:
                 return new int[]{1, 3, 1, 3, 4, 2};
             case 23:
             case 84:
             case 92:
-            case TbsListener.ErrorCode.STARTDOWNLOAD_NEEDDOWNLOAD_KEY_ERROR /* 154 */:
-            case TbsListener.ErrorCode.DEXOAT_EXCEPTION /* 226 */:
-            case TbsListener.ErrorCode.DECOUPLE_INCURUPDATE_SUCCESS /* 234 */:
+            case (byte) 154:
+            case (byte) 226:
+            case (byte) 234:
                 return new int[]{4, 4, 4, 4, 2, 2};
             case 24:
                 return new int[]{4, 4, 2, 3, 2, 2};
             case 25:
-            case 141:
-            case TbsListener.ErrorCode.NONEEDDOWNLOAD_OTHER_PROCESS_DOWNLOADING /* 177 */:
+            case (byte) 141:
+            case (byte) 177:
                 return new int[]{1, 2, 2, 2, 2, 2};
             case 26:
                 return new int[]{0, 2, 0, 0, 2, 2};
@@ -1893,36 +1893,36 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 42:
                 return new int[]{2, 2, 2, 1, 2, 2};
             case 36:
-            case TbsListener.ErrorCode.RENAME_EXCEPTION /* 219 */:
+            case (byte) 219:
                 return new int[]{0, 2, 1, 2, 3, 3};
             case 37:
-            case 137:
+            case (byte) 137:
                 return new int[]{3, 3, 2, 2, 2, 2};
             case 38:
                 return new int[]{4, 2, 4, 2, 2, 2};
             case 39:
             case 62:
-            case 134:
+            case (byte) 134:
                 return new int[]{3, 4, 3, 3, 2, 2};
             case 40:
                 return new int[]{0, 1, 0, 0, 0, 2};
             case 43:
-            case TbsListener.ErrorCode.EXCEED_DEXOPT_RETRY_NUM /* 208 */:
+            case (byte) 208:
                 return new int[]{0, 1, 2, 2, 2, 2};
             case 44:
-            case 143:
+            case (byte) 143:
                 return new int[]{4, 3, 3, 4, 2, 2};
             case 45:
                 return new int[]{2, 0, 1, 1, 3, 1};
             case 46:
                 return new int[]{2, 3, 3, 2, 2, 2};
             case 47:
-            case 157:
+            case (byte) 157:
                 return new int[]{2, 4, 4, 4, 2, 2};
             case 48:
             case 111:
-            case 161:
-            case TbsListener.ErrorCode.ROM_NOT_ENOUGH /* 210 */:
+            case (byte) 161:
+            case (byte) 210:
                 return new int[]{4, 2, 4, 4, 2, 2};
             case 49:
                 return new int[]{2, 3, 0, 1, 2, 2};
@@ -1938,7 +1938,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 123:
                 return new int[]{3, 4, 4, 4, 2, 2};
             case 59:
-            case TbsListener.ErrorCode.DEXOPT_EXCEPTION /* 209 */:
+            case (byte) 209:
                 return new int[]{3, 3, 4, 4, 2, 2};
             case 60:
                 return new int[]{1, 3, 2, 1, 2, 2};
@@ -1951,8 +1951,8 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 67:
                 return new int[]{3, 2, 2, 3, 2, 2};
             case 68:
-            case TbsListener.ErrorCode.NO_NEED_STARTDOWNLOAD /* 155 */:
-            case PsExtractor.AUDIO_STREAM /* 192 */:
+            case (byte) 155:
+            case (byte) 192:
                 return new int[]{3, 2, 2, 2, 2, 2};
             case 69:
                 return new int[]{4, 2, 4, 0, 2, 2};
@@ -1979,10 +1979,10 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 104:
                 return new int[]{0, 2, 0, 1, 2, 2};
             case 80:
-            case 130:
+            case (byte) 130:
                 return new int[]{1, 2, 2, 0, 2, 2};
             case 81:
-            case 199:
+            case (byte) 199:
                 return new int[]{4, 3, 2, 4, 2, 2};
             case 82:
                 return new int[]{3, 4, 4, 2, 2, 2};
@@ -2030,7 +2030,7 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 110:
                 return new int[]{1, 0, 4, 2, 2, 2};
             case 112:
-            case TbsListener.ErrorCode.RENAME_SUCCESS /* 230 */:
+            case (byte) 230:
                 return new int[]{4, 3, 3, 2, 2, 2};
             case 114:
                 return new int[]{0, 2, 2, 4, 4, 4};
@@ -2043,146 +2043,146 @@ public final class DefaultBandwidthMeter implements BandwidthMeter, TransferList
             case 120:
                 return new int[]{2, 2, 1, 1, 2, 2};
             case 122:
-            case 138:
+            case (byte) 138:
                 return new int[]{3, 2, 3, 3, 4, 2};
             case 124:
-            case 168:
+            case (byte) 168:
                 return new int[]{4, 3, 3, 3, 2, 2};
             case 125:
                 return new int[]{0, 1, 0, 1, 0, 2};
             case 126:
                 return new int[]{4, 0, 3, 2, 1, 3};
-            case 129:
+            case (byte) 129:
                 return new int[]{3, 3, 1, 1, 2, 2};
-            case TbsListener.ErrorCode.DOWNLOAD_USER_CANCEL /* 131 */:
+            case (byte) 131:
                 return new int[]{1, 0, 0, 0, 2, 2};
-            case TbsListener.ErrorCode.DOWNLOAD_CDN_URL_IS_NULL /* 132 */:
+            case (byte) 132:
                 return new int[]{2, 0, 0, 1, 3, 2};
-            case 133:
+            case (byte) 133:
                 return new int[]{1, 2, 2, 3, 2, 2};
-            case 135:
-            case TbsListener.ErrorCode.EXCEED_COPY_RETRY_NUM /* 211 */:
-            case TbsListener.ErrorCode.INCR_UPDATE_ERROR /* 216 */:
-            case TbsListener.ErrorCode.RENAME_FAIL /* 231 */:
+            case (byte) 135:
+            case (byte) 211:
+            case (byte) 216:
+            case (byte) 231:
                 return new int[]{4, 2, 2, 4, 2, 2};
-            case TsExtractor.TS_STREAM_TYPE_DTS_HD /* 136 */:
+            case (byte) 136:
                 return new int[]{1, 0, 0, 1, 3, 2};
-            case TsExtractor.TS_STREAM_TYPE_DTS_UHD /* 139 */:
+            case (byte) 139:
                 return new int[]{2, 0, 2, 2, 2, 2};
-            case 140:
+            case (byte) 140:
                 return new int[]{0, 2, 4, 4, 3, 1};
-            case 142:
+            case (byte) 142:
                 return new int[]{2, 1, 2, 3, 2, 2};
-            case 146:
+            case (byte) 146:
                 return new int[]{3, 1, 0, 2, 2, 2};
-            case 147:
+            case (byte) 147:
                 return new int[]{3, 2, 1, 3, 4, 2};
-            case 148:
+            case (byte) 148:
                 return new int[]{3, 2, 2, 1, 2, 2};
-            case 149:
+            case (byte) 149:
                 return new int[]{2, 4, 4, 4, 3, 2};
-            case TbsListener.ErrorCode.STARTDOWNLOAD_API_LEVEL_BELOW_FROYO /* 150 */:
+            case (byte) 150:
                 return new int[]{1, 0, 4, 1, 1, 0};
-            case TbsListener.ErrorCode.NEEDDOWNLOAD_STATIC_INSTALLING /* 151 */:
-            case TbsListener.ErrorCode.INSTALL_SUCCESS_AND_RELEASE_LOCK /* 232 */:
+            case (byte) 151:
+            case (byte) 232:
                 return new int[]{3, 1, 2, 2, 2, 2};
-            case TbsListener.ErrorCode.NEEDDOWNLOAD_TMPCORE_PREPARING /* 152 */:
+            case (byte) 152:
                 return new int[]{3, 4, 3, 2, 2, 2};
-            case TbsListener.ErrorCode.STARTDOWNLOAD_LOCKED_IO_FAILED /* 153 */:
-            case TbsListener.ErrorCode.DECOUPLE_INCURUPDATE_FAIL /* 235 */:
+            case (byte) 153:
+            case (byte) 235:
                 return new int[]{2, 3, 3, 4, 2, 2};
-            case 156:
+            case (byte) 156:
                 return new int[]{3, 4, 2, 1, 2, 2};
-            case 158:
+            case (byte) 158:
                 return new int[]{2, 1, 4, 3, 0, 4};
-            case 159:
+            case (byte) 159:
                 return new int[]{0, 0, 3, 0, 0, 2};
-            case 160:
+            case (byte) 160:
                 return new int[]{2, 2, 4, 3, 2, 2};
-            case 163:
+            case (byte) 163:
                 return new int[]{0, 0, 1, 2, 4, 2};
-            case 164:
+            case (byte) 164:
                 return new int[]{2, 3, 1, 2, 4, 2};
-            case 166:
+            case (byte) 166:
                 return new int[]{1, 2, 4, 4, 3, 2};
-            case 167:
+            case (byte) 167:
                 return new int[]{2, 2, 3, 1, 2, 2};
-            case 169:
+            case (byte) 169:
                 return new int[]{2, 1, 2, 3, 2, 1};
-            case 170:
+            case (byte) 170:
                 return new int[]{3, 3, 3, 3, 2, 2};
-            case 171:
+            case (byte) 171:
                 return new int[]{1, 0, 2, 2, 4, 4};
-            case 173:
+            case (byte) 173:
                 return new int[]{2, 0, 2, 1, 2, 0};
-            case 174:
+            case (byte) 174:
                 return new int[]{3, 4, 1, 3, 2, 2};
-            case 176:
+            case (byte) 176:
                 return new int[]{2, 2, 4, 1, 2, 2};
-            case TbsListener.ErrorCode.APP_SET_MIN_CORE_VER /* 178 */:
+            case (byte) 178:
                 return new int[]{1, 4, 4, 4, 4, 2};
-            case 179:
+            case (byte) 179:
                 return new int[]{0, 3, 2, 3, 1, 2};
-            case 180:
+            case (byte) 180:
                 return new int[]{0, 0, 1, 1, 3, 2};
-            case 181:
+            case (byte) 181:
                 return new int[]{1, 0, 0, 1, 2, 2};
-            case 182:
+            case (byte) 182:
                 return new int[]{1, 0, 0, 1, 3, 3};
-            case 183:
+            case (byte) 183:
                 return new int[]{3, 3, 2, 0, 2, 2};
-            case 184:
+            case (byte) 184:
                 return new int[]{3, 1, 1, 2, 2, 0};
-            case 185:
-            case TbsListener.ErrorCode.TPATCH_FAIL /* 238 */:
+            case (byte) 185:
+            case (byte) 238:
                 return new int[]{4, 2, 4, 3, 2, 2};
-            case PsExtractor.PRIVATE_STREAM_1 /* 189 */:
+            case (byte) 189:
                 return new int[]{2, 3, 3, 3, 1, 1};
-            case 193:
+            case (byte) 193:
                 return new int[]{0, 1, 1, 1, 2, 2};
-            case 196:
+            case (byte) 196:
                 return new int[]{4, 4, 3, 2, 2, 2};
-            case 197:
+            case (byte) 197:
                 return new int[]{2, 2, 3, 4, 4, 2};
-            case 198:
+            case (byte) 198:
                 return new int[]{2, 4, 4, 1, 2, 2};
-            case 200:
+            case (byte) 200:
                 return new int[]{2, 2, 1, 2, 2, 2};
-            case TbsListener.ErrorCode.EXCEED_UNZIP_RETRY_NUM /* 201 */:
+            case (byte) 201:
                 return new int[]{2, 3, 2, 1, 2, 2};
-            case TbsListener.ErrorCode.UNZIP_DIR_ERROR /* 205 */:
+            case (byte) 205:
                 return new int[]{3, 2, 1, 2, 2, 2};
-            case TbsListener.ErrorCode.UNZIP_OTHER_ERROR /* 207 */:
+            case (byte) 207:
                 return new int[]{3, 4, 1, 0, 2, 2};
-            case TbsListener.ErrorCode.COPY_FAIL /* 212 */:
+            case (byte) 212:
                 return new int[]{3, 1, 1, 1, 2, 2};
-            case TbsListener.ErrorCode.COPY_SRCDIR_ERROR /* 213 */:
+            case (byte) 213:
                 return new int[]{3, 2, 4, 3, 2, 2};
-            case TbsListener.ErrorCode.COPY_EXCEPTION /* 215 */:
+            case (byte) 215:
                 return new int[]{2, 4, 1, 0, 2, 2};
-            case TbsListener.ErrorCode.INCR_UPDATE_FAIL /* 217 */:
+            case (byte) 217:
                 return new int[]{0, 0, 0, 0, 0, 0};
-            case TbsListener.ErrorCode.INCR_UPDATE_EXCEPTION /* 218 */:
+            case (byte) 218:
                 return new int[]{3, 4, 2, 1, 3, 2};
-            case TbsListener.ErrorCode.COPY_INSTALL_SUCCESS /* 220 */:
+            case (byte) 220:
                 return new int[]{3, 3, 2, 3, 4, 2};
-            case TbsListener.ErrorCode.INCRUPDATE_INSTALL_SUCCESS /* 221 */:
+            case (byte) 221:
                 return new int[]{2, 2, 4, 1, 3, 1};
-            case TbsListener.ErrorCode.UNLZMA_FAIURE /* 222 */:
+            case (byte) 222:
                 return new int[]{2, 1, 1, 2, 1, 2};
-            case TbsListener.ErrorCode.EXCEED_LZMA_RETRY_NUM /* 223 */:
+            case (byte) 223:
                 return new int[]{1, 2, 3, 4, 3, 2};
-            case TbsListener.ErrorCode.HOST_CONTEXT_IS_NULL /* 227 */:
+            case (byte) 227:
                 return new int[]{2, 2, 1, 1, 2, 4};
-            case TbsListener.ErrorCode.INCR_ERROR_DETAIL /* 228 */:
+            case (byte) 228:
                 return new int[]{0, 2, 1, 2, 2, 2};
-            case TbsListener.ErrorCode.INSTALL_FROM_UNZIP /* 229 */:
+            case (byte) 229:
                 return new int[]{0, 0, 1, 2, 2, 2};
-            case TbsListener.ErrorCode.DECOUPLE_INSTLL_SUCCESS /* 233 */:
+            case (byte) 233:
                 return new int[]{1, 2, 1, 1, 2, 2};
-            case TbsListener.ErrorCode.TPATCH_INSTALL_SUCCESS /* 236 */:
+            case (byte) 236:
                 return new int[]{2, 4, 2, 1, 1, 2};
-            case TbsListener.ErrorCode.DECOUPLE_TPATCH_INSTALL_SUCCESS /* 237 */:
+            case (byte) 237:
                 return new int[]{4, 4, 4, 3, 2, 2};
             default:
                 return new int[]{2, 2, 2, 2, 2, 2};

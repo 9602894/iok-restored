@@ -210,10 +210,10 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
                     r14 = 0;
                 }
                 LayoutParams layoutParams = (LayoutParams) childAt.getLayoutParams();
-                layoutParams.expanded = r14;
-                layoutParams.extraPixels = r14;
-                layoutParams.cellsUsed = r14;
-                layoutParams.expandable = r14;
+                layoutParams.expanded = (boolean) (r14);
+                layoutParams.extraPixels = (int) (r14);
+                layoutParams.cellsUsed = (int) (r14);
+                layoutParams.expandable = (boolean) (r14);
                 ((LinearLayout.LayoutParams) layoutParams).leftMargin = r14;
                 ((LinearLayout.LayoutParams) layoutParams).rightMargin = r14;
                 layoutParams.preventEdgeOffset = z4 && ((ActionMenuItemView) childAt).hasText();

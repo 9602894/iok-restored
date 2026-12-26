@@ -42,7 +42,7 @@ public abstract class ScatterSet<E> {
 
         @Override // java.util.Set, java.util.Collection
         public boolean contains(Object obj) {
-            return ScatterSet.this.contains(obj);
+            return (E) (ScatterSet.this.contains(obj));
         }
 
         @Override // java.util.Set, java.util.Collection
@@ -342,7 +342,7 @@ public abstract class ScatterSet<E> {
                     if ((255 & j) < 128) {
                         var r12 = (Object) objArr[(i << 3) + i3];
                         if (predicate.invoke(r12).booleanValue()) {
-                            return r12;
+                            return (E) (r12);
                         }
                     }
                     j >>= 8;
@@ -606,7 +606,7 @@ public abstract class ScatterSet<E> {
                         if ((255 & j) < 128) {
                             var r12 = (Object) objArr[(i << 3) + i3];
                             if (predicate.invoke(r12).booleanValue()) {
-                                return r12;
+                                return (E) (r12);
                             }
                         }
                         j >>= 8;

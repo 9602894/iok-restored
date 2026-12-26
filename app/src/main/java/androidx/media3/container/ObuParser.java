@@ -224,7 +224,7 @@ public final class ObuParser {
                 }
             }
             this.seqLevelIdx0 = bits2;
-            this.seqTier0 = r8;
+            this.seqTier0 = (int) (r8);
             this.initialDisplayDelayMinus1 = bits;
             parsableBitArray.skipBits(3);
             boolean bit5 = parsableBitArray.readBit();

@@ -422,7 +422,7 @@ public abstract class ObjectList<E> {
         for (int i2 = 0; i2 < i; i2++) {
             var r3 = (Object) objArr[i2];
             if (predicate.invoke(r3).booleanValue()) {
-                return r3;
+                return (E) (r3);
             }
         }
         return null;
@@ -463,7 +463,7 @@ public abstract class ObjectList<E> {
             }
             r2 = (Object) objArr[i];
         } while (!predicate.invoke(r2).booleanValue());
-        return r2;
+        return (E) (r2);
     }
 
     /* JADX WARN: Type inference failed for: r3v0, types: [E, java.lang.Object] */
@@ -474,7 +474,7 @@ public abstract class ObjectList<E> {
         for (int i2 = 0; i2 < i; i2++) {
             var r3 = (Object) objArr[i2];
             if (predicate.invoke(r3).booleanValue()) {
-                return r3;
+                return (E) (r3);
             }
         }
         throw new NoSuchElementException("ObjectList contains no element matching the predicate.");
@@ -519,7 +519,7 @@ public abstract class ObjectList<E> {
                 throw new NoSuchElementException("ObjectList contains no element matching the predicate.");
             }
         } while (!predicate.invoke(r2).booleanValue());
-        return r2;
+        return (E) (r2);
     }
 
     public final String joinToString(CharSequence separator, CharSequence prefix, CharSequence postfix, int i, CharSequence truncated) {

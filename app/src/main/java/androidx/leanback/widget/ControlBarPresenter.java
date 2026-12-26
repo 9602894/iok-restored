@@ -116,7 +116,7 @@ class ControlBarPresenter extends Presenter {
         }
 
         private void bindControlToAction(final int i, ObjectAdapter objectAdapter, Presenter presenter) {
-            final Presenter.ViewHolder viewHolderOnCreateViewHolder = this.mViewHolders.get(i);
+            Presenter.ViewHolder viewHolderOnCreateViewHolder = this.mViewHolders.get(i);
             Object obj = objectAdapter.get(i);
             if (viewHolderOnCreateViewHolder == null) {
                 viewHolderOnCreateViewHolder = presenter.onCreateViewHolder(this.mControlBar);

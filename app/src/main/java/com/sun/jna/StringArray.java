@@ -41,7 +41,7 @@ public class StringArray extends Memory implements Function.PostCallRead {
                 if (z) {
                     wString = string;
                     wString = wideString;
-                    wString = new WString(wString);
+                    wString = (String) (new WString(wString));
                 } else {
                     wString = string;
                     wString = wideString;

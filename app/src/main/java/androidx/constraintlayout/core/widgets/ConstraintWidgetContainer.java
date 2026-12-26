@@ -555,7 +555,7 @@ public class ConstraintWidgetContainer extends WidgetContainer {
                 ConstraintWidget.DimensionBehaviour dimensionBehaviour9 = this.mListDimensionBehaviors[0];
                 ConstraintWidget.DimensionBehaviour dimensionBehaviour10 = ConstraintWidget.DimensionBehaviour.WRAP_CONTENT;
                 if (dimensionBehaviour9 == dimensionBehaviour10 && i2 > 0 && getWidth() > i2) {
-                    this.mWidthMeasuredTooSmall = r6;
+                    this.mWidthMeasuredTooSmall = (boolean) (r6);
                     this.mListDimensionBehaviors[0] = ConstraintWidget.DimensionBehaviour.FIXED;
                     setWidth(i2);
                     z3 = true;
@@ -566,7 +566,7 @@ public class ConstraintWidgetContainer extends WidgetContainer {
                     z4 = z2;
                     i3 = 8;
                 } else {
-                    this.mHeightMeasuredTooSmall = r6;
+                    this.mHeightMeasuredTooSmall = (boolean) (r6);
                     this.mListDimensionBehaviors[r6] = ConstraintWidget.DimensionBehaviour.FIXED;
                     setHeight(i);
                     i3 = 8;

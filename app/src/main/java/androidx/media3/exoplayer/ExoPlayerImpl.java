@@ -1418,7 +1418,7 @@ final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
         Pair<Boolean, Integer> pairEvaluateMediaItemTransitionReason = evaluateMediaItemTransitionReason(playbackInfo, playbackInfo2, z, i2, !zEquals, z2);
         boolean zBooleanValue = ((Boolean) pairEvaluateMediaItemTransitionReason.first).booleanValue();
         final int iIntValue = ((Integer) pairEvaluateMediaItemTransitionReason.second).intValue();
-        final MediaItem mediaItem = null;
+        MediaItem mediaItem = null;
         if (zBooleanValue) {
             if (!playbackInfo.timeline.isEmpty()) {
                 mediaItem = playbackInfo.timeline.getWindow(playbackInfo.timeline.getPeriodByUid(playbackInfo.periodId.periodUid, this.period).windowIndex, this.window).mediaItem;

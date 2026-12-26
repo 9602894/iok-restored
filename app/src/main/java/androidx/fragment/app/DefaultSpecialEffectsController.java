@@ -307,7 +307,7 @@ class DefaultSpecialEffectsController extends SpecialEffectsController {
         SpecialEffectsController.Operation operation7 = operation;
         SpecialEffectsController.Operation operation8 = operation2;
         HashMap map2 = new HashMap();
-        final FragmentTransitionImpl fragmentTransitionImpl = null;
+        FragmentTransitionImpl fragmentTransitionImpl = null;
         for (TransitionInfo transitionInfo : list) {
             if (!transitionInfo.isVisibilityUnchanged()) {
                 FragmentTransitionImpl handlingImpl = transitionInfo.getHandlingImpl();

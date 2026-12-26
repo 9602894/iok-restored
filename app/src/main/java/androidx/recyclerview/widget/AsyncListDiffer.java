@@ -108,7 +108,7 @@ public class AsyncListDiffer<T> {
                             Object obj = list2.get(i2);
                             Object obj2 = list.get(i3);
                             if (obj != null && obj2 != null) {
-                                return AsyncListDiffer.this.mConfig.getDiffCallback().areContentsTheSame(obj, obj2);
+                                return (T) (AsyncListDiffer.this.mConfig.getDiffCallback().areContentsTheSame(obj, obj2));
                             }
                             if (obj == null && obj2 == null) {
                                 return true;
@@ -124,7 +124,7 @@ public class AsyncListDiffer<T> {
                             if (obj == null || obj2 == null) {
                                 return obj == null && obj2 == null;
                             }
-                            return AsyncListDiffer.this.mConfig.getDiffCallback().areItemsTheSame(obj, obj2);
+                            return (T) (AsyncListDiffer.this.mConfig.getDiffCallback().areItemsTheSame(obj, obj2));
                         }
 
                         /* JADX WARN: Multi-variable type inference failed */
@@ -136,7 +136,7 @@ public class AsyncListDiffer<T> {
                             if (obj == null || obj2 == null) {
                                 throw new AssertionError();
                             }
-                            return AsyncListDiffer.this.mConfig.getDiffCallback().getChangePayload(obj, obj2);
+                            return (T) (AsyncListDiffer.this.mConfig.getDiffCallback().getChangePayload(obj, obj2));
                         }
 
                         @Override // androidx.recyclerview.widget.DiffUtil.Callback

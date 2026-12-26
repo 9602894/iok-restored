@@ -76,25 +76,25 @@ public class PlayerControlView extends FrameLayout {
     private long[] adGroupTimesMs;
 
     @Nullable
-    private final View audioTrackButton;
-    private final AudioTrackSelectionAdapter audioTrackSelectionAdapter;
-    private final float buttonAlphaDisabled;
-    private final float buttonAlphaEnabled;
-    private final ComponentListener componentListener;
+    private View audioTrackButton;
+    private AudioTrackSelectionAdapter audioTrackSelectionAdapter;
+    private float buttonAlphaDisabled;
+    private float buttonAlphaEnabled;
+    private ComponentListener componentListener;
 
     @Nullable
     private final Class<?> compositionPlayerClazz;
 
     @Nullable
-    private final Method compositionPlayerIsScrubbingModeEnabledMethod;
+    private Method compositionPlayerIsScrubbingModeEnabledMethod;
 
     @Nullable
-    private final Method compositionPlayerSetScrubbingModeEnabledMethod;
-    private final PlayerControlViewLayoutManager controlViewLayoutManager;
+    private Method compositionPlayerSetScrubbingModeEnabledMethod;
+    private PlayerControlViewLayoutManager controlViewLayoutManager;
     private long currentWindowOffset;
 
     @Nullable
-    private final TextView durationView;
+    private TextView durationView;
 
     @Nullable
     private final Class<?> exoplayerClazz;
@@ -102,116 +102,116 @@ public class PlayerControlView extends FrameLayout {
     private boolean[] extraPlayedAdGroups;
 
     @Nullable
-    private final View fastForwardButton;
+    private View fastForwardButton;
 
     @Nullable
-    private final TextView fastForwardButtonTextView;
-    private final StringBuilder formatBuilder;
-    private final Formatter formatter;
+    private TextView fastForwardButtonTextView;
+    private StringBuilder formatBuilder;
+    private Formatter formatter;
 
     @Nullable
-    private final ImageView fullscreenButton;
-    private final String fullscreenEnterContentDescription;
-    private final Drawable fullscreenEnterDrawable;
-    private final String fullscreenExitContentDescription;
-    private final Drawable fullscreenExitDrawable;
+    private ImageView fullscreenButton;
+    private String fullscreenEnterContentDescription;
+    private Drawable fullscreenEnterDrawable;
+    private String fullscreenExitContentDescription;
+    private Drawable fullscreenExitDrawable;
     private boolean isAttachedToWindow;
     private boolean isFullscreen;
 
     @Nullable
-    private final Method isScrubbingModeEnabledMethod;
+    private Method isScrubbingModeEnabledMethod;
 
     @Nullable
-    private final ImageView minimalFullscreenButton;
+    private ImageView minimalFullscreenButton;
     private boolean multiWindowTimeBar;
     private boolean needToHideBars;
 
     @Nullable
-    private final ImageView nextButton;
+    private ImageView nextButton;
 
     @Nullable
     private OnFullScreenModeChangedListener onFullScreenModeChangedListener;
-    private final Drawable pauseButtonDrawable;
-    private final Timeline.Period period;
-    private final Drawable playButtonDrawable;
+    private Drawable pauseButtonDrawable;
+    private Timeline.Period period;
+    private Drawable playButtonDrawable;
 
     @Nullable
-    private final ImageView playPauseButton;
-    private final PlaybackSpeedAdapter playbackSpeedAdapter;
+    private ImageView playPauseButton;
+    private PlaybackSpeedAdapter playbackSpeedAdapter;
 
     @Nullable
-    private final View playbackSpeedButton;
+    private View playbackSpeedButton;
     private boolean[] playedAdGroups;
 
     @Nullable
     private Player player;
 
     @Nullable
-    private final TextView positionView;
+    private TextView positionView;
 
     @Nullable
-    private final ImageView previousButton;
+    private ImageView previousButton;
 
     @Nullable
     private ProgressUpdateListener progressUpdateListener;
-    private final String repeatAllButtonContentDescription;
-    private final Drawable repeatAllButtonDrawable;
-    private final String repeatOffButtonContentDescription;
-    private final Drawable repeatOffButtonDrawable;
-    private final String repeatOneButtonContentDescription;
-    private final Drawable repeatOneButtonDrawable;
+    private String repeatAllButtonContentDescription;
+    private Drawable repeatAllButtonDrawable;
+    private String repeatOffButtonContentDescription;
+    private Drawable repeatOffButtonDrawable;
+    private String repeatOneButtonContentDescription;
+    private Drawable repeatOneButtonDrawable;
 
     @Nullable
-    private final ImageView repeatToggleButton;
+    private ImageView repeatToggleButton;
     private int repeatToggleModes;
-    private final Resources resources;
+    private Resources resources;
 
     @Nullable
-    private final View rewindButton;
+    private View rewindButton;
 
     @Nullable
-    private final TextView rewindButtonTextView;
+    private TextView rewindButtonTextView;
     private boolean scrubbing;
 
     @Nullable
-    private final Method setScrubbingModeEnabledMethod;
-    private final SettingsAdapter settingsAdapter;
+    private Method setScrubbingModeEnabledMethod;
+    private SettingsAdapter settingsAdapter;
 
     @Nullable
-    private final View settingsButton;
-    private final RecyclerView settingsView;
-    private final PopupWindow settingsWindow;
-    private final int settingsWindowMargin;
+    private View settingsButton;
+    private RecyclerView settingsView;
+    private PopupWindow settingsWindow;
+    private int settingsWindowMargin;
     private boolean showMultiWindowTimeBar;
     private boolean showPlayButtonIfSuppressed;
     private int showTimeoutMs;
 
     @Nullable
-    private final ImageView shuffleButton;
-    private final Drawable shuffleOffButtonDrawable;
-    private final String shuffleOffContentDescription;
-    private final Drawable shuffleOnButtonDrawable;
-    private final String shuffleOnContentDescription;
+    private ImageView shuffleButton;
+    private Drawable shuffleOffButtonDrawable;
+    private String shuffleOffContentDescription;
+    private Drawable shuffleOnButtonDrawable;
+    private String shuffleOnContentDescription;
 
     @Nullable
-    private final ImageView subtitleButton;
-    private final Drawable subtitleOffButtonDrawable;
-    private final String subtitleOffContentDescription;
-    private final Drawable subtitleOnButtonDrawable;
-    private final String subtitleOnContentDescription;
-    private final TextTrackSelectionAdapter textTrackSelectionAdapter;
+    private ImageView subtitleButton;
+    private Drawable subtitleOffButtonDrawable;
+    private String subtitleOffContentDescription;
+    private Drawable subtitleOnButtonDrawable;
+    private String subtitleOnContentDescription;
+    private TextTrackSelectionAdapter textTrackSelectionAdapter;
 
     @Nullable
-    private final TimeBar timeBar;
+    private TimeBar timeBar;
     private int timeBarMinUpdateIntervalMs;
     private boolean timeBarScrubbingEnabled;
-    private final TrackNameProvider trackNameProvider;
-    private final Runnable updateProgressAction;
-    private final CopyOnWriteArrayList<VisibilityListener> visibilityListeners;
+    private TrackNameProvider trackNameProvider;
+    private Runnable updateProgressAction;
+    private CopyOnWriteArrayList<VisibilityListener> visibilityListeners;
 
     @Nullable
-    private final ImageView vrButton;
-    private final Timeline.Window window;
+    private ImageView vrButton;
+    private Timeline.Window window;
 
     public final class AudioTrackSelectionAdapter extends TrackSelectionAdapter {
         private AudioTrackSelectionAdapter() {
@@ -2172,7 +2172,7 @@ public class PlayerControlView extends FrameLayout {
                                     } else {
                                         playerControlView2 = playerControlView;
                                         i20 = i38;
-                                        playerControlView2.timeBar = r3;
+                                        playerControlView2.timeBar = (TimeBar) (r3);
                                         r4 = r3;
                                     }
                                     timeBar2 = playerControlView2.timeBar;
@@ -2210,8 +2210,8 @@ public class PlayerControlView extends FrameLayout {
                                         playerControlView2.rewindButtonTextView = textView;
                                         playerControlView2.rewindButton = textView;
                                     } else {
-                                        playerControlView2.rewindButtonTextView = r4;
-                                        playerControlView2.rewindButton = r4;
+                                        playerControlView2.rewindButtonTextView = (TextView) (r4);
+                                        playerControlView2.rewindButton = (View) (r4);
                                     }
                                     view = playerControlView2.rewindButton;
                                     if (view != null) {
@@ -2388,7 +2388,7 @@ public class PlayerControlView extends FrameLayout {
                         } else {
                             playerControlView2 = playerControlView;
                             i20 = i38;
-                            playerControlView2.timeBar = r3;
+                            playerControlView2.timeBar = (TimeBar) (r3);
                             r4 = r3;
                         }
                         timeBar2 = playerControlView2.timeBar;
@@ -2426,8 +2426,8 @@ public class PlayerControlView extends FrameLayout {
                             playerControlView2.rewindButtonTextView = textView;
                             playerControlView2.rewindButton = textView;
                         } else {
-                            playerControlView2.rewindButtonTextView = r4;
-                            playerControlView2.rewindButton = r4;
+                            playerControlView2.rewindButtonTextView = (TextView) (r4);
+                            playerControlView2.rewindButton = (View) (r4);
                         }
                         view = playerControlView2.rewindButton;
                         if (view != null) {
@@ -2604,7 +2604,7 @@ public class PlayerControlView extends FrameLayout {
         } else {
             playerControlView2 = playerControlView;
             i20 = i38;
-            playerControlView2.timeBar = r3;
+            playerControlView2.timeBar = (TimeBar) (r3);
             r4 = r3;
         }
         timeBar2 = playerControlView2.timeBar;
@@ -2642,8 +2642,8 @@ public class PlayerControlView extends FrameLayout {
             playerControlView2.rewindButtonTextView = textView;
             playerControlView2.rewindButton = textView;
         } else {
-            playerControlView2.rewindButtonTextView = r4;
-            playerControlView2.rewindButton = r4;
+            playerControlView2.rewindButtonTextView = (TextView) (r4);
+            playerControlView2.rewindButton = (View) (r4);
         }
         view = playerControlView2.rewindButton;
         if (view != null) {

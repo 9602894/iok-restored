@@ -1542,18 +1542,18 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
                         case 125:
                         case 126:
                         case 127:
-                        case 128:
-                        case 129:
-                        case 130:
-                        case TbsListener.ErrorCode.DOWNLOAD_USER_CANCEL /* 131 */:
-                        case TbsListener.ErrorCode.DOWNLOAD_CDN_URL_IS_NULL /* 132 */:
-                        case 133:
-                        case 134:
-                        case 135:
-                        case TsExtractor.TS_STREAM_TYPE_DTS_HD /* 136 */:
-                        case 137:
-                        case 138:
-                        case TsExtractor.TS_STREAM_TYPE_DTS_UHD /* 139 */:
+                        case (byte) 128:
+                        case (byte) 129:
+                        case (byte) 130:
+                        case (byte) 131:
+                        case (byte) 132:
+                        case (byte) 133:
+                        case (byte) 134:
+                        case (byte) 135:
+                        case (byte) 136:
+                        case (byte) 137:
+                        case (byte) 138:
+                        case (byte) 139:
                             return true;
                     }
                 }

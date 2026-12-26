@@ -495,7 +495,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
             return null;
         }
         try {
-            return find(obj, false);
+            return (K) (find(obj, false));
         } catch (ClassCastException unused) {
             return null;
         }

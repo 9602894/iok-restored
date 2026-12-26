@@ -315,7 +315,7 @@ public final class O_0002 implements O_0005 {
             }
             return inputStreamOpenInputStream;
         } catch (Throwable th3) {
-            r5 = r6;
+            r5 = (int) (r6);
             if (r5 != null) {
                 r5.close();
             }

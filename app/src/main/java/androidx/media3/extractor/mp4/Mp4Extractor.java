@@ -686,11 +686,11 @@ public final class Mp4Extractor implements Extractor, SeekMap {
         }
         mp4Track.sampleIndex++;
         this.sampleTrackIndex = -1;
-        this.sampleBytesRead = r5;
-        this.sampleBytesWritten = r5;
-        this.sampleCurrentNalBytesRemaining = r5;
-        this.isSampleDependedOn = r5;
-        return r5;
+        this.sampleBytesRead = (int) (r5);
+        this.sampleBytesWritten = (int) (r5);
+        this.sampleCurrentNalBytesRemaining = (int) (r5);
+        this.isSampleDependedOn = (boolean) (r5);
+        return (int) (r5);
     }
 
     private int readSefData(ExtractorInput extractorInput, PositionHolder positionHolder) {

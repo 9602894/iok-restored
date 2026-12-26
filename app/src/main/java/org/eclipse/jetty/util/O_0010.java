@@ -110,7 +110,7 @@ public abstract class O_0010 implements Cloneable, Serializable {
             return (E) ((List) obj).get(i);
         }
         if (i == 0) {
-            return obj;
+            return (E) (obj);
         }
         throw new IndexOutOfBoundsException();
     }

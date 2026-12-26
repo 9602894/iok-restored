@@ -158,7 +158,7 @@ public class Chain {
                 }
             }
             if (obj != null) {
-                r8 = obj;
+                r8 = (ConstraintWidget) (obj);
                 z6 = z6;
             } else {
                 z6 = true;

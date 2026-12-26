@@ -187,13 +187,13 @@ public class ArrayMap<K, V> extends SimpleArrayMap<K, V> implements Map<K, V> {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.collection.SimpleArrayMap, java.util.Map
     public boolean containsKey(@Nullable Object obj) {
-        return super.containsKey(obj);
+        return (K) (super.containsKey(obj));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.collection.SimpleArrayMap, java.util.Map
     public boolean containsValue(@Nullable Object obj) {
-        return super.containsValue(obj);
+        return (V) (super.containsValue(obj));
     }
 
     @Override // java.util.Map
@@ -211,7 +211,7 @@ public class ArrayMap<K, V> extends SimpleArrayMap<K, V> implements Map<K, V> {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.collection.SimpleArrayMap, java.util.Map
     public V get(@Nullable Object obj) {
-        return (V) super.get(obj);
+        return (K) ((V) super.get(obj));
     }
 
     @Override // java.util.Map
@@ -237,7 +237,7 @@ public class ArrayMap<K, V> extends SimpleArrayMap<K, V> implements Map<K, V> {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.collection.SimpleArrayMap, java.util.Map
     public V remove(@Nullable Object obj) {
-        return (V) super.remove(obj);
+        return (K) ((V) super.remove(obj));
     }
 
     public boolean removeAll(@NonNull Collection<?> collection) {
@@ -404,7 +404,7 @@ public class ArrayMap<K, V> extends SimpleArrayMap<K, V> implements Map<K, V> {
 
         @Override // java.util.Collection
         public boolean contains(Object obj) {
-            return ArrayMap.this.__restricted$indexOfValue(obj) >= 0;
+            return (V) (ArrayMap.this.__restricted$indexOfValue(obj) >= 0);
         }
 
         @Override // java.util.Collection

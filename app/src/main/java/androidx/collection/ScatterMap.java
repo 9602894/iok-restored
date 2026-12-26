@@ -48,18 +48,18 @@ public abstract class ScatterMap<K, V> {
 
         @Override // java.util.Map
         public boolean containsKey(Object obj) {
-            return ScatterMap.this.containsKey(obj);
+            return (K) (ScatterMap.this.containsKey(obj));
         }
 
         @Override // java.util.Map
         public boolean containsValue(Object obj) {
-            return ScatterMap.this.containsValue(obj);
+            return (V) (ScatterMap.this.containsValue(obj));
         }
 
 
         @Override // java.util.Map
         public V get(Object obj) {
-            return ScatterMap.this.get(obj);
+            return (K) (ScatterMap.this.get(obj));
         }
 
         public Set<Map.Entry<K, V>> getEntries() {

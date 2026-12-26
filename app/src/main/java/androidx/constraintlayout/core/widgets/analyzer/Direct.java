@@ -333,7 +333,7 @@ public class Direct {
                         r2 = 1;
                     }
                     r2 = i3;
-                    return r2;
+                    return (boolean) (r2);
                 }
                 i9 /= i7 + 1;
                 i3 = 1;
@@ -422,7 +422,7 @@ public class Direct {
                     r2 = 1;
                 }
                 r2 = i3;
-                return r2;
+                return (boolean) (r2);
             }
             if (!canMeasure(1, constraintWidget3)) {
                 return false;

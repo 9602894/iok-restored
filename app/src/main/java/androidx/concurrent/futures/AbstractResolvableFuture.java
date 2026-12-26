@@ -391,7 +391,7 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
         if (obj == NULL) {
             return null;
         }
-        return obj;
+        return (V) (obj);
     }
 
     public static Object getFutureValue(O_0032 o_0032) {

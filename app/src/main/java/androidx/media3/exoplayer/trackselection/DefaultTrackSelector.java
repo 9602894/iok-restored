@@ -2472,7 +2472,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
 
     @Nullable
     public Pair<ExoTrackSelection.Definition, Integer> selectAudioTrack(MappingTrackSelector.MappedTrackInfo mappedTrackInfo, int[][][] iArr, final int[] iArr2, final Parameters parameters) {
-        final boolean z = false;
+        boolean z = false;
         for (int i = 0; i < mappedTrackInfo.getRendererCount(); i++) {
             if (2 == mappedTrackInfo.getRendererType(i) && mappedTrackInfo.getTrackGroups(i).length > 0) {
                 z = true;
@@ -2572,7 +2572,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
     @Nullable
     public Pair<ExoTrackSelection.Definition, Integer> selectVideoTrack(MappingTrackSelector.MappedTrackInfo mappedTrackInfo, int[][][] iArr, final int[] iArr2, final Parameters parameters, @Nullable final String str) {
         Context context;
-        final Point currentDisplayModeSize = null;
+        Point currentDisplayModeSize = null;
         if (parameters.audioOffloadPreferences.audioOffloadMode == 2) {
             return null;
         }

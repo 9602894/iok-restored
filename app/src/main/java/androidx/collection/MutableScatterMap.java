@@ -55,7 +55,7 @@ public final class MutableScatterMap<K, V> extends ScatterMap<K, V> {
 
         @Override // androidx.collection.ScatterMap.MapWrapper, java.util.Map
         public V remove(Object obj) {
-            return MutableScatterMap.this.remove(obj);
+            return (K) (MutableScatterMap.this.remove(obj));
         }
     }
 
