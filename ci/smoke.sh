@@ -90,6 +90,11 @@ if grep -q "FATAL EXCEPTION" logcat.txt && grep -A2 "FATAL EXCEPTION" logcat.txt
   CRASHED=1
 fi
 
+if ! grep -q "mCurrentFocus=Window{.*$PKG" focus.txt 2>/dev/null; then
+  echo "SMOKE FAIL: $PKG window is not the current focus (UI not displayed / stuck on splash?)"
+  grep -E 'mCurrentFocus|topResumedActivity' focus.txt || true
+  CRASHED=1
+fi
 if grep -q "Application Not Responding: $PKG" focus.txt 2>/dev/null; then
   echo "SMOKE FAIL: ANR dialog for $PKG (main thread stuck)"
   CRASHED=1

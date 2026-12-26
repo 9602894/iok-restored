@@ -5339,15 +5339,12 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
     /* JADX INFO: renamed from: ۧۦۣۣ, reason: not valid java name and contains not printable characters */
     public static p_0080.O_0010 m548() {
         // Static holder getter; decompiled state machine returned null
-        // (emulator smoke: LoginActivity.init NPE at m545(m548())).
-        // Lazily create the holder exactly as init() does when null, so
-        // callers never observe a null holder regardless of the order
-        // the flattened init() states execute in.
-        if (p_0080.O_0010.f2101O_0003 == null) {
-            p_0080.O_0010 holder = new p_0080.O_0010(7, false);
-            holder.f2103O_0002 = new MutableLiveData();
-            p_0080.O_0010.f2101O_0003 = holder;
-        }
+        // even after init() assigned the holder (emulator smoke:
+        // LoginActivity.init NPE at m545(m548())). Return the field
+        // directly. NOTE: do not lazily create here -- init() state
+        // 1752735 branches on m548()==null to create the holder and
+        // advance; a non-null return there leaves the state unchanged
+        // and spins forever (observed via SMDBG logging).
         return p_0080.O_0010.f2101O_0003;
     }
 
@@ -5776,13 +5773,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
         String strM592 = null;
         p_0080.O_0010 o_0010 = null;
         String str25 = null;
-        int __smDbg = 0;
         while (true) {
-            if (++__smDbg % 50000 == 0) {
-                Log.e("SMDBG", "init state=" + iM152 + " iter=" + __smDbg
-                        + " f2=" + C0013.f2 + " f3=" + C0014.f3 + " f6=" + C0015.f6
-                        + " f9=" + C0016.f9 + " f10=" + C0017.f10);
-            }
             switch (iM152) {
                 case 56320:
                     if (C0017.f10 <= 0) {
