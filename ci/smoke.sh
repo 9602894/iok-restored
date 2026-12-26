@@ -41,6 +41,14 @@ sleep "${SMOKE_WAIT:-20}"
 PID="$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r')"
 echo "pidof $PKG -> '${PID:-<none>}'"
 
+# UI evidence: which window/activity is focused/resumed, and a thread
+# dump (SIGQUIT) so a main-thread busy loop is diagnosable from CI.
+adb shell dumpsys window windows > focus.txt 2>/dev/null || true
+grep -E 'mCurrentFocus|mFocusedApp' focus.txt || true
+adb shell dumpsys activity activities >> focus.txt 2>/dev/null || true
+grep -E 'ResumedActivity|topResumedActivity' focus.txt | head -5 || true
+if [ -n "${PID:-}" ]; then adb shell kill -3 "$PID" 2>/dev/null || true; sleep 3; fi
+
 adb logcat -d > logcat.txt 2>/dev/null || true
 adb shell screencap -p /sdcard/smoke.png >/dev/null 2>&1 || true
 adb pull /sdcard/smoke.png smoke.png >/dev/null 2>&1 || true
@@ -72,6 +80,10 @@ if grep -q "FATAL EXCEPTION" logcat.txt && grep -A2 "FATAL EXCEPTION" logcat.txt
   CRASHED=1
 fi
 
+if [ -s focus.txt ] && ! grep -q "$PKG" focus.txt; then
+  echo "SMOKE FAIL: $PKG not in window/activity focus dump (UI never came up?)"
+  CRASHED=1
+fi
 if [ "$CRASHED" -ne 0 ]; then
   echo "=== Last 200 logcat lines ==="
   tail -n 200 logcat.txt
