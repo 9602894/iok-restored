@@ -335,7 +335,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                 default:
                     break;
             }
-            return;
+
         }
     }
 

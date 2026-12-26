@@ -19,7 +19,7 @@ final class ReusableBufferedOutputStream extends BufferedOutputStream {
         flush();
         th = null;
         try {
-            ((BufferedOutputStream) this).out.close();
+            this.out.close();
         } catch (Throwable th) {
             if (th == null) {
                 
@@ -32,8 +32,8 @@ final class ReusableBufferedOutputStream extends BufferedOutputStream {
 
     public void reset(OutputStream outputStream) {
         Assertions.checkState(this.closed);
-        ((BufferedOutputStream) this).out = outputStream;
-        ((BufferedOutputStream) this).count = 0;
+        this.out = outputStream;
+        this.count = 0;
         this.closed = false;
     }
 

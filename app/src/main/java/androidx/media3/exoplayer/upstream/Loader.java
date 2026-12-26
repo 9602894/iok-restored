@@ -286,12 +286,12 @@ public final class Loader implements LoaderErrorThrower {
             StringBuilder sb = new StringBuilder("Unexpected ");
             sb.append(th.getClass().getSimpleName());
             if (th.getMessage() != null) {
+            super(sb.toString(), th);
                 str = ": " + th.getMessage();
             } else {
                 str = "";
             }
             sb.append(str);
-            super(sb.toString(), th);
         }
     }
 

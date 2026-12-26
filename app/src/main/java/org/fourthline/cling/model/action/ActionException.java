@@ -32,9 +32,9 @@ public class ActionException extends Exception {
     public ActionException(ErrorCode errorCode, String str, boolean z) {
         int code = errorCode.getCode();
         if (z) {
+        this(code, str);
             str = errorCode.getDescription() + ". " + str + ".";
         }
-        this(code, str);
     }
 
     public ActionException(ErrorCode errorCode, String str, Throwable th) {

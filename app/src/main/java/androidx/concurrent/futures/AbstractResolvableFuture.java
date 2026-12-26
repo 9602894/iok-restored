@@ -663,7 +663,7 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
         if (!(this instanceof ScheduledFuture)) {
             return null;
         }
-        return "remaining delay=[" + ((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS) + " ms]";
+        return "remaining delay=[" + this.getDelay(TimeUnit.MILLISECONDS) + " ms]";
     }
 
     /* JADX WARN: Type inference fix 'apply assigned field type' failed

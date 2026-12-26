@@ -17,6 +17,6 @@ public final class O_0006 extends FilterInputStream {
 
     @Override // java.io.FilterInputStream, java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
     public final void close() {
-        ((FilterInputStream) this).in = org.eclipse.jetty.util.O_0008.f4481O_0003;
+        this.in = org.eclipse.jetty.util.O_0008.f4481O_0003;
     }
 }

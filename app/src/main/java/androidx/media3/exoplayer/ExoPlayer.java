@@ -529,12 +529,7 @@ public interface ExoPlayer extends Player {
 
         @UnstableApi
         public Builder(Context context, RenderersFactory renderersFactory, MediaSource.Factory factory, TrackSelector trackSelector, LoadControl loadControl, BandwidthMeter bandwidthMeter, AnalyticsCollector analyticsCollector) {
-            O_0015 o_0015 = new O_0015(renderersFactory, 3);
-            O_0016 o_0016 = new O_0016(factory, 1);
-            O_0022 o_0022 = new O_0022(trackSelector, 0);
-            O_0004 o_0004 = new O_0004(loadControl, 1);
-            int i = 1;
-            this(context, o_0015, o_0016, o_0022, o_0004, new O_0017(bandwidthMeter, i), new O_0011(analyticsCollector, i));
+            this(context, new O_0015(renderersFactory, 3), new O_0016(factory, 1), new O_0022(trackSelector, 0), new O_0004(loadControl, 1), new O_0017(bandwidthMeter, 1), new O_0011(analyticsCollector, 1));
             Assertions.checkNotNull(renderersFactory);
             Assertions.checkNotNull(factory);
             Assertions.checkNotNull(trackSelector);

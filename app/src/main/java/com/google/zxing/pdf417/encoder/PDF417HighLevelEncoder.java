@@ -125,7 +125,7 @@ final class PDF417HighLevelEncoder {
         while (true) {
             byte[] bArr3 = TEXT_PUNCTUATION_RAW;
             if (i >= bArr3.length) {
-                return;
+
             }
             byte b2 = bArr3[i];
             if (b2 > 0) {

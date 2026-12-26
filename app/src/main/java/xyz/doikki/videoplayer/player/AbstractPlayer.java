@@ -16,7 +16,7 @@ public abstract class AbstractPlayer extends FrameLayout {
     public static final int MEDIA_INFO_BUFFERING_START = 701;
     public static final int MEDIA_INFO_RENDERING_START = 3;
     public static final int MEDIA_INFO_VIDEO_ROTATION_CHANGED = 10001;
-    protected PlayerEventListener mPlayerEventListener;
+    public PlayerEventListener mPlayerEventListener;
 
     public interface PlayerEventListener {
         void onAudioTrack(String str);

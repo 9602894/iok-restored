@@ -87,7 +87,7 @@ public abstract class O_0001 extends org.eclipse.jetty.util.component.O_0003 imp
         if (this.f1838O_0003 == null) {
             throw new IllegalStateException("No server");
         }
-        ((p_0027.O_0002) this).O_0022();
+        this.O_0022();
         if (this.f1839O_0006 == null) {
             org.eclipse.jetty.util.component.O_0001 o_0001 = this.f1838O_0003.f1942O_0008;
             this.f1839O_0006 = o_0001;

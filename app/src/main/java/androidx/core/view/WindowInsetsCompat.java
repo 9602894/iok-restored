@@ -1111,8 +1111,8 @@ public class WindowInsetsCompat {
         }
 
         public BuilderImpl29(@NonNull WindowInsetsCompat windowInsetsCompat) {
-            WindowInsets.Builder builderO_0006;
             super(windowInsetsCompat);
+            WindowInsets.Builder builderO_0006;
             WindowInsets windowInsets = windowInsetsCompat.toWindowInsets();
             if (windowInsets != null) {
                 builderO_0006 = O_0015.O_0005(windowInsets);

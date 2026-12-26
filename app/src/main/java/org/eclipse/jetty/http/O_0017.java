@@ -53,7 +53,7 @@ public enum O_0017 {
     HTTP_VERSION_NOT_SUPPORTED(505, "HTTP Version Not Supported"),
     INSUFFICIENT_STORAGE(507, "Insufficient Storage");
 
-    private final int _code;
+    public final int _code;
     private final String _message;
 
     O_0017(int i, String str) {

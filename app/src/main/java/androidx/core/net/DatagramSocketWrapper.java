@@ -14,8 +14,8 @@ class DatagramSocketWrapper extends Socket {
 
     public static class DatagramSocketImplWrapper extends SocketImpl {
         public DatagramSocketImplWrapper(DatagramSocket datagramSocket, FileDescriptor fileDescriptor) {
-            ((SocketImpl) this).localport = datagramSocket.getLocalPort();
-            ((SocketImpl) this).fd = fileDescriptor;
+            this.localport = datagramSocket.getLocalPort();
+            this.fd = fileDescriptor;
         }
 
         @Override // java.net.SocketImpl

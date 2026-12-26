@@ -8,7 +8,7 @@ import kotlin.jvm.internal.O_0007;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class SparseArrayCompatKt {
-    private static final Object DELETED = new Object();
+    public static final Object DELETED = new Object();
 
     public static final <E> void commonAppend(SparseArrayCompat<E> sparseArrayCompat, int i, E e) {
         O_0007.O_0005(sparseArrayCompat, "<this>");

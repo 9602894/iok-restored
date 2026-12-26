@@ -16,7 +16,7 @@ public final class O_0006 implements Serializable {
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public final transient int f3727O_0001;
-    private final int[] array;
+    public final int[] array;
     private final int end;
 
     public static O_0003 builder(int i) {

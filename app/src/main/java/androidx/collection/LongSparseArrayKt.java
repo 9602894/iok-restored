@@ -13,7 +13,7 @@ import kotlin.jvm.internal.O_0007;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class LongSparseArrayKt {
-    private static final Object DELETED = new Object();
+    public static final Object DELETED = new Object();
 
     /* JADX INFO: Add missing generic type declarations: [T] */
     /* JADX INFO: renamed from: androidx.collection.LongSparseArrayKt$valueIterator$1, reason: invalid class name and case insensitive filesystem */

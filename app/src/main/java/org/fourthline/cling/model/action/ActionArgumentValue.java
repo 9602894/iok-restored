@@ -13,9 +13,9 @@ public class ActionArgumentValue<S extends Service> extends VariableValue {
     public ActionArgumentValue(ActionArgument<S> actionArgument, Object obj) {
         Datatype datatype = actionArgument.getDatatype();
         if (obj != null && obj.getClass().isEnum()) {
+        super(datatype, obj);
             obj = obj.toString();
         }
-        super(datatype, obj);
         this.argument = actionArgument;
     }
 

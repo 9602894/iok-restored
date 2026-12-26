@@ -77,7 +77,7 @@ public abstract class O_0001 {
         p_0024.O_0016 o_0016 = this.f4271O_0002;
         if (o_0016.O_0005()) {
             try {
-                ((O_0014) this).O_0016();
+                this.O_0016();
                 return;
             } catch (IOException e) {
                 o_0016.close();
@@ -85,7 +85,7 @@ public abstract class O_0001 {
             }
         }
         if (o_0016.O_0011(j)) {
-            ((O_0014) this).O_0016();
+            this.O_0016();
         } else {
             o_0016.close();
             throw new p_0024.O_0017("timeout");
@@ -126,7 +126,7 @@ public abstract class O_0001 {
         if (bool != null) {
             return bool.booleanValue();
         }
-        return (((O_0014) this).f4276O_0008 != null) || this.f4274O_0005 > 10;
+        return (this.f4276O_0008 != null) || this.f4274O_0005 > 10;
     }
 
     public final void O_0010() {
@@ -164,7 +164,7 @@ public abstract class O_0001 {
             sb.append(str);
             o_0014.O_0011(new p_0024.O_0025(new p_0024.O_0004(sb.toString())), true);
         } else {
-            ((O_0014) this).O_0015(null, true);
+            this.O_0015(null, true);
         }
         O_0002();
     }

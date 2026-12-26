@@ -1345,8 +1345,8 @@ public class VectorDrawableCompat extends VectorDrawableCommon {
         private float mTranslateY;
 
         public VGroup(VGroup vGroup, ArrayMap<String, Object> arrayMap) {
-            VPath vClipPath;
             super();
+            VPath vClipPath;
             this.mStackedMatrix = new Matrix();
             this.mChildren = new ArrayList<>();
             this.mRotate = 0.0f;

@@ -71,7 +71,7 @@ public class DrawableUtils {
                             sRight = field3;
                             sBottom = field4;
                             sReflectionSuccessful = true;
-                            return;
+
                         }
                         sGetOpticalInsets = null;
                         sLeft = null;
@@ -91,7 +91,7 @@ public class DrawableUtils {
                             sRight = field3;
                             sBottom = field4;
                             sReflectionSuccessful = true;
-                            return;
+
                         }
                         sGetOpticalInsets = null;
                         sLeft = null;
@@ -111,7 +111,7 @@ public class DrawableUtils {
                             sRight = field3;
                             sBottom = field4;
                             sReflectionSuccessful = true;
-                            return;
+
                         }
                         sGetOpticalInsets = null;
                         sLeft = null;
@@ -133,7 +133,7 @@ public class DrawableUtils {
                         sRight = field3;
                         sBottom = field4;
                         sReflectionSuccessful = true;
-                        return;
+
                     }
                     sGetOpticalInsets = null;
                     sLeft = null;
@@ -154,7 +154,7 @@ public class DrawableUtils {
                         sRight = field3;
                         sBottom = field4;
                         sReflectionSuccessful = true;
-                        return;
+
                     }
                     sGetOpticalInsets = null;
                     sLeft = null;
@@ -175,7 +175,7 @@ public class DrawableUtils {
                         sRight = field3;
                         sBottom = field4;
                         sReflectionSuccessful = true;
-                        return;
+
                     }
                     sGetOpticalInsets = null;
                     sLeft = null;
@@ -201,7 +201,7 @@ public class DrawableUtils {
                 sRight = field3;
                 sBottom = field4;
                 sReflectionSuccessful = true;
-                return;
+
             }
             sGetOpticalInsets = null;
             sLeft = null;

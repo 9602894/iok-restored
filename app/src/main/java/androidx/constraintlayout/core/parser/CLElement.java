@@ -52,14 +52,14 @@ public class CLElement {
 
     public float getFloat() {
         if (this instanceof CLNumber) {
-            return ((CLNumber) this).getFloat();
+            return this.getFloat();
         }
         return Float.NaN;
     }
 
     public int getInt() {
         if (this instanceof CLNumber) {
-            return ((CLNumber) this).getInt();
+            return this.getInt();
         }
         return 0;
     }

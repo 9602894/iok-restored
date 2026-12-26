@@ -90,9 +90,8 @@ public interface AudioSink {
 
         /* JADX WARN: Illegal instructions before constructor call */
         public UnexpectedDiscontinuityException(long j, long j2) {
-            StringBuilder sbO_0022 = p_0008.O_0001.O_0022(j2, "Unexpected audio track timestamp discontinuity: expected ", ", got ");
+            super(p_0008.O_0001.O_0022(j2, "Unexpected audio track timestamp discontinuity: expected ", ", got ").toString());
             sbO_0022.append(j);
-            super(sbO_0022.toString());
             this.actualPresentationTimeUs = j;
             this.expectedPresentationTimeUs = j2;
         }
@@ -211,7 +210,7 @@ public interface AudioSink {
 
         /* JADX WARN: Illegal instructions before constructor call */
         public InitializationException(int i, int i2, int i3, int i4, int i5, Format format, boolean z, @Nullable Exception exc) {
-            StringBuilder sbO_0016 = p_0008.O_0001.O_0016(i, i2, "AudioTrack init failed ", " Config(", ", ");
+            this(p_0008.O_0001.O_0016(i, i2, "AudioTrack init failed ", " Config(", ", ").toString(), i, format, z, exc);
             sbO_0016.append(i3);
             sbO_0016.append(", ");
             sbO_0016.append(i4);
@@ -220,7 +219,6 @@ public interface AudioSink {
             sbO_0016.append(") ");
             sbO_0016.append(format);
             sbO_0016.append(z ? " (recoverable)" : "");
-            this(sbO_0016.toString(), i, format, z, exc);
         }
     }
 }

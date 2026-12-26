@@ -52,7 +52,7 @@ public class ConstraintLayout extends ViewGroup {
     private int mLastMeasureWidth;
     int mLastMeasureWidthMode;
     int mLastMeasureWidthSize;
-    protected ConstraintWidgetContainer mLayoutWidget;
+    public ConstraintWidgetContainer mLayoutWidget;
     private int mMaxHeight;
     private int mMaxWidth;
     Measurer mMeasurer;
@@ -1635,8 +1635,8 @@ public class ConstraintLayout extends ViewGroup {
             int i3;
             int i4;
             int i5;
-            int i6 = ((ViewGroup.MarginLayoutParams) this).leftMargin;
-            int i7 = ((ViewGroup.MarginLayoutParams) this).rightMargin;
+            int i6 = this.leftMargin;
+            int i7 = this.rightMargin;
             super.resolveLayoutDirection(i);
             boolean z = false;
             boolean z2 = 1 == getLayoutDirection();
@@ -1768,34 +1768,34 @@ public class ConstraintLayout extends ViewGroup {
                 int i18 = this.rightToLeft;
                 if (i18 != -1) {
                     this.resolvedRightToLeft = i18;
-                    if (((ViewGroup.MarginLayoutParams) this).rightMargin <= 0 && i7 > 0) {
-                        ((ViewGroup.MarginLayoutParams) this).rightMargin = i7;
+                    if (this.rightMargin <= 0 && i7 > 0) {
+                        this.rightMargin = i7;
                     }
                 } else {
                     int i19 = this.rightToRight;
                     if (i19 != -1) {
                         this.resolvedRightToRight = i19;
-                        if (((ViewGroup.MarginLayoutParams) this).rightMargin <= 0 && i7 > 0) {
-                            ((ViewGroup.MarginLayoutParams) this).rightMargin = i7;
+                        if (this.rightMargin <= 0 && i7 > 0) {
+                            this.rightMargin = i7;
                         }
                     }
                 }
                 int i20 = this.leftToLeft;
                 if (i20 != -1) {
                     this.resolvedLeftToLeft = i20;
-                    if (((ViewGroup.MarginLayoutParams) this).leftMargin > 0 || i6 <= 0) {
+                    if (this.leftMargin > 0 || i6 <= 0) {
                         return;
                     }
-                    ((ViewGroup.MarginLayoutParams) this).leftMargin = i6;
+                    this.leftMargin = i6;
                     return;
                 }
                 int i21 = this.leftToRight;
                 if (i21 != -1) {
                     this.resolvedLeftToRight = i21;
-                    if (((ViewGroup.MarginLayoutParams) this).leftMargin > 0 || i6 <= 0) {
+                    if (this.leftMargin > 0 || i6 <= 0) {
                         return;
                     }
-                    ((ViewGroup.MarginLayoutParams) this).leftMargin = i6;
+                    this.leftMargin = i6;
                 }
             }
         }
@@ -1808,14 +1808,14 @@ public class ConstraintLayout extends ViewGroup {
             this.isGuideline = false;
             this.horizontalDimensionFixed = true;
             this.verticalDimensionFixed = true;
-            int i = ((ViewGroup.MarginLayoutParams) this).width;
+            int i = this.width;
             if (i == -2 && this.constrainedWidth) {
                 this.horizontalDimensionFixed = false;
                 if (this.matchConstraintDefaultWidth == 0) {
                     this.matchConstraintDefaultWidth = 1;
                 }
             }
-            int i2 = ((ViewGroup.MarginLayoutParams) this).height;
+            int i2 = this.height;
             if (i2 == -2 && this.constrainedHeight) {
                 this.verticalDimensionFixed = false;
                 if (this.matchConstraintDefaultHeight == 0) {
@@ -1825,14 +1825,14 @@ public class ConstraintLayout extends ViewGroup {
             if (i == 0 || i == -1) {
                 this.horizontalDimensionFixed = false;
                 if (i == 0 && this.matchConstraintDefaultWidth == 1) {
-                    ((ViewGroup.MarginLayoutParams) this).width = -2;
+                    this.width = -2;
                     this.constrainedWidth = true;
                 }
             }
             if (i2 == 0 || i2 == -1) {
                 this.verticalDimensionFixed = false;
                 if (i2 == 0 && this.matchConstraintDefaultHeight == 1) {
-                    ((ViewGroup.MarginLayoutParams) this).height = -2;
+                    this.height = -2;
                     this.constrainedHeight = true;
                 }
             }

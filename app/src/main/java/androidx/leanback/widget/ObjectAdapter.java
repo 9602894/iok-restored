@@ -141,42 +141,42 @@ public abstract class ObjectAdapter {
 
     public static final class DataObservable extends Observable<DataObserver> {
         public boolean hasObserver() {
-            return ((Observable) this).mObservers.size() > 0;
+            return this.mObservers.size() > 0;
         }
 
         public void notifyChanged() {
-            for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-                ((DataObserver) ((Observable) this).mObservers.get(size)).onChanged();
+            for (int size = this.mObservers.size() - 1; size >= 0; size--) {
+                ((DataObserver) this.mObservers.get(size)).onChanged();
             }
         }
 
         public void notifyItemMoved(int i, int i2) {
-            for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-                ((DataObserver) ((Observable) this).mObservers.get(size)).onItemMoved(i, i2);
+            for (int size = this.mObservers.size() - 1; size >= 0; size--) {
+                ((DataObserver) this.mObservers.get(size)).onItemMoved(i, i2);
             }
         }
 
         public void notifyItemRangeChanged(int i, int i2) {
-            for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-                ((DataObserver) ((Observable) this).mObservers.get(size)).onItemRangeChanged(i, i2);
+            for (int size = this.mObservers.size() - 1; size >= 0; size--) {
+                ((DataObserver) this.mObservers.get(size)).onItemRangeChanged(i, i2);
             }
         }
 
         public void notifyItemRangeInserted(int i, int i2) {
-            for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-                ((DataObserver) ((Observable) this).mObservers.get(size)).onItemRangeInserted(i, i2);
+            for (int size = this.mObservers.size() - 1; size >= 0; size--) {
+                ((DataObserver) this.mObservers.get(size)).onItemRangeInserted(i, i2);
             }
         }
 
         public void notifyItemRangeRemoved(int i, int i2) {
-            for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-                ((DataObserver) ((Observable) this).mObservers.get(size)).onItemRangeRemoved(i, i2);
+            for (int size = this.mObservers.size() - 1; size >= 0; size--) {
+                ((DataObserver) this.mObservers.get(size)).onItemRangeRemoved(i, i2);
             }
         }
 
         public void notifyItemRangeChanged(int i, int i2, Object obj) {
-            for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-                ((DataObserver) ((Observable) this).mObservers.get(size)).onItemRangeChanged(i, i2, obj);
+            for (int size = this.mObservers.size() - 1; size >= 0; size--) {
+                ((DataObserver) this.mObservers.get(size)).onItemRangeChanged(i, i2, obj);
             }
         }
     }

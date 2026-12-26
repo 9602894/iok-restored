@@ -10,7 +10,7 @@ public final class O_0213 extends O_0072 {
 
     /* JADX INFO: renamed from: O_0003, reason: collision with root package name */
     public transient Integer f3550O_0003;
-    private final O_0067 domain;
+    public final O_0067 domain;
     final /* synthetic */ O_0111 this$0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

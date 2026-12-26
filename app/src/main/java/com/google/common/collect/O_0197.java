@@ -4,7 +4,7 @@ import java.lang.ref.ReferenceQueue;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0197 extends O_0096 {
-    private final ReferenceQueue<Object> queueForKeys;
+    public final ReferenceQueue<Object> queueForKeys;
 
     public O_0197(O_0109 o_0109, int i) {
         super(o_0109, i);

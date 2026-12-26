@@ -4,7 +4,7 @@ import javax.annotation.CheckForNull;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0216 extends O_0062 {
-    private final O_0049 map;
+    public final O_0049 map;
 
     public O_0216(O_0049 o_0049) {
         this.map = o_0049;

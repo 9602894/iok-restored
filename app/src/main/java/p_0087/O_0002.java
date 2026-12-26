@@ -7,9 +7,9 @@ import java.io.PrintWriter;
 public final class O_0002 extends PrintWriter {
     @Override // java.io.PrintWriter, java.io.Writer, java.io.Closeable, java.lang.AutoCloseable
     public final void close() {
-        synchronized (((PrintWriter) this).lock) {
+        synchronized (this.lock) {
             try {
-                ((PrintWriter) this).out.close();
+                this.out.close();
             } catch (IOException unused) {
                 setError();
             }

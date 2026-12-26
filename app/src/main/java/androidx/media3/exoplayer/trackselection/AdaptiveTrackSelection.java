@@ -463,8 +463,8 @@ public class AdaptiveTrackSelection extends BaseTrackSelection {
     }
 
     public AdaptiveTrackSelection(TrackGroup trackGroup, int[] iArr, int i, BandwidthMeter bandwidthMeter, long j, long j2, long j3, int i2, int i3, float f, float f2, List<AdaptationCheckpoint> list, Clock clock) {
-        long j4;
         super(trackGroup, iArr, i);
+        long j4;
         if (j3 < j) {
             Log.w(TAG, "Adjusting minDurationToRetainAfterDiscardMs to be at least minDurationForQualityIncreaseMs");
             j4 = j;

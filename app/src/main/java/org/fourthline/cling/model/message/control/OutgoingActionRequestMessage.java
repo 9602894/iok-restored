@@ -40,8 +40,8 @@ public class OutgoingActionRequestMessage extends StreamRequestMessage implement
     }
 
     public OutgoingActionRequestMessage(Action action, UpnpRequest upnpRequest) {
-        SoapActionHeader soapActionHeader;
         super(upnpRequest);
+        SoapActionHeader soapActionHeader;
         getHeaders().add(UpnpHeader.Type.CONTENT_TYPE, new ContentTypeHeader(ContentTypeHeader.DEFAULT_CONTENT_TYPE_UTF8));
         if (action instanceof QueryStateVariableAction) {
             log.fine("Adding magic control SOAP action header for state variable query action");

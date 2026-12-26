@@ -407,18 +407,18 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
 
     public static class AdapterDataObservable extends Observable<AdapterDataObserver> {
         public boolean hasObservers() {
-            return !((Observable) this).mObservers.isEmpty();
+            return !this.mObservers.isEmpty();
         }
 
         public void notifyChanged() {
-            for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-                ((AdapterDataObserver) ((Observable) this).mObservers.get(size)).onChanged();
+            for (int size = this.mObservers.size() - 1; size >= 0; size--) {
+                ((AdapterDataObserver) this.mObservers.get(size)).onChanged();
             }
         }
 
         public void notifyItemMoved(int i, int i2) {
-            for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-                ((AdapterDataObserver) ((Observable) this).mObservers.get(size)).onItemRangeMoved(i, i2, 1);
+            for (int size = this.mObservers.size() - 1; size >= 0; size--) {
+                ((AdapterDataObserver) this.mObservers.get(size)).onItemRangeMoved(i, i2, 1);
             }
         }
 
@@ -427,26 +427,26 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         }
 
         public void notifyItemRangeInserted(int i, int i2) {
-            for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-                ((AdapterDataObserver) ((Observable) this).mObservers.get(size)).onItemRangeInserted(i, i2);
+            for (int size = this.mObservers.size() - 1; size >= 0; size--) {
+                ((AdapterDataObserver) this.mObservers.get(size)).onItemRangeInserted(i, i2);
             }
         }
 
         public void notifyItemRangeRemoved(int i, int i2) {
-            for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-                ((AdapterDataObserver) ((Observable) this).mObservers.get(size)).onItemRangeRemoved(i, i2);
+            for (int size = this.mObservers.size() - 1; size >= 0; size--) {
+                ((AdapterDataObserver) this.mObservers.get(size)).onItemRangeRemoved(i, i2);
             }
         }
 
         public void notifyStateRestorationPolicyChanged() {
-            for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-                ((AdapterDataObserver) ((Observable) this).mObservers.get(size)).onStateRestorationPolicyChanged();
+            for (int size = this.mObservers.size() - 1; size >= 0; size--) {
+                ((AdapterDataObserver) this.mObservers.get(size)).onStateRestorationPolicyChanged();
             }
         }
 
         public void notifyItemRangeChanged(int i, int i2, @Nullable Object obj) {
-            for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-                ((AdapterDataObserver) ((Observable) this).mObservers.get(size)).onItemRangeChanged(i, i2, obj);
+            for (int size = this.mObservers.size() - 1; size >= 0; size--) {
+                ((AdapterDataObserver) this.mObservers.get(size)).onItemRangeChanged(i, i2, obj);
             }
         }
     }

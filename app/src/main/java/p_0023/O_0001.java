@@ -126,7 +126,7 @@ public final class O_0001 {
             String[] strArrO_0003 = O_0003();
             if (strArrO_0003 == null) {
                 str = null;
-                return;
+                return null;
             }
             int length = strArrO_0003.length;
             int i = 0;

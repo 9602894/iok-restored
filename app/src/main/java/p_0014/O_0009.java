@@ -17,15 +17,15 @@ public final class O_0009 extends ByteArrayOutputStream {
 
     @Override // java.io.ByteArrayOutputStream
     public final String toString() {
-        int i = ((ByteArrayOutputStream) this).count;
+        int i = this.count;
         if (i > 0) {
             int i2 = i - 1;
-            if (((ByteArrayOutputStream) this).buf[i2] == 13) {
+            if (this.buf[i2] == 13) {
                 i = i2;
             }
         }
         try {
-            byte[] bArr = ((ByteArrayOutputStream) this).buf;
+            byte[] bArr = this.buf;
             this.f133O_0001.getClass();
             return new String(bArr, 0, i, O_0010.f138O_0001.name());
         } catch (UnsupportedEncodingException e) {

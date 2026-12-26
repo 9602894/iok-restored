@@ -918,7 +918,7 @@ public class ViewPager extends ViewGroup {
         View viewFindFocus = findFocus();
         if (viewFindFocus == this) {
             viewFindFocus = null;
-            return;
+            return null;
         }
         if (viewFindFocus != null) {
             ViewParent parent = viewFindFocus.getParent();

@@ -18,7 +18,7 @@ public class AlignVerticallyReference extends HelperReference {
     public void apply() {
         Iterator<Object> it = this.mReferences.iterator();
         while (it.hasNext()) {
-            ConstraintReference constraintReferenceConstraints = ((HelperReference) this).mState.constraints(it.next());
+            ConstraintReference constraintReferenceConstraints = this.mState.constraints(it.next());
             constraintReferenceConstraints.clearVertical();
             Object obj = this.mTopToTop;
             if (obj != null) {

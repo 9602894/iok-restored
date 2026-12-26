@@ -126,7 +126,7 @@ public class ChildProcessService extends Service {
     }
 
     @Override // android.app.Service
-    public IBinder onBind(Intent intent) throws Throwable {
+    public IBinder onBind(Intent intent) {
         if (this.a == null) {
             try {
                 String stringExtra = intent.getStringExtra(IX5ChildProcessService.INSTALLATION_DIRECTORY_KEY);

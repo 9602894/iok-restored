@@ -6,7 +6,7 @@ import kotlin.jvm.internal.O_0007;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class ObjectListKt {
-    private static final Object[] EmptyArray = new Object[0];
+    public static final Object[] EmptyArray = new Object[0];
     private static final ObjectList<Object> EmptyObjectList = new MutableObjectList(0);
 
     /* JADX INFO: Access modifiers changed from: private */

@@ -14,7 +14,7 @@ final class PDF417CodewordDecoder {
         while (true) {
             int[] iArr = PDF417Common.SYMBOL_TABLE;
             if (i2 >= iArr.length) {
-                return;
+
             }
             int i3 = iArr[i2];
             int i4 = i3 & 1;

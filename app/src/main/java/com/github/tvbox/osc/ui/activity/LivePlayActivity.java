@@ -371,7 +371,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0015.m552("ۥۤۦ");
                     break;
                 case 1748766:
-                    return;
+
                 case 1751743:
                     if (C0013.f2 - (C0013.f2 | (-5461)) >= 0) {
                         C0013.m114();

@@ -328,7 +328,7 @@ public final class DownloadManager {
             }
         } else {
             z = false;
-            return;
+            return null;
         }
         boolean z2 = this.waitingForRequirements != z;
         this.waitingForRequirements = z;

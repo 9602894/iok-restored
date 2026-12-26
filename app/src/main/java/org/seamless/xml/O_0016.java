@@ -16,7 +16,7 @@ import org.xml.sax.helpers.XMLReaderFactory;
 /* JADX INFO: loaded from: classes2.dex */
 public class O_0016 {
     private final XMLReader xr = create();
-    private static final Logger log = Logger.getLogger(O_0016.class.getName());
+    public static final Logger log = Logger.getLogger(O_0016.class.getName());
     public static final URI XML_SCHEMA_NAMESPACE = URI.create("http://www.w3.org/2001/xml.xsd");
     public static final URL XML_SCHEMA_RESOURCE = Thread.currentThread().getContextClassLoader().getResource("org/seamless/schemas/xml.xsd");
 

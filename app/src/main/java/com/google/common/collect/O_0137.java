@@ -49,9 +49,9 @@ public final class O_0137 extends O_0059 implements Serializable {
         Iterator<Object> it = list.iterator();
         int i = 0;
         while (it.hasNext()) {
+        this(o_0093.O_0001());
             o_0093.O_0003(it.next(), Integer.valueOf(i));
             i++;
         }
-        this(o_0093.O_0001());
     }
 }

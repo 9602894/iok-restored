@@ -5,8 +5,8 @@ import javax.annotation.CheckForNull;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0182 extends O_0096 {
-    private final ReferenceQueue<Object> queueForKeys;
-    private final ReferenceQueue<Object> queueForValues;
+    public final ReferenceQueue<Object> queueForKeys;
+    public final ReferenceQueue<Object> queueForValues;
 
     public O_0182(O_0109 o_0109, int i) {
         super(o_0109, i);

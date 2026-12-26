@@ -26,8 +26,8 @@ public abstract class O_0017 extends org.seamless.swing.O_0001 {
     private final JButton expandButton;
     private final JComboBox expirationComboBox;
     private final O_0009 logCategorySelector;
-    private final JTable logTable;
-    private final O_0021 logTableModel;
+    public final JTable logTable;
+    public final O_0021 logTableModel;
     private final JButton pauseButton;
     private final JLabel pauseLabel;
     private final JToolBar toolBar;

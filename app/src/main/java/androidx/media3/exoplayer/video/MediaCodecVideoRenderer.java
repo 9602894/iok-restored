@@ -1966,7 +1966,7 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
             }
         } else {
             z = true;
-            return;
+            return null;
         }
         int i3 = zIsFormatSupported ? 4 : 3;
         int i4 = mediaCodecInfo.isSeamlessAdaptationSupported(format) ? 16 : 8;

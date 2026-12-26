@@ -14,8 +14,8 @@ import kotlin.jvm.internal.O_0007;
 /* JADX INFO: loaded from: classes.dex */
 @RestrictTo({RestrictTo.Scope.LIBRARY})
 public final class SavedStateViewModelFactoryKt {
-    private static final List<Class<?>> ANDROID_VIEWMODEL_SIGNATURE;
-    private static final List<Class<?>> VIEWMODEL_SIGNATURE;
+    public static final List<Class<?>> ANDROID_VIEWMODEL_SIGNATURE;
+    public static final List<Class<?>> VIEWMODEL_SIGNATURE;
 
     static {
         List<Class<?>> listAsList = Arrays.asList(Application.class, SavedStateHandle.class);

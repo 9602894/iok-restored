@@ -101,8 +101,7 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
 
         /* JADX WARN: Illegal instructions before constructor call */
         public TabView(Context context, ActionBar.Tab tab, boolean z) {
-            int i = R.attr.actionBarTabStyle;
-            super(context, null, i);
+            super(context, null, R.attr.actionBarTabStyle);
             int[] iArr = {android.R.attr.background};
             this.BG_ATTRS = iArr;
             this.mTab = tab;

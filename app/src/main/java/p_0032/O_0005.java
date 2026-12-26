@@ -35,7 +35,7 @@ public final class O_0005 extends FilterInputStream {
 
     @Override // java.io.FilterInputStream, java.io.InputStream
     public final synchronized int available() {
-        return (int) Math.max(this.f811O_0001 - ((long) this.f812O_0002), ((FilterInputStream) this).in.available());
+        return (int) Math.max(this.f811O_0001 - ((long) this.f812O_0002), this.in.available());
     }
 
     @Override // java.io.FilterInputStream, java.io.InputStream

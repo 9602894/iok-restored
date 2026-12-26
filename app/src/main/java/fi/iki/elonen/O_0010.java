@@ -6,7 +6,7 @@ import java.io.IOException;
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0010 extends FilterOutputStream {
     public final void O_0001() throws IOException {
-        ((FilterOutputStream) this).out.write("0\r\n\r\n".getBytes());
+        this.out.write("0\r\n\r\n".getBytes());
     }
 
     @Override // java.io.FilterOutputStream, java.io.OutputStream
@@ -24,8 +24,8 @@ public final class O_0010 extends FilterOutputStream {
         if (i2 == 0) {
             return;
         }
-        ((FilterOutputStream) this).out.write(String.format("%x\r\n", Integer.valueOf(i2)).getBytes());
-        ((FilterOutputStream) this).out.write(bArr, i, i2);
-        ((FilterOutputStream) this).out.write("\r\n".getBytes());
+        this.out.write(String.format("%x\r\n", Integer.valueOf(i2)).getBytes());
+        this.out.write(bArr, i, i2);
+        this.out.write("\r\n".getBytes());
     }
 }

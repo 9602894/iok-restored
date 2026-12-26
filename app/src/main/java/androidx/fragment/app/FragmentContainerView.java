@@ -233,8 +233,8 @@ public final class FragmentContainerView extends FrameLayout {
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public FragmentContainerView(Context context, AttributeSet attributeSet, int i) {
-        String str;
         super(context, attributeSet, i);
+        String str;
         O_0007.O_0005(context, "context");
         this.disappearingFragmentChildren = new ArrayList();
         this.transitioningFragmentViews = new ArrayList();

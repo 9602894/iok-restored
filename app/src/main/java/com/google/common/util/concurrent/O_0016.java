@@ -267,7 +267,7 @@ public abstract class O_0016 extends p_0069.O_0001 implements O_0032 {
         if (!(this instanceof ScheduledFuture)) {
             return null;
         }
-        return "remaining delay=[" + ((ScheduledFuture) this).getDelay(TimeUnit.MILLISECONDS) + " ms]";
+        return "remaining delay=[" + this.getDelay(TimeUnit.MILLISECONDS) + " ms]";
     }
 
     public final void O_0013(O_0015 o_0015) {

@@ -70,7 +70,7 @@ public final class O_0006 extends FilterInputStream {
         while (iO_0001 == 0) {
             int i3 = this.f866O_0003;
             if (i2 >= i3) {
-                int i4 = ((FilterInputStream) this).in.read(bArr, this.f866O_0003 + i, i2 - i3);
+                int i4 = this.in.read(bArr, this.f866O_0003 + i, i2 - i3);
                 if (i4 == -1) {
                     this.f867O_0006 = true;
                     iO_0001 = -1;
@@ -80,7 +80,7 @@ public final class O_0006 extends FilterInputStream {
                         System.arraycopy(this.f864O_0001, 0, bArr, i, i5);
                     }
                     int i6 = this.f866O_0003 + i4;
-                    int i7 = ((FilterInputStream) this).in.read(this.f864O_0001, 0, this.f865O_0002);
+                    int i7 = this.in.read(this.f864O_0001, 0, this.f865O_0002);
                     if (i7 == -1) {
                         this.f867O_0006 = true;
                         i7 = 0;
@@ -92,7 +92,7 @@ public final class O_0006 extends FilterInputStream {
                 System.arraycopy(this.f864O_0001, 0, bArr, i, i2);
                 byte[] bArr2 = this.f864O_0001;
                 System.arraycopy(bArr2, i2, bArr2, 0, i8);
-                int i9 = ((FilterInputStream) this).in.read(this.f864O_0001, i8, this.f865O_0002 - i8);
+                int i9 = this.in.read(this.f864O_0001, i8, this.f865O_0002 - i8);
                 if (i9 == -1) {
                     byte[] bArr3 = this.f864O_0001;
                     System.arraycopy(bArr3, 0, bArr3, i2, i8);

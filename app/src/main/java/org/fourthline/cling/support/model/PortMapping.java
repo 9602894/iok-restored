@@ -116,14 +116,12 @@ public class PortMapping {
 
     /* JADX WARN: Illegal instructions before constructor call */
     public PortMapping(int i, String str, Protocol protocol) {
-        long j = i;
-        this(true, new UnsignedIntegerFourBytes(0L), null, new UnsignedIntegerTwoBytes(j), new UnsignedIntegerTwoBytes(j), str, protocol, null);
+        this(true, new UnsignedIntegerFourBytes(0L), null, new UnsignedIntegerTwoBytes(i), new UnsignedIntegerTwoBytes(i), str, protocol, null);
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
     public PortMapping(int i, String str, Protocol protocol, String str2) {
-        long j = i;
-        this(true, new UnsignedIntegerFourBytes(0L), null, new UnsignedIntegerTwoBytes(j), new UnsignedIntegerTwoBytes(j), str, protocol, str2);
+        this(true, new UnsignedIntegerFourBytes(0L), null, new UnsignedIntegerTwoBytes(i), new UnsignedIntegerTwoBytes(i), str, protocol, str2);
     }
 
     public PortMapping(String str, UnsignedIntegerTwoBytes unsignedIntegerTwoBytes, Protocol protocol) {

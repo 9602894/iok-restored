@@ -15,9 +15,9 @@ public abstract class BaseMenuPresenter implements MenuPresenter {
     private int mId;
     protected LayoutInflater mInflater;
     private int mItemLayoutRes;
-    protected MenuBuilder mMenu;
+    public MenuBuilder mMenu;
     private int mMenuLayoutRes;
-    protected MenuView mMenuView;
+    public MenuView mMenuView;
     protected Context mSystemContext;
     protected LayoutInflater mSystemInflater;
 

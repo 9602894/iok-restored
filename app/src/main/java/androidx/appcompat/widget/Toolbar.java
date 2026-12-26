@@ -2003,10 +2003,10 @@ public class Toolbar extends ViewGroup implements MenuHost {
         }
 
         public void copyMarginsFromCompat(ViewGroup.MarginLayoutParams marginLayoutParams) {
-            ((ViewGroup.MarginLayoutParams) this).leftMargin = marginLayoutParams.leftMargin;
-            ((ViewGroup.MarginLayoutParams) this).topMargin = marginLayoutParams.topMargin;
-            ((ViewGroup.MarginLayoutParams) this).rightMargin = marginLayoutParams.rightMargin;
-            ((ViewGroup.MarginLayoutParams) this).bottomMargin = marginLayoutParams.bottomMargin;
+            this.leftMargin = marginLayoutParams.leftMargin;
+            this.topMargin = marginLayoutParams.topMargin;
+            this.rightMargin = marginLayoutParams.rightMargin;
+            this.bottomMargin = marginLayoutParams.bottomMargin;
         }
 
         public LayoutParams(int i, int i2) {

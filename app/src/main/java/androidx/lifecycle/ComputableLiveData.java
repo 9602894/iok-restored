@@ -161,9 +161,9 @@ public abstract class ComputableLiveData<T> {
     /* JADX WARN: Illegal instructions before constructor call */
     public /* synthetic */ ComputableLiveData(Executor executor, int i, kotlin.jvm.internal.O_0005 o_0005) {
         if ((i & 1) != 0) {
+        this(executor);
             executor = ArchTaskExecutor.getIOThreadExecutor();
             O_0007.O_0006(executor, "getIOThreadExecutor()");
         }
-        this(executor);
     }
 }

@@ -13,7 +13,7 @@ public class WebSettings {
     public static final int LOAD_NORMAL = 0;
     public static final int LOAD_NO_CACHE = 2;
     private IX5WebSettings a;
-    private android.webkit.WebSettings b;
+    public android.webkit.WebSettings b;
     private boolean c;
 
     public enum LayoutAlgorithm {

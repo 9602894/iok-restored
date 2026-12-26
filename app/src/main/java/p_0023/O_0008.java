@@ -49,6 +49,7 @@ public final class O_0008 extends SQLiteOpenHelper {
                 strO_0015 = p_0008.O_0001.O_0015(sb, O_0001.f1336O_0013, "/epgCache/tv_epg.db");
                 File parentFile = new File(strO_0015).getParentFile();
                 if (parentFile != null && !parentFile.exists()) {
+        super(context, strO_0015, (SQLiteDatabase.CursorFactory) null, 1);
                     parentFile.mkdirs();
                 }
             } else {
@@ -57,7 +58,6 @@ public final class O_0008 extends SQLiteOpenHelper {
         } else {
             strO_0015 = "tv_epg.db";
         }
-        super(context, strO_0015, (SQLiteDatabase.CursorFactory) null, 1);
         this.f1381O_0001 = new ReentrantLock();
         this.f1382O_0002 = new LruCache((int) ((Runtime.getRuntime().maxMemory() / 8) / 1024));
     }

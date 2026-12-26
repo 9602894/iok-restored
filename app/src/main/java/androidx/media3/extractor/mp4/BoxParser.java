@@ -1520,7 +1520,7 @@ public final class BoxParser {
                 long j16 = j + ((long) i5);
                 if (parsableByteArray5 != null) {
                     z3 = true;
-                    return;
+                    return null;
                 }
                 while (true) {
                     if (i2 > 0) {
@@ -1927,7 +1927,7 @@ public final class BoxParser {
             long j113 = j + ((long) i5);
             if (parsableByteArray5 != null) {
                 z3 = true;
-                return;
+                return null;
             }
             while (true) {
                 if (i2 > 0) {

@@ -76,7 +76,7 @@ public class BarrierReference extends HelperReference {
 
     @Override // androidx.constraintlayout.core.state.ConstraintReference
     public ConstraintReference margin(Object obj) {
-        margin(((HelperReference) this).mState.convertDimension(obj));
+        margin(this.mState.convertDimension(obj));
         return this;
     }
 

@@ -276,9 +276,9 @@ public class CallbackReference extends WeakReference<Callback> {
     }
 
     private CallbackReference(Callback callback, int i, boolean z) {
+        super(callback);
         long jCreateNativeCallback;
         Class<?> cls;
-        super(callback);
         TypeMapper typeMapper = Native.getTypeMapper(callback.getClass());
         this.callingConvention = i;
         boolean zIsPPC = Platform.isPPC();

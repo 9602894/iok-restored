@@ -113,10 +113,10 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         private final boolean usesPrimaryDecoder;
 
         public AudioTrackInfo(int i, TrackGroup trackGroup, int i2, Parameters parameters, int i3, boolean z, O_0021 o_0021, int i4) {
+            super(i, trackGroup, i2);
             int i5;
             int formatLanguageScore;
             int formatLanguageScore2;
-            super(i, trackGroup, i2);
             this.parameters = parameters;
             int i6 = parameters.allowAudioNonSeamlessAdaptiveness ? 24 : 16;
             this.allowMixedMimeTypes = parameters.allowAudioMixedMimeTypeAdaptiveness && (i4 & i6) != 0;
@@ -1737,8 +1737,8 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         private final int selectionEligibility;
 
         public TextTrackInfo(int i, TrackGroup trackGroup, int i2, Parameters parameters, int i3, @Nullable String str, @Nullable String str2) {
-            int formatLanguageScore;
             super(i, trackGroup, i2);
+            int formatLanguageScore;
             int i4 = 0;
             this.isWithinRendererCapabilities = O_0071.O_0011(i3, false);
             int i5 = this.format.selectionFlags & (~parameters.ignoredTextSelectionFlags);
@@ -1852,6 +1852,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         /* JADX WARN: Code duplicated, block: B:31:0x004b  */
         /* JADX WARN: Code duplicated, block: B:51:0x0079  */
         public VideoTrackInfo(int i, TrackGroup trackGroup, int i2, Parameters parameters, int i3, @Nullable String str, int i4, boolean z) {
+            super(i, trackGroup, i2);
             boolean z2;
             boolean z3;
             int i5;
@@ -1864,7 +1865,6 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             int i9;
             int i10;
             int i11;
-            super(i, trackGroup, i2);
             this.parameters = parameters;
             int i12 = parameters.allowVideoNonSeamlessAdaptiveness ? 24 : 16;
             this.allowMixedMimeTypes = parameters.allowVideoMixedMimeTypeAdaptiveness && (i4 & i12) != 0;

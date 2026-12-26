@@ -287,13 +287,12 @@ public class Fragment implements ComponentCallbacks, View.OnCreateContextMenuLis
     @NonNull
     private <I, O> ActivityResultLauncher<I> prepareCallInternal(@NonNull final ActivityResultContract<I, O> activityResultContract, @NonNull final Function<Void, ActivityResultRegistry> function, @NonNull final ActivityResultCallback<O> activityResultCallback) {
         if (this.mState > 1) {
+                super();
             throw new IllegalStateException(p_0008.O_0001.O_0007("Fragment ", this, " is attempting to registerForActivityResult after being created. Fragments must call registerForActivityResult() before they are created (i.e. initialization, onAttach(), or onCreate())."));
         }
         final AtomicReference atomicReference = new AtomicReference();
         registerOnPreAttachListener(new OnPreAttachedListener() { // from class: androidx.fragment.app.Fragment.9
-            /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
             {
-                super();
             }
 
             @Override // androidx.fragment.app.Fragment.OnPreAttachedListener

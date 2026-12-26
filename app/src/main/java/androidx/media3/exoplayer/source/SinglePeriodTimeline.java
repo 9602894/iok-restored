@@ -104,8 +104,7 @@ public final class SinglePeriodTimeline extends Timeline {
     /* JADX WARN: Illegal instructions before constructor call */
     @Deprecated
     public SinglePeriodTimeline(long j, long j2, long j3, long j4, long j5, long j6, long j7, boolean z, boolean z2, boolean z3, @Nullable Object obj, @Nullable Object obj2) {
-        MediaItem mediaItem = MEDIA_ITEM;
-        this(j, j2, j3, j4, j5, j6, j7, z, z2, false, obj, mediaItem.buildUpon().setTag(obj2).build(), z3 ? mediaItem.liveConfiguration : null);
+        this(j, j2, j3, j4, j5, j6, j7, z, z2, false, obj, MEDIA_ITEM.buildUpon().setTag(obj2).build(), z3 ? MEDIA_ITEM.liveConfiguration : null);
     }
 
     @Deprecated

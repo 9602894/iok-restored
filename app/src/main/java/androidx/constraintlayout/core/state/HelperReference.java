@@ -10,7 +10,7 @@ import java.util.Collections;
 public class HelperReference extends ConstraintReference implements Facade {
     private HelperWidget mHelperWidget;
     protected ArrayList<Object> mReferences;
-    protected final State mState;
+    public final State mState;
     final State.Helper mType;
 
     public HelperReference(State state, State.Helper helper) {

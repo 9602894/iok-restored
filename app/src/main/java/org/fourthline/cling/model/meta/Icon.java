@@ -124,20 +124,18 @@ public class Icon implements Validatable {
             try {
                 uri = url.toURI();
             } catch (URISyntaxException e) {
+        this(str, i, i2, i3, new File(uri));
                 throw new RuntimeException(e);
             }
         }
-        this(str, i, i2, i3, new File(uri));
     }
 
     public Icon(String str, int i, int i2, int i3, File file) throws IOException {
-        String name = file.getName();
+            this(str, i, i2, i3, file.getName(), p_0168.O_0003.O_0001(fileInputStream));
         int i4 = p_0168.O_0003.f2139O_0001;
         FileInputStream fileInputStream = new FileInputStream(file);
         try {
-            byte[] bArrO_0001 = p_0168.O_0003.O_0001(fileInputStream);
             fileInputStream.close();
-            this(str, i, i2, i3, name, bArrO_0001);
         } catch (Throwable th) {
             fileInputStream.close();
             throw th;

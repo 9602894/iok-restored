@@ -67,7 +67,7 @@ public final class Http2 {
         while (true) {
             String[] strArr4 = FLAGS;
             if (i >= strArr4.length) {
-                return;
+
             }
             if (strArr4[i] == null) {
                 strArr4[i] = BINARY[i];

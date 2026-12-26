@@ -846,10 +846,10 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
     /* JADX WARN: Type inference failed for: r2v4, types: [android.content.res.TypedArray] */
     /* JADX WARN: Type inference failed for: r6v0, types: [android.view.View, androidx.appcompat.widget.AppCompatSpinner] */
     public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet, int i, int i2, Resources.Theme theme) throws Throwable {
+        super(context, attributeSet, i);
         TypedArray typedArrayObtainStyledAttributes;
         CharSequence[] textArray;
         SpinnerAdapter spinnerAdapter;
-        super(context, attributeSet, i);
         this.mTempRect = new Rect();
         ThemeUtils.checkAppCompatTheme(this, getContext());
         TintTypedArray tintTypedArrayObtainStyledAttributes = TintTypedArray.obtainStyledAttributes(context, attributeSet, androidx.appcompat.R.styleable.Spinner, i, 0);

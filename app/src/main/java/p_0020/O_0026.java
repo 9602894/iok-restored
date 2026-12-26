@@ -87,7 +87,7 @@ public final class O_0026 extends FilterInputStream {
     @Override // java.io.FilterInputStream, java.io.InputStream
     public final synchronized int available() {
         InputStream inputStream;
-        inputStream = ((FilterInputStream) this).in;
+        inputStream = this.in;
         if (this.f628O_0001 == null || inputStream == null) {
             O_0003();
             throw null;
@@ -101,8 +101,8 @@ public final class O_0026 extends FilterInputStream {
             this.f633O_0009.O_0010(this.f628O_0001);
             this.f628O_0001 = null;
         }
-        InputStream inputStream = ((FilterInputStream) this).in;
-        ((FilterInputStream) this).in = null;
+        InputStream inputStream = this.in;
+        this.in = null;
         if (inputStream != null) {
             inputStream.close();
         }
@@ -122,7 +122,7 @@ public final class O_0026 extends FilterInputStream {
     @Override // java.io.FilterInputStream, java.io.InputStream
     public final synchronized int read() {
         byte[] bArr = this.f628O_0001;
-        InputStream inputStream = ((FilterInputStream) this).in;
+        InputStream inputStream = this.in;
         if (bArr == null || inputStream == null) {
             O_0003();
             throw null;
@@ -165,7 +165,7 @@ public final class O_0026 extends FilterInputStream {
             O_0003();
             throw null;
         }
-        InputStream inputStream = ((FilterInputStream) this).in;
+        InputStream inputStream = this.in;
         if (inputStream == null) {
             O_0003();
             throw null;
@@ -211,7 +211,7 @@ public final class O_0026 extends FilterInputStream {
         if (i2 == 0) {
             return 0;
         }
-        InputStream inputStream = ((FilterInputStream) this).in;
+        InputStream inputStream = this.in;
         if (inputStream != null) {
             int i5 = this.f632O_0005;
             int i6 = this.f629O_0002;

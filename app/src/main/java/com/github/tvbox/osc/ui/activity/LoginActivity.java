@@ -103,7 +103,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1751527:
-                    return;
+
                 case 1753607:
                     f3028O_0007 = C0014.m191(C0017.m697(m501(), 0, 32, 1557));
                     if (C0017.f10 - (C0017.f10 - 8545) > 0) {

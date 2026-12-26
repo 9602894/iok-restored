@@ -38,13 +38,13 @@ public class VerticalChainReference extends ChainReference {
     public void apply() {
         Iterator<Object> it = this.mReferences.iterator();
         while (it.hasNext()) {
-            ((HelperReference) this).mState.constraints(it.next()).clearVertical();
+            this.mState.constraints(it.next()).clearVertical();
         }
         Iterator<Object> it2 = this.mReferences.iterator();
         ConstraintReference constraintReference = null;
         ConstraintReference constraintReference2 = null;
         while (it2.hasNext()) {
-            ConstraintReference constraintReferenceConstraints = ((HelperReference) this).mState.constraints(it2.next());
+            ConstraintReference constraintReferenceConstraints = this.mState.constraints(it2.next());
             if (constraintReference2 == null) {
                 Object obj = this.mTopToTop;
                 if (obj != null) {

@@ -28,7 +28,7 @@ public abstract class O_0001 {
     @JavascriptInterface
     public final void error(String str) {
         this.f1639O_0001++;
-        ((O_0007) this).f1385O_0003.add(str);
+        this.f1385O_0003.add(str);
     }
 
     @JavascriptInterface
@@ -49,13 +49,13 @@ public abstract class O_0001 {
     @JavascriptInterface
     public final void info(String str) {
         this.f1639O_0001++;
-        ((O_0007) this).f1385O_0003.add(str);
+        this.f1385O_0003.add(str);
     }
 
     @JavascriptInterface
     public final void log(String str) {
         this.f1639O_0001++;
-        ((O_0007) this).f1385O_0003.add(str);
+        this.f1385O_0003.add(str);
     }
 
     @JavascriptInterface
@@ -95,6 +95,6 @@ public abstract class O_0001 {
     @JavascriptInterface
     public final void warn(String str) {
         this.f1639O_0001++;
-        ((O_0007) this).f1385O_0003.add(str);
+        this.f1385O_0003.add(str);
     }
 }

@@ -482,8 +482,8 @@ public final class MediaItem {
         }
 
         private Builder(MediaItem mediaItem) {
-            DrmConfiguration.Builder builder;
             this();
+            DrmConfiguration.Builder builder;
             this.clippingConfiguration = mediaItem.clippingConfiguration.buildUpon();
             this.mediaId = mediaItem.mediaId;
             this.mediaMetadata = mediaItem.mediaMetadata;

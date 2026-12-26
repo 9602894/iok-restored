@@ -20,9 +20,8 @@ public class MediaCodecDecoderException extends DecoderException {
     public final int errorCode;
 
     public MediaCodecDecoderException(Throwable th, @Nullable MediaCodecInfo mediaCodecInfo) {
-        StringBuilder sb = new StringBuilder("Decoder failed: ");
+        super(new StringBuilder("Decoder failed: ").toString(), th);
         sb.append(mediaCodecInfo == null ? null : mediaCodecInfo.name);
-        super(sb.toString(), th);
         this.codecInfo = mediaCodecInfo;
         String diagnosticInfo = th instanceof MediaCodec.CodecException ? ((MediaCodec.CodecException) th).getDiagnosticInfo() : null;
         this.diagnosticInfo = diagnosticInfo;

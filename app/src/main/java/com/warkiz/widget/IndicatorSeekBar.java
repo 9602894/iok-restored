@@ -278,9 +278,9 @@ public class IndicatorSeekBar extends View {
     public boolean f3950O_0065;
 
     public IndicatorSeekBar(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
         Context context2;
         float f;
-        super(context, attributeSet);
         this.f3881O_0010 = -1.0f;
         this.f3882O_0007 = -1.0f;
         this.f3896O_0025 = 1;

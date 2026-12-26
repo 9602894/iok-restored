@@ -66,10 +66,9 @@ public final class IntentSenderRequest implements Parcelable {
 
         /* JADX WARN: Illegal instructions before constructor call */
         public Builder(PendingIntent pendingIntent) {
+            this(pendingIntent.getIntentSender());
             O_0007.O_0005(pendingIntent, "pendingIntent");
-            IntentSender intentSender = pendingIntent.getIntentSender();
             O_0007.O_0006(intentSender, "pendingIntent.intentSender");
-            this(intentSender);
         }
     }
 
@@ -129,9 +128,8 @@ public final class IntentSenderRequest implements Parcelable {
 
     /* JADX WARN: Illegal instructions before constructor call */
     public IntentSenderRequest(Parcel parcel) {
+        this((IntentSender) parcel.readParcelable(IntentSender.class.getClassLoader()), (Intent) parcel.readParcelable(Intent.class.getClassLoader()), parcel.readInt(), parcel.readInt());
         O_0007.O_0005(parcel, "parcel");
-        Parcelable parcelable = parcel.readParcelable(IntentSender.class.getClassLoader());
         O_0007.O_0002(parcelable);
-        this((IntentSender) parcelable, (Intent) parcel.readParcelable(Intent.class.getClassLoader()), parcel.readInt(), parcel.readInt());
     }
 }
