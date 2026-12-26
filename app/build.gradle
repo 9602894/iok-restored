@@ -19,6 +19,9 @@ android {
         versionCode 17
         versionName 'py_m_2.0.3.2_20260612_1725'
         multiDexEnabled true
+        vectorDrawables {
+            useSupportLibrary true
+        }
         ndk {
             // -PsmokeX86 builds a native-lib-free variant purely so the
             // x86_64 CI emulator can install it and exercise the Java
@@ -107,6 +110,13 @@ android {
 
     aaptOptions {
         noCompress 'imy'
+        // Pin resource IDs to the original APK values (see
+        // app/stable-ids.txt). Without this aapt2 reassigns IDs and
+        // every decompiled R.java constant points at the wrong (or a
+        // nonexistent) resource: observed in emulator smoke test as
+        // VectorDrawableCompat config crash + Resources.NotFoundException
+        // for 0x7f0801c1.
+        additionalParameters '--stable-ids', "$projectDir/stable-ids.txt"
     }
 }
 
