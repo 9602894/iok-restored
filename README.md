@@ -34,6 +34,16 @@ jadx 反编译输出：5936 个 Java 文件、合并后的资源、assets 与 ar
   compileOnly stub 提供（源码在 `app/stubs-src/`，编译进
   `app/libs/compile-stubs.jar`，不打包进 APK；运行时分别使用
   Android 系统类与 Android 版 UPnP 配置）。
+- **控制流平坦化状态机修复（启动闪退）**：jadx 把平坦化方法的
+  出口 `return` 错放在 `while(true){switch(state){...}}` 循环内，
+  导致每个状态机方法只执行第一个状态就返回（如 `App.onCreate`
+  只跑 `super.onCreate()`、从不设置静态实例与崩溃处理器，
+  打开即闪退）。已系统性修复 6 个文件中的 379 个此类方法：
+  空出口 case 与 `default` 改为 `return` 结果、删除循环内尾部
+  `return`，恢复状态机循环。另在 `App.attachBaseContext` 安装
+  早期崩溃日志（写外部文件目录 `crash.log` 后链式调用原处理器，
+  不吞异常）；App 自带处理器恢复后会写 `errorLog.txt` 并跳
+  CrashActivity。
 - **构建配置**：compileSdk 35（原 Manifest 为 35），minSdk 21，
   targetSdk 29 保持不变，Java 17，JDK 脱糖。库代码全部以反编译源码
   形式包含在 `app/src/main/java`，仅注解类库与脱糖运行时为外部
@@ -49,11 +59,15 @@ jadx 反编译输出：5936 个 Java 文件、合并后的资源、assets 与 ar
 需要 JDK 17 与 Android SDK（platform 35、build-tools 35.0.0）。
 GitHub Actions 工作流 `.github/workflows/build.yml` 会在 push 与手动
 触发时构建并上传 `ku9-debug-apk` artifact。
+`.github/workflows/emulator-smoke.yml` 会在模拟器（API 33、
+google_apis、x86_64，依赖 ARM 翻译层运行 arm64 原生库）中安装
+APK、启动 LoginActivity 并检查进程存活与 logcat 致命异常，
+日志以 `emulator-smoke-logs` artifact 上传。
 
 ## 已知限制
 
-- 原始变量名、注释、Kotlin 源码形态不可恢复；控制流平坦化未做
-  语义级还原，仅保证可读性与可编译性方向的修复。
+- 原始变量名、注释、Kotlin 源码形态不可恢复；控制流平坦化
+  状态机已恢复循环语义，但未做可读性层面的去平坦化。
 - 部分 jadx 空构造器只补了 `super(...)`，原构造体逻辑（字段赋值、
   `setContentView` 等）已在反编译中丢失，运行时可能出现空指针或
   功能缺失（如 tvbox 的部分 dialog）。

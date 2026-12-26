@@ -1121,7 +1121,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 case 1754632:
-                    break;
+                    return;
                 case 1755372:
                     o_00126.f966O_0003 = ((Boolean) Hawk.get("远程调试", Boolean.FALSE)).booleanValue();
                     ((p_0033.O_0012) ((p_0033.O_0007) arrayList51.get(5)).f963O_0002.get(9)).f966O_0003 = ((Boolean) Hawk.get("记忆多源", Boolean.valueOf(p_0023.O_0018.O_0004().f1478O_0045))).booleanValue();
@@ -1280,9 +1280,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1360,7 +1359,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     break;
                 case 1747774:
                 case 1755585:
-                    break;
+                    return;
                 case 1747936:
                     arrayList.clear();
                     arrayList.addAll(list);
@@ -1501,9 +1500,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1719,7 +1717,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 case 1754414:
-                    break;
+                    return;
                 case 1754507:
                     ((TextView) o_00012.findViewById(R.id.about_title)).setText("APP信息");
                     int i = p_0056.O_0001.f1595O_0001;
@@ -1762,9 +1760,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1820,7 +1817,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     iM657 = C0013.m152(str2);
                     break;
                 case 1747750:
-                    break;
+                    return;
                 case 1747780:
                     o_00702.f3209O_0001.setText("");
                     if (C0014.m223() <= 0) {
@@ -2037,9 +2034,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     iM657 = (C0015.f6 | C0014.f3) ^ (-1747464);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -2195,7 +2191,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 case 1753543:
-                    break;
+                    return;
                 case 1753576:
                     o_00022.setContentView(R.layout.dialog_backup);
                     iM552 = C0014.m221("ۣۨۤ");
@@ -2236,9 +2232,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -3227,7 +3222,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                 case 1749632:
                 case 1749697:
                 case 1751586:
-                    break;
+                    return;
                 case 1747714:
                     if (C0014.m223() > 0) {
                         C0015.m553();
@@ -4766,9 +4761,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     iM221 = C0016.f9 + (C0017.f10 + 1592) <= 0 ? C0016.m643("ۣۣۤ") : C0015.m552("ۤۢ۠");
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5056,7 +5050,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 case 1755402:
-                    break;
+                    return;
                 case 1755497:
                     o0000O00o00ooooOOoOo0oOo00o0o0o00oO0o001.f3158O_0002.setText("");
                     if (C0015.m553() >= 0) {
@@ -5076,9 +5070,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5190,7 +5183,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     iM657 = C0013.m152(str3);
                     break;
                 case 1747745:
-                    break;
+                    return;
                 case 1747778:
                     NetworkInfo activeNetworkInfo = ((ConnectivityManager) livePlayActivity.getSystemService("connectivity")).getActiveNetworkInfo();
                     if (activeNetworkInfo == null || !activeNetworkInfo.isConnected()) {
@@ -5560,9 +5553,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5602,7 +5594,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 case 56420:
-                    break;
+                    return;
                 case 56446:
                     if (C0013.f2 * (C0016.f9 ^ (-1878)) <= 0) {
                         C0016.m649();
@@ -5759,9 +5751,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     iM657 = (C0015.f6 * C0016.f9) + 2090230;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5951,11 +5942,10 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 case 1755557:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -6346,7 +6336,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     iM552 = C0016.m643("ۡۥۦ");
                     break;
                 case 1753482:
-                    break;
+                    return;
                 case 1753578:
                     if (C0016.f9 / (C0017.f10 | (-9064)) != 0) {
                         i7 = -1;
@@ -6398,9 +6388,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     iM552 = C0013.m152("ۡۧۥ");
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -6918,7 +6907,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 case 1754663:
-                    break;
+                    return;
                 case 1755438:
                     if (C0017.f10 <= 0) {
                         livePlayActivity = livePlayActivity2;
@@ -6957,9 +6946,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -7022,7 +7010,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     break;
                 case 56482:
                 case 1748739:
-                    break;
+                    return;
                 case 56483:
                     map3.clear();
                     if (C0015.f6 / (C0016.f9 ^ (-1744)) != 0) {
@@ -7231,9 +7219,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -7418,7 +7405,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     break;
                 case 1752677:
                 case 1754378:
-                    break;
+                    return;
                 case 1753416:
                     i5 = i9;
                     i4 = i9;
@@ -7473,9 +7460,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -7500,7 +7486,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
         while (true) {
             switch (iM643) {
                 case 56293:
-                    break;
+                    return;
                 case 56483:
                     this.f3294O_0016.O_0003();
                     if (C0016.f9 <= 0) {
@@ -7645,9 +7631,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     iM643 = C0015.m552(str5);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -7881,7 +7866,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 case 1748830:
-                    break;
+                    return;
                 case 1749601:
                     p_0033.O_0009 o_0009 = LivePlayActivity.f2958O_0069.f3097O_0043;
                     if (o_0009 != null) {
@@ -8072,9 +8057,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -8242,11 +8226,10 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 case 1755494:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -8458,7 +8441,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 case 1746849:
-                    break;
+                    return;
                 case 1746905:
                     handler.post(livePlayActivity2.f3021O_0037);
                     if ((C0016.f9 | (C0014.f3 / 8506)) <= 0) {
@@ -8885,9 +8868,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -8986,7 +8968,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     iM643 = C0016.m649() >= 0 ? C0015.m552("ۦۢ") : (C0014.f3 / C0015.f6) ^ 1747716;
                     break;
                 case 1753577:
-                    break;
+                    return;
                 case 1755403:
                     if ((C0016.f9 ^ (C0013.f2 * 7931)) >= 0) {
                         C0013.m114();
@@ -9000,9 +8982,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     iM643 = C0015.m553() >= 0 ? C0017.m657("۠ۡۥ") : (C0016.f9 % C0017.f10) + 1753135;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -9095,9 +9076,9 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 case 1749760:
-                    break;
+                    return;
                 case 1750565:
-                    break;
+                    return;
                 case 1750568:
                     customRecyclerView = o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1.f3201O_0005;
                     if (C0015.f6 * (C0017.f10 | 795) >= 0) {
@@ -9173,9 +9154,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -9192,7 +9172,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     iM657 = C0017.m657("ۥۤ");
                     break;
                 case 56479:
-                    break;
+                    return;
                 case 56514:
                     if (view.getId() != R.id.mPoPuLayout) {
                         iM657 = C0017.m657("ۥۤ");
@@ -9249,9 +9229,8 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 

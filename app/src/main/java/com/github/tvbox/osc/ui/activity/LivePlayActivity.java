@@ -408,7 +408,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0015.f6 + C0016.f9 + 1755863;
                     break;
                 case 56384:
-                    break;
+                    return;
                 case 1746849:
                     this.f3011O_0051 = 0L;
                     if (C0015.f6 / (C0016.f9 + 8176) == 0) {
@@ -552,9 +552,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0016.m643(str4);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -632,7 +631,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1746939:
-                    break;
+                    return;
                 case 1746970:
                     if (C0016.f9 * (C0014.f3 - 1583) >= 0) {
                         C0014.f3 = 89;
@@ -804,9 +803,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1225,7 +1223,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1752524:
-                    break;
+                    return new Integer[]{C0016.m621(i28), C0016.m621(iM910), C0016.m621(i29)};
                 case 1752583:
                     C0013.m182(C0013.m142());
                     if (C0016.m557(i15, i14)) {
@@ -1440,9 +1438,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0013.f2 + C0014.f3 + 1751451;
                     break;
                 default:
-                    break;
+                    return new Integer[]{C0016.m621(i28), C0016.m621(iM910), C0016.m621(i29)};
             }
-            return new Integer[]{C0016.m621(i28), C0016.m621(iM910), C0016.m621(i29)};
         }
     }
 
@@ -1633,7 +1630,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     break;
                 case 1746971:
                 case 1753540:
-                    break;
+                    return;
                 case 1747648:
                     str9 = "ۣ۟ۡ";
                     strM172 = str11;
@@ -2010,9 +2007,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -2137,7 +2133,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753542:
-                    break;
+                    return zLives2;
                 case 1754631:
                     if (C0014.f3 * (C0016.f9 % (-7575)) <= 0) {
                         str = "۠ۥۤ";
@@ -2157,9 +2153,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return zLives2;
             }
-            return zLives2;
         }
     }
 
@@ -2229,11 +2224,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = (C0014.f3 + C0016.f9) ^ 1752551;
                     break;
                 case 1755615:
-                    break;
+                    return i2;
                 default:
-                    break;
+                    return i2;
             }
-            return i2;
         }
     }
 
@@ -2368,7 +2362,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0015.m552(str2);
                     break;
                 case 1753631:
-                    break;
+                    return app2;
                 case 1755340:
                     if (C0017.m696() <= 0) {
                         C0016.m649();
@@ -2383,9 +2377,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0014.m221("ۥۤۨ");
                     break;
                 default:
-                    break;
+                    return app2;
             }
-            return app2;
         }
     }
 
@@ -2500,7 +2493,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0016.m643(str2);
                     break;
                 case 1754531:
-                    break;
+                    return o_00023;
                 case 1754565:
                     if (C0014.m223() < 0) {
                         str = "ۧۡ۟";
@@ -2524,9 +2517,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_00023;
             }
-            return o_00023;
         }
     }
 
@@ -2544,7 +2536,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM152) {
                 case 56445:
-                    break;
+                    return z;
                 case 1748707:
                     if (C0014.m223() <= 0) {
                         C0017.f10 = 36;
@@ -2607,9 +2599,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return z;
             }
-            return z;
         }
     }
 
@@ -2644,7 +2635,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1749607:
-                    break;
+                    return z2;
                 case 1749760:
                     z = ((O_0014) obj).f1097O_0003;
                     if (C0017.m696() <= 0) {
@@ -2691,9 +2682,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = C0013.m152(str2);
                     break;
                 default:
-                    break;
+                    return z2;
             }
-            return z2;
         }
     }
 
@@ -2714,7 +2704,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0017.m696() <= 0 ? C0013.m152("ۧ۟ۧ") : (C0014.f3 - C0015.f6) + 1752109;
                     break;
                 case 1747743:
-                    break;
+                    return i3;
                 case 1750783:
                     if (C0014.f3 - (C0015.f6 ^ (-8972)) >= 0) {
                         C0015.f6 = 49;
@@ -2783,9 +2773,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     i3 = i;
                     break;
                 default:
-                    break;
+                    return i3;
             }
-            return i3;
         }
     }
 
@@ -2903,7 +2892,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = (C0014.f3 ^ C0013.f2) ^ (-1751546);
                     break;
                 case 1754501:
-                    break;
+                    return map2;
                 case 1754592:
                     iM552 = (C0016.f9 ^ C0015.f6) + 1755201;
                     break;
@@ -2919,9 +2908,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return map2;
             }
-            return map2;
         }
     }
 
@@ -2957,7 +2945,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1746908:
-                    break;
+                    return str5;
                 case 1747872:
                     str4 = ((p_0033.O_0003) obj).f900O_0009;
                     if ((C0014.f3 ^ (C0014.f3 + 4381)) <= 0) {
@@ -3020,9 +3008,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -3088,9 +3075,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1751740:
-                    break;
+                    return i;
                 case 1752460:
-                    break;
+                    return i;
                 case 1752578:
                     iM552 = (C0014.f3 / C0016.f9) ^ 1750654;
                     break;
@@ -3098,9 +3085,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0013.m114() >= 0 ? (C0016.f9 / C0015.f6) + 1747680 : (C0013.f2 / C0014.f3) + 1746753;
                     break;
                 default:
-                    break;
+                    return i;
             }
-            return i;
         }
     }
 
@@ -3159,7 +3145,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1754382:
-                    break;
+                    return;
                 case 1755590:
                     if (C0014.f3 - (C0017.f10 + 1136) >= 0) {
                         C0015.m553();
@@ -3170,9 +3156,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -3206,7 +3191,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1746971:
-                    break;
+                    return o_00092;
                 case 1747774:
                     iM221 = (C0013.f2 % C0014.f3) + 1753908;
                     break;
@@ -3246,9 +3231,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = C0017.m657(str);
                     break;
                 default:
-                    break;
+                    return o_00092;
             }
-            return o_00092;
         }
     }
 
@@ -3298,7 +3282,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = (C0016.f9 ^ C0014.f3) ^ 1753544;
                     break;
                 case 1749854:
-                    break;
+                    return resources2;
                 case 1750595:
                     str = "ۢۨۤ";
                     resources2 = resources;
@@ -3334,9 +3318,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return resources2;
             }
-            return resources2;
         }
     }
 
@@ -3352,7 +3335,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM643) {
                 case 1747834:
-                    break;
+                    return obj3;
                 case 1748891:
                     iM643 = C0017.m696() <= 0 ? C0016.m643("ۥ۠ۡ") : (C0015.f6 ^ C0014.f3) + 1755714;
                     break;
@@ -3399,9 +3382,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return obj3;
             }
-            return obj3;
         }
     }
 
@@ -3439,7 +3421,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1749672:
-                    break;
+                    return str2;
                 case 1750786:
                     if (C0015.f6 * (C0013.f2 - 5958) <= 0) {
                         C0013.f2 = 93;
@@ -3467,14 +3449,13 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0015.f6 + C0016.f9 + 1747058;
                     break;
                 case 1755336:
-                    break;
+                    return str2;
                 case 1755585:
                     iM152 = C0015.m552(C0016.m649() >= 0 ? "ۧۦۤ" : "ۥۡۦ");
                     break;
                 default:
-                    break;
+                    return str2;
             }
-            return str2;
         }
     }
 
@@ -3489,7 +3470,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM152) {
                 case 1746780:
-                    break;
+                    return encodeHintType3;
                 case 1746848:
                     if ((C0017.f10 ^ (C0014.f3 % (-5946))) <= 0) {
                         C0017.m696();
@@ -3562,9 +3543,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return encodeHintType3;
             }
-            return encodeHintType3;
         }
     }
 
@@ -3622,7 +3602,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1749576:
-                    break;
+                    return str3;
                 case 1750564:
                     if (C0015.m553() <= 0) {
                         iM552 = (C0015.f6 % C0014.f3) ^ (-1746904);
@@ -3655,9 +3635,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str3;
             }
-            return str3;
         }
     }
 
@@ -3764,7 +3743,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1752582:
-                    break;
+                    return str5;
                 case 1753635:
                 case 1755493:
                     if (C0013.f2 * (C0013.f2 ^ 7565) <= 0) {
@@ -3784,9 +3763,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -3838,7 +3816,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0016.m643("ۡۦ۠");
                     break;
                 case 1751559:
-                    break;
+                    return o_0001;
                 case 1751560:
                     iM643 = (C0013.f2 | C0015.f6) + 1749831;
                     break;
@@ -3865,9 +3843,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_0001;
             }
-            return o_0001;
         }
     }
 
@@ -3923,11 +3900,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755588:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -3996,7 +3972,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1752708:
-                    break;
+                    return str3;
                 case 1755342:
                     if (C0015.f6 * C0016.f9 * (-391) <= 0) {
                         C0014.m223();
@@ -4026,9 +4002,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str3;
             }
-            return str3;
         }
     }
 
@@ -4090,11 +4065,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1752583:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -4123,7 +4097,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1746909:
-                    break;
+                    return o_00223;
                 case 1747873:
                 case 1755432:
                     if (C0013.m114() <= 0) {
@@ -4203,9 +4177,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     o_00223 = o_00222;
                     break;
                 default:
-                    break;
+                    return o_00223;
             }
-            return o_00223;
         }
     }
 
@@ -4219,7 +4192,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM643) {
                 case 1746874:
-                    break;
+                    return;
                 case 1747836:
                     ((O_0001) obj).O_0012(z, (View) obj2);
                     str = "۟ۥ۠";
@@ -4266,9 +4239,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -4340,7 +4312,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1750563:
-                    break;
+                    return o_00093;
                 case 1750599:
                     if ((C0016.f9 ^ (C0016.f9 ^ (-3243))) >= 0) {
                         C0015.m553();
@@ -4365,9 +4337,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_00093;
             }
-            return o_00093;
         }
     }
 
@@ -4411,7 +4382,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1749765:
-                    break;
+                    return;
                 case 1753671:
                     if (C0016.f9 <= 0) {
                         C0015.f6 = 91;
@@ -4435,9 +4406,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -4548,14 +4518,13 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0016.m643(str);
                     break;
                 case 1751711:
-                    break;
+                    return;
                 case 1753572:
                     iM552 = (C0015.f6 | C0017.f10) ^ (-1755468);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -4572,7 +4541,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM657) {
                 case 56576:
-                    break;
+                    return o_00102;
                 case 1746787:
                 case 1747744:
                     if (C0017.m696() <= 0) {
@@ -4632,9 +4601,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = (C0015.f6 ^ C0013.f2) + 1749971;
                     break;
                 default:
-                    break;
+                    return o_00102;
             }
-            return o_00102;
         }
     }
 
@@ -4649,7 +4617,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM552) {
                 case 56543:
-                    break;
+                    return str3;
                 case 1747651:
                     str = "ۨۦۡ";
                     iM552 = C0014.m221(str);
@@ -4711,9 +4679,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0015.f6 + (C0016.f9 / (-6296)) >= 0 ? C0015.m552("ۤۡۢ") : C0016.f9 + C0017.f10 + 1753363;
                     break;
                 default:
-                    break;
+                    return str3;
             }
-            return str3;
         }
     }
 
@@ -4790,16 +4757,15 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0017.m657(str2);
                     break;
                 case 1754600:
-                    break;
+                    return map2;
                 case 1755372:
                     map = p_0023.O_0015.f1424O_0006;
                     str = "ۥۡۥ";
                     iM643 = C0013.m152(str);
                     break;
                 default:
-                    break;
+                    return map2;
             }
-            return map2;
         }
     }
 
@@ -4864,7 +4830,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = (C0014.f3 % C0015.f6) ^ 1748274;
                     break;
                 case 1751745:
-                    break;
+                    return strArr;
                 case 1751778:
                     if (C0016.m649() >= 0) {
                         str2 = "ۡۡۤ";
@@ -4892,9 +4858,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return strArr;
             }
-            return strArr;
         }
     }
 
@@ -4947,7 +4912,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0016.f9 % (C0017.f10 * 7626) > 0 ? C0014.f3 + C0013.f2 + 1748446 : C0015.m552("ۦ۠ۤ");
                     break;
                 case 1751591:
-                    break;
+                    return o_00173;
                 case 1752614:
                     iM152 = C0013.f2 / (C0017.f10 + 1282) != 0 ? C0014.m221("ۦۡۢ") : (C0017.f10 ^ C0016.f9) + 1750037;
                     break;
@@ -4978,9 +4943,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_00173;
             }
-            return o_00173;
         }
     }
 
@@ -4995,7 +4959,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM657) {
                 case 1746814:
-                    break;
+                    return;
                 case 1747927:
                 case 1754538:
                     if (C0015.f6 + (C0016.f9 | 8776) <= 0) {
@@ -5049,9 +5013,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5122,7 +5085,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1750717:
-                    break;
+                    return str6;
                 case 1750815:
                     str5 = ((p_0033.O_0009) obj).f942O_0006;
                     if (C0017.f10 / (C0015.f6 | (-7419)) >= 0) {
@@ -5161,9 +5124,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str6;
             }
-            return str6;
         }
     }
 
@@ -5298,15 +5260,14 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0016.m643("ۢۧۡ");
                     break;
                 case 1753485:
-                    break;
+                    return str5;
                 case 1754441:
                     if (C0015.m553() >= 0) {
                     }
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -5378,7 +5339,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0015.m552(str);
                     break;
                 case 1748734:
-                    break;
+                    return;
                 case 1749668:
                     iM657 = C0014.m223() >= 0 ? (C0017.f10 - C0015.f6) + 1749190 : (C0016.f9 - C0016.f9) + 1746876;
                     break;
@@ -5400,11 +5361,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755619:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5439,7 +5399,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0013.m152(C0017.f10 <= 0 ? "ۡ۟ۢ" : "ۧۤۧ");
                     break;
                 case 1753419:
-                    break;
+                    return;
                 case 1753636:
                     if (C0016.m649() >= 0) {
                         C0015.f6 = 10;
@@ -5468,9 +5428,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5526,15 +5485,14 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753600:
-                    break;
+                    return;
                 case 1754563:
                     if (C0015.m553() >= 0) {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5559,7 +5517,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1749853:
-                    break;
+                    return map3;
                 case 1750537:
                     map = O_0048.f1306O_0005;
                     if ((C0015.f6 ^ (C0013.f2 / (-9579))) < 0) {
@@ -5617,7 +5575,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1754477:
-                    break;
+                    return map3;
                 case 1755588:
                     if (C0015.f6 / (C0014.f3 - 4194) == 0) {
                         str = "ۥۤۥ";
@@ -5625,9 +5583,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return map3;
             }
-            return map3;
         }
     }
 
@@ -5695,14 +5652,13 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1754532:
-                    break;
+                    return;
                 case 1755431:
                     iM552 = (C0016.f9 | C0016.f9) + 1752202;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5750,7 +5706,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1750633:
-                    break;
+                    return;
                 case 1751617:
                     ((com.bumptech.glide.O_0015) obj).O_0084((ImageView) obj2);
                     if ((C0016.f9 ^ (C0016.f9 ^ 8627)) <= 0) {
@@ -5763,9 +5719,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = (C0015.f6 % C0017.f10) + 1751408;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5787,7 +5742,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = (C0017.f10 % C0014.f3) + 1747578;
                     break;
                 case 1747836:
-                    break;
+                    return z2;
                 case 1748864:
                     z = false;
                     iM657 = C0016.m643("ۦۣ۠");
@@ -5856,9 +5811,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0016.m643(str);
                     break;
                 default:
-                    break;
+                    return z2;
             }
-            return z2;
         }
     }
 
@@ -5881,7 +5835,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1747865:
-                    break;
+                    return;
                 case 1749827:
                     if (C0016.f9 - (C0016.f9 - 1587) <= 0) {
                         C0014.f3 = 99;
@@ -5922,9 +5876,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5997,7 +5950,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1751524:
-                    break;
+                    return i2;
                 case 1751771:
                     if (C0014.m223() <= 0) {
                         C0013.m114();
@@ -6010,9 +5963,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return i2;
             }
-            return i2;
         }
     }
 
@@ -6090,9 +6042,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0015.m552(C0014.m223() <= 0 ? "ۣۦ۟" : "ۣ۠ۢ");
                     break;
                 case 1746908:
-                    break;
+                    return;
                 case 1750565:
-                    break;
+                    return;
                 case 1751594:
                     iM152 = C0013.m152("ۥ۟۟");
                     break;
@@ -6117,9 +6069,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -6158,7 +6109,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1748709:
-                    break;
+                    return sb2;
                 case 1748864:
                     if (C0016.m649() >= 0) {
                         C0013.f2 = 71;
@@ -6203,9 +6154,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return sb2;
             }
-            return sb2;
         }
     }
 
@@ -6243,7 +6193,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 56412:
-                    break;
+                    return o_00062;
                 case 56509:
                     if (C0017.f10 - (C0013.f2 + 7035) >= 0) {
                     }
@@ -6285,9 +6235,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0014.m221(C0013.m114() <= 0 ? "ۣۢۤ" : "ۦۧ۟");
                     break;
                 default:
-                    break;
+                    return o_00062;
             }
-            return o_00062;
         }
     }
 
@@ -6300,7 +6249,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM643) {
                 case 56326:
-                    break;
+                    return;
                 case 56567:
                     if (C0015.m553() >= 0) {
                         str = "ۣ۠۟";
@@ -6334,9 +6283,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -6348,7 +6296,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM552) {
                 case 56482:
-                    break;
+                    return;
                 case 1747688:
                     iM552 = C0014.m221("ۢۥۦ");
                     break;
@@ -6399,9 +6347,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -6461,7 +6408,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1752703:
-                    break;
+                    return str5;
                 case 1755404:
                     if (C0013.f2 >= 0) {
                         C0014.m223();
@@ -6472,9 +6419,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -6517,7 +6463,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = (C0014.f3 ^ C0016.f9) + 1749756;
                     break;
                 case 1750661:
-                    break;
+                    return;
                 case 1750687:
                     if (C0013.f2 / (C0017.f10 % (-5237)) != 0) {
                         C0014.m223();
@@ -6540,9 +6486,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -6593,7 +6538,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1748673:
-                    break;
+                    return o_0001;
                 case 1749756:
                     if (C0015.f6 >= 0) {
                         C0016.f9 = 75;
@@ -6636,9 +6581,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = (C0016.f9 ^ (C0017.f10 % 9134)) <= 0 ? C0013.m152("ۦۣ") : C0013.f2 + C0015.f6 + 57528;
                     break;
                 default:
-                    break;
+                    return o_0001;
             }
-            return o_0001;
         }
     }
 
@@ -6689,11 +6633,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753603:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -6753,11 +6696,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753667:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -6839,11 +6781,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755465:
-                    break;
+                    return obj3;
                 default:
-                    break;
+                    return obj3;
             }
-            return obj3;
         }
     }
 
@@ -6937,11 +6878,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1754502:
-                    break;
+                    return j2;
                 default:
-                    break;
+                    return j2;
             }
-            return j2;
         }
     }
 
@@ -7051,11 +6991,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755399:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -7088,17 +7027,16 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0015.m553() < 0 ? C0017.m657("ۥۡۥ") : (C0013.f2 * C0015.f6) ^ 1967620;
                     break;
                 case 1751625:
-                    break;
+                    return;
                 case 1752521:
                     p_0047.O_0001.O_0041((VideoView) obj, (JSONObject) obj2, (String) obj3, (O_0005) obj4, z);
                     iM152 = C0013.f2 >= 0 ? C0016.m643("ۤ۟ۤ") : C0014.m221("ۣۤۨ");
                     break;
                 case 1753600:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -7150,7 +7088,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1751530:
-                    break;
+                    return str3;
                 case 1751532:
                     if (C0014.m223() > 0) {
                         iM552 = C0015.f6 >= 0 ? C0014.m221("ۨۢ") : (C0014.f3 ^ C0013.f2) ^ (-1747291);
@@ -7189,9 +7127,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str3;
             }
-            return str3;
         }
     }
 
@@ -7275,7 +7212,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0015.m552(str);
                     break;
                 case 1753639:
-                    break;
+                    return o_00012;
                 case 1753699:
                     if (C0015.f6 % (C0016.f9 ^ 3859) >= 0) {
                         C0013.m114();
@@ -7288,9 +7225,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_00012;
             }
-            return o_00012;
         }
     }
 
@@ -7348,7 +7284,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     z4 = z3;
                     break;
                 case 1751593:
-                    break;
+                    return z4;
                 case 1752702:
                     if (C0013.f2 >= 0) {
                         iM221 = C0017.m657("ۣ۠");
@@ -7399,9 +7335,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return z4;
             }
-            return z4;
         }
     }
 
@@ -7435,7 +7370,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1749795:
-                    break;
+                    return dnsOverHttps3;
                 case 1750695:
                     if (C0013.m114() <= 0) {
                         C0017.m696();
@@ -7445,7 +7380,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753480:
-                    break;
+                    return dnsOverHttps3;
                 case 1753574:
                     if (C0015.f6 + (C0013.f2 % (-1099)) >= 0) {
                         iM552 = C0017.m657("ۥۤ۟");
@@ -7481,9 +7416,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return dnsOverHttps3;
             }
-            return dnsOverHttps3;
         }
     }
 
@@ -7575,7 +7509,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1752672:
-                    break;
+                    return str2;
                 case 1753508:
                     if (C0014.m223() < 0) {
                         str = "ۤۨۨ";
@@ -7595,9 +7529,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = (C0013.f2 + C0014.f3) ^ 1753357;
                     break;
                 default:
-                    break;
+                    return str2;
             }
-            return str2;
         }
     }
 
@@ -7648,7 +7581,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0016.m643(str);
                     break;
                 case 1753449:
-                    break;
+                    return executorService2;
                 case 1754568:
                     if (C0015.m553() >= 0) {
                         str2 = "ۥ۠۠";
@@ -7684,9 +7617,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return executorService2;
             }
-            return executorService2;
         }
     }
 
@@ -7718,7 +7650,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1747866:
-                    break;
+                    return str3;
                 case 1748765:
                     videoSizeString = ((BaseVideoView) obj).getVideoSizeString();
                     if (C0013.m114() <= 0) {
@@ -7780,9 +7712,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str3;
             }
-            return str3;
         }
     }
 
@@ -7797,7 +7728,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM552) {
                 case 56325:
-                    break;
+                    return o_00022;
                 case 1746880:
                     str2 = "ۢۧۥ";
                     iM552 = C0016.m643(str2);
@@ -7861,9 +7792,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0015.m552(str);
                     break;
                 default:
-                    break;
+                    return o_00022;
             }
-            return o_00022;
         }
     }
 
@@ -7944,7 +7874,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = (C0017.f10 % C0017.f10) + 1749793;
                     break;
                 case 1754632:
-                    break;
+                    return o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo01;
                 case 1755434:
                     if (C0014.f3 * (C0014.f3 % 7688) <= 0) {
                         C0016.f9 = 72;
@@ -7955,9 +7885,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0017.m657(str);
                     break;
                 default:
-                    break;
+                    return o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo01;
             }
-            return o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo01;
         }
     }
 
@@ -8047,14 +7976,13 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0013.f2 - (C0015.f6 + 2915) >= 0 ? C0017.m657("۠ۥۦ") : (C0017.f10 / C0015.f6) ^ (-1749634);
                     break;
                 case 1752581:
-                    break;
+                    return o_00013;
                 case 1755368:
                     iM552 = (C0017.f10 | C0017.f10) + 55505;
                     break;
                 default:
-                    break;
+                    return o_00013;
             }
-            return o_00013;
         }
     }
 
@@ -8117,7 +8045,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0015.m552("ۤۥ۠");
                     break;
                 case 1751679:
-                    break;
+                    return map4;
                 case 1751709:
                     if (C0017.m696() <= 0) {
                         iM552 = C0016.m643("ۤ۠ۢ");
@@ -8165,9 +8093,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return map4;
             }
-            return map4;
         }
     }
 
@@ -8241,7 +8168,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0015.m552(str2);
                     break;
                 case 1750538:
-                    break;
+                    return app2;
                 case 1753421:
                     if (C0016.f9 <= 0) {
                         C0016.m649();
@@ -8256,9 +8183,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     app2 = app;
                     break;
                 default:
-                    break;
+                    return app2;
             }
-            return app2;
         }
     }
 
@@ -8333,7 +8259,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755434:
-                    break;
+                    return i2;
                 case 1755562:
                     int videoFps = ((BaseVideoView) obj).getVideoFps();
                     if (C0016.f9 % (C0015.f6 * (-6133)) <= 0) {
@@ -8345,9 +8271,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return i2;
             }
-            return i2;
         }
     }
 
@@ -8404,7 +8329,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = C0017.m696() <= 0 ? C0015.m552("ۨۥ") : C0017.f10 + C0017.f10 + 1750849;
                     break;
                 case 1748893:
-                    break;
+                    return z2;
                 case 1749641:
                     z = O_0026.f1153O_0008;
                     if ((C0013.f2 ^ (C0015.f6 + 4940)) >= 0) {
@@ -8435,9 +8360,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return z2;
             }
-            return z2;
         }
     }
 
@@ -8491,7 +8415,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = C0015.m552("ۨ۟ۢ");
                     break;
                 case 1750788:
-                    break;
+                    return str3;
                 case 1752462:
                     if (C0015.f6 * (C0014.f3 | (-6928)) <= 0) {
                         C0015.f6 = 97;
@@ -8537,9 +8461,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str3;
             }
-            return str3;
         }
     }
 
@@ -8584,7 +8507,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1750755:
-                    break;
+                    return sArr2;
                 case 1751494:
                     iM221 = C0017.m657("ۧ۟ۨ");
                     break;
@@ -8611,9 +8534,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = (C0017.f10 * C0016.f9) ^ 2051104;
                     break;
                 default:
-                    break;
+                    return sArr2;
             }
-            return sArr2;
         }
     }
 
@@ -8679,7 +8601,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1751680:
-                    break;
+                    return o_00122;
                 case 1752546:
                 case 1754411:
                     iM552 = C0017.f10 - (C0016.f9 / (-8564)) <= 0 ? C0017.m657("ۣ۠ۧ") : (C0016.f9 + C0015.f6) ^ (-1752013);
@@ -8706,9 +8628,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_00122;
             }
-            return o_00122;
         }
     }
 
@@ -8777,11 +8698,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = (C0016.f9 | C0015.f6) + 1748230;
                     break;
                 case 1753694:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -8814,7 +8734,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1747772:
-                    break;
+                    return;
                 case 1749700:
                     iM152 = (C0017.f10 * C0014.f3) ^ 1952869;
                     break;
@@ -8847,9 +8767,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -8878,7 +8797,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1748646:
-                    break;
+                    return str5;
                 case 1749671:
                     iM221 = C0016.m643("ۥ۟۠");
                     break;
@@ -8944,9 +8863,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -9008,7 +8926,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0016.m643(str2);
                     break;
                 case 1754472:
-                    break;
+                    return z;
                 case 1754477:
                     if (C0017.f10 % (C0016.f9 + 3615) <= 0) {
                         C0014.m223();
@@ -9027,9 +8945,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return z;
             }
-            return z;
         }
     }
 
@@ -9086,7 +9003,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1749853:
-                    break;
+                    return;
                 case 1753480:
                     iM643 = (C0013.f2 / C0015.f6) + 1747710;
                     break;
@@ -9101,9 +9018,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0015.m552(str);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -9153,11 +9069,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0015.m552(str2);
                     break;
                 case 1752639:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -9248,14 +9163,13 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755373:
-                    break;
+                    return executorService2;
                 case 1755497:
                     iM221 = C0013.f2 >= 0 ? C0014.m221("ۤۧ") : (C0014.f3 - C0015.f6) + 1751341;
                     break;
                 default:
-                    break;
+                    return executorService2;
             }
-            return executorService2;
         }
     }
 
@@ -9292,7 +9206,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = (C0013.f2 + C0017.f10) ^ 1746472;
                     break;
                 case 1754410:
-                    break;
+                    return;
                 case 1755616:
                     ((p_0063.O_0001) obj).setPlayerState(i);
                     if (C0016.f9 <= 0) {
@@ -9307,9 +9221,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = (C0015.f6 - C0015.f6) + 1747931;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -9361,7 +9274,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = (C0013.f2 % C0013.f2) + 1751686;
                     break;
                 case 1748829:
-                    break;
+                    return device2;
                 case 1749608:
                     str2 = "ۡۧۥ";
                     iM221 = C0017.m657(str2);
@@ -9385,9 +9298,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = (C0014.f3 + C0014.f3) ^ 1750766;
                     break;
                 default:
-                    break;
+                    return device2;
             }
-            return device2;
         }
     }
 
@@ -9412,14 +9324,14 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0013.m152("ۣۥۦ");
                     break;
                 case 56476:
-                    break;
+                    return z;
                 case 1746754:
                     str = "۟ۤۤ";
                     z = zPut;
                     iM552 = C0013.m152(str);
                     break;
                 case 1746847:
-                    break;
+                    return z;
                 case 1748610:
                 case 1752645:
                     iM552 = C0014.f3 + C0017.f10 + 1745463;
@@ -9454,9 +9366,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return z;
             }
-            return z;
         }
     }
 
@@ -9497,7 +9408,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1749694:
-                    break;
+                    return j;
                 case 1749765:
                     time = ((Appoint) obj).getTime();
                     str = "ۧۡۡ";
@@ -9548,9 +9459,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     j = 0;
                     break;
                 default:
-                    break;
+                    return j;
             }
-            return j;
         }
     }
 
@@ -9611,7 +9521,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1751559:
-                    break;
+                    return str4;
                 case 1752493:
                     String strO_0005 = O_0011.O_0005(j);
                     if (C0017.f10 <= 0) {
@@ -9632,9 +9542,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str4;
             }
-            return str4;
         }
     }
 
@@ -9668,7 +9577,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = (C0014.f3 | C0013.f2) ^ (-1754246);
                     break;
                 case 1748864:
-                    break;
+                    return i2;
                 case 1748865:
                     if (C0017.f10 / (C0016.f9 * 5116) != 0) {
                         C0014.f3 = 26;
@@ -9703,9 +9612,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0016.m643(str2);
                     break;
                 default:
-                    break;
+                    return i2;
             }
-            return i2;
         }
     }
 
@@ -9769,11 +9677,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0015.m552(str);
                     break;
                 case 1752586:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -9792,7 +9699,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM657) {
                 case 56446:
-                    break;
+                    return o000000ooO00OO0OoOO0OO0o00000oo000oo0oO2;
                 case 1747928:
                     if (C0014.f3 % (C0014.f3 % 6276) != 0) {
                         C0016.m649();
@@ -9860,9 +9767,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0017.m657(str2);
                     break;
                 default:
-                    break;
+                    return o000000ooO00OO0OoOO0OO0o00000oo000oo0oO2;
             }
-            return o000000ooO00OO0OoOO0OO0o00000oo000oo0oO2;
         }
     }
 
@@ -9929,7 +9835,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753478:
-                    break;
+                    return arrayList2;
                 case 1753515:
                     arrayList2 = null;
                     iM552 = (C0016.f9 * C0016.f9) ^ 141214;
@@ -9939,9 +9845,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0017.m657("ۦۡۡ");
                     break;
                 default:
-                    break;
+                    return arrayList2;
             }
-            return arrayList2;
         }
     }
 
@@ -10017,7 +9922,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755339:
-                    break;
+                    return str3;
                 case 1755585:
                     if (C0015.f6 / (C0016.f9 ^ (-9771)) != 0) {
                         C0015.f6 = 43;
@@ -10027,9 +9932,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str3;
             }
-            return str3;
         }
     }
 
@@ -10042,7 +9946,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM657) {
                 case 1746719:
-                    break;
+                    return;
                 case 1747811:
                 case 1749607:
                     if (C0013.f2 - (C0013.f2 | 2624) == 0) {
@@ -10092,9 +9996,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = (C0017.f10 * C0014.f3) + 1284496;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -10139,7 +10042,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0013.m114() > 0 ? (C0017.f10 ^ C0013.f2) ^ (-1748353) : (C0017.f10 + C0014.f3) ^ 1745609;
                     break;
                 case 1748673:
-                    break;
+                    return webSocket2;
                 case 1748796:
                     webSocket = ((O_0028) obj).f1534O_0001;
                     iM657 = C0013.m152(C0015.f6 >= 0 ? "ۡۥ۠" : "ۣۢۡ");
@@ -10155,7 +10058,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1750664:
-                    break;
+                    return webSocket2;
                 case 1751497:
                     if (C0017.f10 <= 0) {
                         C0013.m114();
@@ -10174,9 +10077,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return webSocket2;
             }
-            return webSocket2;
         }
     }
 
@@ -10201,7 +10103,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0013.f2 + C0017.f10 + 1748313;
                     break;
                 case 1747773:
-                    break;
+                    return;
                 case 1748740:
                 case 1749667:
                     iM657 = (C0013.f2 | (C0015.f6 | (-3484))) >= 0 ? C0013.m152("ۥۤۡ") : C0014.f3 + C0013.f2 + 1747604;
@@ -10241,9 +10143,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -10297,7 +10198,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1752708:
-                    break;
+                    return;
                 case 1753477:
                     if (C0015.f6 < 0) {
                         str = "ۣ۟ۦ";
@@ -10314,9 +10215,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0016.m643(str2);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -10385,7 +10285,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753575:
-                    break;
+                    return o_00022;
                 case 1754597:
                     iM657 = (C0013.f2 - C0017.f10) + 1753798;
                     break;
@@ -10403,9 +10303,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_00022;
             }
-            return o_00022;
         }
     }
 
@@ -10472,13 +10371,12 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1752586:
-                    break;
+                    return i3;
                 case 1754661:
-                    break;
+                    return i3;
                 default:
-                    break;
+                    return i3;
             }
-            return i3;
         }
     }
 
@@ -10498,7 +10396,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM221) {
                 case 56482:
-                    break;
+                    return i4;
                 case 1746814:
                 case 1755401:
                     iM221 = (C0015.f6 / C0013.f2) + 56481;
@@ -10589,9 +10487,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return i4;
             }
-            return i4;
         }
     }
 
@@ -10722,14 +10619,13 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     o_00012 = null;
                     break;
                 case 1754503:
-                    break;
+                    return o_00012;
                 case 1754663:
                     iM221 = C0015.f6 + (C0013.f2 ^ (-1442)) <= 0 ? C0014.m221("۠ۦ") : (C0014.f3 - C0016.f9) ^ 1753721;
                     break;
                 default:
-                    break;
+                    return o_00012;
             }
-            return o_00012;
         }
     }
 
@@ -10744,7 +10640,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM657) {
                 case 56507:
-                    break;
+                    return;
                 case 1746910:
                 case 1749757:
                     if (C0016.f9 <= 0) {
@@ -10792,9 +10688,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0017.f10 <= 0 ? C0016.m643("ۦۡ") : (C0016.f9 % C0015.f6) + 1749315;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -10822,7 +10717,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1746789:
-                    break;
+                    return o_00012;
                 case 1747685:
                     iM657 = C0015.f6 + C0013.f2 + 1755673;
                     o_00012 = null;
@@ -10885,9 +10780,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_00012;
             }
-            return o_00012;
         }
     }
 
@@ -10959,7 +10853,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0017.m657("۟ۨۢ");
                     break;
                 case 1754570:
-                    break;
+                    return executorService2;
                 case 1754601:
                     if (C0016.f9 * (C0017.f10 / 2669) != 0) {
                         C0015.f6 = 49;
@@ -10972,9 +10866,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return executorService2;
             }
-            return executorService2;
         }
     }
 
@@ -11002,7 +10895,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1746971:
-                    break;
+                    return bitMatrix2;
                 case 1747718:
                     if (C0014.m223() <= 0) {
                         str2 = "ۢ۟ۨ";
@@ -11073,9 +10966,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return bitMatrix2;
             }
-            return bitMatrix2;
         }
     }
 
@@ -11087,7 +10979,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM657) {
                 case 56416:
-                    break;
+                    return;
                 case 1746696:
                 case 1752616:
                     if (C0013.f2 >= 0) {
@@ -11128,9 +11020,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -11208,7 +11099,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1752705:
-                    break;
+                    return i2;
                 case 1754625:
                     iM643 = C0016.m643("ۣۤۥ");
                     break;
@@ -11222,9 +11113,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return i2;
             }
-            return i2;
         }
     }
 
@@ -11240,7 +11130,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM152) {
                 case 56354:
-                    break;
+                    return o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo01;
                 case 1747811:
                 case 1751686:
                     if (C0014.m223() <= 0) {
@@ -11315,9 +11205,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo01;
             }
-            return o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo01;
         }
     }
 
@@ -11381,7 +11270,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0017.m657(str);
                     break;
                 case 1754438:
-                    break;
+                    return str4;
                 case 1754500:
                     str = C0017.m696() >= 0 ? "ۢۢۢ" : "۟ۦ";
                     iM657 = C0017.m657(str);
@@ -11392,9 +11281,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0017.m657(str);
                     break;
                 default:
-                    break;
+                    return str4;
             }
-            return str4;
         }
     }
 
@@ -11432,7 +11320,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1746693:
-                    break;
+                    return livePlayActivity3;
                 case 1747874:
                     if ((C0017.f10 ^ (C0013.f2 ^ (-9921))) <= 0) {
                         C0013.f2 = 74;
@@ -11495,9 +11383,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return livePlayActivity3;
             }
-            return livePlayActivity3;
         }
     }
 
@@ -11558,7 +11445,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1751526:
-                    break;
+                    return i2;
                 case 1751617:
                 case 1752676:
                     if (C0014.m223() <= 0) {
@@ -11591,9 +11478,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return i2;
             }
-            return i2;
         }
     }
 
@@ -11613,7 +11499,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = C0014.m221(str);
                     break;
                 case 1747897:
-                    break;
+                    return;
                 case 1748828:
                     iM221 = (C0015.f6 / C0017.f10) ^ 1750819;
                     break;
@@ -11636,9 +11522,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = (C0014.f3 * C0017.f10) + 1284718;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -11724,7 +11609,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753695:
-                    break;
+                    return str5;
                 case 1754565:
                     strO_0015 = p_0008.O_0001.O_0015((StringBuilder) obj, (String) obj2, (String) obj3);
                     if (C0014.f3 <= 0) {
@@ -11741,9 +11626,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0017.m657(C0014.f3 / (C0017.f10 | (-4692)) != 0 ? "ۧۥۣ" : "ۣ۠۟");
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -11759,7 +11643,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM152) {
                 case 56350:
-                    break;
+                    return obj4;
                 case 1746694:
                     if (C0014.m223() < 0) {
                         iM152 = (C0013.f2 % C0016.f9) + 1752884;
@@ -11820,9 +11704,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return obj4;
             }
-            return obj4;
         }
     }
 
@@ -11867,7 +11750,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1747867:
-                    break;
+                    return str5;
                 case 1749760:
                     iM152 = C0016.f9 <= 0 ? C0013.m152("۟ۥ۟") : C0014.m221("۟ۤۧ");
                     break;
@@ -11905,9 +11788,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -11968,7 +11850,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM552) {
                 case 56357:
-                    break;
+                    return i2;
                 case 1746811:
                     iM552 = C0015.m553() >= 0 ? C0013.m152("ۧۥ") : C0016.f9 + C0013.f2 + 1752505;
                     break;
@@ -12051,9 +11933,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return i2;
             }
-            return i2;
         }
     }
 
@@ -12077,7 +11958,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0016.m643(str2);
                     break;
                 case 1749824:
-                    break;
+                    return o_0001;
                 case 1750535:
                     if (C0017.m696() > 0) {
                         iM152 = (C0013.f2 | C0016.f9) ^ (-1754381);
@@ -12146,9 +12027,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_0001;
             }
-            return o_0001;
         }
     }
 
@@ -12192,7 +12072,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1750752:
-                    break;
+                    return z;
                 case 1751531:
                     iM643 = C0017.m657(C0016.f9 % (C0014.f3 ^ 2557) <= 0 ? "ۧۢ۠" : "ۥۥۢ");
                     z = false;
@@ -12213,9 +12093,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     z = zO_0001;
                     break;
                 default:
-                    break;
+                    return z;
             }
-            return z;
         }
     }
 
@@ -12295,11 +12174,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0015.m552("ۧۨۨ");
                     break;
                 case 1754663:
-                    break;
+                    return str3;
                 default:
-                    break;
+                    return str3;
             }
-            return str3;
         }
     }
 
@@ -12349,7 +12227,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1749824:
-                    break;
+                    return concurrentHashMap2;
                 case 1751494:
                     ConcurrentHashMap concurrentHashMap3 = ((O_0030) obj).f1541O_0001;
                     if (C0016.f9 - (C0014.f3 | 6511) >= 0) {
@@ -12382,9 +12260,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return concurrentHashMap2;
             }
-            return concurrentHashMap2;
         }
     }
 
@@ -12411,7 +12288,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0017.f10 / (C0013.f2 | (-6717)) >= 0 ? C0016.m643("ۡۦۧ") : C0014.f3 + C0017.f10 + 54906;
                     break;
                 case 1751748:
-                    break;
+                    return;
                 case 1755345:
                     ((LivePlayActivity) obj).O_0030((ArrayList) obj2, i, (p_0033.O_0009) obj3);
                     if (C0017.m696() <= 0) {
@@ -12435,9 +12312,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -12493,7 +12369,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0016.m643(str);
                     break;
                 case 1749702:
-                    break;
+                    return str4;
                 case 1749732:
                     iM643 = C0013.f2 + C0015.f6 + 1747865;
                     break;
@@ -12513,9 +12389,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0016.m643(str2);
                     break;
                 default:
-                    break;
+                    return str4;
             }
-            return str4;
         }
     }
 
@@ -12533,7 +12408,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0013.f2 >= 0 ? C0014.m221("۟۠۠") : (C0014.f3 - C0015.f6) + 1747522;
                     break;
                 case 1748860:
-                    break;
+                    return;
                 case 1749794:
                     if (C0013.m114() <= 0) {
                         iM152 = C0013.m114() <= 0 ? C0015.m552("ۥۦۤ") : (C0014.f3 * C0017.f10) + 1288592;
@@ -12565,9 +12440,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -12644,11 +12518,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755618:
-                    break;
+                    return gradientDrawable2;
                 default:
-                    break;
+                    return gradientDrawable2;
             }
-            return gradientDrawable2;
         }
     }
 
@@ -12778,7 +12651,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1752486:
-                    break;
+                    return str5;
                 case 1753484:
                     if (C0013.f2 >= 0) {
                         str3 = "ۥ۟";
@@ -12798,9 +12671,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -12848,7 +12720,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0016.m649() >= 0 ? C0013.m152("ۦۢۢ") : (C0014.f3 + C0015.f6) ^ (-1752656);
                     break;
                 case 1752732:
-                    break;
+                    return;
                 case 1753510:
                     if (C0017.m696() > 0) {
                         if (C0014.m223() <= 0) {
@@ -12866,9 +12738,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -12886,7 +12757,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM152) {
                 case 1746749:
-                    break;
+                    return o_00022;
                 case 1746906:
                     O_00022 = o_0002;
                     o_00022 = o_0002;
@@ -12958,9 +12829,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_00022;
             }
-            return o_00022;
         }
     }
 
@@ -12975,7 +12845,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM643) {
                 case 56506:
-                    break;
+                    return;
                 case 56574:
                     iM643 = (C0014.f3 + C0013.f2) ^ 1752726;
                     break;
@@ -13020,9 +12890,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0016.m643(str2);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -13080,7 +12949,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1749603:
-                    break;
+                    return sb2;
                 case 1750718:
                     sb2 = sb;
                     iM552 = (C0016.f9 | C0017.f10) + 1748644;
@@ -13114,9 +12983,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return sb2;
             }
-            return sb2;
         }
     }
 
@@ -13135,7 +13003,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM152) {
                 case 56511:
-                    break;
+                    return arrayList4;
                 case 1746908:
                     if (C0014.m223() <= 0) {
                         C0013.f2 = 80;
@@ -13219,9 +13087,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return arrayList4;
             }
-            return arrayList4;
         }
     }
 
@@ -13256,7 +13123,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0013.m152(str);
                     break;
                 case 1754412:
-                    break;
+                    return;
                 case 1754626:
                     if (C0013.f2 - (C0015.f6 - 9833) <= 0) {
                         str = "ۡۡۧ";
@@ -13266,9 +13133,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -13302,7 +13168,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1751679:
-                    break;
+                    return;
                 case 1752641:
                     ((O_0003) obj).setListener((p_0063.O_0002) obj2);
                     if (C0016.f9 / (C0014.f3 - 9616) != 0) {
@@ -13334,9 +13200,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -13350,7 +13215,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM657) {
                 case 56319:
-                    break;
+                    return;
                 case 1746874:
                 case 1751494:
                     if (C0014.f3 <= 0) {
@@ -13404,9 +13269,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -13472,7 +13336,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1754468:
-                    break;
+                    return textView2;
                 case 1754504:
                     if (C0016.f9 <= 0) {
                         C0017.f10 = 49;
@@ -13492,9 +13356,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return textView2;
             }
-            return textView2;
         }
     }
 
@@ -13565,7 +13428,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = (C0016.f9 % C0013.f2) + 1755511;
                     break;
                 case 1754628:
-                    break;
+                    return o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1;
                 case 1755429:
                     O_0005 o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo2 = ((p_0033.O_0009) obj).f954O_0016;
                     if ((C0015.f6 ^ (C0015.f6 / 7465)) >= 0) {
@@ -13582,9 +13445,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0017.m657(str);
                     break;
                 default:
-                    break;
+                    return o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1;
             }
-            return o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1;
         }
     }
 
@@ -13646,7 +13508,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM643) {
                 case 1746850:
-                    break;
+                    return obj3;
                 case 1746971:
                 case 1748860:
                     iM643 = C0016.m643((C0016.f9 | (C0014.f3 % 5898)) <= 0 ? "ۨ۟ۧ" : "۟ۤۧ");
@@ -13701,9 +13563,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = (C0014.f3 * C0017.f10) ^ 1942932;
                     break;
                 default:
-                    break;
+                    return obj3;
             }
-            return obj3;
         }
     }
 
@@ -13745,7 +13606,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 56509:
-                    break;
+                    return o_00022;
                 case 56573:
                     if ((C0013.f2 ^ (C0017.f10 - 2172)) <= 0) {
                         C0013.f2 = 55;
@@ -13789,9 +13650,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_00022;
             }
-            return o_00022;
         }
     }
 
@@ -13868,7 +13728,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1752523:
-                    break;
+                    return context2;
                 case 1755497:
                     if ((C0013.f2 ^ (C0016.f9 - 6329)) <= 0) {
                         C0014.m223();
@@ -13879,9 +13739,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return context2;
             }
-            return context2;
         }
     }
 
@@ -13978,11 +13837,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755496:
-                    break;
+                    return str5;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -14066,7 +13924,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     o_0030 = o_0030O_0002;
                     break;
                 case 1754601:
-                    break;
+                    return o_00302;
                 case 1755403:
                     if ((C0014.f3 | (C0013.f2 - 931)) >= 0) {
                         C0017.f10 = 31;
@@ -14077,9 +13935,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0017.m657(str2);
                     break;
                 default:
-                    break;
+                    return o_00302;
             }
-            return o_00302;
         }
     }
 
@@ -14201,7 +14058,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1750749:
-                    break;
+                    return;
                 case 1752586:
                     p_0047.O_0001.O_0007((Runnable) obj);
                     iM221 = C0014.m223() <= 0 ? C0013.m152("ۡۡۦ") : (C0016.f9 / C0013.f2) + 1750750;
@@ -14218,9 +14075,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -14262,7 +14118,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = (C0017.f10 | C0014.f3) ^ 1750367;
                     break;
                 case 1746845:
-                    break;
+                    return str4;
                 case 1750788:
                     str2 = "ۤۥۦ";
                     iM152 = C0016.m643(str2);
@@ -14305,9 +14161,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0015.m552(str);
                     break;
                 default:
-                    break;
+                    return str4;
             }
-            return str4;
         }
     }
 
@@ -14359,7 +14214,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1751587:
-                    break;
+                    return simpleDateFormat2;
                 case 1751621:
                     if ((C0013.f2 ^ (C0017.f10 * (-9043))) <= 0) {
                         C0016.f9 = 8;
@@ -14416,9 +14271,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = C0016.m643(str2);
                     break;
                 default:
-                    break;
+                    return simpleDateFormat2;
             }
-            return simpleDateFormat2;
         }
     }
 
@@ -14478,11 +14332,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753607:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -14529,7 +14382,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1748739:
-                    break;
+                    return obj3;
                 case 1750601:
                     if (C0013.f2 >= 0) {
                         C0016.m649();
@@ -14574,9 +14427,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return obj3;
             }
-            return obj3;
         }
     }
 
@@ -14616,7 +14468,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1747781:
-                    break;
+                    return;
                 case 1748705:
                     if (C0014.f3 <= 0) {
                         C0015.f6 = 63;
@@ -14645,9 +14497,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -14671,7 +14522,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0015.m553() >= 0 ? C0013.m152("ۢۨۤ") : (C0015.f6 % C0013.f2) ^ (-56733);
                     break;
                 case 56544:
-                    break;
+                    return date5;
                 case 1747717:
                     if (C0013.m114() <= 0) {
                         C0014.f3 = 64;
@@ -14741,9 +14592,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return date5;
             }
-            return date5;
         }
     }
 
@@ -14795,7 +14645,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1751495:
-                    break;
+                    return;
                 case 1752577:
                     IjkMediaPlayer.setDotPort(z, i);
                     iM221 = C0017.f10 <= 0 ? C0015.m552("۠۟ۤ") : (C0016.f9 ^ C0014.f3) + 1750590;
@@ -14804,9 +14654,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = C0015.m553() >= 0 ? C0014.m221("ۧۥۧ") : (C0016.f9 * C0014.f3) ^ 1664851;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -14829,7 +14678,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 56479:
-                    break;
+                    return;
                 case 1747650:
                     if ((C0017.f10 ^ (C0013.f2 ^ 1636)) >= 0) {
                         C0016.f9 = 58;
@@ -14870,9 +14719,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0016.m643(str);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -14926,7 +14774,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0015.m552(str2);
                     break;
                 case 1750633:
-                    break;
+                    return arrayList4;
                 case 1750725:
                     arrayList3 = ((p_0037.O_0030) obj).f1163O_0001;
                     iM643 = (C0017.f10 ^ C0017.f10) + 56387;
@@ -14969,9 +14817,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return arrayList4;
             }
-            return arrayList4;
         }
     }
 
@@ -15066,11 +14913,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = (C0016.f9 % C0015.f6) + 1753163;
                     break;
                 case 1753605:
-                    break;
+                    return str4;
                 default:
-                    break;
+                    return str4;
             }
-            return str4;
         }
     }
 
@@ -15134,7 +14980,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0016.m643(str);
                     break;
                 case 1752643:
-                    break;
+                    return o_00132;
                 case 1753451:
                     str = "ۥ۟ۧ";
                     iM152 = C0016.m643(str);
@@ -15157,9 +15003,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_00132;
             }
-            return o_00132;
         }
     }
 
@@ -15228,11 +15073,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753570:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -15281,7 +15125,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1751529:
-                    break;
+                    return;
                 case 1753511:
                     iM552 = (C0016.f9 ^ C0017.f10) + 1752976;
                     break;
@@ -15301,9 +15145,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -15332,7 +15175,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0016.m643("ۧۧۢ");
                     break;
                 case 1747927:
-                    break;
+                    return encodeHintType4;
                 case 1750751:
                     iM657 = C0014.m223() >= 0 ? C0016.f9 <= 0 ? C0015.m552("ۧۧۢ") : C0013.m152("ۥۧ۠") : (C0017.f10 - C0013.f2) + 1750401;
                     break;
@@ -15377,7 +15220,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1754593:
-                    break;
+                    return encodeHintType4;
                 case 1754626:
                 case 1755345:
                     if (C0017.f10 <= 0) {
@@ -15393,9 +15236,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return encodeHintType4;
             }
-            return encodeHintType4;
         }
     }
 
@@ -15464,7 +15306,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1750602:
-                    break;
+                    return map4;
                 case 1753663:
                     if (C0016.f9 - (C0013.f2 ^ 6739) <= 0) {
                         C0017.m696();
@@ -15493,9 +15335,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     map4 = map2;
                     break;
                 default:
-                    break;
+                    return map4;
             }
-            return map4;
         }
     }
 
@@ -15533,7 +15374,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0017.m657("ۣۣ۠");
                     break;
                 case 1748767:
-                    break;
+                    return str4;
                 case 1750566:
                     if (C0013.f2 >= 0) {
                         iM152 = C0015.m552("ۨۤۧ");
@@ -15596,9 +15437,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str4;
             }
-            return str4;
         }
     }
 
@@ -15645,7 +15485,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1752735:
-                    break;
+                    return o_00032;
                 case 1753512:
                     com.github.tvbox.osc.ui.dialog.O_0003 o_00033 = ((p_0080.O_0015) obj).f2125O_0001;
                     if (C0013.f2 >= 0) {
@@ -15696,9 +15536,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_00032;
             }
-            return o_00032;
         }
     }
 
@@ -15716,7 +15555,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM643) {
                 case 56327:
-                    break;
+                    return z3;
                 case 56476:
                     if ((C0013.f2 | C0014.f3 | 4032) < 0) {
                         str = "ۨۨۧ";
@@ -15802,9 +15641,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return z3;
             }
-            return z3;
         }
     }
 
@@ -15859,7 +15697,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0014.m221(str);
                     break;
                 case 1753542:
-                    break;
+                    return;
                 case 1754446:
                     ((BaseVideoView) obj).setVideoController((BaseVideoController) obj2);
                     if (C0016.f9 <= 0) {
@@ -15870,9 +15708,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -15926,7 +15763,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = (C0016.f9 * C0016.f9) + 1553252;
                     break;
                 case 1754563:
-                    break;
+                    return map2;
                 case 1755436:
                     map = ((p_0080.O_0006) obj).f2079O_0001;
                     str = C0016.m649() >= 0 ? "ۣ۠ۧ" : "ۨۤۡ";
@@ -15942,9 +15779,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0017.m657(str);
                     break;
                 default:
-                    break;
+                    return map2;
             }
-            return map2;
         }
     }
 
@@ -15963,7 +15799,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM552) {
                 case 56325:
-                    break;
+                    return o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo003;
                 case 56383:
                     if (C0016.f9 + (C0014.f3 | 4336) <= 0) {
                         C0017.m696();
@@ -16042,9 +15878,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = (C0015.f6 % C0014.f3) ^ (-1752692);
                     break;
                 default:
-                    break;
+                    return o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo003;
             }
-            return o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo003;
         }
     }
 
@@ -16084,7 +15919,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 56542:
-                    break;
+                    return imageView3;
                 case 1746754:
                     if (C0014.m223() >= 0) {
                         str3 = "۟ۤۢ";
@@ -16149,9 +15984,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0014.m221(str);
                     break;
                 default:
-                    break;
+                    return imageView3;
             }
-            return imageView3;
         }
     }
 
@@ -16217,14 +16051,13 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755530:
-                    break;
+                    return;
                 case 1755560:
                     iM643 = C0017.m696() <= 0 ? C0013.m152("۟۟ۧ") : (C0016.f9 ^ C0016.f9) ^ 1747835;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -16294,11 +16127,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755555:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -16349,7 +16181,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1750567:
-                    break;
+                    return arrayList;
                 case 1750630:
                 case 1752549:
                     if (C0014.f3 <= 0) {
@@ -16394,9 +16226,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0017.m657(str2);
                     break;
                 default:
-                    break;
+                    return arrayList;
             }
-            return arrayList;
         }
     }
 
@@ -16416,13 +16247,13 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0015.m552(str);
                     break;
                 case 1751558:
-                    break;
+                    return;
                 case 1751590:
                     ((O_0002) obj).registerDeviceListener((p_0010.O_0009) obj2);
                     iM552 = C0016.m643("ۥۡۡ");
                     break;
                 case 1752517:
-                    break;
+                    return;
                 case 1752643:
                     iM552 = C0013.m114() <= 0 ? C0017.m657("ۣ۟ۡ") : (C0015.f6 - C0017.f10) + 1750244;
                     break;
@@ -16436,9 +16267,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -16570,7 +16400,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0014.m221(str2);
                     break;
                 case 1749574:
-                    break;
+                    return;
                 case 1751524:
                     if (C0014.m223() < 0) {
                         iM657 = (C0014.f3 | C0014.f3) + 1754963;
@@ -16591,9 +16421,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -16695,11 +16524,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0016.m649() >= 0 ? C0017.m657("ۧۡۤ") : C0017.m657("ۤۧۡ");
                     break;
                 case 1755402:
-                    break;
+                    return popupWindow3;
                 default:
-                    break;
+                    return popupWindow3;
             }
-            return popupWindow3;
         }
     }
 
@@ -16869,11 +16697,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0017.m657(str2);
                     break;
                 case 1753514:
-                    break;
+                    return lruCache2;
                 default:
-                    break;
+                    return lruCache2;
             }
-            return lruCache2;
         }
     }
 
@@ -16890,9 +16717,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM643) {
                 case 56418:
-                    break;
+                    return str4;
                 case 1746820:
-                    break;
+                    return str4;
                 case 1747839:
                     if (C0015.f6 >= 0) {
                         C0016.f9 = 67;
@@ -16967,9 +16794,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return str4;
             }
-            return str4;
         }
     }
 
@@ -17001,7 +16827,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1749824:
-                    break;
+                    return z2;
                 case 1750688:
                     iM657 = C0016.m643(C0014.m223() <= 0 ? "ۣۣۧ" : "ۡ۟");
                     break;
@@ -17049,9 +16875,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return z2;
             }
-            return z2;
         }
     }
 
@@ -17091,11 +16916,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = C0014.m221(str);
                     break;
                 case 1752583:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -17173,7 +16997,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1754439:
-                    break;
+                    return i;
                 case 1755528:
                     if (C0014.f3 <= 0) {
                         C0013.m114();
@@ -17185,9 +17009,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return i;
             }
-            return i;
         }
     }
 
@@ -17265,7 +17088,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1754656:
-                    break;
+                    return reentrantLock4;
                 case 1755375:
                     if (C0013.f2 * (C0014.f3 / 8082) != 0) {
                         C0015.m553();
@@ -17291,9 +17114,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return reentrantLock4;
             }
-            return reentrantLock4;
         }
     }
 
@@ -17319,7 +17141,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1748897:
-                    break;
+                    return;
                 case 1752584:
                     if (C0017.m696() >= 0) {
                         iM657 = (C0016.f9 ^ (C0017.f10 | 4883)) <= 0 ? C0014.m221("ۡۨۨ") : C0014.f3 + C0015.f6 + 1752826;
@@ -17346,9 +17168,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -17362,7 +17183,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM657) {
                 case 1746972:
-                    break;
+                    return map2;
                 case 1748702:
                     if (C0014.f3 <= 0) {
                         C0015.m553();
@@ -17373,7 +17194,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1748769:
-                    break;
+                    return map2;
                 case 1749638:
                     iM657 = C0017.m696() >= 0 ? (C0017.f10 + C0014.f3) ^ 1750921 : (C0015.f6 / C0013.f2) + 1755584;
                     break;
@@ -17409,9 +17230,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0015.m552(str);
                     break;
                 default:
-                    break;
+                    return map2;
             }
-            return map2;
         }
     }
 
@@ -17478,7 +17298,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = (C0015.f6 / C0017.f10) ^ 1750753;
                     break;
                 case 1751592:
-                    break;
+                    return i2;
                 case 1752585:
                     if (C0015.f6 - (C0014.f3 % 4158) >= 0) {
                         C0014.f3 = 30;
@@ -17512,9 +17332,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = (C0017.f10 / C0015.f6) + 1752616;
                     break;
                 default:
-                    break;
+                    return i2;
             }
-            return i2;
         }
     }
 
@@ -17581,7 +17400,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1750661:
-                    break;
+                    return sQLiteDatabase2;
                 case 1754378:
                 case 1755593:
                     str = C0013.f2 - (C0017.f10 % (-1945)) >= 0 ? "ۧۤ۠" : "ۣۣۥ";
@@ -17605,9 +17424,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return sQLiteDatabase2;
             }
-            return sQLiteDatabase2;
         }
     }
 
@@ -17640,7 +17458,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1749856:
-                    break;
+                    return executorService2;
                 case 1750756:
                     if (C0017.f10 <= 0) {
                         C0016.m649();
@@ -17688,9 +17506,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return executorService2;
             }
-            return executorService2;
         }
     }
 
@@ -17735,7 +17552,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1751530:
-                    break;
+                    return o_00172;
                 case 1751594:
                     if (C0016.f9 <= 0) {
                         C0013.f2 = 60;
@@ -17792,9 +17609,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0014.m221(str2);
                     break;
                 default:
-                    break;
+                    return o_00172;
             }
-            return o_00172;
         }
     }
 
@@ -17879,11 +17695,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = C0014.m221(str2);
                     break;
                 case 1754438:
-                    break;
+                    return str3;
                 default:
-                    break;
+                    return str3;
             }
-            return str3;
         }
     }
 
@@ -17926,7 +17741,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = (C0015.f6 / C0017.f10) + 1752521;
                     break;
                 case 1749604:
-                    break;
+                    return sb;
                 case 1749763:
                     if (C0015.f6 >= 0) {
                         iM643 = C0016.m643("ۨۨ");
@@ -17954,9 +17769,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0015.m552(str2);
                     break;
                 default:
-                    break;
+                    return sb;
             }
-            return sb;
         }
     }
 
@@ -18024,11 +17838,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1750786:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -18090,7 +17903,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1754410:
-                    break;
+                    return o_00012;
                 case 1754537:
                     if (C0013.f2 % (C0013.f2 * 5258) >= 0) {
                         C0014.m223();
@@ -18102,9 +17915,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return o_00012;
             }
-            return o_00012;
         }
     }
 
@@ -18164,7 +17976,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1751681:
-                    break;
+                    return;
                 case 1751709:
                     str = C0016.f9 <= 0 ? "ۥۤۨ" : "۠ۥۨ";
                     iM152 = C0014.m221(str);
@@ -18178,9 +17990,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -18198,7 +18009,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM221) {
                 case 56388:
-                    break;
+                    return i3;
                 case 56476:
                     iM221 = C0014.m223() <= 0 ? C0017.m657("ۢۦ") : (C0016.f9 ^ C0013.f2) + 1746965;
                     break;
@@ -18275,9 +18086,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = (C0015.f6 - C0013.f2) ^ (-1753950);
                     break;
                 default:
-                    break;
+                    return i3;
             }
-            return i3;
         }
     }
 
@@ -18347,11 +18157,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755435:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -18426,7 +18235,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753575:
-                    break;
+                    return z;
                 case 1754598:
                     if ((C0013.f2 ^ (C0013.f2 / (-7818))) >= 0) {
                         C0015.m553();
@@ -18448,9 +18257,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return z;
             }
-            return z;
         }
     }
 
@@ -18514,7 +18322,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753665:
-                    break;
+                    return barcodeFormat2;
                 case 1755554:
                     if ((C0016.f9 ^ (C0016.f9 | 9634)) <= 0) {
                         iM152 = C0015.m552("ۣ۟ۥ");
@@ -18536,9 +18344,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return barcodeFormat2;
             }
-            return barcodeFormat2;
         }
     }
 
@@ -18622,15 +18429,14 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753666:
-                    break;
+                    return dLNARendererService2;
                 case 1755498:
                     dLNARendererService = ((p_0012.O_0002) obj).f100O_0001;
                     iM657 = C0015.m552("۠۠۠");
                     break;
                 default:
-                    break;
+                    return dLNARendererService2;
             }
-            return dLNARendererService2;
         }
     }
 
@@ -19538,7 +19344,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     break;
                 case 1752740:
                 case 1755338:
-                    break;
+                    return;
                 case 1754596:
                     C0013.m145(this, new p_0060.O_0001(this, 3));
                     if ((C0014.f3 | (C0016.f9 - 2015)) >= 0) {
@@ -19564,9 +19370,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -19624,7 +19429,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1750723:
-                    break;
+                    return z2;
                 case 1750785:
                     if ((C0014.f3 | C0015.f6 | 6961) >= 0) {
                         C0016.m649();
@@ -19663,9 +19468,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0013.m152(str);
                     break;
                 default:
-                    break;
+                    return z2;
             }
-            return z2;
         }
     }
 
@@ -19731,7 +19535,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = C0013.m152(str3);
                     break;
                 case 1747748:
-                    break;
+                    return;
                 case 1747808:
                     C0013.m139(fragmentTransactionM555);
                     if ((C0014.f3 ^ (C0013.f2 / 4246)) <= 0) {
@@ -19819,9 +19623,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -19984,7 +19787,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                 case 1749764:
                 case 1752671:
                 case 1753423:
-                    break;
+                    return;
                 case 1746843:
                     str14 = "ۣ۟ۦ";
                     iM552 = C0016.m643(str14);
@@ -20607,9 +20410,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -20663,7 +20465,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     break;
                 case 1748705:
                 case 1751588:
-                    break;
+                    return;
                 case 1749604:
                     iM152 = i == C0013.m158() ? (C0013.f2 / C0013.f2) ^ 1750783 : C0014.f3 + (C0017.f10 ^ (-6887)) >= 0 ? C0016.m643("ۢۦ۟") : (C0015.f6 % C0015.f6) + 1750562;
                     break;
@@ -20759,9 +20561,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -20776,7 +20577,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = (C0015.f6 ^ C0015.f6) + 56479;
                     break;
                 case 56479:
-                    break;
+                    return;
                 case 1746813:
                     iM643 = (C0013.f2 * C0015.f6) ^ 291929;
                     break;
@@ -20797,9 +20598,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0013.f2 + C0015.f6 + 1748850;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -20893,7 +20693,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     break;
                 case 1752515:
                 case 1755437:
-                    break;
+                    return;
                 case 1752548:
                     m381(C0014.m205(C0013.m142()));
                     if (C0013.m114() <= 0) {
@@ -20944,9 +20744,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = (C0015.f6 | C0014.f3) + 1746985;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -20989,7 +20788,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0013.m152(str2);
                     break;
                 case 1746970:
-                    break;
+                    return;
                 case 1749572:
                     C0017.m726(this, C0013.m158(), C0016.m556(), C0014.m259(), true);
                     iM552 = (C0017.f10 * C0016.f9) ^ 2044807;
@@ -21043,9 +20842,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -21101,7 +20899,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755525:
-                    break;
+                    return;
                 case 1755592:
                     if (C0017.m696() <= 0) {
                         C0013.f2 = 20;
@@ -21112,9 +20910,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -21135,7 +20932,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0017.m657(str2);
                     break;
                 case 1751682:
-                    break;
+                    return;
                 case 1753419:
                     if (C0016.f9 - (C0016.f9 - 5828) <= 0) {
                         C0015.f6 = 93;
@@ -21165,9 +20962,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0017.m657(str2);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -21258,7 +21054,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                 case 1746786:
                 case 1748797:
                 case 1752707:
-                    break;
+                    return;
                 case 1746905:
                     o_0005.O_0029 = -1;
                     o_0005.f938O_0038 = -1;
@@ -21603,9 +21399,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0015.m552("۠ۧۢ");
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -21791,7 +21586,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0017.m657(str2);
                     break;
                 case 1752733:
-                    break;
+                    return;
                 case 1753415:
                     if (C0017.f10 > 0) {
                         str = "ۢۦ۟";
@@ -21879,9 +21674,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM643 = C0017.m657(str2);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -22166,7 +21960,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = C0013.m114() <= 0 ? C0017.m657("ۣۢۤ") : (C0016.f9 / C0013.f2) + 1747906;
                     break;
                 case 1749759:
-                    break;
+                    return;
                 case 1750537:
                     iM152 = (C0016.f9 * C0016.f9) ^ 1593540;
                     break;
@@ -22370,9 +22164,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -22670,7 +22463,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     break;
                 case 1748708:
                 case 1750593:
-                    break;
+                    return;
                 case 1748709:
                     o_0005M422 = o_0005;
                     if (C0013.f2 >= 0) {
@@ -23162,9 +22955,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -23228,7 +23020,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = (C0013.f2 / C0014.f3) + 1746789;
                     break;
                 case 1746789:
-                    break;
+                    return;
                 case 1746911:
                     if (m404(o_0009)) {
                         str5 = "ۢۨۢ";
@@ -23429,9 +23221,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -23637,7 +23428,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1750819:
-                    break;
+                    return;
                 case 1751679:
                     if (imageView3 != null) {
                         if ((C0016.f9 | (C0016.f9 - 7805)) >= 0) {
@@ -23792,9 +23583,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -23841,7 +23631,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1748733:
-                    break;
+                    return;
                 case 1749764:
                     o_0009M178 = C0013.m178(this);
                     if (C0014.m223() <= 0) {
@@ -23947,9 +23737,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -24016,7 +23805,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 56359:
-                    break;
+                    return;
                 case 56386:
                     linearLayoutM127 = C0013.m127(this);
                     if (linearLayoutM127 == null) {
@@ -24318,9 +24107,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     view = viewM647;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -24417,7 +24205,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1747806:
-                    break;
+                    return;
                 case 1748677:
                     if (C0014.f3 + (C0014.f3 | (-1799)) >= 0) {
                         C0015.f6 = 39;
@@ -24549,9 +24337,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -25262,7 +25049,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM552 = C0013.m152(str28);
                     break;
                 case 1748609:
-                    break;
+                    return;
                 case 1748612:
                     iM552 = (C0014.f3 | C0016.f9) + 1752525;
                     break;
@@ -26589,7 +26376,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     break;
                 case 1755559:
                 case 1755562:
-                    break;
+                    return;
                 case 1755589:
                     if ((C0015.f6 | (C0014.f3 - 2013)) >= 0) {
                         iM552 = C0017.m657("ۥۢۧ");
@@ -26599,9 +26386,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -28270,7 +28056,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = C0014.f3 % (C0016.f9 + (-3174)) <= 0 ? C0013.m152("ۤۥۧ") : (C0017.f10 % C0013.f2) ^ 1749610;
                     break;
                 case 1747743:
-                    break;
+                    return;
                 case 1747928:
                     f2957O_0094 = C0013.m171(m359(), 1411, 2, 2875);
                     iM221 = C0016.f9 + C0015.f6 + 1752019;
@@ -28617,9 +28403,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM221 = (C0016.f9 ^ C0014.f3) + 1749696;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -28708,7 +28493,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1752484:
-                    break;
+                    return;
                 case 1752553:
                     O_0003 o_0003M172 = C0013.m172(this);
                     if ((C0017.f10 ^ (C0013.f2 + 911)) <= 0) {
@@ -28783,9 +28568,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = (C0014.f3 % C0017.f10) ^ 1754941;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -29346,7 +29130,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1746816:
-                    break;
+                    return;
                 case 1746846:
                     if ((C0015.f6 ^ (C0015.f6 - 9266)) <= 0) {
                         str = "۟۠ۤ";
@@ -29511,11 +29295,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755500:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -29563,7 +29346,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = (C0013.f2 / C0015.f6) + 1754656;
                     break;
                 case 1748617:
-                    break;
+                    return;
                 case 1748647:
                     if (!m448(this)) {
                         iM152 = (C0014.f3 | C0013.f2) ^ (-1752070);
@@ -29736,9 +29519,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM152 = (C0015.f6 - C0014.f3) ^ (-1752986);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -29813,11 +29595,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1755338:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -29984,7 +29765,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1747842:
-                    break;
+                    return;
                 case 1748645:
                     if (C0014.m200() >= 26) {
                         iM221 = (C0015.f6 | C0017.f10) ^ (-1749574);
@@ -30084,9 +29865,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     bool = boolM577;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -30125,7 +29905,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         while (true) {
             switch (iM657) {
                 case 1746881:
-                    break;
+                    return;
                 case 1749634:
                     if (!C0016.m584(str3)) {
                         if (C0014.m223() <= 0) {
@@ -30214,9 +29994,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 }

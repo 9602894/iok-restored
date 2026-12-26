@@ -46,6 +46,14 @@ public class App extends MultiDexApplication implements Runnable {
     /* JADX INFO: renamed from: short, reason: not valid java name */
     private static final short[] f1short = {2158, 2084, 2099, 2099, 2094, 2099, 2061, 2094, 2086, 749, 740, 742, 23959, 23388, 24029, 23318, 24968, -32406, 2581, 2591, 2566, 2621, 2788, 1395, 1382, 1380, 1330, 1388, 1395, 1382, 1380, 1330, -25435, -30247, 26507, 20807, 22016, 28665, 3101, 3095, 3095, 1313, 1331, 22498, -27780, -31894, -30277, -24801, -26388, 1068, 1065, 1071, 801, 777, 777, 769, 778, 771, 2670, 2635, 2664, 2650, 2638, 2653, 2635, 1962, 1934, 1946, 1951, 1986, 1569, 1541, 1579, 1558, 1537, 1598, 1538, 1551, 1559, 1547, 1564, 1851, 1840, 1847, 1852, 1854, 1852, 1847, 1850, 3026, 3022, 3022, 3018, 3017, 2944, 2965, 2965, 3038, 3028, 3017, 2964, 3019, 3023, 3035, 3038, 2947, 2964, 3028, 3039, 3022, 2965, 3038, 3028, 3017, 2967, 3019, 3023, 3039, 3016, 3011, 919, 907, 907, 911, 908, 965, 976, 976, 923, 913, 908, 977, 926, 923, 920, 906, 926, 909, 923, 977, 924, 912, 914, 976, 923, 913, 908, 978, 910, 906, 922, 909, 902, 881, 877, 877, 873, 874, 803, 822, 822, 893, 887, 874, 823, 894, 886, 886, 894, 885, 892, 822, 893, 887, 874, 820, 872, 876, 892, 875, 864, 2967, 2955, 2955, 2959, 2956, 3013, 3024, 3024, 2971, 2960, 2967, 3025, 3020, 3017, 3023, 3025, 2972, 2961, 3024, 2971, 2961, 2956, 3026, 2958, 2954, 2970, 2957, 2950, 2652, 2624, 2624, 2628, 2631, 2574, 2587, 2587, 2640, 2650, 2631, 2586, 2645, 2648, 2653, 2640, 2650, 2631, 2586, 2647, 2651, 2649, 2587, 2640, 2650, 2631, 2585, 2629, 2625, 2641, 2630, 2637, 859, 839, 839, 835, 832, 777, 796, 796, 855, 860, 859, 797, 835, 838, 849, 796, 855, 861, 832, 798, 834, 838, 854, 833, 842, 1932, 1960, 1924, 1964, 1191, 1187, 1152, 1212, 1212, 1208, 1163, 1188, 1185, 1197, 1190, 1212, 1256, 1269, 1269, 1256, 1190, 1213, 1188, 1188};
 
+    @Override
+    public void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        // Capture crashes that happen before App.onCreate installs the
+        // app's own handler; writes crash.log, then chains onward.
+        CrashLog.install(base);
+    }
+
     /* JADX WARN: Code duplicated, block: B:11:0x0037  */
     /* JADX WARN: Code duplicated, block: B:9:0x002f  */
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
@@ -103,7 +111,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1749857:
-                    break;
+                    return connectionSpec2;
                 case 1751648:
                     if ((C0015.f6 | (C0014.f3 ^ (-642))) >= 0) {
                         str2 = "۟ۤۧ";
@@ -126,9 +134,8 @@ public class App extends MultiDexApplication implements Runnable {
                     connectionSpec = connectionSpec3;
                     break;
                 default:
-                    break;
+                    return connectionSpec2;
             }
-            return connectionSpec2;
         }
     }
 
@@ -192,7 +199,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM552 = C0015.m552(str2);
                     break;
                 case 1753636:
-                    break;
+                    return unitsManager2;
                 case 1754626:
                     if (C0014.m223() <= 0) {
                         C0016.m649();
@@ -215,9 +222,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return unitsManager2;
             }
-            return unitsManager2;
         }
     }
 
@@ -286,7 +292,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM152 = C0014.m221("ۥۣ۟");
                     break;
                 case 1751496:
-                    break;
+                    return unitsManager;
                 case 1752457:
                     if (C0016.m649() >= 0) {
                         C0016.m649();
@@ -318,9 +324,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return unitsManager;
             }
-            return unitsManager;
         }
     }
 
@@ -338,7 +343,7 @@ public class App extends MultiDexApplication implements Runnable {
         while (true) {
             switch (iM552) {
                 case 56541:
-                    break;
+                    return context2;
                 case 1746695:
                     if (C0014.m223() > 0) {
                         iM552 = (C0015.f6 / C0017.f10) + 1749856;
@@ -419,9 +424,8 @@ public class App extends MultiDexApplication implements Runnable {
                     iM552 = C0016.f9 * (C0016.f9 ^ (-3814)) >= 0 ? C0014.m221("۟۟ۧ") : (C0013.f2 ^ C0015.f6) ^ 1750218;
                     break;
                 default:
-                    break;
+                    return context2;
             }
-            return context2;
         }
     }
 
@@ -441,7 +445,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM152 = (C0015.f6 ^ (C0016.f9 + (-7574))) <= 0 ? C0016.m643("ۨ۠ۦ") : (C0014.f3 ^ C0016.f9) ^ 1746071;
                     break;
                 case 1746718:
-                    break;
+                    return list;
                 case 1747933:
                     listImmutableList = Util.immutableList((Object[]) obj);
                     str = "ۡ۠ۤ";
@@ -486,9 +490,8 @@ public class App extends MultiDexApplication implements Runnable {
                     iM152 = (C0017.f10 - C0015.f6) + 1749967;
                     break;
                 default:
-                    break;
+                    return list;
             }
-            return list;
         }
     }
 
@@ -527,7 +530,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1748704:
-                    break;
+                    return exoMediaSourceHelper3;
                 case 1749670:
                     if (C0013.f2 >= 0) {
                         C0016.f9 = 85;
@@ -576,9 +579,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return exoMediaSourceHelper3;
             }
-            return exoMediaSourceHelper3;
         }
     }
 
@@ -611,7 +613,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1748830:
-                    break;
+                    return arrayList2;
                 case 1749792:
                     if (C0016.m649() >= 0) {
                         C0014.m223();
@@ -663,9 +665,8 @@ public class App extends MultiDexApplication implements Runnable {
                     iM221 = C0014.m221(str);
                     break;
                 default:
-                    break;
+                    return arrayList2;
             }
-            return arrayList2;
         }
     }
 
@@ -689,7 +690,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1747927:
-                    break;
+                    return;
                 case 1750811:
                     if (C0016.f9 / (C0014.f3 % (-7899)) != 0) {
                         C0017.f10 = 45;
@@ -732,9 +733,8 @@ public class App extends MultiDexApplication implements Runnable {
                     iM657 = C0015.m552(str2);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -770,7 +770,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM657 = C0015.m552("ۨۦۣ");
                     break;
                 case 1748706:
-                    break;
+                    return builder2;
                 case 1750563:
                     builderFollowSslRedirects = ((OkHttpClient.Builder) obj).followSslRedirects(z);
                     str = "ۤۤۧ";
@@ -805,9 +805,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return builder2;
             }
-            return builder2;
         }
     }
 
@@ -883,11 +882,10 @@ public class App extends MultiDexApplication implements Runnable {
                     iM552 = C0016.m649() >= 0 ? C0013.m152("۠ۤ۟") : C0014.m221("ۧ۟ۢ");
                     break;
                 case 1754600:
-                    break;
+                    return dnsOverHttps3;
                 default:
-                    break;
+                    return dnsOverHttps3;
             }
-            return dnsOverHttps3;
         }
     }
 
@@ -937,7 +935,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM152 = C0017.m696() > 0 ? (C0017.f10 | C0013.f2) + 1746953 : (C0016.f9 / C0016.f9) ^ 1752614;
                     break;
                 case 1747866:
-                    break;
+                    return builder;
                 case 1749734:
                     if (C0016.m649() < 0) {
                         str2 = "ۦۢ۠";
@@ -966,11 +964,10 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1753669:
-                    break;
+                    return builder;
                 default:
-                    break;
+                    return builder;
             }
-            return builder;
         }
     }
 
@@ -1168,7 +1165,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1751774:
-                    break;
+                    return dnsOverHttps;
                 case 1752488:
                     if (C0016.f9 <= 0) {
                         C0013.m114();
@@ -1193,9 +1190,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return dnsOverHttps;
             }
-            return dnsOverHttps;
         }
     }
 
@@ -1210,7 +1206,7 @@ public class App extends MultiDexApplication implements Runnable {
         while (true) {
             switch (iM221) {
                 case 1746757:
-                    break;
+                    return o_00022;
                 case 1746784:
                     str2 = C0017.f10 % (C0014.f3 % 3708) <= 0 ? "ۦۣۤ" : "ۡۢۦ";
                     iM221 = C0014.m221(str2);
@@ -1261,9 +1257,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return o_00022;
             }
-            return o_00022;
         }
     }
 
@@ -1366,7 +1361,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1748896:
-                    break;
+                    return o_00013;
                 case 1749606:
                     if (C0015.m553() >= 0) {
                         C0017.m696();
@@ -1400,9 +1395,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return o_00013;
             }
-            return o_00013;
         }
     }
 
@@ -1484,7 +1478,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1750658:
-                    break;
+                    return builder3;
                 case 1751497:
                     OkHttpClient.Builder builderCache = ((OkHttpClient.Builder) obj).cache((Cache) obj2);
                     if (C0016.f9 <= 0) {
@@ -1503,9 +1497,8 @@ public class App extends MultiDexApplication implements Runnable {
                     iM643 = (C0013.f2 % C0016.f9) ^ (-1750796);
                     break;
                 default:
-                    break;
+                    return builder3;
             }
-            return builder3;
         }
     }
 
@@ -1536,7 +1529,7 @@ public class App extends MultiDexApplication implements Runnable {
                     builder2 = null;
                     break;
                 case 1746911:
-                    break;
+                    return builder2;
                 case 1746912:
                     if (C0015.f6 < 0) {
                         str4 = "ۡۡۡ";
@@ -1619,9 +1612,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return builder2;
             }
-            return builder2;
         }
     }
 
@@ -1649,7 +1641,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM657 = (C0015.f6 - C0013.f2) + 1749991;
                     break;
                 case 1749610:
-                    break;
+                    return;
                 case 1750633:
                     if (C0017.f10 <= 0) {
                         C0014.f3 = 41;
@@ -1689,9 +1681,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1773,7 +1764,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM221 = (C0015.f6 * C0017.f10) + 2383215;
                     break;
                 case 1754539:
-                    break;
+                    return connectionSpec3;
                 case 1755340:
                     if (C0014.f3 - (C0015.f6 % 2321) <= 0) {
                         iM221 = C0014.m221("ۣۦۤ");
@@ -1783,9 +1774,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return connectionSpec3;
             }
-            return connectionSpec3;
         }
     }
 
@@ -1834,11 +1824,10 @@ public class App extends MultiDexApplication implements Runnable {
                     iM643 = (C0016.f9 + C0017.f10) ^ 1748787;
                     break;
                 case 1755617:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1887,7 +1876,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM657 = C0013.m114() <= 0 ? C0014.m221("ۧۤ۠") : (C0013.f2 % C0015.f6) + 1755981;
                     break;
                 case 1752455:
-                    break;
+                    return okHttpClient;
                 case 1752642:
                     if (C0017.m696() >= 0) {
                         iM657 = (C0013.f2 ^ C0013.f2) + 1753696;
@@ -1927,9 +1916,8 @@ public class App extends MultiDexApplication implements Runnable {
                     iM657 = C0017.m657(str2);
                     break;
                 default:
-                    break;
+                    return okHttpClient;
             }
-            return okHttpClient;
         }
     }
 
@@ -1946,7 +1934,7 @@ public class App extends MultiDexApplication implements Runnable {
         while (true) {
             switch (iM657) {
                 case 1747712:
-                    break;
+                    return unitsManager4;
                 case 1747781:
                     if (C0016.f9 % (C0015.f6 | 9326) <= 0) {
                         C0015.f6 = 42;
@@ -2019,9 +2007,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return unitsManager4;
             }
-            return unitsManager4;
         }
     }
 
@@ -2035,7 +2022,7 @@ public class App extends MultiDexApplication implements Runnable {
         while (true) {
             switch (iM221) {
                 case 56572:
-                    break;
+                    return;
                 case 1746695:
                     if (C0014.m223() > 0) {
                         iM221 = C0015.m552("۟ۦۦ");
@@ -2086,9 +2073,8 @@ public class App extends MultiDexApplication implements Runnable {
                     iM221 = (C0015.f6 * C0014.f3) + 2187074;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -2131,7 +2117,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM657 = (C0016.f9 * C0016.f9) + 1554460;
                     break;
                 case 1750810:
-                    break;
+                    return str5;
                 case 1751527:
                     if (C0014.m223() <= 0) {
                         iM657 = (C0016.f9 / C0016.f9) + 1749851;
@@ -2178,9 +2164,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -2198,7 +2183,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM152 = C0015.f6 % (C0013.f2 % 7141) >= 0 ? C0017.m657("ۦ۟۠") : (C0017.f10 * C0015.f6) + 2384917;
                     break;
                 case 1747780:
-                    break;
+                    return autoSizeConfig3;
                 case 1748618:
                     if (C0013.f2 - (C0017.f10 * (-4511)) <= 0) {
                         C0014.m223();
@@ -2208,7 +2193,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1748642:
-                    break;
+                    return autoSizeConfig3;
                 case 1749733:
                     if (C0013.f2 >= 0) {
                         C0015.m553();
@@ -2264,9 +2249,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return autoSizeConfig3;
             }
-            return autoSizeConfig3;
         }
     }
 
@@ -2290,7 +2274,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM657 = C0014.m221(str);
                     break;
                 case 1749664:
-                    break;
+                    return;
                 case 1751524:
                 case 1754504:
                     iM657 = C0017.m657("ۢۢ۠");
@@ -2314,9 +2298,8 @@ public class App extends MultiDexApplication implements Runnable {
                     iM657 = C0014.m221(str);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -2383,7 +2366,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM152 = C0015.m552("ۦۧۧ");
                     break;
                 case 1753516:
-                    break;
+                    return builder3;
                 case 1753635:
                     builder3 = builder2;
                     iM152 = (C0017.f10 % C0015.f6) + 1753470;
@@ -2408,9 +2391,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return builder3;
             }
-            return builder3;
         }
     }
 
@@ -2494,7 +2476,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1752583:
-                    break;
+                    return connectionSpec3;
                 case 1753454:
                     iM657 = C0015.m552("۠ۧۦ");
                     break;
@@ -2507,9 +2489,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return connectionSpec3;
             }
-            return connectionSpec3;
         }
     }
 
@@ -2538,7 +2519,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1746691:
-                    break;
+                    return builder2;
                 case 1747686:
                 case 1750688:
                     iM657 = (C0017.f10 + C0016.f9) ^ 1745900;
@@ -2599,9 +2580,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return builder2;
             }
-            return builder2;
         }
     }
 
@@ -2618,7 +2598,7 @@ public class App extends MultiDexApplication implements Runnable {
         while (true) {
             switch (iM657) {
                 case 56388:
-                    break;
+                    return unitsManager2;
                 case 56451:
                     if (C0014.f3 <= 0) {
                         unitsManager = supportDP;
@@ -2696,9 +2676,8 @@ public class App extends MultiDexApplication implements Runnable {
                     iM657 = (C0014.f3 * C0013.f2) + 1976231;
                     break;
                 default:
-                    break;
+                    return unitsManager2;
             }
-            return unitsManager2;
         }
     }
 
@@ -2830,7 +2809,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1750780:
-                    break;
+                    return;
                 case 1751593:
                     if (C0015.m553() <= 0) {
                         if (C0016.f9 / (C0014.f3 | (-3248)) != 0) {
@@ -2854,9 +2833,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -2913,7 +2891,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1749703:
-                    break;
+                    return builder;
                 case 1751686:
                     str2 = "ۨۡۢ";
                     builder = null;
@@ -2951,9 +2929,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return builder;
             }
-            return builder;
         }
     }
 
@@ -3034,7 +3011,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM657 = (C0013.f2 / C0014.f3) + 56478;
                     break;
                 case 1750533:
-                    break;
+                    return o_0002;
                 case 1750596:
                     if (C0016.m649() >= 0) {
                         C0015.m553();
@@ -3079,9 +3056,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return o_0002;
             }
-            return o_0002;
         }
     }
 
@@ -3102,7 +3078,7 @@ public class App extends MultiDexApplication implements Runnable {
                     subunits2 = subunits;
                     break;
                 case 1746782:
-                    break;
+                    return subunits2;
                 case 1746874:
                     if (C0014.f3 / (C0013.f2 % 4668) >= 0) {
                         C0017.f10 = 82;
@@ -3140,14 +3116,13 @@ public class App extends MultiDexApplication implements Runnable {
                     iM221 = (C0014.f3 | (C0016.f9 + (-6389))) >= 0 ? C0015.m552("ۡۢ") : (C0013.f2 * C0017.f10) + 2076207;
                     break;
                 case 1754561:
-                    break;
+                    return subunits2;
                 case 1755469:
                     iM221 = C0016.m643("ۢۦۨ");
                     break;
                 default:
-                    break;
+                    return subunits2;
             }
-            return subunits2;
         }
     }
 
@@ -3187,7 +3162,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1747936:
-                    break;
+                    return arrayList2;
                 case 1749790:
                     if (C0013.f2 >= 0) {
                         C0017.m696();
@@ -3239,9 +3214,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return arrayList2;
             }
-            return arrayList2;
         }
     }
 
@@ -3312,7 +3286,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1753540:
-                    break;
+                    return o_0001;
                 case 1755434:
                     if (C0016.f9 / (C0014.f3 * 369) != 0) {
                         C0017.f10 = 99;
@@ -3323,9 +3297,8 @@ public class App extends MultiDexApplication implements Runnable {
                     iM643 = C0014.m221(str2);
                     break;
                 default:
-                    break;
+                    return o_0001;
             }
-            return o_0001;
         }
     }
 
@@ -3364,7 +3337,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1751555:
-                    break;
+                    return builder2;
                 case 1752553:
                     builderConnectionSpecs = ((OkHttpClient.Builder) obj).connectionSpecs((List) obj2);
                     if (C0014.m223() <= 0) {
@@ -3419,9 +3392,8 @@ public class App extends MultiDexApplication implements Runnable {
                     builder2 = null;
                     break;
                 default:
-                    break;
+                    return builder2;
             }
-            return builder2;
         }
     }
 
@@ -3464,12 +3436,12 @@ public class App extends MultiDexApplication implements Runnable {
                     builder2 = builder;
                     break;
                 case 1752614:
-                    break;
+                    return builder2;
                 case 1752709:
                     iM221 = (C0014.f3 % C0017.f10) ^ 1749266;
                     break;
                 case 1754630:
-                    break;
+                    return builder2;
                 case 1755432:
                     if (C0016.m649() >= 0) {
                         C0014.f3 = 50;
@@ -3493,9 +3465,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return builder2;
             }
-            return builder2;
         }
     }
 
@@ -3586,7 +3557,7 @@ public class App extends MultiDexApplication implements Runnable {
                     connectionSpec = connectionSpec3;
                     break;
                 case 1755621:
-                    break;
+                    return connectionSpec2;
                 case 1755624:
                     if ((C0017.f10 | (C0015.f6 + 1244)) <= 0) {
                         C0016.f9 = 53;
@@ -3597,9 +3568,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return connectionSpec2;
             }
-            return connectionSpec2;
         }
     }
 
@@ -3623,7 +3593,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM552 = C0017.m696() <= 0 ? C0016.m643("ۧۥۧ") : (C0016.f9 | C0017.f10) ^ 1753596;
                     break;
                 case 1752708:
-                    break;
+                    return httpUrl2;
                 case 1752736:
                     HttpUrl httpUrl3 = HttpUrl.get((String) obj);
                     if (C0013.f2 * (C0017.f10 | 7204) >= 0) {
@@ -3653,15 +3623,14 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1754569:
-                    break;
+                    return httpUrl2;
                 case 1754630:
                     httpUrl2 = httpUrl;
                     iM552 = (C0014.f3 - C0013.f2) ^ 1754740;
                     break;
                 default:
-                    break;
+                    return httpUrl2;
             }
-            return httpUrl2;
         }
     }
 
@@ -3706,7 +3675,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM552 = (C0017.f10 | C0013.f2) ^ (-1752810);
                     break;
                 case 1750756:
-                    break;
+                    return builder3;
                 case 1751682:
                     if ((C0015.f6 | (C0015.f6 % 1983)) >= 0) {
                         C0016.m649();
@@ -3747,9 +3716,8 @@ public class App extends MultiDexApplication implements Runnable {
                     builder3 = builder2;
                     break;
                 default:
-                    break;
+                    return builder3;
             }
-            return builder3;
         }
     }
 
@@ -3830,15 +3798,14 @@ public class App extends MultiDexApplication implements Runnable {
                     iM221 = C0013.m152(str);
                     break;
                 case 1755559:
-                    break;
+                    return autoSizeConfig;
                 case 1755562:
                     str2 = "ۢۦۨ";
                     iM221 = C0013.m152(str2);
                     break;
                 default:
-                    break;
+                    return autoSizeConfig;
             }
-            return autoSizeConfig;
         }
     }
 
@@ -3883,7 +3850,7 @@ public class App extends MultiDexApplication implements Runnable {
                     iM152 = C0016.m643(str);
                     break;
                 case 1749696:
-                    break;
+                    return builder3;
                 case 1749857:
                     if (C0013.m114() <= 0) {
                         C0016.f9 = 90;
@@ -3926,9 +3893,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return builder3;
             }
-            return builder3;
         }
     }
 
@@ -4078,7 +4044,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1753446:
-                    break;
+                    return;
                 case 1754468:
                     C0013.m160();
                     iM552 = (C0017.f10 * C0015.f6) + 2391770;
@@ -4093,9 +4059,8 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -4986,7 +4951,7 @@ public class App extends MultiDexApplication implements Runnable {
                     }
                     break;
                 case 1753513:
-                    break;
+                    return;
                 case 1753576:
                     strM239 = C0014.m239(m57(), TbsListener.ErrorCode.TPATCH_BACKUP_NOT_VALID, 25, 819);
                     if (C0013.f2 + (C0017.f10 / 780) >= 0) {
@@ -5154,9 +5119,8 @@ public class App extends MultiDexApplication implements Runnable {
                     iM152 = C0013.m152("۠ۧ۠");
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 }

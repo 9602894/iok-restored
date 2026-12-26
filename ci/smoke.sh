@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# Emulator smoke test: install the debug APK, launch LoginActivity,
+# wait, then verify the process is still alive and no fatal crash for
+# our package appeared in logcat. Always dumps logcat.txt (uploaded as
+# a workflow artifact) so crashes can be diagnosed from CI.
+set -u
+
+PKG="com.player.ku9pz"
+ACTIVITY="com.github.tvbox.osc.ui.activity.LoginActivity"
+APK="$(ls app/build/outputs/apk/debug/*.apk | head -n 1)"
+echo "APK: $APK"
+ls -lh "$APK"
+
+adb wait-for-device
+for i in $(seq 1 60); do
+  BOOT="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')"
+  [ "$BOOT" = "1" ] && break
+  sleep 2
+done
+echo "boot_completed=$BOOT"
+adb shell getprop ro.product.cpu.abi
+adb shell getprop ro.build.version.sdk
+
+echo "=== Installing ==="
+adb install -r -g "$APK" 2>&1 | tee install.txt
+INSTALL_RC=${PIPESTATUS[0]}
+if [ "$INSTALL_RC" -ne 0 ]; then
+  echo "INSTALL FAILED rc=$INSTALL_RC (e.g. INSTALL_FAILED_NO_MATCHING_ABIS"
+  echo "means the x86_64 emulator could not take the arm64-only APK;"
+  echo "that is an environment limit, not a Java-layer crash)."
+  adb logcat -d > logcat.txt 2>/dev/null || true
+  exit 1
+fi
+
+adb logcat -c || true
+echo "=== Launching $PKG/$ACTIVITY ==="
+adb shell am start -W -n "$PKG/$ACTIVITY" 2>&1 | tee start.txt
+
+sleep 20
+
+PID="$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r')"
+echo "pidof $PKG -> '${PID:-<none>}'"
+
+adb logcat -d > logcat.txt 2>/dev/null || true
+adb shell screencap -p /sdcard/smoke.png >/dev/null 2>&1 || true
+adb pull /sdcard/smoke.png smoke.png >/dev/null 2>&1 || true
+# Crash logs written by the app itself, if any.
+adb shell cat "/sdcard/Android/data/$PKG/files/crash.log" > crash.log 2>/dev/null || true
+adb shell run-as "$PKG" cat files/errorLog.txt > errorLog.txt 2>/dev/null || true
+# errorLog.txt lives in a subdir of files/; try to locate it.
+if [ ! -s errorLog.txt ]; then
+  ERRPATH="$(adb shell run-as "$PKG" find files -name errorLog.txt 2>/dev/null | tr -d '\r' | head -n 1)"
+  if [ -n "${ERRPATH:-}" ]; then
+    adb shell run-as "$PKG" cat "$ERRPATH" > errorLog.txt 2>/dev/null || true
+  fi
+fi
+for f in crash.log errorLog.txt; do
+  if [ -s "$f" ]; then echo "=== $f ==="; cat "$f"; fi
+done
+
+echo "=== Fatal/crash lines in logcat ==="
+grep -n -E "FATAL EXCEPTION|AndroidRuntime|Process: $PKG|UnsatisfiedLinkError|NoClassDefFoundError|INSTALL_FAILED" logcat.txt | head -n 50 || true
+
+CRASHED=0
+if [ -z "${PID:-}" ]; then
+  echo "SMOKE FAIL: process $PKG is not running 20s after launch (flash crash?)"
+  CRASHED=1
+fi
+if grep -q "FATAL EXCEPTION" logcat.txt && grep -A2 "FATAL EXCEPTION" logcat.txt | grep -q "$PKG"; then
+  echo "SMOKE FAIL: FATAL EXCEPTION for $PKG in logcat"
+  grep -n -A 40 "FATAL EXCEPTION" logcat.txt | head -n 80
+  CRASHED=1
+fi
+
+if [ "$CRASHED" -ne 0 ]; then
+  echo "=== Last 200 logcat lines ==="
+  tail -n 200 logcat.txt
+  exit 1
+fi
+echo "SMOKE OK: $PKG alive (pid $PID) 20s after launch, no fatal exception."

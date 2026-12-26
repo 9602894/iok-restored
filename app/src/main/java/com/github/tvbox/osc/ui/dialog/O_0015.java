@@ -751,7 +751,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM552 = C0017.m657(str4);
                     break;
                 case 1750819:
-                    break;
+                    return;
                 case 1751495:
                     layoutParams4.height = i;
                     this.f3070O_0006.setLayoutParams(layoutParams4);
@@ -962,9 +962,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1119,7 +1118,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 case 1754377:
-                    break;
+                    return;
                 case 1754441:
                     if (i7 != -1) {
                         str = "ۤۢۦ";
@@ -1164,9 +1163,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM657 = C0013.m152(C0017.f10 <= 0 ? "ۨۡۦ" : "ۢۤۡ");
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1320,7 +1318,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 case 1750779:
-                    break;
+                    return;
                 case 1750818:
                     o_0015.f3071O_0005.O_0006(Math.max(0, i2 - 4));
                     if (C0015.f6 * (C0013.f2 - 8871) <= 0) {
@@ -1396,9 +1394,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1435,7 +1432,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 case 1748677:
-                    break;
+                    return;
                 case 1748737:
                     o_0015.getClass();
                     iM643 = C0017.f10 % (C0016.f9 ^ 1404) <= 0 ? C0015.m552("ۡۡۥ") : (C0014.f3 | C0016.f9) ^ 1753683;
@@ -1483,9 +1480,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1571,7 +1567,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM552 = C0014.f3 <= 0 ? C0015.m552("ۨۨ") : C0016.f9 + C0017.f10 + 1753301;
                     break;
                 case 1752739:
-                    break;
+                    return;
                 case 1754564:
                     if (C0013.f2 + (C0017.f10 / 635) >= 0) {
                         C0016.m649();
@@ -1606,9 +1602,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1629,7 +1624,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 case 1750661:
-                    break;
+                    return;
                 case 1751590:
                     textView.setTextColor(i);
                     iM221 = C0016.f9 + C0017.f10 + 1749398;
@@ -1664,9 +1659,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1827,7 +1821,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM152 = (C0016.f9 | C0015.f6) + 1754924;
                     break;
                 case 1751498:
-                    break;
+                    return arrayList;
                 case 1751749:
                     if (i == 8) {
                         o_0008.f957O_0002 = "后天";
@@ -1924,9 +1918,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return arrayList;
             }
-            return arrayList;
         }
     }
 
@@ -2001,7 +1994,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 case 1746842:
-                    break;
+                    return z4;
                 case 1746913:
                     iM552 = (C0015.f6 | C0016.f9) + 1749219;
                     break;
@@ -2236,9 +2229,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return z4;
             }
-            return z4;
         }
     }
 
@@ -2251,7 +2243,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
         while (true) {
             switch (iM552) {
                 case 1749632:
-                    break;
+                    return;
                 case 1749664:
                     if (view.getVisibility() != i) {
                         str = "ۧۥۨ";
@@ -2280,9 +2272,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM552 = C0017.f10 + (C0017.f10 + 4019) <= 0 ? C0016.m643("ۤۨۨ") : (C0014.f3 - C0013.f2) + 1748675;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -2528,7 +2519,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     break;
                 case 1747930:
                 case 1748764:
-                    break;
+                    return;
                 case 1747935:
                     j = o_00032.f902O_0010 / 1000;
                     p_0023.O_0018 o_0018O_0004 = p_0023.O_0018.O_0004();
@@ -2828,7 +2819,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 case 1751560:
-                    break;
+                    return;
                 case 1751680:
                     epgDateIndex = appoint4.getEpgDateIndex();
                     epgIndex = appoint4.getEpgIndex();
@@ -3059,9 +3050,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -3673,11 +3663,10 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 case 1755373:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -3734,7 +3723,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM643 = C0013.m152(str2);
                     break;
                 case 1752701:
-                    break;
+                    return;
                 case 1753514:
                     O_0020();
                     iM643 = C0017.m696() <= 0 ? C0015.m552("ۧۤۨ") : (C0017.f10 ^ C0013.f2) ^ (-1749049);
@@ -3743,9 +3732,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM643 = (C0017.f10 - C0014.f3) + 1753256;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -3816,7 +3804,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM152 = (C0013.f2 % C0015.f6) + 1753996;
                     break;
                 case 1754446:
-                    break;
+                    return;
                 case 1754630:
                     f3048O_0033 = true;
                     str = "ۧۡۨ";
@@ -3827,9 +3815,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM152 = C0017.f10 - (C0016.f9 ^ (-2227)) <= 0 ? C0015.m552("ۦۥۡ") : C0014.m221("۠ۨ");
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -3923,7 +3910,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM552 = C0016.m643(str2);
                     break;
                 case 1752453:
-                    break;
+                    return;
                 case 1752554:
                     if (o_0009 != null) {
                         if (C0014.f3 <= 0) {
@@ -3977,9 +3964,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -4061,7 +4047,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                 case 1748866:
                 case 1750781:
                 case 1751496:
-                    break;
+                    return;
                 case 1746848:
                 case 1749820:
                     iM657 = (C0017.f10 * C0015.f6) + 2384055;
@@ -4305,9 +4291,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM657 = C0015.m553() >= 0 ? C0014.m221("ۧۥۢ") : (C0013.f2 % C0017.f10) + 1748174;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -4733,7 +4718,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM657 = z5 ? (C0017.f10 | C0014.f3) + 1749933 : (C0015.f6 % C0017.f10) ^ (-1756106);
                     break;
                 case 1755343:
-                    break;
+                    return;
                 case 1755374:
                     boolean zIsEmpty = arrayList.isEmpty();
                     if (C0015.f6 >= 0) {
@@ -4748,7 +4733,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 case 1755433:
-                    break;
+                    return;
                 case 1755497:
                     iM657 = (C0013.f2 * C0016.f9) + 1923971;
                     break;
@@ -4757,9 +4742,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     i10 = i8;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -4824,12 +4808,12 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     break;
                 case 1748616:
                 case 1748795:
-                    break;
+                    return;
                 case 1748735:
                     iM152 = i3 != -1 ? (C0014.f3 % C0015.f6) + 1750251 : C0017.m657("ۤ۟ۧ");
                     break;
                 case 1750564:
-                    break;
+                    return;
                 case 1750814:
                     this.f3071O_0005.O_0006(Math.max(0, i3 - 4));
                     iM152 = C0013.m114() <= 0 ? C0017.m657("ۣۤ") : (C0013.f2 - C0015.f6) + 1751119;
@@ -4893,9 +4877,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -4991,7 +4974,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     o_00102 = o_0010;
                     break;
                 case 56448:
-                    break;
+                    return;
                 case 1746817:
                     if ((C0016.f9 | (C0015.f6 / 5112)) > 0) {
                         iM221 = (C0016.f9 / C0013.f2) + 1751774;
@@ -5170,9 +5153,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5278,7 +5260,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 case 1747843:
-                    break;
+                    return;
                 case 1748709:
                     if (C0014.f3 <= 0) {
                         C0017.m696();
@@ -5526,9 +5508,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5604,7 +5585,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                 case 1746847:
                 case 1753448:
                 case 1754439:
-                    break;
+                    return;
                 case 1747681:
                     sb.append((String) arrayList3.get(i));
                     if (C0013.m114() <= 0) {
@@ -5758,9 +5739,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM552 = C0017.m657("ۣۧۤ");
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5828,7 +5808,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
         while (true) {
             switch (iM657) {
                 case 56326:
-                    break;
+                    return;
                 case 56382:
                     if ((C0014.f3 | (C0013.f2 + 6281)) <= 0) {
                         str = "ۢۤۨ";
@@ -6402,9 +6382,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -6464,12 +6443,12 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 case 1746757:
-                    break;
+                    return;
                 case 1746782:
                     iM221 = C0014.f3 + C0017.f10 + 1754084;
                     break;
                 case 1746873:
-                    break;
+                    return;
                 case 1746906:
                     str3 = "ۥۤۨ";
                     iM221 = C0013.m152(str3);
@@ -6598,9 +6577,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     str4 = strTrim;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -6666,7 +6644,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM221 = i == R.id.mPoPuLayout ? (C0016.f9 | C0014.f3) ^ 1751322 : (C0017.f10 ^ C0017.f10) ^ 1747810;
                     break;
                 case 1749610:
-                    break;
+                    return;
                 case 1749730:
                     O_0025();
                     str = "ۣۡۥ";
@@ -6696,7 +6674,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM221 = C0017.f10 / (C0015.f6 * (-2175)) != 0 ? C0017.m657("ۤۦۣ") : C0016.m643("ۦۤۦ");
                     break;
                 case 1750599:
-                    break;
+                    return;
                 case 1750626:
                     iM221 = C0017.m657("ۧۤ۠");
                     break;
@@ -6765,9 +6743,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM221 = (C0013.f2 * C0014.f3) + 1971582;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -6812,7 +6789,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 case 1749734:
-                    break;
+                    return;
                 case 1751557:
                     if (view == this.f3091O_0026) {
                         str = "ۧ۟ۡ";
@@ -6834,9 +6811,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 

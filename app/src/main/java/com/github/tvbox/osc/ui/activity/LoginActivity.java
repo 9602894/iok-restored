@@ -186,7 +186,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1751591:
-                    break;
+                    return;
                 case 1754475:
                     if (C0017.m696() <= 0) {
                         C0014.m223();
@@ -202,9 +202,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM643 = C0017.m657(str);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -237,7 +236,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM221 = C0016.m643("ۣ۠ۤ");
                     break;
                 case 1747686:
-                    break;
+                    return o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo004;
                 case 1750567:
                 case 1752617:
                     iM221 = (C0014.f3 / C0014.f3) ^ 1747687;
@@ -299,9 +298,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo004;
             }
-            return o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo004;
         }
     }
 
@@ -317,7 +315,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
         while (true) {
             switch (iM152) {
                 case 56325:
-                    break;
+                    return o_00013;
                 case 56509:
                     iM152 = (C0017.f10 ^ C0017.f10) ^ 1747651;
                     break;
@@ -381,9 +379,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM152 = (C0013.f2 / C0015.f6) + 1751586;
                     break;
                 default:
-                    break;
+                    return o_00013;
             }
-            return o_00013;
         }
     }
 
@@ -510,7 +507,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM643 = C0015.m552(C0017.f10 <= 0 ? "ۡۨ۟" : "ۤۡۨ");
                     break;
                 case 1752735:
-                    break;
+                    return map3;
                 case 1755523:
                     map = O_0005.f1601O_0001;
                     if ((C0017.f10 | (C0015.f6 + 2922)) <= 0) {
@@ -524,9 +521,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return map3;
             }
-            return map3;
         }
     }
 
@@ -705,7 +701,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1752485:
-                    break;
+                    return obj6;
                 case 1754411:
                     if (C0015.m553() < 0) {
                         iM152 = (C0015.f6 / C0014.f3) + 1755467;
@@ -740,9 +736,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return obj6;
             }
-            return obj6;
         }
     }
 
@@ -815,7 +810,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM221 = C0014.f3 * (C0013.f2 ^ 3147) >= 0 ? C0014.m221("۠ۥۨ") : (C0014.f3 % C0017.f10) ^ 1750221;
                     break;
                 case 1753514:
-                    break;
+                    return str5;
                 case 1754477:
                     if (C0016.f9 <= 0) {
                         C0014.m223();
@@ -836,9 +831,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -884,7 +878,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1751555:
-                    break;
+                    return;
                 case 1752517:
                     if (C0014.f3 <= 0) {
                         C0014.m223();
@@ -894,9 +888,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -991,7 +984,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1754508:
-                    break;
+                    return str6;
                 case 1755586:
                     if ((C0013.f2 | C0013.f2 | 2177) >= 0) {
                         iM152 = C0015.m552("۠۠ۦ");
@@ -1004,9 +997,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return str6;
             }
-            return str6;
         }
     }
 
@@ -1054,7 +1046,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1748646:
-                    break;
+                    return str5;
                 case 1748772:
                     str = null;
                     iM552 = C0013.m152("ۣۨۢ");
@@ -1072,7 +1064,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1753569:
-                    break;
+                    return str5;
                 case 1755463:
                     if (C0017.f10 - (C0015.f6 ^ 8346) <= 0) {
                         C0015.m553();
@@ -1086,9 +1078,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -1204,7 +1195,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1746905:
-                    break;
+                    return;
                 case 1747866:
                     if (C0013.m114() <= 0) {
                         C0013.m114();
@@ -1241,9 +1232,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1275,7 +1265,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM552 = C0016.m643("۠ۧۥ");
                     break;
                 case 1747902:
-                    break;
+                    return reentrantLock5;
                 case 1749665:
                     if ((C0016.f9 ^ (C0015.f6 / 8965)) <= 0) {
                         C0014.m223();
@@ -1357,9 +1347,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return reentrantLock5;
             }
-            return reentrantLock5;
         }
     }
 
@@ -1387,7 +1376,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM643 = C0015.m552("ۧۧۧ");
                     break;
                 case 1747656:
-                    break;
+                    return map2;
                 case 1747934:
                     iM643 = (C0016.f9 ^ C0014.f3) ^ 57201;
                     break;
@@ -1423,9 +1412,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return map2;
             }
-            return map2;
         }
     }
 
@@ -1480,7 +1468,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1754507:
-                    break;
+                    return;
                 case 1755437:
                     iM657 = C0014.m221((C0015.f6 ^ (C0017.f10 + (-7749))) <= 0 ? "ۥ۠۟" : "ۤۤۤ");
                     break;
@@ -1493,9 +1481,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1553,7 +1540,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1750819:
-                    break;
+                    return context3;
                 case 1751624:
                     if (C0017.m696() >= 0) {
                         if ((C0015.f6 | (C0014.f3 / (-5413))) >= 0) {
@@ -1600,9 +1587,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return context3;
             }
-            return context3;
         }
     }
 
@@ -1644,7 +1630,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM643 = C0015.m552(str3);
                     break;
                 case 1748673:
-                    break;
+                    return sArr2;
                 case 1748766:
                     sArr = f5short;
                     iM643 = (C0015.f6 / C0014.f3) + 56359;
@@ -1702,9 +1688,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return sArr2;
             }
-            return sArr2;
         }
     }
 
@@ -1743,7 +1728,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1750688:
-                    break;
+                    return;
                 case 1750748:
                     iM643 = C0017.f10 / (C0014.f3 + 9032) != 0 ? C0016.m643("ۦۢ") : (C0013.f2 / C0013.f2) + 1746788;
                     break;
@@ -1763,9 +1748,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1857,14 +1841,13 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     str5 = null;
                     break;
                 case 1753606:
-                    break;
+                    return str5;
                 case 1755524:
                     iM643 = (C0015.f6 % C0016.f9) ^ (-1747892);
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -1909,11 +1892,10 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1755491:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1936,7 +1918,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM552 = C0015.m552(str3);
                     break;
                 case 56573:
-                    break;
+                    return jsonObject2;
                 case 1746757:
                     if (C0017.f10 - (C0015.f6 % (-3804)) <= 0) {
                         str = "ۦ۠ۤ";
@@ -2008,9 +1990,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return jsonObject2;
             }
-            return jsonObject2;
         }
     }
 
@@ -2075,7 +2056,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1750595:
-                    break;
+                    return lruCache2;
                 case 1750810:
                     if (C0015.f6 >= 0) {
                         C0017.f10 = 27;
@@ -2099,9 +2080,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM643 = C0014.m221(str);
                     break;
                 default:
-                    break;
+                    return lruCache2;
             }
-            return lruCache2;
         }
     }
 
@@ -2182,11 +2162,10 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1754408:
-                    break;
+                    return i2;
                 default:
-                    break;
+                    return i2;
             }
-            return i2;
         }
     }
 
@@ -2261,7 +2240,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM657 = C0013.m152(C0013.f2 / (C0013.f2 + (-5253)) != 0 ? "۟ۢۢ" : "ۣۣ");
                     break;
                 case 1751649:
-                    break;
+                    return o_00172;
                 case 1754597:
                     if (C0015.m553() >= 0) {
                         C0015.f6 = 92;
@@ -2271,9 +2250,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return o_00172;
             }
-            return o_00172;
         }
     }
 
@@ -2289,7 +2267,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM552 = C0015.f6 + C0016.f9 + 56903;
                     break;
                 case 56570:
-                    break;
+                    return;
                 case 1748709:
                     p_0023.O_0001.O_0014();
                     str = "ۨۢ";
@@ -2316,9 +2294,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM552 = C0013.f2 >= 0 ? C0015.m552("ۧۨۢ") : C0015.f6 + C0017.f10 + 56281;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -2390,7 +2367,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM643 = C0017.f10 % (C0013.f2 + 381) <= 0 ? C0016.m643("ۣۣ۠") : (C0013.f2 % C0017.f10) + 1754060;
                     break;
                 case 1753453:
-                    break;
+                    return point2;
                 case 1753666:
                 case 1755374:
                     str2 = C0013.f2 / (C0014.f3 % (-1463)) != 0 ? "ۣۢۨ" : "ۦ۠ۧ";
@@ -2409,9 +2386,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM643 = (C0014.f3 / C0016.f9) ^ 1754374;
                     break;
                 default:
-                    break;
+                    return point2;
             }
-            return point2;
         }
     }
 
@@ -2454,7 +2430,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1749725:
-                    break;
+                    return str5;
                 case 1749793:
                 case 1750598:
                     if (C0017.f10 <= 0) {
@@ -2510,9 +2486,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -2596,11 +2571,10 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1754378:
-                    break;
+                    return o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo01;
                 default:
-                    break;
+                    return o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo01;
             }
-            return o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo01;
         }
     }
 
@@ -2648,7 +2622,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     it4 = it;
                     break;
                 case 1748830:
-                    break;
+                    return it4;
                 case 1748832:
                     iM152 = C0015.f6 + C0016.f9 + 56782;
                     break;
@@ -2691,9 +2665,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM152 = (C0017.f10 ^ C0017.f10) + 1747870;
                     break;
                 default:
-                    break;
+                    return it4;
             }
-            return it4;
         }
     }
 
@@ -2754,7 +2727,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1753421:
-                    break;
+                    return str3;
                 case 1754499:
                 case 1755590:
                     iM552 = C0017.m657("ۦ۟ۦ");
@@ -2777,9 +2750,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return str3;
             }
-            return str3;
         }
     }
 
@@ -2823,7 +2795,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1748617:
-                    break;
+                    return str2;
                 case 1748796:
                     if (C0017.f10 + (C0017.f10 * 8247) <= 0) {
                         C0016.f9 = 69;
@@ -2853,9 +2825,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM552 = C0013.m152("ۡ۟ۧ");
                     break;
                 default:
-                    break;
+                    return str2;
             }
-            return str2;
         }
     }
 
@@ -2884,7 +2855,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM657 = C0014.f3 + C0017.f10 + 1747320;
                     break;
                 case 1748704:
-                    break;
+                    return;
                 case 1748707:
                     iM657 = (C0013.f2 * C0017.f10) + 2077886;
                     break;
@@ -2895,9 +2866,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM657 = (C0015.f6 - C0016.f9) + 1749054;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -2974,15 +2944,14 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     str4 = str;
                     break;
                 case 1754592:
-                    break;
+                    return str4;
                 case 1754656:
                     if (C0015.f6 - (C0013.f2 | 3900) >= 0) {
                     }
                     break;
                 default:
-                    break;
+                    return str4;
             }
-            return str4;
         }
     }
 
@@ -3015,7 +2984,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM643 = C0017.f10 - (C0016.f9 % 6218) <= 0 ? C0015.m552("ۦۥۦ") : C0014.m221("ۣ۟ۤ");
                     break;
                 case 1749571:
-                    break;
+                    return str4;
                 case 1750536:
                     iM643 = (C0017.f10 - C0017.f10) ^ 1754569;
                     break;
@@ -3066,9 +3035,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return str4;
             }
-            return str4;
         }
     }
 
@@ -3169,11 +3137,10 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1755433:
-                    break;
+                    return str5;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -3232,7 +3199,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1752458:
-                    break;
+                    return o_0002;
                 case 1752670:
                     if (C0017.f10 <= 0) {
                         C0016.f9 = 36;
@@ -3281,9 +3248,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return o_0002;
             }
-            return o_0002;
         }
     }
 
@@ -3344,7 +3310,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1749666:
-                    break;
+                    return str5;
                 case 1750689:
                     str2 = "ۦۡۢ";
                     str5 = null;
@@ -3374,9 +3340,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -3473,11 +3438,10 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM552 = C0014.m221(str);
                     break;
                 case 1755376:
-                    break;
+                    return o_00012;
                 default:
-                    break;
+                    return o_00012;
             }
-            return o_00012;
         }
     }
 
@@ -3496,7 +3460,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
         while (true) {
             switch (iM152) {
                 case 56354:
-                    break;
+                    return jsonArray2;
                 case 56448:
                 case 1749573:
                     if (C0015.f6 - (C0014.f3 + 9006) >= 0) {
@@ -3572,9 +3536,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return jsonArray2;
             }
-            return jsonArray2;
         }
     }
 
@@ -3589,7 +3552,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
         while (true) {
             switch (iM221) {
                 case 1746688:
-                    break;
+                    return;
                 case 1746758:
                     iM221 = C0016.m643((C0016.f9 | (C0013.f2 + 5810)) <= 0 ? "ۤۦۨ" : "۠ۥۢ");
                     break;
@@ -3639,9 +3602,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM221 = C0016.m643(str2);
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -3762,7 +3724,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 56537:
-                    break;
+                    return;
                 case 1748705:
                     ((O_0002) obj).O_0001();
                     str = "ۧ۠";
@@ -3793,9 +3755,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM552 = C0014.m221("ۢۤۤ");
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -3832,7 +3793,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1747657:
-                    break;
+                    return str5;
                 case 1748771:
                     if (C0017.m696() <= 0) {
                         if ((C0013.f2 ^ (C0014.f3 / 8261)) >= 0) {
@@ -3883,9 +3844,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM643 = C0015.m552(str);
                     break;
                 default:
-                    break;
+                    return str5;
             }
-            return str5;
         }
     }
 
@@ -3908,7 +3868,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM221 = C0015.f6 >= 0 ? C0015.m552("ۥۦۣ") : (C0013.f2 - C0013.f2) + 1751494;
                     break;
                 case 1749632:
-                    break;
+                    return o_00023;
                 case 1750688:
                     if (C0017.m696() <= 0) {
                         iM221 = (C0017.f10 | (C0017.f10 * 3044)) <= 0 ? C0016.m643("۠ۢۨ") : (C0015.f6 / C0013.f2) ^ 56539;
@@ -3963,9 +3923,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return o_00023;
             }
-            return o_00023;
         }
     }
 
@@ -3990,7 +3949,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM552 = C0017.m696() >= 0 ? C0015.f6 % (C0015.f6 + (-982)) >= 0 ? C0014.m221("ۧۢۨ") : C0014.m221("ۥۣۣ") : C0014.f3 <= 0 ? C0016.m643("ۦۥ") : (C0017.f10 ^ C0017.f10) ^ 1752577;
                     break;
                 case 1747808:
-                    break;
+                    return sb2;
                 case 1748648:
                     str = "ۣۡ۟";
                     sb = null;
@@ -4040,9 +3999,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return sb2;
             }
-            return sb2;
         }
     }
 
@@ -4151,11 +4109,10 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1753667:
-                    break;
+                    return o_0022;
                 default:
-                    break;
+                    return o_0022;
             }
-            return o_0022;
         }
     }
 
@@ -4183,7 +4140,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1746727:
-                    break;
+                    return str6;
                 case 1746877:
                     strO_0015 = p_0008.O_0001.O_0015((StringBuilder) obj, (String) obj2, (String) obj3);
                     str = "ۥۣۥ";
@@ -4248,9 +4205,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return str6;
             }
-            return str6;
         }
     }
 
@@ -4323,7 +4279,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1747896:
-                    break;
+                    return obj5;
                 case 1747929:
                     if (C0013.f2 - (C0014.f3 / (-1976)) >= 0) {
                         C0016.m649();
@@ -4346,9 +4302,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return obj5;
             }
-            return obj5;
         }
     }
 
@@ -4535,7 +4490,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1752707:
-                    break;
+                    return arrayList3;
                 case 1753450:
                     if (C0014.f3 / (C0015.f6 % (-2309)) != 0) {
                         C0015.f6 = 16;
@@ -4570,9 +4525,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return arrayList3;
             }
-            return arrayList3;
         }
     }
 
@@ -4589,7 +4543,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM643 = (C0015.f6 ^ C0015.f6) ^ 1746757;
                     break;
                 case 1746757:
-                    break;
+                    return;
                 case 1749696:
                     if (C0015.m553() <= 0) {
                         if (C0017.f10 % (C0014.f3 % 6967) <= 0) {
@@ -4625,9 +4579,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -4668,7 +4621,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM657 = C0013.m152("۠ۢ۟");
                     break;
                 case 1747741:
-                    break;
+                    return o_00012;
                 case 1749670:
                     iM657 = C0015.f6 >= 0 ? C0015.m552("ۣ۠ۧ") : C0016.f9 + C0014.f3 + 1751607;
                     break;
@@ -4715,9 +4668,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return o_00012;
             }
-            return o_00012;
         }
     }
 
@@ -4816,7 +4768,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1753578:
-                    break;
+                    return o_00093;
                 case 1754561:
                     if (C0016.m649() >= 0) {
                         C0016.m649();
@@ -4827,9 +4779,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM552 = (C0015.f6 * C0017.f10) ^ (-1247156);
                     break;
                 default:
-                    break;
+                    return o_00093;
             }
-            return o_00093;
         }
     }
 
@@ -4875,7 +4826,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1751712:
-                    break;
+                    return str2;
                 case 1752554:
                     iM657 = (C0017.f10 - C0016.f9) ^ 1755538;
                     break;
@@ -4910,9 +4861,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return str2;
             }
-            return str2;
         }
     }
 
@@ -5017,7 +4967,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1749703:
-                    break;
+                    return jsonElement3;
                 case 1750595:
                     iM552 = (C0016.f9 | C0014.f3) ^ 1750182;
                     break;
@@ -5052,9 +5002,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return jsonElement3;
             }
-            return jsonElement3;
         }
     }
 
@@ -5121,7 +5070,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1750695:
-                    break;
+                    return str3;
                 case 1753417:
                     iM152 = (C0016.f9 % C0014.f3) + 1748198;
                     break;
@@ -5141,9 +5090,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return str3;
             }
-            return str3;
         }
     }
 
@@ -5229,11 +5177,10 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1754628:
-                    break;
+                    return str4;
                 default:
-                    break;
+                    return str4;
             }
-            return str4;
         }
     }
 
@@ -5290,7 +5237,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM552 = (C0017.f10 | C0017.f10) + 1750859;
                     break;
                 case 1753452:
-                    break;
+                    return o_00012;
                 case 1754408:
                     if (C0016.f9 <= 0) {
                         C0015.m553();
@@ -5307,9 +5254,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return o_00012;
             }
-            return o_00012;
         }
     }
 
@@ -5339,7 +5285,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM552 = C0014.m221(str);
                     break;
                 case 1749701:
-                    break;
+                    return obj3;
                 case 1750687:
                     if (C0013.f2 % (C0016.f9 | 7285) >= 0) {
                         C0013.m114();
@@ -5390,9 +5336,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return obj3;
             }
-            return obj3;
         }
     }
 
@@ -5452,7 +5397,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     o_0015O_0051 = ((O_0015) obj).O_0051(obj2);
                     break;
                 case 1751710:
-                    break;
+                    return o_0015;
                 case 1754623:
                     if (C0015.m553() >= 0) {
                         C0013.m114();
@@ -5466,9 +5411,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     o_0015 = o_0015O_0051;
                     break;
                 default:
-                    break;
+                    return o_0015;
             }
-            return o_0015;
         }
     }
 
@@ -5537,7 +5481,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1753578:
-                    break;
+                    return strArr2;
                 case 1754532:
                     if (C0016.f9 * (C0014.f3 ^ 7368) <= 0) {
                         C0016.f9 = 8;
@@ -5547,9 +5491,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return strArr2;
             }
-            return strArr2;
         }
     }
 
@@ -5605,7 +5548,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     o_00102 = null;
                     break;
                 case 1751496:
-                    break;
+                    return o_00102;
                 case 1755407:
                     str = "ۣۤ۟";
                     o_00102 = o_0010;
@@ -5625,9 +5568,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM643 = C0017.f10 <= 0 ? C0015.m552("ۨۤ۟") : (C0015.f6 % C0016.f9) ^ (-1755204);
                     break;
                 default:
-                    break;
+                    return o_00102;
             }
-            return o_00102;
         }
     }
 
@@ -5712,11 +5654,10 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     sQLiteDatabase = null;
                     break;
                 case 1754408:
-                    break;
+                    return sQLiteDatabase;
                 default:
-                    break;
+                    return sQLiteDatabase;
             }
-            return sQLiteDatabase;
         }
     }
 
@@ -5774,7 +5715,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1747901:
-                    break;
+                    return;
                 case 1748609:
                     strArr2[0] = strM697;
                     iM657 = (C0016.f9 - C0016.f9) ^ 1749664;
@@ -5914,9 +5855,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -5988,11 +5928,10 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1754627:
-                    break;
+                    return true;
                 default:
-                    break;
+                    return true;
             }
-            return true;
         }
     }
 
@@ -6478,7 +6417,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     break;
                 case 1753445:
                 case 1754475:
-                    break;
+                    return;
                 case 1753446:
                     this.f3029O_0003 = (TextView) C0013.m105(this, R.id.loadingText);
                     if (C0016.f9 / (C0015.f6 - 4047) != 0) {
@@ -6660,9 +6599,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     iM152 = (C0015.f6 ^ C0015.f6) + 1752585;
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -6740,7 +6678,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 case 1752672:
-                    break;
+                    return;
                 case 1753577:
                     C0017.m666(relativeLayout, null);
                     if (C0015.f6 - (C0015.f6 % (-9346)) == 0) {
@@ -6772,9 +6710,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -6803,7 +6740,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
             switch (iM657) {
                 case 56450:
                 case 1746878:
-                    break;
+                    return;
                 case 1746782:
                 case 1747685:
                     if (C0016.m649() >= 0) {
@@ -6967,9 +6904,8 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 

@@ -320,7 +320,7 @@ public final class O_0018 {
                     iM221 = C0014.f3 <= 0 ? C0013.m152("ۨۢۢ") : C0017.f10 + C0014.f3 + 1753278;
                     break;
                 case 1746789:
-                    break;
+                    return f1440O_0065;
                 case 1746816:
                     iM221 = (C0013.f2 / C0015.f6) ^ 1750686;
                     break;
@@ -556,9 +556,8 @@ public final class O_0018 {
                     }
                     break;
                 default:
-                    break;
+                    return f1440O_0065;
             }
-            return f1440O_0065;
         }
     }
 
@@ -720,7 +719,7 @@ public final class O_0018 {
                     break;
                 case 1748830:
                 case 1750816:
-                    break;
+                    return;
                 case 1749700:
                     String[] strArrSplit = str11.split(",");
                     int length = strArrSplit.length;
@@ -857,7 +856,7 @@ public final class O_0018 {
                     break;
                 case 1753633:
                 case 1754406:
-                    break;
+                    return;
                 case 1753701:
                     iM657 = (C0013.f2 | C0017.f10) + 1754543;
                     break;
@@ -896,9 +895,8 @@ public final class O_0018 {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1258,7 +1256,7 @@ public final class O_0018 {
                     }
                     break;
                 case 1750625:
-                    break;
+                    return;
                 case 1750629:
                     if (C0013.f2 * (C0017.f10 - 1996) <= 0) {
                         C0015.m553();
@@ -1290,7 +1288,7 @@ public final class O_0018 {
                 case 1750788:
                 case 1755491:
                 case 1755585:
-                    break;
+                    return;
                 case 1751498:
                     if (C0017.m696() <= 0) {
                         iM552 = C0014.m221("ۣۤۤ");
@@ -1558,9 +1556,8 @@ public final class O_0018 {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1636,11 +1633,10 @@ public final class O_0018 {
                     iM152 = C0017.f10 + C0016.f9 + 1746673;
                     break;
                 case 1753446:
-                    break;
+                    return;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
@@ -1669,7 +1665,7 @@ public final class O_0018 {
         while (true) {
             switch (iM152) {
                 case 1746818:
-                    break;
+                    return;
                 case 1748708:
                     iM152 = (C0013.f2 | C0014.f3) ^ (-1748714);
                     break;
@@ -1703,9 +1699,8 @@ public final class O_0018 {
                     }
                     break;
                 default:
-                    break;
+                    return;
             }
-            return;
         }
     }
 
