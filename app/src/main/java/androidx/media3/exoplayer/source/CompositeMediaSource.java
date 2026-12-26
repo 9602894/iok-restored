@@ -221,7 +221,7 @@ public abstract class CompositeMediaSource<T> extends BaseMediaSource {
         MediaSource.MediaSourceCaller mediaSourceCaller = new MediaSource.MediaSourceCaller() { // from class: androidx.media3.exoplayer.source.O_0001
             @Override // androidx.media3.exoplayer.source.MediaSource.MediaSourceCaller
             public final void onSourceInfoRefreshed(MediaSource mediaSource2, Timeline timeline) {
-                this.f2631O_0001.lambda$prepareChildSource$0(t, mediaSource2, timeline);
+                CompositeMediaSource.this.lambda$prepareChildSource$0(t, mediaSource2, timeline);
             }
         };
         ForwardingEventListener forwardingEventListener = new ForwardingEventListener(t);

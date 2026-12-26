@@ -57,7 +57,7 @@ import org.checkerframework.checker.nullness.qual.RequiresNonNull;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi
-public final class DefaultAudioSink<T> implements AudioSink {
+public final class DefaultAudioSink implements AudioSink {
     private static final int AUDIO_TRACK_SMALLER_BUFFER_RETRY_SIZE = 1000000;
     private static final int AUDIO_TRACK_VOLUME_RAMP_TIME_MS = 20;
     public static final float DEFAULT_PLAYBACK_SPEED = 1.0f;
@@ -359,7 +359,7 @@ public final class DefaultAudioSink<T> implements AudioSink {
         private AudioRouting.OnRoutingChangedListener listener = new AudioRouting.OnRoutingChangedListener() { // from class: androidx.media3.exoplayer.audio.O_0015
             @Override // android.media.AudioRouting.OnRoutingChangedListener
             public final void onRoutingChanged(AudioRouting audioRouting) {
-                this.f2545O_0001.onRoutingChanged(audioRouting);
+                DefaultAudioSink.this.onRoutingChanged(audioRouting);
             }
         };
 
@@ -413,7 +413,7 @@ public final class DefaultAudioSink<T> implements AudioSink {
         }
 
         /* JADX INFO: Thrown type has an unknown type hierarchy: T extends java.lang.Exception */
-        public void throwExceptionIfDeadlineIsReached(T t) throws T {
+        public <T extends Throwable> void throwExceptionIfDeadlineIsReached(T t) throws T {
             long jElapsedRealtime = SystemClock.elapsedRealtime();
             if (this.pendingException == null) {
                 this.pendingException = t;
@@ -643,7 +643,7 @@ public final class DefaultAudioSink<T> implements AudioSink {
     }
 
     /* JADX INFO: Thrown type has an unknown type hierarchy: T */
-    private void drainOutputBuffer(long j) throws T, AudioSink.WriteException {
+    private void drainOutputBuffer(long j) throws AudioSink.WriteException {
         int iWriteNonBlocking;
         AudioSink.Listener listener;
         if (this.outputBuffer == null || this.writeExceptionPendingExceptionHolder.shouldWaitBeforeRetry()) {
@@ -709,7 +709,7 @@ public final class DefaultAudioSink<T> implements AudioSink {
     }
 
     /* JADX INFO: Thrown type has an unknown type hierarchy: T */
-    private boolean drainToEndOfStream() throws T, AudioSink.WriteException {
+    private boolean drainToEndOfStream() throws AudioSink.WriteException {
         if (!this.audioProcessingPipeline.isOperational()) {
             drainOutputBuffer(Long.MIN_VALUE);
             return this.outputBuffer == null;
@@ -819,7 +819,7 @@ public final class DefaultAudioSink<T> implements AudioSink {
         this.reportSkippedSilenceHandler.postDelayed(new Runnable() { // from class: androidx.media3.exoplayer.audio.O_0013
             @Override // java.lang.Runnable
             public final void run() {
-                this.f2543O_0001.maybeReportSkippedSilence();
+                DefaultAudioSink.this.maybeReportSkippedSilence();
             }
         }, 100L);
     }
@@ -979,7 +979,7 @@ public final class DefaultAudioSink<T> implements AudioSink {
             AudioCapabilitiesReceiver audioCapabilitiesReceiver = new AudioCapabilitiesReceiver(context, new AudioCapabilitiesReceiver.Listener() { // from class: androidx.media3.exoplayer.audio.O_0004
                 @Override // androidx.media3.exoplayer.audio.AudioCapabilitiesReceiver.Listener
                 public final void onAudioCapabilitiesChanged(AudioCapabilities audioCapabilities) {
-                    this.f2544O_0001.onAudioCapabilitiesChanged(audioCapabilities);
+                    DefaultAudioSink.this.onAudioCapabilitiesChanged(audioCapabilities);
                 }
             }, this.audioAttributes, this.preferredDevice);
             this.audioCapabilitiesReceiver = audioCapabilitiesReceiver;
@@ -1002,7 +1002,7 @@ public final class DefaultAudioSink<T> implements AudioSink {
     }
 
     /* JADX INFO: Thrown type has an unknown type hierarchy: T */
-    private void processBuffers(long j) throws T, AudioSink.WriteException {
+    private void processBuffers(long j) throws AudioSink.WriteException {
         drainOutputBuffer(j);
         if (this.outputBuffer != null) {
             return;
@@ -1398,7 +1398,7 @@ public final class DefaultAudioSink<T> implements AudioSink {
 
     /* JADX INFO: Thrown type has an unknown type hierarchy: T */
     @Override // androidx.media3.exoplayer.audio.AudioSink
-    public boolean handleBuffer(ByteBuffer byteBuffer, long j, int i) throws T, AudioSink.WriteException, AudioSink.InitializationException {
+    public boolean handleBuffer(ByteBuffer byteBuffer, long j, int i) throws AudioSink.WriteException, AudioSink.InitializationException {
         ByteBuffer byteBuffer2 = this.inputBuffer;
         Assertions.checkArgument(byteBuffer2 == null || byteBuffer == byteBuffer2);
         if (this.pendingConfiguration != null) {
@@ -1756,7 +1756,7 @@ public final class DefaultAudioSink<T> implements AudioSink {
         this.trimmingAudioProcessor = trimmingAudioProcessor;
         this.toInt16PcmAudioProcessor = new ToInt16PcmAudioProcessor();
         this.toFloatPcmAudioProcessor = new ToFloatPcmAudioProcessor();
-        this.availableAudioProcessors = O_0027.of((ChannelMappingAudioProcessor) trimmingAudioProcessor, channelMappingAudioProcessor);
+        this.availableAudioProcessors = O_0027.of(trimmingAudioProcessor, channelMappingAudioProcessor);
         this.volume = 1.0f;
         this.audioSessionId = 0;
         this.auxEffectInfo = new AuxEffectInfo(0, 0.0f);

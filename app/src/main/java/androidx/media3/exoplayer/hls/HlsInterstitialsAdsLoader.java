@@ -319,7 +319,7 @@ public final class HlsInterstitialsAdsLoader implements AdsLoader {
             HlsInterstitialsAdsLoader.this.notifyListeners(new Consumer() { // from class: androidx.media3.exoplayer.hls.O_0005
                 @Override // androidx.media3.common.util.Consumer
                 public final void accept(Object obj) {
-                    this.f2578O_0001.lambda$handleAssetResolutionFailed$1(iOException, z, (HlsInterstitialsAdsLoader.Listener) obj);
+                    HlsInterstitialsAdsLoader.this.lambda$handleAssetResolutionFailed$1(iOException, z, (HlsInterstitialsAdsLoader.Listener) obj);
                 }
             });
             maybeContinueAssetResolution();
@@ -759,7 +759,7 @@ public final class HlsInterstitialsAdsLoader implements AdsLoader {
                     @Override // java.lang.Runnable
                     public final void run() {
                         Long l2 = l;
-                        this.f2573O_0001.lambda$getNextAssetResolution$7(treeMap, l2, assetListData);
+                        HlsInterstitialsAdsLoader.this.lambda$getNextAssetResolution$7(treeMap, l2, assetListData);
                     }
                 });
             }

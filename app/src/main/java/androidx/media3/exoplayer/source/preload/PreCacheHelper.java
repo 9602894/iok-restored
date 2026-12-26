@@ -457,7 +457,7 @@ public final class PreCacheHelper {
         this.preCacheHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.source.preload.O_0007
             @Override // java.lang.Runnable
             public final void run() {
-                this.f2679O_0001.lambda$preCache$0(j, j2);
+                PreCacheHelper.this.lambda$preCache$0(j, j2);
             }
         });
     }

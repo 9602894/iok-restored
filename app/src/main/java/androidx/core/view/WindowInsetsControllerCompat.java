@@ -326,7 +326,7 @@ public final class WindowInsetsControllerCompat {
             var r0 = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: androidx.core.view.O_0017
                 @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
                 public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController, int i) {
-                    this.f2224O_0001.lambda$addOnControllableInsetsChangedListener$0(onControllableInsetsChangedListener, windowInsetsController, i);
+                    WindowInsetsControllerCompat.this.lambda$addOnControllableInsetsChangedListener$0(onControllableInsetsChangedListener, windowInsetsController, i);
                 }
             };
             this.mListeners.put(onControllableInsetsChangedListener, r0);

@@ -274,7 +274,7 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
         addOnContextAvailableListener(new OnContextAvailableListener() { // from class: androidx.fragment.app.O_0003
             @Override // androidx.activity.contextaware.OnContextAvailableListener
             public final void onContextAvailable(Context context) {
-                this.f2240O_0001.lambda$init$3(context);
+                FragmentActivity.this.lambda$init$3(context);
             }
         });
     }

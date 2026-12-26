@@ -112,7 +112,7 @@ final class SubtitleTranscodingTrackOutput implements TrackOutput {
             this.currentSubtitleParser.parse(this.sampleData, i4, i2, SubtitleParser.OutputOptions.allCues(), new Consumer() { // from class: androidx.media3.extractor.text.O_0003
                 @Override // androidx.media3.common.util.Consumer
                 public final void accept(Object obj) {
-                    this.f2754O_0001.lambda$sampleMetadata$0(j, i, (CuesWithTiming) obj);
+                    SubtitleTranscodingTrackOutput.this.lambda$sampleMetadata$0(j, i, (CuesWithTiming) obj);
                 }
             });
         } catch (RuntimeException e) {

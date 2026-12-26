@@ -1905,7 +1905,7 @@ public abstract class SimpleBasePlayer extends BasePlayer {
             updateStateForPendingOperation(handleSetMediaItems(list, i, j), new com.google.common.base.O_0026() { // from class: androidx.media3.common.O_0017
                 @Override // com.google.common.base.O_0026
                 public final Object get() {
-                    return this.f2275O_0001.lambda$setMediaItemsInternal$2(list, state, i, j);
+                    return SimpleBasePlayer.this.lambda$setMediaItemsInternal$2(list, state, i, j);
                 }
             });
         }
@@ -4459,7 +4459,7 @@ public abstract class SimpleBasePlayer extends BasePlayer {
         updateStateForPendingOperation(handleAddMediaItems(iMin, list), new com.google.common.base.O_0026() { // from class: androidx.media3.common.O_0021
             @Override // com.google.common.base.O_0026
             public final Object get() {
-                return this.f2283O_0001.lambda$addMediaItems$3(state, list, iMin);
+                return SimpleBasePlayer.this.lambda$addMediaItems$3(state, list, iMin);
             }
         });
     }
@@ -4886,7 +4886,7 @@ public abstract class SimpleBasePlayer extends BasePlayer {
         updateStateForPendingOperation(handleMoveMediaItems(i, iMin, iMin2), new com.google.common.base.O_0026() { // from class: androidx.media3.common.O_0020
             @Override // com.google.common.base.O_0026
             public final Object get() {
-                return this.f2289O_0001.lambda$moveMediaItems$4(state, i, iMin, iMin2);
+                return SimpleBasePlayer.this.lambda$moveMediaItems$4(state, i, iMin, iMin2);
             }
         });
     }
@@ -4931,7 +4931,7 @@ public abstract class SimpleBasePlayer extends BasePlayer {
         updateStateForPendingOperation(handleRemoveMediaItems(i, iMin), new com.google.common.base.O_0026() { // from class: androidx.media3.common.O_0031
             @Override // com.google.common.base.O_0026
             public final Object get() {
-                return this.f2299O_0001.lambda$removeMediaItems$6(state, i, iMin);
+                return SimpleBasePlayer.this.lambda$removeMediaItems$6(state, i, iMin);
             }
         });
     }
@@ -4949,7 +4949,7 @@ public abstract class SimpleBasePlayer extends BasePlayer {
         updateStateForPendingOperation(handleReplaceMediaItems(i, iMin, list), new com.google.common.base.O_0026() { // from class: androidx.media3.common.O_0016
             @Override // com.google.common.base.O_0026
             public final Object get() {
-                return this.f2270O_0001.lambda$replaceMediaItems$5(state, list, iMin, i);
+                return SimpleBasePlayer.this.lambda$replaceMediaItems$5(state, list, iMin, i);
             }
         });
     }
@@ -4965,7 +4965,7 @@ public abstract class SimpleBasePlayer extends BasePlayer {
             updateStateForPendingOperation(handleSeek(i, j, i2), new com.google.common.base.O_0026() { // from class: androidx.media3.common.O_0025
                 @Override // com.google.common.base.O_0026
                 public final Object get() {
-                    return this.f2294O_0001.lambda$seekTo$10(z3, state, i, j);
+                    return SimpleBasePlayer.this.lambda$seekTo$10(z3, state, i, j);
                 }
             }, !z2, z);
         }
@@ -5160,7 +5160,7 @@ public abstract class SimpleBasePlayer extends BasePlayer {
         o_0032.addListener(new p_0005.O_0001(this, o_0032, 10), new Executor() { // from class: androidx.media3.common.O_0018
             @Override // java.util.concurrent.Executor
             public final void execute(Runnable runnable) {
-                this.f2282O_0001.postOrRunOnApplicationHandler(runnable);
+                SimpleBasePlayer.this.postOrRunOnApplicationHandler(runnable);
             }
         });
     }

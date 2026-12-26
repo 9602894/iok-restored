@@ -704,7 +704,7 @@ public class PlayerControlView extends FrameLayout {
             subSettingViewHolder.itemView.setOnClickListener(new View.OnClickListener() { // from class: androidx.media3.ui.O_0006
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    this.f2768O_0001.lambda$onBindViewHolder$0(i, view);
+                    PlayerControlView.this.lambda$onBindViewHolder$0(i, view);
                 }
             });
         }
@@ -957,7 +957,7 @@ public class PlayerControlView extends FrameLayout {
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     PlayerControlView.TrackInformation trackInformation2 = trackInformation;
-                    this.f2770O_0001.lambda$onBindViewHolder$0(player, mediaTrackGroup, trackInformation2, view);
+                    PlayerControlView.this.lambda$onBindViewHolder$0(player, mediaTrackGroup, trackInformation2, view);
                 }
             });
         }

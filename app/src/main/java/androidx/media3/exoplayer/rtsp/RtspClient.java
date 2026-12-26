@@ -299,7 +299,7 @@ final class RtspClient implements Closeable {
             this.messageHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.rtsp.O_0006
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f2624O_0001.lambda$onRtspMessageReceived$0(list);
+                    RtspClient.this.lambda$onRtspMessageReceived$0(list);
                 }
             });
         }

@@ -90,8 +90,7 @@ public interface AudioSink {
 
         /* JADX WARN: Illegal instructions before constructor call */
         public UnexpectedDiscontinuityException(long j, long j2) {
-            super(p_0008.O_0001.O_0022(j2, "Unexpected audio track timestamp discontinuity: expected ", ", got ").toString());
-            sbO_0022.append(j);
+            super("Unexpected audio track timestamp discontinuity: expected " + j2 + ", got " + j);
             this.actualPresentationTimeUs = j;
             this.expectedPresentationTimeUs = j2;
         }
@@ -110,7 +109,7 @@ public interface AudioSink {
         }
     }
 
-    void configure(Format format, int i, @Nullable int[] iArr);
+    void configure(Format format, int i, @Nullable int[] iArr) throws ConfigurationException;
 
     void disableTunneling();
 
@@ -133,7 +132,7 @@ public interface AudioSink {
 
     boolean getSkipSilenceEnabled();
 
-    boolean handleBuffer(ByteBuffer byteBuffer, long j, int i);
+    boolean handleBuffer(ByteBuffer byteBuffer, long j, int i) throws WriteException, InitializationException;
 
     void handleDiscontinuity();
 
@@ -210,15 +209,7 @@ public interface AudioSink {
 
         /* JADX WARN: Illegal instructions before constructor call */
         public InitializationException(int i, int i2, int i3, int i4, int i5, Format format, boolean z, @Nullable Exception exc) {
-            this(p_0008.O_0001.O_0016(i, i2, "AudioTrack init failed ", " Config(", ", ").toString(), i, format, z, exc);
-            sbO_0016.append(i3);
-            sbO_0016.append(", ");
-            sbO_0016.append(i4);
-            sbO_0016.append(", ");
-            sbO_0016.append(i5);
-            sbO_0016.append(") ");
-            sbO_0016.append(format);
-            sbO_0016.append(z ? " (recoverable)" : "");
+            this("AudioTrack init failed " + i + " Config(" + i2 + ", " + i3 + ", " + i4 + ", " + i5 + ") " + format + (z ? " (recoverable)" : ""), i, format, z, exc);
         }
     }
 }

@@ -30,7 +30,7 @@ public final class O_0012 extends com.quickjs.O_0017 {
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
                 String str;
-                p_0023.O_0012 o_0012 = this.f3792O_0001;
+                p_0023.O_0012 o_0012 = O_0012.this;
                 o_0012.getClass();
                 if (jSObject.isUndefined()) {
                     str = null;

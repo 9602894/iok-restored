@@ -457,7 +457,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         this.mediaDrm.setOnEventListener(onEventListener == null ? null : new MediaDrm.OnEventListener() { // from class: androidx.media3.exoplayer.drm.O_0004
             @Override // android.media.MediaDrm.OnEventListener
             public final void onEvent(MediaDrm mediaDrm, byte[] bArr, int i, int i2, byte[] bArr2) {
-                this.f2560O_0001.lambda$setOnEventListener$1(onEventListener, mediaDrm, bArr, i, i2, bArr2);
+                FrameworkMediaDrm.this.lambda$setOnEventListener$1(onEventListener, mediaDrm, bArr, i, i2, bArr2);
             }
         });
     }
@@ -473,7 +473,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         this.mediaDrm.setOnExpirationUpdateListener(onExpirationUpdateListener == null ? 0 : new MediaDrm.OnExpirationUpdateListener() { // from class: androidx.media3.exoplayer.drm.O_0013
             @Override // android.media.MediaDrm.OnExpirationUpdateListener
             public final void onExpirationUpdate(MediaDrm mediaDrm, byte[] bArr, long j) {
-                this.f2558O_0001.lambda$setOnExpirationUpdateListener$3(onExpirationUpdateListener, mediaDrm, bArr, j);
+                FrameworkMediaDrm.this.lambda$setOnExpirationUpdateListener$3(onExpirationUpdateListener, mediaDrm, bArr, j);
             }
         }, (Handler) null);
     }
@@ -489,7 +489,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         this.mediaDrm.setOnKeyStatusChangeListener(onKeyStatusChangeListener == null ? 0 : new MediaDrm.OnKeyStatusChangeListener() { // from class: androidx.media3.exoplayer.drm.O_0011
             @Override // android.media.MediaDrm.OnKeyStatusChangeListener
             public final void onKeyStatusChange(MediaDrm mediaDrm, byte[] bArr, List list, boolean z) {
-                this.f2562O_0001.lambda$setOnKeyStatusChangeListener$2(onKeyStatusChangeListener, mediaDrm, bArr, list, z);
+                FrameworkMediaDrm.this.lambda$setOnKeyStatusChangeListener$2(onKeyStatusChangeListener, mediaDrm, bArr, list, z);
             }
         }, (Handler) null);
     }

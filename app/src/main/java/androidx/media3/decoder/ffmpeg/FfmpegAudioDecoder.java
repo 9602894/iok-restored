@@ -138,7 +138,7 @@ final class FfmpegAudioDecoder extends SimpleDecoder<DecoderInputBuffer, SimpleD
         return new SimpleDecoderOutputBuffer(new DecoderOutputBuffer.Owner() { // from class: androidx.media3.decoder.ffmpeg.O_0001
             @Override // androidx.media3.decoder.DecoderOutputBuffer.Owner
             public final void releaseOutputBuffer(DecoderOutputBuffer decoderOutputBuffer) {
-                this.f2329O_0001.releaseOutputBuffer((SimpleDecoderOutputBuffer) decoderOutputBuffer);
+                FfmpegAudioDecoder.this.releaseOutputBuffer((SimpleDecoderOutputBuffer) decoderOutputBuffer);
             }
         });
     }

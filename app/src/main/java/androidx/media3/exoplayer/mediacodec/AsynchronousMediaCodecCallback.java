@@ -202,7 +202,7 @@ final class AsynchronousMediaCodecCallback extends MediaCodec.Callback {
             ((Handler) Util.castNonNull(this.handler)).post(new Runnable() { // from class: androidx.media3.exoplayer.mediacodec.O_0003
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f2606O_0001.onFlushCompleted();
+                    AsynchronousMediaCodecCallback.this.onFlushCompleted();
                 }
             });
         }

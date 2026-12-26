@@ -103,7 +103,7 @@ final class SceneRenderer implements VideoFrameMetadataListener, CameraMotionLis
         surfaceTexture.setOnFrameAvailableListener(new SurfaceTexture.OnFrameAvailableListener() { // from class: androidx.media3.exoplayer.video.spherical.O_0001
             @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
             public final void onFrameAvailable(SurfaceTexture surfaceTexture2) {
-                this.f2747O_0001.lambda$init$0(surfaceTexture2);
+                SceneRenderer.this.lambda$init$0(surfaceTexture2);
             }
         });
         return this.surfaceTexture;

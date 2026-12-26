@@ -478,7 +478,7 @@ public class PlayerNotificationManager {
         this.mainHandler = Util.createHandler(Looper.getMainLooper(), new Handler.Callback() { // from class: androidx.media3.ui.O_0007
             @Override // android.os.Handler.Callback
             public final boolean handleMessage(Message message) {
-                return this.f2780O_0001.handleMessage(message);
+                return PlayerNotificationManager.this.handleMessage(message);
             }
         });
         this.notificationManager = NotificationManagerCompat.from(applicationContext);

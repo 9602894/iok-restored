@@ -116,7 +116,7 @@ public final class AudioFocusRequestCompat {
             Util.postOrRun(this.handler, new Runnable() { // from class: androidx.media3.common.audio.O_0001
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f2307O_0001.lambda$onAudioFocusChange$0(i);
+                    AudioFocusRequestCompat.this.lambda$onAudioFocusChange$0(i);
                 }
             });
         }

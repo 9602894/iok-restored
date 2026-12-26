@@ -972,7 +972,7 @@ final class HlsSampleStreamWrapper implements Loader.Callback<Chunk>, Loader.Rel
             this.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.hls.O_0012
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f2595O_0001.lambda$onPlaylistUpdated$0(hlsMediaChunk);
+                    HlsSampleStreamWrapper.this.lambda$onPlaylistUpdated$0(hlsMediaChunk);
                 }
             });
         } else if (chunkPublicationState == 2 && !this.loadingFinished && this.loader.isLoading()) {

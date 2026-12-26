@@ -622,7 +622,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     this.f3089O_0025.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: com.github.tvbox.osc.ui.dialog.O_0006
                         @Override // android.widget.PopupWindow.OnDismissListener
                         public final void onDismiss() {
-                            O_0015 o_0015 = this.f3036O_0001;
+                            O_0015 o_0015 = O_0015.this;
                             o_0015.getClass();
                             if (p_0023.O_0018.O_0004().O_0030()) {
                                 return;

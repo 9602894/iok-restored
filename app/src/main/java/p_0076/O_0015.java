@@ -222,7 +222,7 @@ public final class O_0015 extends AbstractPlayer {
         ((Activity) this.f1015O_0002.getContext()).runOnUiThread(new Runnable() { // from class: O_0076.O_0014
             @Override // java.lang.Runnable
             public final void run() {
-                final O_0015 o_0015 = this.f1001O_0001;
+                final O_0015 o_0015 = O_0015.this;
                 O_0043 o_0043 = o_0015.f1015O_0002;
                 final float f2 = f;
                 o_0043.evaluateJavascript(str, new ValueCallback() { // from class: O_0076.O_0011

@@ -641,7 +641,7 @@ public class FragmentedMp4Extractor implements Extractor {
         List<TrackSampleTable> traks = BoxParser.parseTraks(containerBox, gaplessInfoHolder, mehd, drmInitDataFromAtoms, (this.flags & 16) != 0, false, new com.google.common.base.O_0004() { // from class: androidx.media3.extractor.mp4.O_0001
             @Override // com.google.common.base.O_0004
             public final Object apply(Object obj) {
-                return this.f2752O_0001.modifyTrack((Track) obj);
+                return FragmentedMp4Extractor.this.modifyTrack((Track) obj);
             }
         });
         int size2 = traks.size();

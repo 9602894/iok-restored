@@ -94,7 +94,7 @@ public final class O_0015 implements O_0040 {
         handler.post(new Runnable() { // from class: com.quickjs.O_0013
             @Override // java.lang.Runnable
             public final void run() {
-                O_0015 o_0015 = this.f3839O_0001;
+                O_0015 o_0015 = O_0015.this;
                 Runnable runnable2 = runnable;
                 RuntimeException[] runtimeExceptionArr2 = runtimeExceptionArr;
                 boolean z2 = z;
@@ -143,7 +143,7 @@ public final class O_0015 implements O_0040 {
         O_0002(true, new Runnable() { // from class: com.quickjs.O_0008
             @Override // java.lang.Runnable
             public final void run() {
-                this.f3814O_0001.f3849O_0002._arrayAdd(j, jSArray, obj);
+                O_0015.this.f3849O_0002._arrayAdd(j, jSArray, obj);
             }
         });
     }
@@ -154,7 +154,7 @@ public final class O_0015 implements O_0040 {
         return O_0001(new O_0011() { // from class: com.quickjs.O_0005
             @Override // com.quickjs.O_0011
             public final Object run() {
-                return this.f3805O_0001.f3849O_0002._arrayGet(j, i, jSArray, i2);
+                return O_0015.this.f3849O_0002._arrayGet(j, i, jSArray, i2);
             }
         });
     }
@@ -209,7 +209,7 @@ public final class O_0015 implements O_0040 {
         return (JSFunction) O_0001(new O_0011() { // from class: com.quickjs.O_0004
             @Override // com.quickjs.O_0011
             public final Object run() {
-                return this.f3844O_0001.f3849O_0002._initNewJSFunction(j, i, z);
+                return O_0015.this.f3849O_0002._initNewJSFunction(j, i, z);
             }
         });
     }
@@ -230,7 +230,7 @@ public final class O_0015 implements O_0040 {
         return (JSFunction) O_0001(new O_0011() { // from class: com.quickjs.O_0010
             @Override // com.quickjs.O_0011
             public final Object run() {
-                return this.f3818O_0001.f3849O_0002._registerJavaMethod(j, jSObject, str, i, z);
+                return O_0015.this.f3849O_0002._registerJavaMethod(j, jSObject, str, i, z);
             }
         });
     }
@@ -245,7 +245,7 @@ public final class O_0015 implements O_0040 {
         O_0002(true, new Runnable() { // from class: com.quickjs.O_0007
             @Override // java.lang.Runnable
             public final void run() {
-                this.f3824O_0001.f3849O_0002._releasePtr(j, j2, i, d, j3);
+                O_0015.this.f3849O_0002._releasePtr(j, j2, i, d, j3);
             }
         });
     }
@@ -261,7 +261,7 @@ public final class O_0015 implements O_0040 {
         O_0002(true, new Runnable() { // from class: com.quickjs.O_0014
             @Override // java.lang.Runnable
             public final void run() {
-                this.f3834O_0001.f3849O_0002._set(j, jSObject, str, obj);
+                O_0015.this.f3849O_0002._set(j, jSObject, str, obj);
             }
         });
     }

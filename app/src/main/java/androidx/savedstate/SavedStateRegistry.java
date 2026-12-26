@@ -107,7 +107,7 @@ public final class SavedStateRegistry {
         lifecycle.addObserver(new LifecycleEventObserver() { // from class: androidx.savedstate.O_0001
             @Override // androidx.lifecycle.LifecycleEventObserver
             public final void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
-                SavedStateRegistry.performAttach$lambda$4(this.f2799O_0001, lifecycleOwner, event);
+                SavedStateRegistry.performAttach$lambda$4(SavedStateRegistry.this, lifecycleOwner, event);
             }
         });
         this.attached = true;

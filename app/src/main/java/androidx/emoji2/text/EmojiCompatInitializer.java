@@ -77,7 +77,7 @@ public class EmojiCompatInitializer implements Initializer<Boolean> {
             threadPoolExecutorCreateBackgroundPriorityExecutor.execute(new Runnable() { // from class: androidx.emoji2.text.O_0006
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f2230O_0001.lambda$load$0(metadataRepoLoaderCallback, threadPoolExecutorCreateBackgroundPriorityExecutor);
+                    EmojiCompatInitializer.this.lambda$load$0(metadataRepoLoaderCallback, threadPoolExecutorCreateBackgroundPriorityExecutor);
                 }
             });
         }

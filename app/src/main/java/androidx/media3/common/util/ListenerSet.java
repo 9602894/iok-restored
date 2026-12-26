@@ -219,7 +219,7 @@ public final class ListenerSet<T> {
         this.handler = clock.createHandler(looper, new Handler.Callback() { // from class: androidx.media3.common.util.O_0003
             @Override // android.os.Handler.Callback
             public final boolean handleMessage(Message message) {
-                return this.f2315O_0001.handleMessage(message);
+                return ListenerSet.this.handleMessage(message);
             }
         });
         this.throwsWhenUsingWrongThread = z;

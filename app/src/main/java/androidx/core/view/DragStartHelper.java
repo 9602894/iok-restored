@@ -14,13 +14,13 @@ public class DragStartHelper {
     private final View.OnLongClickListener mLongClickListener = new View.OnLongClickListener() { // from class: androidx.core.view.O_0003
         @Override // android.view.View.OnLongClickListener
         public final boolean onLongClick(View view) {
-            return this.f2209O_0001.onLongClick(view);
+            return DragStartHelper.this.onLongClick(view);
         }
     };
     private final View.OnTouchListener mTouchListener = new View.OnTouchListener() { // from class: androidx.core.view.O_0006
         @Override // android.view.View.OnTouchListener
         public final boolean onTouch(View view, MotionEvent motionEvent) {
-            return this.f2210O_0001.onTouch(view, motionEvent);
+            return DragStartHelper.this.onTouch(view, motionEvent);
         }
     };
     private final View mView;

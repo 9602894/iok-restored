@@ -117,7 +117,7 @@ public final class TrackSelectionDialogBuilder {
         return new DialogInterface.OnClickListener() { // from class: androidx.media3.ui.O_0022
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
-                this.f2787O_0001.lambda$setUpDialogView$1(trackSelectionView, dialogInterface, i);
+                TrackSelectionDialogBuilder.this.lambda$setUpDialogView$1(trackSelectionView, dialogInterface, i);
             }
         };
     }

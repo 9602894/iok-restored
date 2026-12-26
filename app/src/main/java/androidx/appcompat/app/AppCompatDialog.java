@@ -136,7 +136,7 @@ public class AppCompatDialog extends ComponentDialog implements AppCompatCallbac
         this.mKeyDispatcher = new KeyEventDispatcher.Component() { // from class: androidx.appcompat.app.O_0006
             @Override // androidx.core.view.KeyEventDispatcher.Component
             public final boolean superDispatchKeyEvent(KeyEvent keyEvent) {
-                return this.f2151O_0001.superDispatchKeyEvent(keyEvent);
+                return AppCompatDialog.this.superDispatchKeyEvent(keyEvent);
             }
         };
         AppCompatDelegate delegate = getDelegate();
@@ -167,7 +167,7 @@ public class AppCompatDialog extends ComponentDialog implements AppCompatCallbac
         this.mKeyDispatcher = new KeyEventDispatcher.Component() { // from class: androidx.appcompat.app.O_0006
             @Override // androidx.core.view.KeyEventDispatcher.Component
             public final boolean superDispatchKeyEvent(KeyEvent keyEvent) {
-                return this.f2151O_0001.superDispatchKeyEvent(keyEvent);
+                return AppCompatDialog.this.superDispatchKeyEvent(keyEvent);
             }
         };
         setCancelable(z);

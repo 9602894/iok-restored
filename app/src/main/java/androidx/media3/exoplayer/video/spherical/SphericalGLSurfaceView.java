@@ -232,7 +232,7 @@ public final class SphericalGLSurfaceView extends GLSurfaceView {
         this.mainHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.spherical.O_0002
             @Override // java.lang.Runnable
             public final void run() {
-                this.f2748O_0001.lambda$onDetachedFromWindow$0();
+                SphericalGLSurfaceView.this.lambda$onDetachedFromWindow$0();
             }
         });
     }

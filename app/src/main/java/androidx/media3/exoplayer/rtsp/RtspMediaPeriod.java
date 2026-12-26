@@ -236,7 +236,7 @@ final class RtspMediaPeriod implements MediaPeriod {
             this.loadable = new RtpDataLoadable(i, rtspMediaTrack, new RtpDataLoadable.EventListener() { // from class: androidx.media3.exoplayer.rtsp.O_0008
                 @Override // androidx.media3.exoplayer.rtsp.RtpDataLoadable.EventListener
                 public final void onTransportReady(String str, RtpDataChannel rtpDataChannel) {
-                    this.f2628O_0001.lambda$new$0(str, rtpDataChannel);
+                    RtspMediaPeriod.this.lambda$new$0(str, rtpDataChannel);
                 }
             }, new ExtractorOutputImpl(trackOutput), factory);
         }

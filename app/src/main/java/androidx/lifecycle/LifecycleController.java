@@ -24,7 +24,7 @@ public final class LifecycleController {
         LifecycleEventObserver lifecycleEventObserver = new LifecycleEventObserver() { // from class: androidx.lifecycle.O_0006
             @Override // androidx.lifecycle.LifecycleEventObserver
             public final void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
-                LifecycleController.observer$lambda$0(this.f2247O_0001, parentJob, lifecycleOwner, event);
+                LifecycleController.observer$lambda$0(LifecycleController.this, parentJob, lifecycleOwner, event);
             }
         };
         this.observer = lifecycleEventObserver;

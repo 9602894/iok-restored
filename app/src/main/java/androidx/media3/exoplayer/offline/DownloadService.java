@@ -255,7 +255,7 @@ public abstract class DownloadService extends Service {
                 this.handler.postDelayed(new Runnable() { // from class: androidx.media3.exoplayer.offline.O_0007
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f2619O_0001.update();
+                        DownloadService.this.update();
                     }
                 }, this.updateInterval);
             }

@@ -6564,7 +6564,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                         @Override // androidx.lifecycle.Observer
                         public final void onChanged(Object obj) {
                             String str26 = LoginActivity.f3027O_0010;
-                            LoginActivity loginActivity = this.f1094O_0001;
+                            LoginActivity loginActivity = LoginActivity.this;
                             loginActivity.getClass();
                             if (((Boolean) obj).booleanValue()) {
                                 loginActivity.f3031O_0005.sendEmptyMessageDelayed(22, O_0018.O_0004().f1503O_0092);

@@ -192,7 +192,7 @@ public final class DefaultHlsPlaylistTracker implements HlsPlaylistTracker, Load
                 DefaultHlsPlaylistTracker.this.playlistRefreshHandler.postDelayed(new Runnable() { // from class: androidx.media3.exoplayer.hls.playlist.O_0002
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f2599O_0001.lambda$loadPlaylistInternal$0(uri);
+                        DefaultHlsPlaylistTracker.this.lambda$loadPlaylistInternal$0(uri);
                     }
                 }, this.earliestNextLoadTimeMs - jElapsedRealtime);
             }

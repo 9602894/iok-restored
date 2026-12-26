@@ -2162,7 +2162,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         return AudioTrackInfo.createForTrackGroup(i, trackGroup, parameters, iArr2, z, new O_0021() { // from class: androidx.media3.exoplayer.trackselection.O_0002
             @Override // com.google.common.base.O_0021
             public final boolean apply(Object obj) {
-                return this.f2703O_0001.lambda$selectAudioTrack$2(parameters, (Format) obj);
+                return DefaultTrackSelector.this.lambda$selectAudioTrack$2(parameters, (Format) obj);
             }
         }, iArr[i]);
     }
@@ -2482,7 +2482,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         return selectTracksForType(1, mappedTrackInfo, iArr, new TrackInfo.Factory() { // from class: androidx.media3.exoplayer.trackselection.O_0006
             @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo.Factory
             public final List create(int i2, TrackGroup trackGroup, int[] iArr3) {
-                return this.f2709O_0001.lambda$selectAudioTrack$3(parameters, z, iArr2, i2, trackGroup, iArr3);
+                return DefaultTrackSelector.this.lambda$selectAudioTrack$3(parameters, z, iArr2, i2, trackGroup, iArr3);
             }
         }, new O_0001(2));
     }

@@ -350,7 +350,7 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
         handlerWrapperCreateHandler2.obtainMessage(35, new VideoFrameMetadataListener() { // from class: androidx.media3.exoplayer.O_0032
             @Override // androidx.media3.exoplayer.video.VideoFrameMetadataListener
             public final void onVideoFrameAboutToBeRendered(long j2, long j3, Format format, MediaFormat mediaFormat) {
-                this.f2385O_0001.lambda$new$0(videoFrameMetadataListener, j2, j3, format, mediaFormat);
+                ExoPlayerImplInternal.this.lambda$new$0(videoFrameMetadataListener, j2, j3, format, mediaFormat);
             }
         }).sendToTarget();
     }
@@ -1084,7 +1084,7 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
             this.applicationLooperHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.O_0043
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f2382O_0001.lambda$maybeTriggerOnRendererReadyChanged$1(i, z);
+                    ExoPlayerImplInternal.this.lambda$maybeTriggerOnRendererReadyChanged$1(i, z);
                 }
             });
         }

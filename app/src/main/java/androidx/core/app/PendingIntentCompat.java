@@ -104,7 +104,7 @@ public final class PendingIntentCompat {
             return new PendingIntent.OnFinished() { // from class: androidx.core.app.O_0006
                 @Override // android.app.PendingIntent.OnFinished
                 public final void onSendFinished(PendingIntent pendingIntent, Intent intent, int i, String str, Bundle bundle) {
-                    this.f2161O_0001.onSendFinished(pendingIntent, intent, i, str, bundle);
+                    PendingIntentCompat.this.onSendFinished(pendingIntent, intent, i, str, bundle);
                 }
             };
         }

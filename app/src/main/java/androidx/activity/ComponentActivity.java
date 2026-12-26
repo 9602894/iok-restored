@@ -248,7 +248,7 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         this.mFullyDrawnReporter = new FullyDrawnReporter(reportFullyDrawnExecutorCreateFullyDrawnExecutor, new Function0() { // from class: androidx.activity.O_0001
             @Override // kotlin.jvm.functions.Function0
             public final Object invoke() {
-                return this.f2140O_0001.lambda$new$0();
+                return ComponentActivity.this.lambda$new$0();
             }
         });
         this.mNextLocalRequestCode = new AtomicInteger();
@@ -353,13 +353,13 @@ public class ComponentActivity extends androidx.core.app.ComponentActivity imple
         getSavedStateRegistry().registerSavedStateProvider(ACTIVITY_RESULT_TAG, new SavedStateRegistry.SavedStateProvider() { // from class: androidx.activity.O_0002
             @Override // androidx.savedstate.SavedStateRegistry.SavedStateProvider
             public final Bundle saveState() {
-                return this.f2141O_0001.lambda$new$1();
+                return ComponentActivity.this.lambda$new$1();
             }
         });
         addOnContextAvailableListener(new OnContextAvailableListener() { // from class: androidx.activity.O_0003
             @Override // androidx.activity.contextaware.OnContextAvailableListener
             public final void onContextAvailable(Context context) {
-                this.f2142O_0001.lambda$new$2(context);
+                ComponentActivity.this.lambda$new$2(context);
             }
         });
     }

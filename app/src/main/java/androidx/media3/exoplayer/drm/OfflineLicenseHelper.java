@@ -79,7 +79,7 @@ public final class OfflineLicenseHelper {
             @Override // java.lang.Runnable
             public final void run() {
                 O_0045 o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1 = o_0045;
-                this.f2568O_0001.lambda$acquireFirstSessionOnHandlerThread$2(i, bArr, o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1, format);
+                OfflineLicenseHelper.this.lambda$acquireFirstSessionOnHandlerThread$2(i, bArr, o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1, format);
             }
         });
         try {

@@ -508,7 +508,7 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
             handler.post(new Runnable() { // from class: androidx.media3.ui.O_0011
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f2782O_0001.lambda$postRegister$1(surfaceView, runnable);
+                    PlayerView.this.lambda$postRegister$1(surfaceView, runnable);
                 }
             });
         }
@@ -1546,7 +1546,7 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
             objNewProxyInstance = Proxy.newProxyInstance(ImageOutput.class.getClassLoader(), new Class[]{ImageOutput.class}, new InvocationHandler() { // from class: androidx.media3.ui.O_0013
                 @Override // java.lang.reflect.InvocationHandler
                 public final Object invoke(Object obj, Method method2, Object[] objArr) {
-                    return this.f2781O_0001.lambda$new$0(obj, method2, objArr);
+                    return PlayerView.this.lambda$new$0(obj, method2, objArr);
                 }
             });
         } catch (ClassNotFoundException | NoSuchMethodException unused) {

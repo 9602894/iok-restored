@@ -76,7 +76,7 @@ final class StreamVolumeManager {
         backgroundThreadStateHandler.runInBackground(new Runnable() { // from class: androidx.media3.exoplayer.O_0063
             @Override // java.lang.Runnable
             public final void run() {
-                this.f2423O_0001.lambda$new$0(i);
+                StreamVolumeManager.this.lambda$new$0(i);
             }
         });
     }
@@ -265,12 +265,12 @@ final class StreamVolumeManager {
         this.stateHandler.updateStateAsync(new com.google.common.base.O_0004() { // from class: androidx.media3.exoplayer.O_0042
             @Override // com.google.common.base.O_0004
             public final Object apply(Object obj) {
-                return this.f2428O_0001.lambda$setMuted$9(z, (StreamVolumeManager.StreamVolumeState) obj);
+                return StreamVolumeManager.this.lambda$setMuted$9(z, (StreamVolumeManager.StreamVolumeState) obj);
             }
         }, new com.google.common.base.O_0004() { // from class: androidx.media3.exoplayer.O_0047
             @Override // com.google.common.base.O_0004
             public final Object apply(Object obj) {
-                return this.f2430O_0001.lambda$setMuted$10(z, i, (StreamVolumeManager.StreamVolumeState) obj);
+                return StreamVolumeManager.this.lambda$setMuted$10(z, i, (StreamVolumeManager.StreamVolumeState) obj);
             }
         });
     }
@@ -284,7 +284,7 @@ final class StreamVolumeManager {
         this.stateHandler.updateStateAsync(new O_0026(i, 3), new com.google.common.base.O_0004() { // from class: androidx.media3.exoplayer.O_0039
             @Override // com.google.common.base.O_0004
             public final Object apply(Object obj) {
-                return this.f2425O_0001.lambda$setVolume$4(i, i2, (StreamVolumeManager.StreamVolumeState) obj);
+                return StreamVolumeManager.this.lambda$setVolume$4(i, i2, (StreamVolumeManager.StreamVolumeState) obj);
             }
         });
     }

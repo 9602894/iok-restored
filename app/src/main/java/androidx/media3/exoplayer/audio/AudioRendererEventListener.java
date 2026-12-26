@@ -183,7 +183,7 @@ public interface AudioRendererEventListener {
                 handler.post(new Runnable() { // from class: androidx.media3.exoplayer.audio.O_0003
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f2521O_0001.lambda$underrun$4(i, j, j2);
+                        AudioRendererEventListener.this.lambda$underrun$4(i, j, j2);
                     }
                 });
             }

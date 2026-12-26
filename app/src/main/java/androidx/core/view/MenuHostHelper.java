@@ -115,7 +115,7 @@ public class MenuHostHelper {
         this.mProviderToLifecycleContainers.put(menuProvider, new LifecycleContainer(lifecycle, new LifecycleEventObserver() { // from class: androidx.core.view.O_0009
             @Override // androidx.lifecycle.LifecycleEventObserver
             public final void onStateChanged(LifecycleOwner lifecycleOwner2, Lifecycle.Event event) {
-                this.f2214O_0001.lambda$addMenuProvider$0(menuProvider, lifecycleOwner2, event);
+                MenuHostHelper.this.lambda$addMenuProvider$0(menuProvider, lifecycleOwner2, event);
             }
         }));
     }
@@ -130,7 +130,7 @@ public class MenuHostHelper {
         this.mProviderToLifecycleContainers.put(menuProvider, new LifecycleContainer(lifecycle, new LifecycleEventObserver() { // from class: androidx.core.view.O_0005
             @Override // androidx.lifecycle.LifecycleEventObserver
             public final void onStateChanged(LifecycleOwner lifecycleOwner2, Lifecycle.Event event) {
-                this.f2211O_0001.lambda$addMenuProvider$1(state, menuProvider, lifecycleOwner2, event);
+                MenuHostHelper.this.lambda$addMenuProvider$1(state, menuProvider, lifecycleOwner2, event);
             }
         }));
     }

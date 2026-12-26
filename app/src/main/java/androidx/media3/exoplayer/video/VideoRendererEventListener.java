@@ -128,7 +128,7 @@ public interface VideoRendererEventListener {
                 this.handler.post(new Runnable() { // from class: androidx.media3.exoplayer.video.O_0004
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f2740O_0001.lambda$renderedFirstFrame$6(obj, jElapsedRealtime);
+                        VideoRendererEventListener.this.lambda$renderedFirstFrame$6(obj, jElapsedRealtime);
                     }
                 });
             }

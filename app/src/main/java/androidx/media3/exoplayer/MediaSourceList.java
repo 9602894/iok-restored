@@ -168,7 +168,7 @@ final class MediaSourceList {
                 MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.O_0084
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f2415O_0001.lambda$onDrmSessionAcquired$6(eventParameters, i2);
+                        MediaSourceList.this.lambda$onDrmSessionAcquired$6(eventParameters, i2);
                     }
                 });
             }
@@ -213,7 +213,7 @@ final class MediaSourceList {
                 MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.O_0086
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f2401O_0001.lambda$onLoadError$3(eventParameters, loadEventInfo, mediaLoadData, iOException, z);
+                        MediaSourceList.this.lambda$onLoadError$3(eventParameters, loadEventInfo, mediaLoadData, iOException, z);
                     }
                 });
             }
@@ -226,7 +226,7 @@ final class MediaSourceList {
                 MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.O_0045
                     @Override // java.lang.Runnable
                     public final void run() {
-                        this.f2396O_0001.lambda$onLoadStarted$0(eventParameters, loadEventInfo, mediaLoadData, i2);
+                        MediaSourceList.this.lambda$onLoadStarted$0(eventParameters, loadEventInfo, mediaLoadData, i2);
                     }
                 });
             }
@@ -373,7 +373,7 @@ final class MediaSourceList {
         MediaSource.MediaSourceCaller mediaSourceCaller = new MediaSource.MediaSourceCaller() { // from class: androidx.media3.exoplayer.O_0061
             @Override // androidx.media3.exoplayer.source.MediaSource.MediaSourceCaller
             public final void onSourceInfoRefreshed(MediaSource mediaSource, Timeline timeline) {
-                this.f2391O_0001.lambda$prepareChildSource$0(mediaSource, timeline);
+                MediaSourceList.this.lambda$prepareChildSource$0(mediaSource, timeline);
             }
         };
         ForwardingEventListener forwardingEventListener = new ForwardingEventListener(mediaSourceHolder);

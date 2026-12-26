@@ -69,7 +69,7 @@ abstract class CeaDecoder implements SubtitleDecoder {
             this.availableOutputBuffers.add(new CeaOutputBuffer(new DecoderOutputBuffer.Owner() { // from class: androidx.media3.extractor.text.cea.O_0002
                 @Override // androidx.media3.decoder.DecoderOutputBuffer.Owner
                 public final void releaseOutputBuffer(DecoderOutputBuffer decoderOutputBuffer) {
-                    this.f2757O_0001.releaseOutputBuffer((CeaDecoder.CeaOutputBuffer) decoderOutputBuffer);
+                    CeaDecoder.this.releaseOutputBuffer((CeaDecoder.CeaOutputBuffer) decoderOutputBuffer);
                 }
             }));
         }

@@ -96,7 +96,7 @@ public final class NetworkTypeObserver {
             this.executor.execute(new Runnable() { // from class: androidx.media3.common.util.O_0006
                 @Override // java.lang.Runnable
                 public final void run() {
-                    this.f2316O_0001.lambda$callOnNetworkTypeChanged$0();
+                    NetworkTypeObserver.this.lambda$callOnNetworkTypeChanged$0();
                 }
             });
         }
