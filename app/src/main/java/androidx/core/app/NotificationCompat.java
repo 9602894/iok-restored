@@ -522,7 +522,7 @@ public class NotificationCompat {
                 this.mAllowGeneratedReplies = true;
                 this.mShowsUserInterface = true;
                 this.mIcon = iconCompat;
-                this.mTitle = Builder.limitCharSequenceLength(charSequence);
+                this.mTitle = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
                 this.mIntent = pendingIntent;
                 this.mExtras = bundle;
                 this.mRemoteInputs = remoteInputArr == null ? null : new ArrayList<>(Arrays.asList(remoteInputArr));
@@ -763,7 +763,7 @@ public class NotificationCompat {
             if (iconCompat != null && iconCompat.getType() == 2) {
                 this.icon = iconCompat.getResId();
             }
-            this.title = Builder.limitCharSequenceLength(charSequence);
+            this.title = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             this.actionIntent = pendingIntent;
             this.mExtras = bundle == null ? new Bundle() : bundle;
             this.mRemoteInputs = remoteInputArr;
@@ -1087,7 +1087,7 @@ public class NotificationCompat {
 
         @NonNull
         public BigPictureStyle setBigContentTitle(@Nullable CharSequence charSequence) {
-            this.mBigContentTitle = Builder.limitCharSequenceLength(charSequence);
+            this.mBigContentTitle = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             return this;
         }
 
@@ -1100,7 +1100,7 @@ public class NotificationCompat {
 
         @NonNull
         public BigPictureStyle setSummaryText(@Nullable CharSequence charSequence) {
-            this.mSummaryText = Builder.limitCharSequenceLength(charSequence);
+            this.mSummaryText = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             this.mSummaryTextSet = true;
             return this;
         }
@@ -1156,7 +1156,7 @@ public class NotificationCompat {
 
         @NonNull
         public BigTextStyle bigText(@Nullable CharSequence charSequence) {
-            this.mBigText = Builder.limitCharSequenceLength(charSequence);
+            this.mBigText = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             return this;
         }
 
@@ -1183,13 +1183,13 @@ public class NotificationCompat {
 
         @NonNull
         public BigTextStyle setBigContentTitle(@Nullable CharSequence charSequence) {
-            this.mBigContentTitle = Builder.limitCharSequenceLength(charSequence);
+            this.mBigContentTitle = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             return this;
         }
 
         @NonNull
         public BigTextStyle setSummaryText(@Nullable CharSequence charSequence) {
-            this.mSummaryText = Builder.limitCharSequenceLength(charSequence);
+            this.mSummaryText = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             this.mSummaryTextSet = true;
             return this;
         }
@@ -4580,7 +4580,7 @@ public class NotificationCompat {
         @NonNull
         public InboxStyle addLine(@Nullable CharSequence charSequence) {
             if (charSequence != null) {
-                this.mTexts.add(Builder.limitCharSequenceLength(charSequence));
+                this.mTexts.add(NotificationCompat.Builder.limitCharSequenceLength(charSequence));
             }
             return this;
         }
@@ -4624,13 +4624,13 @@ public class NotificationCompat {
 
         @NonNull
         public InboxStyle setBigContentTitle(@Nullable CharSequence charSequence) {
-            this.mBigContentTitle = Builder.limitCharSequenceLength(charSequence);
+            this.mBigContentTitle = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             return this;
         }
 
         @NonNull
         public InboxStyle setSummaryText(@Nullable CharSequence charSequence) {
-            this.mSummaryText = Builder.limitCharSequenceLength(charSequence);
+            this.mSummaryText = NotificationCompat.Builder.limitCharSequenceLength(charSequence);
             this.mSummaryTextSet = true;
             return this;
         }

@@ -74,7 +74,7 @@ public abstract class ObjectList<E> {
 
     public abstract List<E> asList();
 
-    public final boolean contains(E e) {
+    public final boolean contains(Object e) {
         return indexOf(e) >= 0;
     }
 
@@ -272,7 +272,7 @@ public abstract class ObjectList<E> {
         return iHashCode;
     }
 
-    public final int indexOf(E e) {
+    public final int indexOf(Object e) {
         int i = 0;
         if (e == null) {
             Object[] objArr = this.content;
@@ -340,7 +340,7 @@ public abstract class ObjectList<E> {
         return (E) this.content[this._size - 1];
     }
 
-    public final int lastIndexOf(E e) {
+    public final int lastIndexOf(Object e) {
         if (e == null) {
             Object[] objArr = this.content;
             for (int i = this._size - 1; -1 < i; i--) {

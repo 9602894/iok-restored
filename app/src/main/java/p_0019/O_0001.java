@@ -1,16 +1,15 @@
 package p_0019;
 
 import android.app.Person;
-import android.graphics.ImageDecoder;
-import android.graphics.drawable.AnimatedImageDrawable;
-import android.graphics.drawable.Drawable;
 import android.os.Parcelable;
 
-/* JADX INFO: loaded from: classes.dex */
+/* Synthetic helper restored: cast accessors. */
 public abstract /* synthetic */ class O_0001 {
+    public static /* synthetic */ Person O_0003(Parcelable parcelable) {
+        return (Person) parcelable;
+    }
 
-
-
-
-
+    public static /* synthetic */ Person O_0006(Object obj) {
+        return (Person) obj;
+    }
 }

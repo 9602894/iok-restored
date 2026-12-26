@@ -118,7 +118,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         @Override // java.util.List, java.util.Collection
         public boolean containsAll(Collection<? extends Object> elements) {
             O_0007.O_0005(elements, "elements");
-            return this.objectList.containsAll(elements);
+            return this.objectList.containsAll((java.util.List) elements);
         }
 
         @Override // java.util.List
@@ -160,12 +160,17 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         @Override // java.util.List, java.util.Collection
         public boolean removeAll(Collection<? extends Object> elements) {
             O_0007.O_0005(elements, "elements");
-            return this.objectList.removeAll(elements);
+            return this.objectList.removeAll((java.util.List) elements);
         }
 
         public T removeAt(int i) {
             ObjectListKt.checkIndex(this, i);
             return this.objectList.removeAt(i);
+        }
+
+        @Override // java.util.List
+        public T remove(int i) {
+            return removeAt(i);
         }
 
         @Override // java.util.List, java.util.Collection
@@ -280,7 +285,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         @Override // java.util.List, java.util.Collection
         public boolean containsAll(Collection<? extends Object> elements) {
             O_0007.O_0005(elements, "elements");
-            Iterator<T> it = elements.iterator();
+            Iterator it = elements.iterator();
             while (it.hasNext()) {
                 if (!contains(it.next())) {
                     return false;
@@ -346,7 +351,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         public boolean removeAll(Collection<? extends Object> elements) {
             O_0007.O_0005(elements, "elements");
             int i = this.end;
-            Iterator<T> it = elements.iterator();
+            Iterator it = elements.iterator();
             while (it.hasNext()) {
                 remove(it.next());
             }
@@ -358,6 +363,11 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             T tRemove = this.list.remove(i + this.start);
             this.end--;
             return tRemove;
+        }
+
+        @Override // java.util.List
+        public T remove(int i) {
+            return removeAt(i);
         }
 
         @Override // java.util.List, java.util.Collection
@@ -527,7 +537,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
         this._size += elements._size;
     }
 
-    public final boolean remove(E e) {
+    public final boolean remove(Object e) {
         int iIndexOf = indexOf(e);
         if (iIndexOf < 0) {
             return false;
