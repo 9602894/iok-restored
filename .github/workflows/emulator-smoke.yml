@@ -79,6 +79,7 @@ jobs:
             smoke.png
             focus.txt
             traces.txt
+            root.txt
           if-no-files-found: ignore
 
   smoke-arm64:
@@ -129,4 +130,5 @@ jobs:
             smoke.png
             focus.txt
             traces.txt
+            root.txt
           if-no-files-found: ignore

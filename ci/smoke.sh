@@ -48,9 +48,16 @@ grep -E 'mCurrentFocus|mFocusedApp' focus.txt || true
 adb shell dumpsys activity activities >> focus.txt 2>/dev/null || true
 grep -E 'ResumedActivity|topResumedActivity' focus.txt | head -5 || true
 if [ -n "${PID:-}" ]; then adb shell kill -3 "$PID" 2>/dev/null || true; sleep 3; fi
-adb root >/dev/null 2>&1 || true
+adb root > root.txt 2>&1 || true
+adb wait-for-device 2>/dev/null || true
+adb shell id >> root.txt 2>&1 || true
+adb shell ls -la /data/anr/ >> root.txt 2>&1 || true
 adb pull /data/anr/traces.txt traces.txt >/dev/null 2>&1 || true
-if [ -s traces.txt ]; then echo "=== traces.txt (main thread) ==="; grep -A 30 'Cmd line: '"$PKG" traces.txt | head -40; fi
+if [ ! -s traces.txt ] && [ -n "${PID:-}" ]; then
+  adb shell debuggerd -b "$PID" > traces.txt 2>&1 || true
+fi
+cat root.txt
+if [ -s traces.txt ]; then echo "=== traces.txt head ==="; head -60 traces.txt; fi
 
 adb logcat -d > logcat.txt 2>/dev/null || true
 adb shell screencap -p /sdcard/smoke.png >/dev/null 2>&1 || true
