@@ -36,7 +36,7 @@ adb logcat -c || true
 echo "=== Launching $PKG/$ACTIVITY ==="
 adb shell am start -W -n "$PKG/$ACTIVITY" 2>&1 | tee start.txt
 
-sleep 20
+sleep "${SMOKE_WAIT:-20}"
 
 PID="$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r')"
 echo "pidof $PKG -> '${PID:-<none>}'"
@@ -63,7 +63,7 @@ grep -n -E "FATAL EXCEPTION|AndroidRuntime|Process: $PKG|UnsatisfiedLinkError|No
 
 CRASHED=0
 if [ -z "${PID:-}" ]; then
-  echo "SMOKE FAIL: process $PKG is not running 20s after launch (flash crash?)"
+  echo "SMOKE FAIL: process $PKG is not running ${SMOKE_WAIT:-20}s after launch (flash crash?)"
   CRASHED=1
 fi
 if grep -q "FATAL EXCEPTION" logcat.txt && grep -A2 "FATAL EXCEPTION" logcat.txt | grep -q "$PKG"; then
@@ -77,4 +77,4 @@ if [ "$CRASHED" -ne 0 ]; then
   tail -n 200 logcat.txt
   exit 1
 fi
-echo "SMOKE OK: $PKG alive (pid $PID) 20s after launch, no fatal exception."
+echo "SMOKE OK: $PKG alive (pid $PID) ${SMOKE_WAIT:-20}s after launch, no fatal exception."
