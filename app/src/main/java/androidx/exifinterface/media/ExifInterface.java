@@ -3911,16 +3911,15 @@ public class ExifInterface {
         Exception e;
         FileDescriptor fileDescriptor2;
         FileInputStream fileInputStream = null;
-        var r2 = 0;
-        r2 = 0;
+        java.io.InputStream r2 = null;
         if (!this.mHasThumbnail) {
             return null;
         }
-        var fileInputStream2 = this.mThumbnailBytes;
+        if (this.mThumbnailBytes != null) {
+            return this.mThumbnailBytes;
+        }
+        java.io.InputStream fileInputStream2 = null;
         try {
-            if (fileInputStream2 != null) {
-                return fileInputStream2;
-            }
             try {
                 fileInputStream2 = this.mAssetInputStream;
                 if (fileInputStream2 != null) {
@@ -3931,7 +3930,7 @@ public class ExifInterface {
                             return null;
                         }
                         fileInputStream2.reset();
-                        fileInputStream = fileInputStream2;
+                        fileInputStream = (FileInputStream) fileInputStream2;
                         fileDescriptor2 = null;
                         fileInputStream2 = fileInputStream;
                     } catch (Exception e2) {
@@ -3964,7 +3963,7 @@ public class ExifInterface {
                         fileInputStream2 = new FileInputStream(fileDescriptorDup);
                     } catch (Exception e3) {
                         fileDescriptor2 = fileDescriptorDup;
-                        fileInputStream2 = 0;
+                        fileInputStream2 = null;
                         Log.d(TAG, "Encountered exception while getting thumbnail", e3);
                         ExifInterfaceUtils.closeQuietly(fileInputStream2);
                         if (fileDescriptor2 != null) {
@@ -4004,7 +4003,7 @@ public class ExifInterface {
                     return null;
                 }
             } catch (Exception e5) {
-                fileInputStream2 = 0;
+                fileInputStream2 = null;
                 
                 fileDescriptor2 = null;
             } catch (Throwable th3) {

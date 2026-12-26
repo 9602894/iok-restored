@@ -73,7 +73,7 @@ public class SimpleArrayMap<K, V> {
         return ~i2;
     }
 
-    public final int __restricted$indexOfValue(V v) {
+    public final int __restricted$indexOfValue(Object v) {
         int i = this.size * 2;
         Object[] objArr = this.array;
         if (v == null) {
@@ -103,11 +103,11 @@ public class SimpleArrayMap<K, V> {
         }
     }
 
-    public boolean containsKey(K k) {
+    public boolean containsKey(Object k) {
         return indexOfKey(k) >= 0;
     }
 
-    public boolean containsValue(V v) {
+    public boolean containsValue(Object v) {
         return __restricted$indexOfValue(v) >= 0;
     }
 
@@ -174,7 +174,7 @@ public class SimpleArrayMap<K, V> {
         return false;
     }
 
-    public V get(K k) {
+    public V get(Object k) {
         int iIndexOfKey = indexOfKey(k);
         if (iIndexOfKey >= 0) {
             return (V) this.array[(iIndexOfKey << 1) + 1];
@@ -204,7 +204,7 @@ public class SimpleArrayMap<K, V> {
         return iHashCode;
     }
 
-    public int indexOfKey(K k) {
+    public int indexOfKey(Object k) {
         return k == null ? indexOfNull() : indexOf(k, k.hashCode());
     }
 
@@ -292,7 +292,7 @@ public class SimpleArrayMap<K, V> {
         return v2 == null ? put(k, v) : v2;
     }
 
-    public V remove(K k) {
+    public V remove(Object k) {
         int iIndexOfKey = indexOfKey(k);
         if (iIndexOfKey >= 0) {
             return removeAt(iIndexOfKey);

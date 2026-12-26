@@ -33,9 +33,9 @@ public class ListRowPresenter extends RowPresenter {
     private boolean mUseFocusDimmer;
 
     public class ListRowPresenterItemBridgeAdapter extends ItemBridgeAdapter {
-        ViewHolder mRowViewHolder;
+        ListRowPresenter.ViewHolder mRowViewHolder;
 
-        public ListRowPresenterItemBridgeAdapter(ViewHolder viewHolder) {
+        public ListRowPresenterItemBridgeAdapter(ListRowPresenter.ViewHolder viewHolder) {
             this.mRowViewHolder = viewHolder;
         }
 
@@ -61,7 +61,7 @@ public class ListRowPresenter extends RowPresenter {
                             BaseOnItemViewClickedListener onItemViewClickedListener = ListRowPresenterItemBridgeAdapter.this.mRowViewHolder.getOnItemViewClickedListener();
                             Presenter.ViewHolder viewHolder3 = viewHolder.mHolder;
                             Object obj = viewHolder2.mItem;
-                            ViewHolder viewHolder4 = ListRowPresenterItemBridgeAdapter.this.mRowViewHolder;
+                            ListRowPresenter.ViewHolder viewHolder4 = ListRowPresenterItemBridgeAdapter.this.mRowViewHolder;
                             onItemViewClickedListener.onItemClicked(viewHolder3, obj, viewHolder4, (ListRow) viewHolder4.mRow);
                         }
                     }
