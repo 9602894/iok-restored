@@ -161,7 +161,7 @@ final class JpegMotionPhotoExtractor implements Extractor {
     }
 
     @Override // androidx.media3.extractor.Extractor
-    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) {
+    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         int i = this.state;
         if (i == 0) {
             readMarker(extractorInput);

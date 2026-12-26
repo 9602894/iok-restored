@@ -48,7 +48,7 @@ public abstract class AbstractActionExecutor implements ActionExecutor {
                 log.fine("InterruptedException thrown by service, wrapping in invocation and returning: " + e);
                 log.log(level, "Exception root cause: ", O_0003.O_0018(e));
             }
-            actionInvocation.setFailure(new ActionCancelledException(e));
+            actionInvocation.setFailure(new ActionCancelledException((InterruptedException) e));
         } catch (Throwable th) {
             Throwable thO_0018 = O_0003.O_0018(th);
             Logger logger3 = log;

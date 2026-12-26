@@ -1,4 +1,5 @@
 package androidx.media3.extractor.ogg;
+import java.io.EOFException;
 import androidx.media3.common.ParserException;
 
 import androidx.media3.common.util.Assertions;
@@ -42,7 +43,7 @@ final class OggPacket {
         return this.packetArray;
     }
 
-    public boolean populate(ExtractorInput extractorInput) throws ParserException {
+    public boolean populate(ExtractorInput extractorInput) throws ParserException, EOFException {
         int i;
         Assertions.checkState(extractorInput != null);
         if (this.populated) {

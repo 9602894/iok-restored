@@ -27,7 +27,7 @@ public final class SqlDateTypeAdapter extends TypeAdapter<Date> {
     private final DateFormat format = new SimpleDateFormat("MMM d, yyyy");
 
     @Override // com.google.gson.TypeAdapter
-    public synchronized Date read(JsonReader jsonReader) {
+    public synchronized Date read(JsonReader jsonReader) throws java.io.IOException {
         if (jsonReader.peek() == JsonToken.NULL) {
             try { jsonReader.nextNull(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return null;

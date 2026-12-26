@@ -40,7 +40,7 @@ public class MediaDataSourceAdapter extends BaseDataSource {
     }
 
     @Override // androidx.media3.datasource.DataSource
-    public long open(DataSpec dataSpec) throws DataSourceException {
+    public long open(DataSpec dataSpec) throws IOException {
         this.uri = dataSpec.uri;
         this.position = dataSpec.position;
         transferInitializing(dataSpec);

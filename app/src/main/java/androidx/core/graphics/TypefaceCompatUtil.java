@@ -44,7 +44,7 @@ public class TypefaceCompatUtil {
     }
 
     @Nullable
-    public static ByteBuffer copyToDirectBuffer(@NonNull Context context, @NonNull Resources resources, int i) throws Throwable {
+    public static ByteBuffer copyToDirectBuffer(@NonNull Context context, @NonNull Resources resources, int i) {
         File tempFile = getTempFile(context);
         if (tempFile == null) {
             return null;
@@ -59,7 +59,7 @@ public class TypefaceCompatUtil {
         }
     }
 
-    public static boolean copyToFile(@NonNull File file, @NonNull InputStream inputStream) throws Throwable {
+    public static boolean copyToFile(@NonNull File file, @NonNull InputStream inputStream) {
         StrictMode.ThreadPolicy threadPolicyAllowThreadDiskWrites = StrictMode.allowThreadDiskWrites();
         FileOutputStream fileOutputStream = null;
         try {
@@ -191,7 +191,7 @@ public class TypefaceCompatUtil {
         }
     }
 
-    public static boolean copyToFile(@NonNull File file, @NonNull Resources resources, int i) throws Throwable {
+    public static boolean copyToFile(@NonNull File file, @NonNull Resources resources, int i) {
         InputStream inputStreamOpenRawResource;
         try {
             inputStreamOpenRawResource = resources.openRawResource(i);

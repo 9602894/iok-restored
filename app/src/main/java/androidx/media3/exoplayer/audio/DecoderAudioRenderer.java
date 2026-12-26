@@ -163,7 +163,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         this((Handler) null, (AudioRendererEventListener) null, new AudioProcessor[0]);
     }
 
-    private boolean drainOutputBuffer() throws ExoPlaybackException {
+    private boolean drainOutputBuffer() throws ExoPlaybackException, AudioSink.ConfigurationException, AudioSink.InitializationException, AudioSink.WriteException {
         if (this.outputBuffer == null) {
             SimpleDecoderOutputBuffer simpleDecoderOutputBuffer = (SimpleDecoderOutputBuffer) this.decoder.dequeueOutputBuffer();
             this.outputBuffer = simpleDecoderOutputBuffer;
@@ -189,7 +189,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
                 this.outputBuffer = null;
                 try {
                     processEndOfStream();
-                } catch (Exception e) {
+                } catch (AudioSink.WriteException e) {
                     throw createRendererException(e, e.format, e.isRecoverable, 5002);
                 }
             }
@@ -349,7 +349,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         this.eventDispatcher.inputFormatChanged(this.inputFormat, decoderReuseEvaluation);
     }
 
-    private void processEndOfStream() {
+    private void processEndOfStream() throws AudioSink.WriteException {
         this.outputStreamEnded = true;
         this.audioSink.playToEndOfStream();
         this.nextBufferToWritePresentationTimeUs = this.lastBufferInStreamPresentationTimeUs;
@@ -598,7 +598,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
                 this.audioSink.playToEndOfStream();
                 this.nextBufferToWritePresentationTimeUs = this.lastBufferInStreamPresentationTimeUs;
                 return;
-            } catch (Exception e) {
+            } catch (AudioSink.WriteException e) {
                 throw createRendererException(e, e.format, e.isRecoverable, 5002);
             }
         }

@@ -134,7 +134,9 @@ public class Memory extends Pointer {
                     throw th;
                 }
             } while (HEAD != linkedReference);
-            throw new IllegalStateException("the HEAD did not change");
+            if (HEAD != null) {
+                throw new IllegalStateException("the HEAD did not change");
+            }
         }
         synchronized (QUEUE) {
             while (true) {
@@ -142,6 +144,8 @@ public class Memory extends Pointer {
                     LinkedReference linkedReference2 = (LinkedReference) QUEUE.poll();
                     if (linkedReference2 != null) {
                         linkedReference2.unlink();
+                    } else {
+                        break;
                     }
                 } catch (Throwable th2) {
                     throw th2;

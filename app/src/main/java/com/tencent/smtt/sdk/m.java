@@ -1183,6 +1183,7 @@ class m {
             }
         } catch (Throwable th3) {
         }
+        return z;
     }
 
     private boolean c(Context context, File file) {

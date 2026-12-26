@@ -417,7 +417,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
 
     private boolean drainOutputBuffer(long j, long j2) throws ExoPlaybackException {
         boolean z;
-        boolean z2;
+        boolean z2 = true;
         boolean zProcessOutputBuffer = false;
         int iDequeueOutputBufferIndex;
         MediaCodecAdapter mediaCodecAdapter = (MediaCodecAdapter) Assertions.checkNotNull(this.codec);
@@ -1276,7 +1276,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
     }
 
     @Override // androidx.media3.exoplayer.BaseRenderer
-    public void onPositionReset(long j, boolean z) {
+    public void onPositionReset(long j, boolean z) throws ExoPlaybackException {
         this.inputStreamEnded = false;
         this.outputStreamEnded = false;
         this.pendingOutputEndOfStream = false;
@@ -1545,7 +1545,11 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
     public void setPlaybackSpeed(float f, float f2) {
         this.currentPlaybackSpeed = f;
         this.targetPlaybackSpeed = f2;
-        updateCodecOperatingRate(this.codecInputFormat);
+        try {
+            updateCodecOperatingRate(this.codecInputFormat);
+        } catch (ExoPlaybackException e) {
+            setPendingPlaybackException(e);
+        }
     }
 
     public void setRenderTimeLimitMs(long j) {
@@ -1617,7 +1621,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         return 8;
     }
 
-    public final boolean updateCodecOperatingRate() {
+    public final boolean updateCodecOperatingRate() throws ExoPlaybackException {
         return updateCodecOperatingRate(this.codecInputFormat);
     }
 

@@ -315,7 +315,7 @@ public final class Native implements Version {
         System.setProperty("jna.loaded", "false");
     }
 
-    public static File extractFromResourcePath(String str) {
+    public static File extractFromResourcePath(String str) throws IOException {
         return extractFromResourcePath(str, null);
     }
 
@@ -834,7 +834,7 @@ public final class Native implements Version {
         }
     }
 
-    private static void loadNativeDispatchLibrary() throws Throwable {
+    private static void loadNativeDispatchLibrary() {
         if (!Boolean.getBoolean("jna.nounpack")) {
             try {
                 removeTemporaryFiles();
@@ -912,7 +912,7 @@ public final class Native implements Version {
         loadNativeDispatchLibraryFromClasspath();
     }
 
-    private static void loadNativeDispatchLibraryFromClasspath() throws Throwable {
+    private static void loadNativeDispatchLibraryFromClasspath() {
         try {
             String strReplace = System.mapLibraryName("jnidispatch").replace(".dylib", ".jnilib");
             if (Platform.isAIX()) {
@@ -1026,7 +1026,7 @@ public final class Native implements Version {
         return zContainsKey;
     }
 
-    public static void removeTemporaryFiles() {
+    public static void removeTemporaryFiles() throws IOException {
         File[] fileArrListFiles = getTempDir().listFiles(new FilenameFilter() { // from class: com.sun.jna.Native.5
             @Override // java.io.FilenameFilter
             public boolean accept(File file, String str) {
@@ -1174,7 +1174,7 @@ public final class Native implements Version {
 
     public static native void write(Pointer pointer, long j, long j2, short[] sArr, int i, int i2);
 
-    public static File extractFromResourcePath(String str, ClassLoader classLoader) throws Throwable {
+    public static File extractFromResourcePath(String str, ClassLoader classLoader) throws IOException {
         String strSubstring;
         File file;
         Level level = (DEBUG_LOAD || (DEBUG_JNA_LOAD && str.contains("jnidispatch"))) ? Level.INFO : Level.FINE;
@@ -1258,10 +1258,7 @@ public final class Native implements Version {
                         if (i > 0) {
                             fileOutputStream2.write(bArr, 0, i);
                         } else {
-                            try {
-                                break;
-                            } catch (IOException unused2) {
-                            }
+                            break;
                         }
                     }
                     inputStreamOpenStream.close();
@@ -1293,6 +1290,7 @@ public final class Native implements Version {
             }
         } catch (Throwable th2) {
         }
+        return null;
     }
 
     private static NativeMapped fromNative(Method method, Object obj) {
@@ -1584,14 +1582,13 @@ public final class Native implements Version {
                 String string2 = sbO_00202.toString();
                 Class<?>[] exceptionTypes = method3.getExceptionTypes();
                 int i4 = 0;
-                while (true) {
-                    if (i4 >= exceptionTypes.length) {
-                        z = false;
-                    } else if (LastErrorException.class.isAssignableFrom(exceptionTypes[i4])) {
+                z = false;
+                while (i4 < exceptionTypes.length) {
+                    if (LastErrorException.class.isAssignableFrom(exceptionTypes[i4])) {
                         z = true;
-                    } else {
-                        i4++;
+                        break;
                     }
+                    i4++;
                 }
                 Function function = nativeLibrary.getFunction(method3.getName(), method3);
                 try {

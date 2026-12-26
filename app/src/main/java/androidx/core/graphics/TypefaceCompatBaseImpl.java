@@ -76,7 +76,7 @@ class TypefaceCompatBaseImpl {
     }
 
     @Nullable
-    public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i) throws NoSuchMethodException, Throwable {
+    public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i) throws NoSuchMethodException {
         FontResourcesParserCompat.FontFileResourceEntry fontFileResourceEntryFindBestEntry = findBestEntry(fontFamilyFilesResourceEntry, i);
         if (fontFileResourceEntryFindBestEntry == null) {
             return null;
@@ -87,7 +87,7 @@ class TypefaceCompatBaseImpl {
     }
 
     @Nullable
-    public Typeface createFromFontInfo(Context context, @Nullable CancellationSignal cancellationSignal, @NonNull FontsContractCompat.FontInfo[] fontInfoArr, int i) throws Throwable {
+    public Typeface createFromFontInfo(Context context, @Nullable CancellationSignal cancellationSignal, @NonNull FontsContractCompat.FontInfo[] fontInfoArr, int i) {
         InputStream inputStreamOpenInputStream;
         InputStream inputStream = null;
         if (fontInfoArr.length < 1) {
@@ -116,7 +116,7 @@ class TypefaceCompatBaseImpl {
         return null;
     }
 
-    public Typeface createFromInputStream(Context context, InputStream inputStream) throws Throwable {
+    public Typeface createFromInputStream(Context context, InputStream inputStream) {
         File tempFile = TypefaceCompatUtil.getTempFile(context);
         if (tempFile == null) {
             return null;
@@ -134,7 +134,7 @@ class TypefaceCompatBaseImpl {
     }
 
     @Nullable
-    public Typeface createFromResourcesFontFile(Context context, Resources resources, int i, String str, int i2) throws Throwable {
+    public Typeface createFromResourcesFontFile(Context context, Resources resources, int i, String str, int i2) {
         File tempFile = TypefaceCompatUtil.getTempFile(context);
         if (tempFile == null) {
             return null;
@@ -213,7 +213,7 @@ class TypefaceCompatBaseImpl {
     }
 
     @Nullable
-    public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i, boolean z) throws Throwable {
+    public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i, boolean z) {
         FontResourcesParserCompat.FontFileResourceEntry fontFileResourceEntryFindBestEntry = findBestEntry(fontFamilyFilesResourceEntry, i, z);
         if (fontFileResourceEntryFindBestEntry == null) {
             return null;

@@ -112,7 +112,7 @@ public final class FlvExtractor implements Extractor {
     @RequiresNonNull({"extractorOutput"})
     private boolean readTagData(ExtractorInput extractorInput) {
         boolean zConsume;
-        boolean z;
+        boolean z = false;
         long j;
         long currentTimestampUs = getCurrentTimestampUs();
         int i = this.tagType;
@@ -200,7 +200,7 @@ public final class FlvExtractor implements Extractor {
     }
 
     @Override // androidx.media3.extractor.Extractor
-    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) {
+    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         Assertions.checkStateNotNull(this.extractorOutput);
         while (true) {
             int i = this.state;

@@ -45,12 +45,12 @@ final class RealBufferedSource implements BufferedSource {
     }
 
     @Override // okio.BufferedSource
-    public long indexOf(byte b) {
+    public long indexOf(byte b) throws IOException {
         return indexOf(b, 0L, Long.MAX_VALUE);
     }
 
     @Override // okio.BufferedSource
-    public long indexOfElement(ByteString byteString) {
+    public long indexOfElement(ByteString byteString) throws IOException {
         return indexOfElement(byteString, 0L);
     }
 
@@ -115,7 +115,7 @@ final class RealBufferedSource implements BufferedSource {
     }
 
     @Override // okio.Source
-    public long read(Buffer buffer, long j) {
+    public long read(Buffer buffer, long j) throws IOException {
         if (buffer == null) {
             throw new IllegalArgumentException("sink == null");
         }
@@ -133,7 +133,7 @@ final class RealBufferedSource implements BufferedSource {
     }
 
     @Override // okio.BufferedSource
-    public long readAll(Sink sink) {
+    public long readAll(Sink sink) throws IOException {
         if (sink == null) {
             throw new IllegalArgumentException("sink == null");
         }
@@ -303,7 +303,7 @@ final class RealBufferedSource implements BufferedSource {
 
     @Override // okio.BufferedSource
     @Nullable
-    public String readUtf8Line() {
+    public String readUtf8Line() throws IOException {
         long jIndexOf = indexOf((byte) 10);
         if (jIndexOf != -1) {
             try { return this.buffer.readUtf8Line(jIndexOf); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
@@ -364,7 +364,7 @@ final class RealBufferedSource implements BufferedSource {
     }
 
     @Override // okio.BufferedSource
-    public void skip(long j) throws EOFException {
+    public void skip(long j) throws IOException {
         if (this.closed) {
             throw new IllegalStateException("closed");
         }
@@ -389,12 +389,12 @@ final class RealBufferedSource implements BufferedSource {
     }
 
     @Override // okio.BufferedSource
-    public long indexOf(byte b, long j) {
+    public long indexOf(byte b, long j) throws IOException {
         return indexOf(b, j, Long.MAX_VALUE);
     }
 
     @Override // okio.BufferedSource
-    public long indexOfElement(ByteString byteString, long j) {
+    public long indexOfElement(ByteString byteString, long j) throws IOException {
         if (this.closed) {
             throw new IllegalStateException("closed");
         }
@@ -430,7 +430,7 @@ final class RealBufferedSource implements BufferedSource {
     }
 
     @Override // okio.BufferedSource
-    public String readUtf8LineStrict(long j) throws EOFException {
+    public String readUtf8LineStrict(long j) throws IOException {
         if (j < 0) {
             throw new IllegalArgumentException(O_0001.O_0010("limit < 0: ", j));
         }
@@ -449,7 +449,7 @@ final class RealBufferedSource implements BufferedSource {
     }
 
     @Override // okio.BufferedSource
-    public long indexOf(byte b, long j, long j2) {
+    public long indexOf(byte b, long j, long j2) throws IOException {
         if (this.closed) {
             throw new IllegalStateException("closed");
         }
@@ -512,12 +512,12 @@ final class RealBufferedSource implements BufferedSource {
     }
 
     @Override // okio.BufferedSource
-    public int read(byte[] bArr) {
+    public int read(byte[] bArr) throws IOException {
         return read(bArr, 0, bArr.length);
     }
 
     @Override // okio.BufferedSource
-    public int read(byte[] bArr, int i, int i2) {
+    public int read(byte[] bArr, int i, int i2) throws IOException {
         long j = i2;
         Util.checkOffsetAndCount(bArr.length, i, j);
         Buffer buffer = this.buffer;
@@ -528,12 +528,12 @@ final class RealBufferedSource implements BufferedSource {
     }
 
     @Override // okio.BufferedSource
-    public long indexOf(ByteString byteString) {
+    public long indexOf(ByteString byteString) throws IOException {
         return indexOf(byteString, 0L);
     }
 
     @Override // okio.BufferedSource
-    public long indexOf(ByteString byteString, long j) {
+    public long indexOf(ByteString byteString, long j) throws IOException {
         if (this.closed) {
             throw new IllegalStateException("closed");
         }
@@ -552,7 +552,7 @@ final class RealBufferedSource implements BufferedSource {
     }
 
     @Override // java.nio.channels.ReadableByteChannel
-    public int read(ByteBuffer byteBuffer) {
+    public int read(ByteBuffer byteBuffer) throws IOException {
         Buffer buffer = this.buffer;
         if (buffer.size == 0 && this.source.read(buffer, 8192L) == -1) {
             return -1;

@@ -1,4 +1,6 @@
 package androidx.media3.extractor.ogg;
+import java.io.IOException;
+import java.io.EOFException;
 
 import p_0023.O_0004;
 import androidx.media3.common.ParserException;
@@ -35,7 +37,7 @@ public class OggExtractor implements Extractor {
     }
 
     @EnsuresNonNullIf(expression = {"streamReader"}, result = true)
-    private boolean sniffInternal(ExtractorInput extractorInput) throws ParserException {
+    private boolean sniffInternal(ExtractorInput extractorInput) throws ParserException, EOFException {
         OggPageHeader oggPageHeader = new OggPageHeader();
         if (oggPageHeader.populate(extractorInput, true) && (oggPageHeader.type & 2) == 2) {
             int iMin = Math.min(oggPageHeader.bodySize, 8);
@@ -69,7 +71,7 @@ public class OggExtractor implements Extractor {
     }
 
     @Override // androidx.media3.extractor.Extractor
-    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws ParserException {
+    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         Assertions.checkStateNotNull(this.output);
         if (this.streamReader == null) {
             if (!sniffInternal(extractorInput)) {

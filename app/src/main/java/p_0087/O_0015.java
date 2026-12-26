@@ -37,7 +37,7 @@ public final class O_0015 extends InputStream {
     }
 
     @Override // java.io.InputStream
-    public final int read() {
+    public final int read() throws IOException {
         byte[] bArr = new byte[1];
         if (read(bArr, 0, 1) < 0) {
             return -1;

@@ -121,6 +121,7 @@ class ControlBarPresenter extends Presenter {
             if (viewHolderOnCreateViewHolder == null) {
                 viewHolderOnCreateViewHolder = presenter.onCreateViewHolder(this.mControlBar);
                 this.mViewHolders.put(i, viewHolderOnCreateViewHolder);
+                final Presenter.ViewHolder viewHolderFinal = viewHolderOnCreateViewHolder;
                 presenter.setOnClickListener(viewHolderOnCreateViewHolder, new View.OnClickListener() { // from class: androidx.leanback.widget.ControlBarPresenter.ViewHolder.3
                     @Override // android.view.View.OnClickListener
                     public void onClick(View view) {
@@ -128,7 +129,7 @@ class ControlBarPresenter extends Presenter {
                         ViewHolder viewHolder = ViewHolder.this;
                         OnControlClickedListener onControlClickedListener = ControlBarPresenter.this.mOnControlClickedListener;
                         if (onControlClickedListener != null) {
-                            onControlClickedListener.onControlClicked(viewHolderOnCreateViewHolder, obj2, viewHolder.mData);
+                            onControlClickedListener.onControlClicked(viewHolderFinal, obj2, viewHolder.mData);
                         }
                     }
                 });

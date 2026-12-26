@@ -797,7 +797,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         this.mPopup.show(getTextDirection(), getTextAlignment());
     }
 
-    public AppCompatSpinner(@NonNull Context context, int i) throws Throwable {
+    public AppCompatSpinner(@NonNull Context context, int i) {
         this(context, null, androidx.appcompat.R.attr.spinnerStyle, i);
     }
 
@@ -817,15 +817,15 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         }
     }
 
-    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet) throws Throwable {
+    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet) {
         this(context, attributeSet, androidx.appcompat.R.attr.spinnerStyle);
     }
 
-    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) throws Throwable {
+    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
         this(context, attributeSet, i, -1);
     }
 
-    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet, int i, int i2) throws Throwable {
+    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet, int i, int i2) {
         this(context, attributeSet, i, i2, null);
     }
 
@@ -845,7 +845,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
     /* JADX WARN: Type inference failed for: r2v3 */
     /* JADX WARN: Type inference failed for: r2v4, types: [android.content.res.TypedArray] */
     /* JADX WARN: Type inference failed for: r6v0, types: [android.view.View, androidx.appcompat.widget.AppCompatSpinner] */
-    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet, int i, int i2, Resources.Theme theme) throws Throwable {
+    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet, int i, int i2, Resources.Theme theme) {
         super(context, attributeSet, i);
         TypedArray typedArrayObtainStyledAttributes;
         CharSequence[] textArray;

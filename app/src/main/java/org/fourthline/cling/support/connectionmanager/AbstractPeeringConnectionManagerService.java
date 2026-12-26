@@ -48,6 +48,7 @@ public abstract class AbstractPeeringConnectionManagerService extends Connection
         newConnectionId = getNewConnectionId();
         log.fine("Creating new connection ID " + newConnectionId + " with peer: " + service);
         final boolean[] zArr = new boolean[1];
+        final int __newConnectionId = newConnectionId;
         new PrepareForConnection(service, controlPoint, protocolInfo, serviceReference, newConnectionId, direction) { // from class: org.fourthline.cling.support.connectionmanager.AbstractPeeringConnectionManagerService.1
             @Override // org.fourthline.cling.controlpoint.ActionCallback
             public void failure(ActionInvocation actionInvocation, UpnpResponse upnpResponse, String str) {
@@ -57,7 +58,7 @@ public abstract class AbstractPeeringConnectionManagerService extends Connection
 
             @Override // org.fourthline.cling.support.connectionmanager.callback.PrepareForConnection
             public void received(ActionInvocation actionInvocation, int i, int i2, int i3) {
-                AbstractPeeringConnectionManagerService.this.storeConnection(new ConnectionInfo(newConnectionId, i2, i3, protocolInfo, service.getReference(), i, direction.getOpposite(), ConnectionInfo.Status.OK));
+                AbstractPeeringConnectionManagerService.this.storeConnection(new ConnectionInfo(__newConnectionId, i2, i3, protocolInfo, service.getReference(), i, direction.getOpposite(), ConnectionInfo.Status.OK));
             }
         }.run();
         if (zArr[0]) {

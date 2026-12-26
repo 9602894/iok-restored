@@ -265,10 +265,6 @@ public abstract class O_0003 {
         }
         lValueOf = null;
         return null;
-        if (lValueOf == null || lValueOf.longValue() != lValueOf.intValue()) {
-            return null;
-        }
-        return Integer.valueOf(lValueOf.intValue());
     }
 
     public static Throwable O_0018(Throwable th) {

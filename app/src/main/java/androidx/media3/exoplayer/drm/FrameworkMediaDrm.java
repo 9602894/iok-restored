@@ -5,6 +5,7 @@ import android.media.DeniedByServerException;
 import android.media.MediaCrypto;
 import android.media.MediaCryptoException;
 import android.media.MediaDrm;
+import android.media.MediaDrmException;
 import android.media.NotProvisionedException;
 import android.media.UnsupportedSchemeException;
 import android.media.metrics.LogSessionId;
@@ -349,6 +350,124 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
     @UnstableApi
     public void setPropertyString(String str, String str2) {
         this.mediaDrm.setPropertyString(str, str2);
+    }
+
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public void acquire() {
+        this.referenceCount++;
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public void closeSession(byte[] bArr) {
+        this.mediaDrm.closeSession(bArr);
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public int getCryptoType() {
+        return C.CRYPTO_TYPE_FRAMEWORK;
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public ExoMediaDrm.KeyRequest getKeyRequest(byte[] bArr, @Nullable List<DrmInitData.SchemeData> list, int i, @Nullable HashMap<String, String> map) throws NotProvisionedException {
+        String mimeType = null;
+        byte[] initData = null;
+        if (list != null) {
+            DrmInitData.SchemeData schemeData = getSchemeData(this.uuid, list);
+            mimeType = adjustRequestMimeType(this.uuid, schemeData.mimeType);
+            initData = adjustRequestInitData(this.uuid, (byte[]) Assertions.checkNotNull(schemeData.data));
+        }
+        MediaDrm.KeyRequest keyRequest = this.mediaDrm.getKeyRequest(bArr, initData, mimeType, i, map);
+        return new ExoMediaDrm.KeyRequest(adjustRequestData(this.uuid, keyRequest.getData()), adjustLicenseServerUrl(keyRequest.getDefaultUrl()), keyRequest.getRequestType());
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Nullable
+    @UnstableApi
+    public PersistableBundle getMetrics() {
+        if (Build.VERSION.SDK_INT >= 28) {
+            return this.mediaDrm.getMetrics();
+        }
+        return null;
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public List<byte[]> getOfflineLicenseKeySetIds() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public byte[] getPropertyByteArray(String str) {
+        return this.mediaDrm.getPropertyByteArray(str);
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public String getPropertyString(String str) {
+        return this.mediaDrm.getPropertyString(str);
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public ExoMediaDrm.ProvisionRequest getProvisionRequest() {
+        MediaDrm.ProvisionRequest provisionRequest = this.mediaDrm.getProvisionRequest();
+        return new ExoMediaDrm.ProvisionRequest(provisionRequest.getData(), provisionRequest.getDefaultUrl());
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public byte[] openSession() throws MediaDrmException {
+        return this.mediaDrm.openSession();
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @Nullable
+    @UnstableApi
+    public byte[] provideKeyResponse(byte[] bArr, byte[] bArr2) throws DeniedByServerException, NotProvisionedException {
+        return this.mediaDrm.provideKeyResponse(bArr, bArr2);
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public void provideProvisionResponse(byte[] bArr) throws DeniedByServerException {
+        this.mediaDrm.provideProvisionResponse(bArr);
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public Map<String, String> queryKeyStatus(byte[] bArr) {
+        return this.mediaDrm.queryKeyStatus(bArr);
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public void release() {
+        int i = this.referenceCount - 1;
+        this.referenceCount = i;
+        if (i == 0) {
+            this.mediaDrm.release();
+        }
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public void removeOfflineLicense(byte[] bArr) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
+    @UnstableApi
+    public boolean requiresSecureDecoder(byte[] bArr, String str) {
+        if (Build.VERSION.SDK_INT >= 31 && isMediaDrmRequiresSecureDecoderImplemented()) {
+            return Api31.requiresSecureDecoder(this.mediaDrm, str, 5);
+        }
+        return true;
     }
 
     @Override // androidx.media3.exoplayer.drm.ExoMediaDrm

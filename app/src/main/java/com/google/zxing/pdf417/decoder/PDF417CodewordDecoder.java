@@ -9,30 +9,26 @@ final class PDF417CodewordDecoder {
     private static final float[][] RATIOS_TABLE = (float[][]) Array.newInstance((Class<?>) Float.TYPE, PDF417Common.SYMBOL_TABLE.length, 8);
 
     static {
-        int i;
-        int i2 = 0;
-        while (true) {
-            int[] iArr = PDF417Common.SYMBOL_TABLE;
-            if (i2 >= iArr.length) {
-
-            }
-            int i3 = iArr[i2];
-            int i4 = i3 & 1;
-            int i5 = 0;
-            while (i5 < 8) {
-                float f = 0.0f;
-                while (true) {
-                    i = i3 & 1;
-                    if (i == i4) {
-                        f += 1.0f;
-                        i3 >>= 1;
+        for (int i = 0; i < PDF417Common.SYMBOL_TABLE.length; i++) {
+            int value = PDF417Common.SYMBOL_TABLE[i];
+            int currentBit = value & 1;
+            int runLength = 0;
+            int index = 0;
+            for (int bit = 0; bit < 17; bit++) {
+                int b = (value >> bit) & 1;
+                if (b == currentBit) {
+                    runLength++;
+                } else {
+                    if (index < 8) {
+                        RATIOS_TABLE[i][index++] = runLength / 17.0f;
                     }
+                    currentBit = b;
+                    runLength = 1;
                 }
-
-
-
             }
-            i2++;
+            if (index < 8) {
+                RATIOS_TABLE[i][index] = runLength / 17.0f;
+            }
         }
     }
 

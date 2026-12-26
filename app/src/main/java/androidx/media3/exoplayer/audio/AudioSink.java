@@ -144,7 +144,7 @@ public interface AudioSink {
 
     void play();
 
-    void playToEndOfStream();
+    void playToEndOfStream() throws WriteException;
 
     void release();
 

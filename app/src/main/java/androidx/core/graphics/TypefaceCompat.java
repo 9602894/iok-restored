@@ -120,7 +120,7 @@ public class TypefaceCompat {
 
     @Nullable
     @RestrictTo({RestrictTo.Scope.LIBRARY})
-    public static Typeface createFromResourcesFontFile(@NonNull Context context, @NonNull Resources resources, int i, String str, int i2, int i3) throws Throwable {
+    public static Typeface createFromResourcesFontFile(@NonNull Context context, @NonNull Resources resources, int i, String str, int i2, int i3) {
         Typeface typefaceCreateFromResourcesFontFile = sTypefaceCompatImpl.createFromResourcesFontFile(context, resources, i, str, i3);
         if (typefaceCreateFromResourcesFontFile != null) {
             sTypefaceCache.put(createResourceUid(resources, i, str, i2, i3), typefaceCreateFromResourcesFontFile);
@@ -182,7 +182,7 @@ public class TypefaceCompat {
     @Nullable
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
     @Deprecated
-    public static Typeface createFromResourcesFontFile(@NonNull Context context, @NonNull Resources resources, int i, String str, int i2) throws Throwable {
+    public static Typeface createFromResourcesFontFile(@NonNull Context context, @NonNull Resources resources, int i, String str, int i2) {
         return createFromResourcesFontFile(context, resources, i, str, 0, i2);
     }
 

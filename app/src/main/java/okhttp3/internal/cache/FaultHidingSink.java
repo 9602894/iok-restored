@@ -23,7 +23,7 @@ class FaultHidingSink extends ForwardingSink {
             super.close();
         } catch (Exception e) {
             this.hasErrors = true;
-            onException(e);
+            onException((IOException) e);
         }
     }
 
@@ -36,7 +36,7 @@ class FaultHidingSink extends ForwardingSink {
             super.flush();
         } catch (Exception e) {
             this.hasErrors = true;
-            onException(e);
+            onException((IOException) e);
         }
     }
 

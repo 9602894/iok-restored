@@ -302,7 +302,7 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
             try {
                 MediaCodecVideoRenderer.this.onProcessedTunneledBuffer(j);
             } catch (Exception e) {
-                MediaCodecVideoRenderer.this.setPendingPlaybackException(e);
+                MediaCodecVideoRenderer.this.setPendingPlaybackException((ExoPlaybackException) e);
             }
         }
 
@@ -2264,7 +2264,11 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
     @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer, androidx.media3.exoplayer.BaseRenderer, androidx.media3.exoplayer.PlayerMessage.Target
     public void handleMessage(int i, @Nullable Object obj) {
         if (i == 1) {
-            setOutput(obj);
+            try {
+                setOutput(obj);
+            } catch (ExoPlaybackException e) {
+                setPendingPlaybackException(e);
+            }
         }
         if (i == 7) {
             VideoFrameMetadataListener videoFrameMetadataListener = (VideoFrameMetadataListener) Assertions.checkNotNull(obj);
@@ -2333,7 +2337,11 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
                 break;
             case 17:
                 Surface surface = this.displaySurface;
-                setOutput(null);
+                try {
+                    setOutput(null);
+                } catch (ExoPlaybackException e) {
+                    setPendingPlaybackException(e);
+                }
                 ((MediaCodecVideoRenderer) Assertions.checkNotNull(obj)).handleMessage(1, surface);
                 break;
             case 18:
@@ -2342,7 +2350,11 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
                 ScrubbingModeParameters scrubbingModeParameters2 = (ScrubbingModeParameters) obj;
                 this.scrubbingModeParameters = scrubbingModeParameters2;
                 if (z != (scrubbingModeParameters2 != null && scrubbingModeParameters2.shouldIncreaseCodecOperatingRate)) {
-                    updateCodecOperatingRate();
+                    try {
+                        updateCodecOperatingRate();
+                    } catch (ExoPlaybackException e) {
+                        setPendingPlaybackException(e);
+                    }
                 }
                 break;
             default:
@@ -2477,7 +2489,7 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
 
     @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
     @Nullable
-    public DecoderReuseEvaluation onInputFormatChanged(FormatHolder formatHolder) {
+    public DecoderReuseEvaluation onInputFormatChanged(FormatHolder formatHolder) throws ExoPlaybackException {
         DecoderReuseEvaluation decoderReuseEvaluationOnInputFormatChanged = super.onInputFormatChanged(formatHolder);
         this.eventDispatcher.inputFormatChanged((Format) Assertions.checkNotNull(formatHolder.format), decoderReuseEvaluationOnInputFormatChanged);
         VideoFrameReleaseEarlyTimeForecaster videoFrameReleaseEarlyTimeForecaster = this.videoFrameReleaseEarlyTimeForecaster;
@@ -2525,7 +2537,7 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
     }
 
     @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer, androidx.media3.exoplayer.BaseRenderer
-    public void onPositionReset(long j, boolean z) {
+    public void onPositionReset(long j, boolean z) throws ExoPlaybackException {
         VideoSink videoSink = this.videoSink;
         if (videoSink != null && !z) {
             videoSink.flush(true);
@@ -2905,7 +2917,12 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
         if (this.videoSink != null && this.ownsVideoSink) {
             j2 -= getBufferTimestampAdjustmentUs();
         }
-        return shouldDropBuffersToKeyframe(j, j3, z) && maybeDropBuffersToKeyframe(j2, z2);
+        try {
+            return shouldDropBuffersToKeyframe(j, j3, z) && maybeDropBuffersToKeyframe(j2, z2);
+        } catch (ExoPlaybackException e) {
+            setPendingPlaybackException(e);
+            return false;
+        }
     }
 
     @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer

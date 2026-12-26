@@ -216,6 +216,17 @@ public abstract class O_0016 extends p_0069.O_0001 implements O_0032 {
     public void O_0012() {
     }
 
+    public void O_0003() {
+    }
+
+    public static Object O_0007(O_0032 o_0032) throws Exception {
+        return o_0032.get();
+    }
+
+    public static void O_0006(Object obj, StringBuilder sb) {
+        sb.append(obj);
+    }
+
     /* JADX WARN: Multi-variable type inference failed */
     public String O_0014() {
         if (!(this instanceof ScheduledFuture)) {

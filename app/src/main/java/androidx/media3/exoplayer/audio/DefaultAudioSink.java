@@ -1572,7 +1572,7 @@ public final class DefaultAudioSink implements AudioSink {
     }
 
     @Override // androidx.media3.exoplayer.audio.AudioSink
-    public void playToEndOfStream() {
+    public void playToEndOfStream() throws AudioSink.WriteException {
         if (!this.handledEndOfStream && isAudioTrackInitialized() && drainToEndOfStream()) {
             playPendingData();
             this.handledEndOfStream = true;

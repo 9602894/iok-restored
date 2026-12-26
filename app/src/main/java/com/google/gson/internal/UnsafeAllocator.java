@@ -48,10 +48,11 @@ public abstract class UnsafeAllocator {
             Method declaredMethod3 = null;
             try { declaredMethod3 = ObjectInputStream.class.getDeclaredMethod("newInstance", Class.class, Class.class); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             declaredMethod3.setAccessible(true);
+            final Method __declaredMethod3 = declaredMethod3;
             return new UnsafeAllocator() { // from class: com.google.gson.internal.UnsafeAllocator.3
                 @Override // com.google.gson.internal.UnsafeAllocator
                 public <T> T newInstance(Class<T> cls2) {
-                    try { return (T) declaredMethod3.invoke(null, cls2, Object.class); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { return (T) __declaredMethod3.invoke(null, cls2, Object.class); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             };
         }

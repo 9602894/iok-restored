@@ -194,7 +194,7 @@ public class AnnotationLocalServiceBinder implements LocalServiceBinder {
             return new LocalService(serviceType, serviceId, actions, stateVariables, set, z);
         } catch (Exception e) {
             log.severe("Could not validate device model: " + e.toString());
-            Iterator<ValidationError> it = e.getErrors().iterator();
+            Iterator<ValidationError> it = ((ValidationException) e).getErrors().iterator();
             while (it.hasNext()) {
                 log.severe(it.next().toString());
             }

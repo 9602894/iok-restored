@@ -305,6 +305,7 @@ class AndroidPlatform extends Platform {
             }
         } catch (NoClassDefFoundError unused2) {
         }
+        return null;
     }
 
     @Override // okhttp3.internal.platform.Platform

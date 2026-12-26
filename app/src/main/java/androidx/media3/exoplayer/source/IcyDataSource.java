@@ -95,7 +95,7 @@ final class IcyDataSource implements DataSource {
     }
 
     @Override // androidx.media3.common.DataReader
-    public int read(byte[] bArr, int i, int i2) {
+    public int read(byte[] bArr, int i, int i2) throws IOException {
         if (this.bytesUntilMetadata == 0) {
             if (!readMetadata()) {
                 return -1;

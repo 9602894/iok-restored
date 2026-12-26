@@ -1,4 +1,5 @@
 package androidx.media3.extractor.mkv;
+import java.io.IOException;
 
 import p_0023.O_0004;
 import android.util.Pair;
@@ -305,7 +306,7 @@ public class MatroskaExtractor implements Extractor {
         }
 
         @Override // androidx.media3.extractor.mkv.EbmlProcessor
-        public void binaryElement(int i, int i2, ExtractorInput extractorInput) throws ParserException {
+        public void binaryElement(int i, int i2, ExtractorInput extractorInput) throws IOException {
             MatroskaExtractor.this.binaryElement(i, i2, extractorInput);
         }
 
@@ -3696,7 +3697,7 @@ public class MatroskaExtractor implements Extractor {
 
     /* JADX WARN: Code duplicated, block: B:97:0x027f  */
     @CallSuper
-    public void binaryElement(int i, int i2, ExtractorInput extractorInput) throws ParserException {
+    public void binaryElement(int i, int i2, ExtractorInput extractorInput) throws IOException {
         Track track;
         Track track2 = null;
         Track track3;

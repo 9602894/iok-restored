@@ -68,7 +68,6 @@ public final class O_0001 implements p_0004.O_0011 {
                 ArrayDeque arrayDeque = p_0032.O_0009.f813O_0003;
                 synchronized (arrayDeque) {
                     o_0009 = (p_0032.O_0009) arrayDeque.poll();
-                    break;
                 }
                 if (o_0009 == null) {
                     o_0009 = new p_0032.O_0009();
@@ -86,7 +85,7 @@ public final class O_0001 implements p_0004.O_0011 {
                     }
                 }
         }
-        return null;
+
     }
 
     public O_0001(Resources resources, p_0004.O_0011 o_0011) {

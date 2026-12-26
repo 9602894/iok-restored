@@ -113,16 +113,16 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
     private BoundField createBoundField(Gson gson, Field field, String str, TypeToken<?> typeToken, boolean z, boolean z2) {
         return new BoundField(str, z, z2) { // from class: com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.1
             final TypeAdapter<?> typeAdapter;
-            final /* synthetic */ Gson val$context;
-            final /* synthetic */ Field val$field;
-            final /* synthetic */ TypeToken val$fieldType;
-            final /* synthetic */ boolean val$isPrimitive;
+            final /* synthetic */ Gson capturedContext;
+            final /* synthetic */ Field capturedField;
+            final /* synthetic */ TypeToken capturedFieldType;
+            final /* synthetic */ boolean capturedIsPrimitive;
 
             {
-                this.val$context = gson;
-                this.val$field = field;
-                this.val$fieldType = typeToken;
-                this.val$isPrimitive = Primitives.isPrimitive(typeToken.getRawType());
+                this.capturedContext = gson;
+                this.capturedField = field;
+                this.capturedFieldType = typeToken;
+                this.capturedIsPrimitive = Primitives.isPrimitive(typeToken.getRawType());
                 this.typeAdapter = ReflectiveTypeAdapterFactory.this.getFieldAdapter(gson, field, typeToken);
             }
 
@@ -130,20 +130,20 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
             public void read(JsonReader jsonReader, Object obj) throws IllegalAccessException {
                 Object obj2 = null;
                 try { obj2 = this.typeAdapter.read(jsonReader); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
-                if (obj2 == null && this.val$isPrimitive) {
+                if (obj2 == null && this.capturedIsPrimitive) {
                     return;
                 }
-                this.val$field.set(obj, obj2);
+                this.capturedField.set(obj, obj2);
             }
 
             @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.BoundField
             public void write(JsonWriter jsonWriter, Object obj) throws IllegalAccessException {
-                new TypeAdapterRuntimeTypeWrapper(this.val$context, this.typeAdapter, this.val$fieldType.getType()).write(jsonWriter, this.val$field.get(obj));
+                new TypeAdapterRuntimeTypeWrapper(this.capturedContext, this.typeAdapter, this.capturedFieldType.getType()).write(jsonWriter, this.capturedField.get(obj));
             }
 
             @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.BoundField
             public boolean writeField(Object obj) {
-                try { return this.serialized && this.val$field.get(obj) != obj; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return this.serialized && this.capturedField.get(obj) != obj; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         };
     }

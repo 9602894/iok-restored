@@ -1,4 +1,5 @@
 package androidx.media3.extractor.ts;
+import java.io.IOException;
 
 import android.util.SparseArray;
 import androidx.annotation.Nullable;
@@ -156,7 +157,7 @@ public final class PsExtractor implements Extractor {
     }
 
     @Override // androidx.media3.extractor.Extractor
-    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) {
+    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         ElementaryStreamReader h262Reader;
         Assertions.checkStateNotNull(this.output);
         long length = extractorInput.getLength();

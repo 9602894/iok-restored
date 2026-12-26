@@ -398,7 +398,7 @@ public abstract class O_0016 {
     /* JADX WARN: Code duplicated, block: B:42:0x00a7  */
     /* JADX WARN: Multi-variable type inference failed */
     public boolean setStatus(int i) {
-        boolean zCompareAndSet;
+        boolean zCompareAndSet = false;
         boolean z;
         boolean z2;
         char c = 0;
@@ -599,7 +599,6 @@ public abstract class O_0016 {
                             }
                             synchronized (this) {
                                 z = this._onResponseCompleteDone;
-                                break;
                             }
                             if (z) {
                                 getEventListener().O_0003();

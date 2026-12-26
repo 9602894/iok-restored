@@ -77,7 +77,7 @@ public class DLNARendererService extends AndroidUpnpServiceImpl {
         LocalService localService2 = annotationLocalServiceBinder.read(O_0006.class);
         O_0007.O_0003(localService2, "null cannot be cast to non-null type org.fourthline.cling.model.meta.LocalService<com.android.cast.dlna.dmr.service.AudioRenderServiceImpl>");
         localService2.setManager(new p_0012.O_0003(localService2, this, new RenderingControlLastChangeParser(), i2));
-        return new LocalDevice(deviceIdentity, uDADeviceType, new DeviceDetails(string + " DMR (" + str + ")", new ManufacturerDetails(Build.MANUFACTURER), new ModelDetails(str, "MPI MediaPlayer", "v1", baseUrl)), new Icon[0], new LocalService[]{localService, localService2});
+        try { return new LocalDevice(deviceIdentity, uDADeviceType, new DeviceDetails(string + " DMR (" + str + ")", new ManufacturerDetails(Build.MANUFACTURER), new ModelDetails(str, "MPI MediaPlayer", "v1", baseUrl)), new Icon[0], new LocalService[]{localService, localService2}); } catch (org.fourthline.cling.model.ValidationException __ve) { throw new RuntimeException(__ve); }
     }
 
     @Override // org.fourthline.cling.android.AndroidUpnpServiceImpl

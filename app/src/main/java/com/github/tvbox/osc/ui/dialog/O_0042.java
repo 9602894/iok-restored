@@ -6560,12 +6560,13 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     break;
                 case 1748827:
                     final int i = 2;
+                    final O_0053 __finalDialog1 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1;
                     imageView3.setOnClickListener(new View.OnClickListener() { // from class: com.github.tvbox.osc.ui.dialog.O_0035
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view) {
                             switch (i) {
                                 case 0:
-                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO2 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1;
+                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO2 = __finalDialog1;
                                     String strTrim = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO2.f3180O_0001.getText().toString().trim();
                                     String strTrim2 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO2.f3181O_0002.getText().toString().trim();
                                     AddressItem addressItem = new AddressItem();
@@ -6608,13 +6609,13 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                                     }
                                     break;
                                 case 1:
-                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1;
+                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3 = __finalDialog1;
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3.f3180O_0001.setText("");
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3.f3181O_0002.setText("");
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3.f3182O_0003.f1199O_0006 = false;
                                     break;
                                 default:
-                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1;
+                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4 = __finalDialog1;
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4.getClass();
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4.f3185O_0009.O_0022(6, LivePlayActivity.f2963O_0101);
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4.dismiss();
@@ -6653,12 +6654,13 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     break;
                 case 1749605:
                     final int i2 = 0;
+                    final O_0053 __finalDialog2 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1;
                     textView4.setOnClickListener(new View.OnClickListener() { // from class: com.github.tvbox.osc.ui.dialog.O_0035
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view) {
                             switch (i2) {
                                 case 0:
-                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO2 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1;
+                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO2 = __finalDialog2;
                                     String strTrim = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO2.f3180O_0001.getText().toString().trim();
                                     String strTrim2 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO2.f3181O_0002.getText().toString().trim();
                                     AddressItem addressItem = new AddressItem();
@@ -6701,13 +6703,13 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                                     }
                                     break;
                                 case 1:
-                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1;
+                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3 = __finalDialog2;
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3.f3180O_0001.setText("");
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3.f3181O_0002.setText("");
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3.f3182O_0003.f1199O_0006 = false;
                                     break;
                                 default:
-                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1;
+                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4 = __finalDialog2;
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4.getClass();
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4.f3185O_0009.O_0022(6, LivePlayActivity.f2963O_0101);
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4.dismiss();
@@ -6716,12 +6718,13 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                         }
                     });
                     final int i3 = 1;
+                    final O_0053 __finalDialog3 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1;
                     imageView5.setOnClickListener(new View.OnClickListener() { // from class: com.github.tvbox.osc.ui.dialog.O_0035
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view) {
                             switch (i3) {
                                 case 0:
-                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO2 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1;
+                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO2 = __finalDialog3;
                                     String strTrim = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO2.f3180O_0001.getText().toString().trim();
                                     String strTrim2 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO2.f3181O_0002.getText().toString().trim();
                                     AddressItem addressItem = new AddressItem();
@@ -6764,13 +6767,13 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                                     }
                                     break;
                                 case 1:
-                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1;
+                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3 = __finalDialog3;
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3.f3180O_0001.setText("");
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3.f3181O_0002.setText("");
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO3.f3182O_0003.f1199O_0006 = false;
                                     break;
                                 default:
-                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4 = o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO1;
+                                    O_0053 o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4 = __finalDialog3;
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4.getClass();
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4.f3185O_0009.O_0022(6, LivePlayActivity.f2963O_0101);
                                     o0000O0o000O0OOOOo0OO00O00ooo00o0OO00oO4.dismiss();

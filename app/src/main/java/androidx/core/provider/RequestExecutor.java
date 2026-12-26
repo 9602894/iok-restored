@@ -93,11 +93,12 @@ class RequestExecutor {
                 tCall = null;
             }
             final Consumer<T> consumer = this.mConsumer;
+            final T tCallFinal = tCall;
             this.mHandler.post(new Runnable() { // from class: androidx.core.provider.RequestExecutor.ReplyRunnable.1
                 /* JADX WARN: Multi-variable type inference failed */
                 @Override // java.lang.Runnable
                 public void run() {
-                    consumer.accept(tCall);
+                    consumer.accept(tCallFinal);
                 }
             });
         }

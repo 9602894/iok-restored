@@ -9,6 +9,5 @@ public abstract class O_0001 {
     static {
         p_0064.O_0001.f1615O_0001.getClass();
         p_0124.O_0001.O_0001(null, "please call OkGo.getInstance().init() first in application!");
-        throw null;
     }
 }

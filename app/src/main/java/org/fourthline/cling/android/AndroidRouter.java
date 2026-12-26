@@ -91,7 +91,7 @@ public class AndroidRouter extends RouterImpl {
                     AndroidRouter androidRouter = AndroidRouter.this;
                     androidRouter.onNetworkTypeChange(androidRouter.networkInfo, connectedNetworkInfo);
                 } catch (Exception e) {
-                    AndroidRouter.this.handleRouterExceptionOnNetworkTypeChange(e);
+                    AndroidRouter.this.handleRouterExceptionOnNetworkTypeChange((RouterException) e);
                 }
             }
         }

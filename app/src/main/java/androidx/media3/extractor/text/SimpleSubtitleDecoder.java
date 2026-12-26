@@ -57,7 +57,7 @@ public abstract class SimpleSubtitleDecoder extends SimpleDecoder<SubtitleInputB
             subtitleOutputBuffer.shouldBeSkipped = false;
             return null;
         } catch (Exception e) {
-            return e;
+            return (SubtitleDecoderException) e;
         }
     }
 }

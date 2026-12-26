@@ -611,7 +611,7 @@ public class FragmentedMp4Extractor implements Extractor {
         }
     }
 
-    private void onMoovContainerAtomRead(Mp4Box.ContainerBox containerBox) {
+    private void onMoovContainerAtomRead(Mp4Box.ContainerBox containerBox) throws ParserException {
         Assertions.checkState(this.sideloadedTrack == null, "Unexpected moov box.");
         DrmInitData drmInitDataFromAtoms = getDrmInitDataFromAtoms(containerBox.leafChildren);
         Mp4Box.ContainerBox containerBox2 = (Mp4Box.ContainerBox) Assertions.checkNotNull(containerBox.getContainerBoxOfType(Mp4Box.TYPE_mvex));
@@ -1378,7 +1378,7 @@ public class FragmentedMp4Extractor implements Extractor {
     }
 
     @Override // androidx.media3.extractor.Extractor
-    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws ParserException {
+    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         while (true) {
             int i = this.parserState;
             if (i != 0) {
@@ -1424,7 +1424,12 @@ public class FragmentedMp4Extractor implements Extractor {
 
     @Override // androidx.media3.extractor.Extractor
     public boolean sniff(ExtractorInput extractorInput) {
-        SniffFailure sniffFailureSniffFragmented = Sniffer.sniffFragmented(extractorInput);
+        SniffFailure sniffFailureSniffFragmented;
+        try {
+            sniffFailureSniffFragmented = Sniffer.sniffFragmented(extractorInput);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         this.lastSniffFailures = sniffFailureSniffFragmented != null ? O_0027.of(sniffFailureSniffFragmented) : O_0027.of();
         return sniffFailureSniffFragmented == null;
     }

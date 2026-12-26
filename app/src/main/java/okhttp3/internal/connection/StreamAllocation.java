@@ -296,7 +296,7 @@ public final class StreamAllocation {
             }
             return httpCodecNewCodec;
         } catch (Exception e) {
-            throw new RouteException(e);
+            throw new RouteException((IOException) e);
         }
     }
 
@@ -405,9 +405,9 @@ public final class StreamAllocation {
     }
 
     public void streamFinished(boolean z, HttpCodec httpCodec, long j, IOException iOException) {
-        RealConnection realConnection;
-        Socket socketDeallocate;
-        boolean z2;
+        RealConnection realConnection = null;
+        Socket socketDeallocate = null;
+        boolean z2 = false;
         this.eventListener.responseBodyEnd(this.call, j);
         synchronized (this.connectionPool) {
             if (httpCodec != null) {
@@ -427,7 +427,9 @@ public final class StreamAllocation {
                     throw th;
                 }
             }
-            throw new IllegalStateException("expected " + this.codec + " but was " + httpCodec);
+            if (httpCodec != this.codec) {
+                throw new IllegalStateException("expected " + this.codec + " but was " + httpCodec);
+            }
         }
 
         if (realConnection != null) {

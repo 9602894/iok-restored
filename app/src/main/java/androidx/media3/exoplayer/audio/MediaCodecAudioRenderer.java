@@ -471,7 +471,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
 
     @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
     @Nullable
-    public DecoderReuseEvaluation onInputFormatChanged(FormatHolder formatHolder) {
+    public DecoderReuseEvaluation onInputFormatChanged(FormatHolder formatHolder) throws ExoPlaybackException {
         Format format = (Format) Assertions.checkNotNull(formatHolder.format);
         this.inputFormat = format;
         DecoderReuseEvaluation decoderReuseEvaluationOnInputFormatChanged = super.onInputFormatChanged(formatHolder);
@@ -532,7 +532,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
     }
 
     @Override // androidx.media3.exoplayer.mediacodec.MediaCodecRenderer, androidx.media3.exoplayer.BaseRenderer
-    public void onPositionReset(long j, boolean z) {
+    public void onPositionReset(long j, boolean z) throws ExoPlaybackException {
         super.onPositionReset(j, z);
         this.audioSink.flush();
         this.currentPositionUs = j;
@@ -626,7 +626,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
             if (getLastBufferInStreamPresentationTimeUs() != C.TIME_UNSET) {
                 this.nextBufferToWritePresentationTimeUs = getLastBufferInStreamPresentationTimeUs();
             }
-        } catch (Exception e) {
+        } catch (AudioSink.WriteException e) {
             throw createRendererException(e, e.format, e.isRecoverable, isBypassEnabled() ? 5003 : 5002);
         }
     }

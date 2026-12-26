@@ -184,12 +184,13 @@ class DefaultSpecialEffectsController extends SpecialEffectsController {
                             } else {
                                 operation = operation2;
                             }
+                            final SpecialEffectsController.Operation operationFinal = operation;
                             next.getSignal().setOnCancelListener(new CancellationSignal.OnCancelListener() { // from class: androidx.fragment.app.DefaultSpecialEffectsController.3
                                 @Override // androidx.core.os.CancellationSignal.OnCancelListener
                                 public void onCancel() {
                                     animator.end();
                                     if (FragmentManager.isLoggingEnabled(2)) {
-                                        Log.v(FragmentManager.TAG, "Animator from operation " + operation + " has been canceled.");
+                                        Log.v(FragmentManager.TAG, "Animator from operation " + operationFinal + " has been canceled.");
                                     }
                                 }
                             });
@@ -482,10 +483,13 @@ class DefaultSpecialEffectsController extends SpecialEffectsController {
                         rect = rect3;
                     } else {
                         rect = rect3;
+                        final FragmentTransitionImpl fragmentTransitionImplFinal = fragmentTransitionImpl;
+                        final View view4Final = view4;
+                        final Rect rectFinal = rect;
                         OneShotPreDrawListener.add(getContainer(), new Runnable() { // from class: androidx.fragment.app.DefaultSpecialEffectsController.7
                             @Override // java.lang.Runnable
                             public void run() {
-                                fragmentTransitionImpl.getBoundsOnScreen(view4, rect);
+                                fragmentTransitionImplFinal.getBoundsOnScreen(view4Final, rectFinal);
                             }
                         });
                         z2 = true;

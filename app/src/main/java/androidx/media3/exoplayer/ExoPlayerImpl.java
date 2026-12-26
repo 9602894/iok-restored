@@ -1461,10 +1461,11 @@ final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             });
         }
         if (zBooleanValue) {
+            final MediaItem mediaItemFinal = mediaItem;
             this.listeners.queueEvent(1, new ListenerSet.Event() {
                 @Override // androidx.media3.common.util.ListenerSet.Event
                 public final void invoke(Object obj) {
-                    ((Player.Listener) obj).onMediaItemTransition(mediaItem, iIntValue);
+                    ((Player.Listener) obj).onMediaItemTransition(mediaItemFinal, iIntValue);
                 }
             });
         }

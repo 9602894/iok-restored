@@ -91,7 +91,7 @@ public final class Ac4Extractor implements Extractor {
         extractorInput.resetPeekPosition();
         try { extractorInput.advancePeekPosition(i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         int i2 = i;
-        while (true) {
+        {
             int i3 = 0;
             while (true) {
                 try { extractorInput.peekFully(parsableByteArray.getData(), 0, 7); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
@@ -107,14 +107,14 @@ public final class Ac4Extractor implements Extractor {
                         return false;
                     }
                     try { extractorInput.advancePeekPosition(ac4SyncframeSize - 7); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                } else {
+                    try { extractorInput.advancePeekPosition(1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                    i2++;
+                    if (i2 - i >= 8192) {
+                        return false;
+                    }
                 }
             }
-
-
-            if (i2 - i >= 8192) {
-                return false;
-            }
-            extractorInput.advancePeekPosition(i2);
         }
     }
 }

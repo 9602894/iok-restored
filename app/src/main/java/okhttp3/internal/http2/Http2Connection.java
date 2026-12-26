@@ -840,7 +840,7 @@ public final class Http2Connection implements Closeable {
         try {
             shutdown(errorCode);
         } catch (Exception e1) {
-            e = e1;
+            e = (IOException) e1;
         }
         synchronized (this) {
             try {

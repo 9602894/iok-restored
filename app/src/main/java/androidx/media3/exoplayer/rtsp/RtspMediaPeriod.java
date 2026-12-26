@@ -577,7 +577,7 @@ final class RtspMediaPeriod implements MediaPeriod {
         try {
             this.rtspClient.start();
         } catch (Exception e) {
-            this.preparationError = e;
+            this.preparationError = (IOException) e;
             Util.closeQuietly(this.rtspClient);
         }
     }

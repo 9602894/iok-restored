@@ -130,10 +130,11 @@ public class SelfDestructiveThread {
                 } catch (Exception unused) {
                     objCall = null;
                 }
+                final Object objCallFinal = objCall;
                 handlerCreate.post(new Runnable() { // from class: androidx.core.provider.SelfDestructiveThread.2.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        replyCallback.onReply((T) objCall);
+                        replyCallback.onReply((T) objCallFinal);
                     }
                 });
             }

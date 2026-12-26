@@ -1,4 +1,5 @@
 package androidx.media3.extractor.mkv;
+import java.io.IOException;
 
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.extractor.ExtractorInput;
@@ -24,7 +25,7 @@ public interface EbmlProcessor {
     public @interface ElementType {
     }
 
-    void binaryElement(int i, int i2, ExtractorInput extractorInput) throws ParserException;
+    void binaryElement(int i, int i2, ExtractorInput extractorInput) throws IOException;
 
     void endMasterElement(int i) throws ParserException;
 

@@ -198,6 +198,66 @@ public final class O_0005 extends O_0004 {
         }
     }
 
+
+    /* Restored NanoHTTPD IHTTPSession.getParms(): flattened parameters. */
+    private static HashMap O_0020(fi.iki.elonen.O_0005 o_0005) {
+        HashMap hashMap = new HashMap();
+        if (o_0005.f3972O_0010 != null) {
+            for (Object obj : o_0005.f3972O_0010.entrySet()) {
+                java.util.Map.Entry entry = (java.util.Map.Entry) obj;
+                Object value = entry.getValue();
+                if (value instanceof java.util.List) {
+                    java.util.List list = (java.util.List) value;
+                    hashMap.put(entry.getKey(), list.isEmpty() ? null : list.get(0));
+                } else {
+                    hashMap.put(entry.getKey(), value);
+                }
+            }
+        }
+        return hashMap;
+    }
+
+    /* Restored NanoHTTPD IHTTPSession.parseBody(files). */
+    private static void O_0021(fi.iki.elonen.O_0005 o_0005, HashMap hashMap) throws O_0014 {
+        try {
+            String str = (String) o_0005.f3973O_0007.get("content-length");
+            long j = 0;
+            if (str != null) {
+                try {
+                    j = Long.parseLong(str.trim());
+                } catch (NumberFormatException unused) {
+                }
+            }
+            if (j <= 0) {
+                return;
+            }
+            if (j > 104857600L) {
+                throw new O_0014(fi.iki.elonen.O_0007.INTERNAL_ERROR, "SERVER INTERNAL ERROR: request body too large");
+            }
+            byte[] bArr = new byte[(int) j];
+            int i = 0;
+            while (i < bArr.length) {
+                int i2 = o_0005.f3967O_0003.read(bArr, i, bArr.length - i);
+                if (i2 == -1) {
+                    break;
+                }
+                i += i2;
+            }
+            fi.iki.elonen.O_0002 o_0002 = new fi.iki.elonen.O_0002((String) o_0005.f3973O_0007.get("content-type"));
+            if ("multipart/form-data".equalsIgnoreCase(o_0002.f3958O_0002)) {
+                o_0005.O_0002(o_0002, java.nio.ByteBuffer.wrap(bArr, 0, i), o_0005.f3972O_0010, hashMap);
+            } else if ("application/x-www-form-urlencoded".equalsIgnoreCase(o_0002.f3958O_0002)) {
+                o_0005.O_0003(new String(bArr, 0, i, o_0002.O_0001()), o_0005.f3972O_0010);
+            } else if (i > 0) {
+                hashMap.put("postData", new String(bArr, 0, i, o_0002.O_0001()));
+            }
+        } catch (O_0014 e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new O_0014(fi.iki.elonen.O_0007.INTERNAL_ERROR, "SERVER INTERNAL ERROR: " + th.getMessage(), th instanceof Exception ? (Exception) th : null);
+        }
+    }
+
     public final O_0012 O_0012(fi.iki.elonen.O_0005 o_0005) {
         String str;
         FileInputStream fileInputStream;
@@ -224,11 +284,11 @@ public final class O_0005 extends O_0004 {
             if (o_00092 == fi.iki.elonen.O_0009.GET) {
                 for (O_0009 o_00093 : arrayList) {
                     if (o_00093.O_0002(o_0005, strTrim)) {
-                        return o_00093.O_0001(strTrim, o_0005.O_0008());
+                        return o_00093.O_0001(strTrim, O_0020(o_0005));
                     }
                 }
                 if (strTrim.equals("/proxy")) {
-                    HashMap mapO_0008 = o_0005.O_0008();
+                    HashMap mapO_0008 = O_0020(o_0005);
                     mapO_0008.putAll(o_0005.f3973O_0007);
                     mapO_0008.put("request-headers", new Gson().toJson(o_0005.f3973O_0007));
                     if (mapO_0008.containsKey("do")) {
@@ -291,14 +351,14 @@ public final class O_0005 extends O_0004 {
                     }
                     if (strTrim.equals("/dns-query")) {
                         try {
-                            bArrLookupHttpsForwardSync = O_0008.f1602O_0001.lookupHttpsForwardSync((String) o_0005.O_0008().get("name"));
+                            bArrLookupHttpsForwardSync = O_0008.f1602O_0001.lookupHttpsForwardSync((String) O_0020(o_0005).get("name"));
                         } catch (Throwable unused) {
                             bArrLookupHttpsForwardSync = new byte[0];
                         }
                         return new O_0012(fi.iki.elonen.O_0007.OK, "application/dns-message", new ByteArrayInputStream(bArrLookupHttpsForwardSync), bArrLookupHttpsForwardSync.length);
                     }
                     if (strTrim.equals("/host-query")) {
-                        return O_0004.O_0003(fi.iki.elonen.O_0007.OK, "application/host-message", O_0008.f1602O_0001.lookupHost((String) o_0005.O_0008().get("name")));
+                        return O_0004.O_0003(fi.iki.elonen.O_0007.OK, "application/host-message", O_0008.f1602O_0001.lookupHost((String) O_0020(o_0005).get("name")));
                     }
                     if (strTrim.equals("/m3u8")) {
                         return O_0004.O_0003(fi.iki.elonen.O_0007.OK, "text/plain", null);
@@ -350,14 +410,14 @@ public final class O_0005 extends O_0004 {
                             }
                         }
                     }
-                    o_0005.O_0010(map3);
+                    O_0021(o_0005, map3);
                     for (O_0009 o_00094 : (Iterable<O_0009>) (Iterable) (this.f1067O_0004)) {
                         if (o_00094.O_0002(o_0005, strTrim)) {
-                            return o_00094.O_0001(strTrim, o_0005.O_0008());
+                            return o_00094.O_0001(strTrim, O_0020(o_0005));
                         }
                     }
                     try {
-                        HashMap mapO000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001 = o_0005.O_0008();
+                        HashMap mapO000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001 = O_0020(o_0005);
                         if (strTrim.equals("/upload")) {
                             String str13 = (String) mapO000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001.get("path");
                             for (String str14 : (Iterable<String>) (Iterable) (map3.keySet())) {
@@ -496,7 +556,7 @@ public final class O_0005 extends O_0004 {
                         return O_0004.O_0003(fi.iki.elonen.O_0007.OK, "text/plain", "catch error " + th7.getMessage());
                     }
                 } catch (Exception e2) {
-                    return O_0004.O_0003(e2.getStatus(), "text/plain", e2.getMessage());
+                    return O_0004.O_0003(((O_0014) e2).getStatus(), "text/plain", e2.getMessage());
                 }
             }
             str = "";

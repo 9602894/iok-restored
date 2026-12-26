@@ -1045,9 +1045,6 @@ public class MotionScene {
             if (next.mConstraintSetEnd != iStateGetConstraintID2) {
             }
         }
-
-        if (next != null) {
-        }
     }
 
     public void setupTouch() {

@@ -93,7 +93,7 @@ final class DecodedBitStreamParser {
         while (true) {
             BigInteger[] bigIntegerArr2 = EXP900;
             if (i >= bigIntegerArr2.length) {
-
+                break;
             }
             bigIntegerArr2[i] = bigIntegerArr2[i - 1].multiply(bigIntegerValueOf);
             i++;

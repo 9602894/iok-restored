@@ -35,7 +35,7 @@ public final class Sniffer {
     }
 
     @Nullable
-    public static SniffFailure sniffFragmented(ExtractorInput extractorInput) {
+    public static SniffFailure sniffFragmented(ExtractorInput extractorInput) throws IOException {
         return sniffInternal(extractorInput, true, false);
     }
 
@@ -173,7 +173,7 @@ public final class Sniffer {
     }
 
     @Nullable
-    public static SniffFailure sniffUnfragmented(ExtractorInput extractorInput, boolean z) {
+    public static SniffFailure sniffUnfragmented(ExtractorInput extractorInput, boolean z) throws IOException {
         return sniffInternal(extractorInput, false, z);
     }
 }

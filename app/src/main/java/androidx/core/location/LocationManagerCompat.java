@@ -1085,10 +1085,11 @@ public final class LocationManagerCompat {
                     gpsStatusTransport.unregister();
                 }
                 gpsStatusTransport.register(executor);
+                final GpsStatusTransport gpsStatusTransportFinal = gpsStatusTransport;
                 FutureTask futureTask = new FutureTask(new Callable() { // from class: androidx.core.location.O_0006
                     @Override // java.util.concurrent.Callable
                     public final Object call() {
-                        return LocationManagerCompat.lambda$registerGnssStatusCallback$1(locationManager, gpsStatusTransport);
+                        return LocationManagerCompat.lambda$registerGnssStatusCallback$1(locationManager, gpsStatusTransportFinal);
                     }
                 });
                 if (Looper.myLooper() == handler.getLooper()) {

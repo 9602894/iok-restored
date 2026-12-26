@@ -114,7 +114,7 @@ final class DefaultOggSeeker implements OggSeeker {
         return Util.constrainValue((((j7 - j8) * j4) / (this.endGranule - this.startGranule)) + position2, j8, j7 - 1);
     }
 
-    private void skipToPageOfTargetGranule(ExtractorInput extractorInput) throws ParserException {
+    private void skipToPageOfTargetGranule(ExtractorInput extractorInput) throws ParserException, EOFException {
         while (true) {
             this.pageHeader.skipToNextPage(extractorInput);
             this.pageHeader.populate(extractorInput, false);

@@ -1034,6 +1034,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i2 = 2;
@@ -1880,6 +1881,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i3 = 14;
@@ -2722,6 +2724,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i4 = 16;
@@ -3548,6 +3551,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i5 = 17;
@@ -4394,6 +4398,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i6 = 18;
@@ -5240,6 +5245,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i7 = 19;
@@ -6086,6 +6092,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i8 = 20;
@@ -6932,6 +6939,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i9 = 21;
@@ -7778,6 +7786,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i10 = 23;
@@ -8624,6 +8633,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i11 = 11;
@@ -9470,6 +9480,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i12 = 22;
@@ -10316,6 +10327,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i13 = 24;
@@ -11162,6 +11174,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i14 = 25;
@@ -12008,6 +12021,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i15 = 26;
@@ -12854,6 +12868,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i16 = 27;
@@ -13700,6 +13715,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i17 = 28;
@@ -14546,6 +14562,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i18 = 29;
@@ -14747,7 +14764,7 @@ public abstract class O_0011 {
                 if (length != 0) {
                     for (int i19 = 0; i19 < length; i19++) {
                         if (!Character.isWhitespace(strO_0004.charAt(i19))) {
-                            new JSONObject(strO_0004);
+                            try { new JSONObject(strO_0004); } catch (Exception unusedJson) { break; }
                             z = true;
                             break;
                         }
@@ -15436,6 +15453,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i19 = 1;
@@ -16294,6 +16312,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i20 = 3;
@@ -17152,6 +17171,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i21 = 4;
@@ -17354,7 +17374,7 @@ public abstract class O_0011 {
                 if (length != 0) {
                     for (int i110 = 0; i110 < length; i110++) {
                         if (!Character.isWhitespace(strO_0004.charAt(i110))) {
-                            new JSONObject(strO_0004);
+                            try { new JSONObject(strO_0004); } catch (Exception unusedJson) { break; }
                             z = true;
                             break;
                         }
@@ -18043,6 +18063,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i22 = 5;
@@ -18244,7 +18265,7 @@ public abstract class O_0011 {
                 if (length != 0) {
                     for (int i110 = 0; i110 < length; i110++) {
                         if (!Character.isWhitespace(strO_0004.charAt(i110))) {
-                            new JSONObject(strO_0004);
+                            try { new JSONObject(strO_0004); } catch (Exception unusedJson) { break; }
                             z = true;
                             break;
                         }
@@ -18933,6 +18954,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i23 = 6;
@@ -19134,7 +19156,7 @@ public abstract class O_0011 {
                 if (length != 0) {
                     for (int i110 = 0; i110 < length; i110++) {
                         if (!Character.isWhitespace(strO_0004.charAt(i110))) {
-                            new JSONObject(strO_0004);
+                            try { new JSONObject(strO_0004); } catch (Exception unusedJson) { break; }
                             z = true;
                             break;
                         }
@@ -19823,6 +19845,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i24 = 7;
@@ -20681,6 +20704,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i25 = 8;
@@ -21527,6 +21551,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i26 = 9;
@@ -22373,6 +22398,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i27 = 10;
@@ -23219,6 +23245,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i28 = 12;
@@ -24065,6 +24092,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i29 = 13;
@@ -24911,6 +24939,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
         final int i30 = 15;
@@ -25757,6 +25786,7 @@ public abstract class O_0011 {
                         }
                         return Boolean.valueOf(z2);
                 }
+                return null;
             }
         };
     }
@@ -25766,7 +25796,8 @@ public abstract class O_0011 {
     }
 
     public static String O_0002(String str, String str2, String str3, String str4, int i) throws BadPaddingException, IllegalBlockSizeException {
-        try { byte[] bArrDoFinal = O_0010(str2, str3, str4, 1).doFinal(str.getBytes(StandardCharsets.UTF_8)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        byte[] bArrDoFinal;
+        try { bArrDoFinal = O_0010(str2, str3, str4, 1).doFinal(str.getBytes(StandardCharsets.UTF_8)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return i == 1 ? O_0003(bArrDoFinal) : Base64.encodeToString(bArrDoFinal, 0);
     }
 

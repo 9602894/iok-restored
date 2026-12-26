@@ -768,7 +768,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
     }
 
     @Override // androidx.media3.extractor.Extractor
-    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) {
+    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         while (true) {
             int i = this.parserState;
             if (i != 0) {
@@ -824,7 +824,12 @@ public final class Mp4Extractor implements Extractor, SeekMap {
 
     @Override // androidx.media3.extractor.Extractor
     public boolean sniff(ExtractorInput extractorInput) {
-        SniffFailure sniffFailureSniffUnfragmented = Sniffer.sniffUnfragmented(extractorInput, (this.flags & 2) != 0);
+        SniffFailure sniffFailureSniffUnfragmented;
+        try {
+            sniffFailureSniffUnfragmented = Sniffer.sniffUnfragmented(extractorInput, (this.flags & 2) != 0);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         this.lastSniffFailures = sniffFailureSniffUnfragmented != null ? O_0027.of(sniffFailureSniffUnfragmented) : O_0027.of();
         return sniffFailureSniffUnfragmented == null;
     }

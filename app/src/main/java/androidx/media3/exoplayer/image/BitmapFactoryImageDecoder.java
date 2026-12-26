@@ -131,7 +131,7 @@ public final class BitmapFactoryImageDecoder extends SimpleDecoder<DecoderInputB
             try {
                 imageOutputBuffer.bitmap = bitmapDecoder.decode(byteBuffer.array(), byteBuffer.remaining());
             } catch (Exception e) {
-                return e;
+                return (ImageDecoderException) e;
             }
         } else {
             try {

@@ -1,4 +1,5 @@
 package androidx.media3.extractor;
+import java.io.IOException;
 
 import androidx.media3.common.util.UnstableApi;
 import java.lang.annotation.Documented;
@@ -30,7 +31,7 @@ public interface Extractor {
 
     void init(ExtractorOutput extractorOutput);
 
-    int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws ParserException;
+    int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException;
 
     void release();
 

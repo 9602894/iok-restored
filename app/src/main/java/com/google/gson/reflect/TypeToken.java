@@ -163,7 +163,7 @@ public class TypeToken<T> {
         ParameterizedType parameterizedType2 = type instanceof ParameterizedType ? (ParameterizedType) type : null;
         if (parameterizedType2 != null) {
             Type[] actualTypeArguments = parameterizedType2.getActualTypeArguments();
-            TypeVariable<Class<?>>[] typeParameters = (TypeVariable<Class<?>>[]) rawType.getTypeParameters();
+            TypeVariable<Class<?>>[] typeParameters = (TypeVariable<Class<?>>[]) (Object) rawType.getTypeParameters();
             for (int i = 0; i < actualTypeArguments.length; i++) {
                 Type type2 = actualTypeArguments[i];
                 TypeVariable<Class<?>> typeVariable = typeParameters[i];

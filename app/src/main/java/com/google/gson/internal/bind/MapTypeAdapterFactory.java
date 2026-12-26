@@ -57,7 +57,7 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
         }
 
         @Override // com.google.gson.TypeAdapter
-        public Map<K, V> read(JsonReader jsonReader) throws IOException {
+        public Map<K, V> read(JsonReader jsonReader) throws IOException, IllegalAccessException {
             JsonToken jsonTokenPeek = jsonReader.peek();
             if (jsonTokenPeek == JsonToken.NULL) {
                 jsonReader.nextNull();

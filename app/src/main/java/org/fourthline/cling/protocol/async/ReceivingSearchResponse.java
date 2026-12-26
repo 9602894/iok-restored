@@ -53,7 +53,7 @@ public class ReceivingSearchResponse extends ReceivingAsync<IncomingSearchRespon
             }
         } catch (Exception e) {
             log.warning("Validation errors of device during discovery: " + remoteDeviceIdentity);
-            Iterator<ValidationError> it = e.getErrors().iterator();
+            Iterator<ValidationError> it = ((ValidationException) e).getErrors().iterator();
             while (it.hasNext()) {
                 log.warning(it.next().toString());
             }

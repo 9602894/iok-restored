@@ -1,4 +1,5 @@
 package androidx.media3.extractor.mkv;
+import java.io.IOException;
 
 import androidx.media3.common.ParserException;
 import androidx.media3.common.util.Assertions;
@@ -83,7 +84,7 @@ final class DefaultEbmlReader implements EbmlReader {
     }
 
     @Override // androidx.media3.extractor.mkv.EbmlReader
-    public boolean read(ExtractorInput extractorInput) throws ParserException {
+    public boolean read(ExtractorInput extractorInput) throws IOException {
         Assertions.checkStateNotNull(this.processor);
         while (true) {
             MasterElement masterElementPeek = this.masterElementsStack.peek();

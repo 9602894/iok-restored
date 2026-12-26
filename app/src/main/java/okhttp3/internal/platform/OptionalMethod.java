@@ -73,7 +73,7 @@ class OptionalMethod<T> {
         try {
             return invokeOptional(t, objArr);
         } catch (Exception e) {
-            Throwable targetException = e.getTargetException();
+            Throwable targetException = ((InvocationTargetException) e).getTargetException();
             if (targetException instanceof RuntimeException) {
                 throw ((RuntimeException) targetException);
             }
@@ -87,7 +87,7 @@ class OptionalMethod<T> {
         try {
             return invoke(t, objArr);
         } catch (Exception e) {
-            Throwable targetException = e.getTargetException();
+            Throwable targetException = ((InvocationTargetException) e).getTargetException();
             if (targetException instanceof RuntimeException) {
                 throw ((RuntimeException) targetException);
             }

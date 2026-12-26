@@ -125,7 +125,7 @@ public final class CacheDataSink implements DataSink {
         try {
             closeCurrentOutputStream();
         } catch (Exception e) {
-            throw new CacheDataSinkException(e);
+            throw new CacheDataSinkException((IOException) e);
         }
     }
 
@@ -142,7 +142,7 @@ public final class CacheDataSink implements DataSink {
         try {
             openNextOutputStream(dataSpec);
         } catch (Exception e) {
-            throw new CacheDataSinkException(e);
+            throw new CacheDataSinkException((IOException) e);
         }
     }
 

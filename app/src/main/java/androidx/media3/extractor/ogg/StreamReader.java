@@ -1,4 +1,5 @@
 package androidx.media3.extractor.ogg;
+import java.io.IOException;
 
 import androidx.media3.common.C;
 import androidx.media3.common.Format;
@@ -66,7 +67,7 @@ abstract class StreamReader {
     }
 
     @EnsuresNonNullIf(expression = {"setupData.format"}, result = true)
-    private boolean readHeaders(ExtractorInput extractorInput) throws ParserException {
+    private boolean readHeaders(ExtractorInput extractorInput) throws IOException {
         while (this.oggPacket.populate(extractorInput)) {
             this.lengthOfReadPacket = extractorInput.getPosition() - this.payloadStartPosition;
             if (!readHeaders(this.oggPacket.getPayload(), this.payloadStartPosition, this.setupData)) {
@@ -79,7 +80,7 @@ abstract class StreamReader {
     }
 
     @RequiresNonNull({"trackOutput"})
-    private int readHeadersAndUpdateState(ExtractorInput extractorInput) throws ParserException {
+    private int readHeadersAndUpdateState(ExtractorInput extractorInput) throws IOException {
         if (!readHeaders(extractorInput)) {
             return -1;
         }
@@ -104,7 +105,7 @@ abstract class StreamReader {
     }
 
     @RequiresNonNull({"trackOutput", "oggSeeker", "extractorOutput"})
-    private int readPayload(ExtractorInput extractorInput, PositionHolder positionHolder) {
+    private int readPayload(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         long j = 0;
         try { j = this.oggSeeker.read(extractorInput); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (j >= 0) {
@@ -160,7 +161,7 @@ abstract class StreamReader {
 
     public abstract long preparePayload(ParsableByteArray parsableByteArray);
 
-    public final int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws ParserException {
+    public final int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         assertInitialized();
         int i = this.state;
         if (i == 0) {

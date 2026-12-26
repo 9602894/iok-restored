@@ -119,41 +119,20 @@ final class DecodedBitStreamParser {
                 }
                 modeDecodeAsciiSegment = mode;
             }
-            if (modeDecodeAsciiSegment != Mode.PAD_ENCODE) {
-            }
-            if (sb.length() > 0) {
-                eCIStringBuilder.appendCharacters(sb);
-            }
-            if (z) {
-                if (!hashSet.contains(0) || hashSet.contains(4)) {
-                    i = 5;
-                } else {
-                    i = (hashSet.contains(1) || hashSet.contains(5)) ? 6 : 4;
-                }
-            } else if (!hashSet.contains(0) || hashSet.contains(4)) {
-                i = 2;
-            } else {
-                i = (hashSet.contains(1) || hashSet.contains(5)) ? 3 : 1;
-            }
-            String string = eCIStringBuilder.toString();
-            if (arrayList.isEmpty()) {
-                arrayList = null;
-            }
-            return new DecoderResult(bArr, string, arrayList, null, i);
-        } while (bitSource.available() > 0);
+        } while (modeDecodeAsciiSegment != Mode.PAD_ENCODE && bitSource.available() > 0);
         if (sb.length() > 0) {
             eCIStringBuilder.appendCharacters(sb);
         }
         if (z) {
-            if (hashSet.contains(0)) {
+            if (!hashSet.contains(0) || hashSet.contains(4)) {
                 i = 5;
             } else {
-                i = 5;
+                i = (hashSet.contains(1) || hashSet.contains(5)) ? 6 : 4;
             }
-        } else if (hashSet.contains(0)) {
+        } else if (!hashSet.contains(0) || hashSet.contains(4)) {
             i = 2;
         } else {
-            i = 2;
+            i = (hashSet.contains(1) || hashSet.contains(5)) ? 3 : 1;
         }
         String string2 = eCIStringBuilder.toString();
         if (arrayList.isEmpty()) {

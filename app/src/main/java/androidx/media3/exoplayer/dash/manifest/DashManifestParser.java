@@ -1931,7 +1931,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
 
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // androidx.media3.exoplayer.upstream.ParsingLoadable.Parser
-    public DashManifest parse(Uri uri, InputStream inputStream) throws ParserException {
+    public DashManifest parse(Uri uri, InputStream inputStream) throws ParserException, IOException {
         try {
             XmlPullParser xmlPullParserNewPullParser = this.xmlParserFactory.newPullParser();
             xmlPullParserNewPullParser.setInput(inputStream, null);

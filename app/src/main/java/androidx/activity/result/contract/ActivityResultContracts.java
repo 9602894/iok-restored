@@ -647,7 +647,7 @@ public final class ActivityResultContracts {
             O_0007.O_0005(context, "context");
             O_0007.O_0005(input, "input");
             if (input.length == 0) {
-                return new ActivityResultContract.SynchronousResult<>(O_0040.O_0020());
+                return new ActivityResultContract.SynchronousResult<Map<String, Boolean>>((Map<String, Boolean>) O_0040.O_0020());
             }
             for (String str : input) {
                 if (ContextCompat.checkSelfPermission(context, str) != 0) {

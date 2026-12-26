@@ -80,6 +80,8 @@ public final class O_0006 extends kotlinx.coroutines.O_0018 implements Runnable,
                         this.f4136O_0001.dispatch(this, this);
                         return;
                     }
+                } else {
+                    break;
                 }
             }
             synchronized (this.f4139O_0006) {

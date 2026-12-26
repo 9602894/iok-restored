@@ -46,7 +46,7 @@ public class Reflector {
     }
 
     private Collection<Method> getDeclaredMethods() {
-        Class<?> superclass;
+        Class<?> superclass = this.klass;
         try {
             return Arrays.asList(this.klass.getDeclaredMethods());
         } catch (NoClassDefFoundError unused) {

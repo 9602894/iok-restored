@@ -100,11 +100,13 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
                     if (i4 < fArr.length) {
                         dArr2[i3][i4] = fArr[i4];
                         i4++;
+                    } else {
+                        break;
                     }
                 }
 
-                dArr3[iNumberOfInterpolatedValues] = fArrValueAt[0];
-                dArr3[iNumberOfInterpolatedValues + 1] = fArrValueAt[1];
+                dArr2[i3][iNumberOfInterpolatedValues] = fArrValueAt[0];
+                dArr2[i3][iNumberOfInterpolatedValues + 1] = fArrValueAt[1];
             }
             this.mCurveFit = CurveFit.get(i, dArr, dArr2);
         }

@@ -32,7 +32,7 @@ public final class O_0002 implements p_0004.O_0015 {
 
     @Override // p_0004.O_0006
     public final boolean O_0012(Object obj, File file, p_0004.O_0013 o_0013) throws Throwable {
-        boolean z;
+        boolean z = false;
         Bitmap bitmap = (Bitmap) ((O_0035) obj).get();
         p_0004.O_0014 o_0014 = f578O_0003;
         Bitmap.CompressFormat compressFormat = (Bitmap.CompressFormat) o_0013.O_0003(o_0014);
@@ -98,5 +98,6 @@ public final class O_0002 implements p_0004.O_0015 {
         } catch (Throwable th3) {
             throw th3;
         }
+        return false;
     }
 }

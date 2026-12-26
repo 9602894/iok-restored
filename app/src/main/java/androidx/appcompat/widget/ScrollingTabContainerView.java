@@ -282,7 +282,7 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
         addView(linearLayoutCompatCreateTabLayout, new ViewGroup.LayoutParams(-2, -1));
     }
 
-    private Spinner createSpinner() throws Throwable {
+    private Spinner createSpinner() {
         AppCompatSpinner appCompatSpinner = new AppCompatSpinner(getContext(), null, R.attr.actionDropDownStyle);
         appCompatSpinner.setLayoutParams(new LinearLayoutCompat.LayoutParams(-2, -1));
         appCompatSpinner.setOnItemSelectedListener(this);

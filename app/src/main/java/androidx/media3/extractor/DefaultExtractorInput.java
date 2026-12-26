@@ -1,4 +1,5 @@
 package androidx.media3.extractor;
+import java.io.IOException;
 
 import androidx.media3.common.DataReader;
 import androidx.media3.common.MediaLibraryInfo;
@@ -145,7 +146,7 @@ public final class DefaultExtractorInput implements ExtractorInput {
     }
 
     @Override // androidx.media3.extractor.ExtractorInput
-    public boolean peekFully(byte[] bArr, int i, int i2, boolean z) {
+    public boolean peekFully(byte[] bArr, int i, int i2, boolean z) throws IOException {
         if (!advancePeekPosition(i2, z)) {
             return false;
         }
@@ -208,7 +209,7 @@ public final class DefaultExtractorInput implements ExtractorInput {
     }
 
     @Override // androidx.media3.extractor.ExtractorInput
-    public void peekFully(byte[] bArr, int i, int i2) {
+    public void peekFully(byte[] bArr, int i, int i2) throws IOException {
         peekFully(bArr, i, i2, false);
     }
 

@@ -1922,7 +1922,7 @@ public class PlayerControlView extends FrameLayout {
         Method method3 = null;
         Method method4 = null;
         Method method5;
-        Class<?> cls;
+        Class<?> cls = null;
         Method method6 = null;
         Object r3 = null;
         Method method7 = null;

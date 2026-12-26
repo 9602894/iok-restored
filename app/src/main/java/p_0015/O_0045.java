@@ -49,7 +49,7 @@ public final class O_0045 implements O_0007, O_0010 {
                 if (!O_0006(obj)) {
                     return true;
                 }
-            } catch (IOException e) {
+            } catch (Throwable e) {
                 if (Log.isLoggable("SourceGenerator", 3)) {
                     Log.d("SourceGenerator", "Failed to properly rewind or write data to cache", e);
                 }

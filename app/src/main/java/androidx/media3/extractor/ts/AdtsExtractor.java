@@ -171,7 +171,7 @@ public final class AdtsExtractor implements Extractor {
     }
 
     @Override // androidx.media3.extractor.Extractor
-    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws ParserException {
+    public int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
         Assertions.checkStateNotNull(this.extractorOutput);
         long length = extractorInput.getLength();
         int i = this.flags;

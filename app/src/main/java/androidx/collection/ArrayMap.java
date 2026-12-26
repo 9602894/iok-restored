@@ -240,6 +240,11 @@ public class ArrayMap<K, V> extends SimpleArrayMap<K, V> implements Map<K, V> {
         return super.remove(obj);
     }
 
+    @Override // java.util.Map
+    public boolean remove(Object obj, Object obj2) {
+        return super.remove((K) obj, (V) obj2);
+    }
+
     public boolean removeAll(@NonNull Collection<?> collection) {
         int size = size();
         Iterator<?> it = collection.iterator();

@@ -1386,7 +1386,7 @@ public class ExifInterface {
                 GPS_TIMESTAMP_PATTERN = Pattern.compile("^(\\d{2}):(\\d{2}):(\\d{2})$");
                 DATETIME_PRIMARY_FORMAT_PATTERN = Pattern.compile("^(\\d{4}):(\\d{2}):(\\d{2})\\s(\\d{2}):(\\d{2}):(\\d{2})$");
                 DATETIME_SECONDARY_FORMAT_PATTERN = Pattern.compile("^(\\d{4})-(\\d{2})-(\\d{2})\\s(\\d{2}):(\\d{2}):(\\d{2})$");
-
+                break;
             }
             sExifTagMapsForReading[i] = new HashMap<>();
             sExifTagMapsForWriting[i] = new HashMap<>();
@@ -2009,14 +2009,16 @@ public class ExifInterface {
         }
     }
 
-    private void handleThumbnailFromStrips(ByteOrderedDataInputStream byteOrderedDataInputStream, HashMap map) {
+    private void handleThumbnailFromStrips(ByteOrderedDataInputStream byteOrderedDataInputStream, HashMap map) throws IOException {
         ExifAttribute exifAttribute = (ExifAttribute) map.get(TAG_STRIP_OFFSETS);
         ExifAttribute exifAttribute2 = (ExifAttribute) map.get(TAG_STRIP_BYTE_COUNTS);
         if (exifAttribute == null || exifAttribute2 == null) {
             return;
         }
-        try { long[] jArrConvertToLongArray = ExifInterfaceUtils.convertToLongArray(exifAttribute.getValue(this.mExifByteOrder)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
-        try { long[] jArrConvertToLongArray2 = ExifInterfaceUtils.convertToLongArray(exifAttribute2.getValue(this.mExifByteOrder)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        long[] jArrConvertToLongArray;
+        try { jArrConvertToLongArray = ExifInterfaceUtils.convertToLongArray(exifAttribute.getValue(this.mExifByteOrder)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        long[] jArrConvertToLongArray2;
+        try { jArrConvertToLongArray2 = ExifInterfaceUtils.convertToLongArray(exifAttribute2.getValue(this.mExifByteOrder)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (jArrConvertToLongArray == null || jArrConvertToLongArray.length == 0) {
             Log.w(TAG, "stripOffsets should not be null or have zero length.");
             return;
@@ -2314,12 +2316,13 @@ public class ExifInterface {
         }
     }
 
-    private boolean isSupportedDataType(HashMap map) {
+    private boolean isSupportedDataType(HashMap map) throws Throwable {
         ExifAttribute exifAttribute;
         int intValue;
         ExifAttribute exifAttribute2 = (ExifAttribute) map.get(TAG_BITS_PER_SAMPLE);
         if (exifAttribute2 != null) {
-            try { int[] iArr = (int[]) exifAttribute2.getValue(this.mExifByteOrder); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+            int[] iArr;
+            try { iArr = (int[]) exifAttribute2.getValue(this.mExifByteOrder); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             int[] iArr2 = BITS_PER_SAMPLE_RGB;
             if (Arrays.equals(iArr2, iArr)) {
                 return true;

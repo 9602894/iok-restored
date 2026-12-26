@@ -108,7 +108,7 @@ public class ForwardingAudioSink implements AudioSink {
     }
 
     @Override // androidx.media3.exoplayer.audio.AudioSink
-    public void playToEndOfStream() {
+    public void playToEndOfStream() throws AudioSink.WriteException {
         this.sink.playToEndOfStream();
     }
 

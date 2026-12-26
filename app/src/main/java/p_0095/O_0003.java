@@ -127,7 +127,7 @@ public abstract class O_0003 extends O_0008 implements O_0018 {
         } catch (Exception e) {
             ((p_0034.O_0005) f1963O_0025).O_0005(e);
             o_0017.f1916O_0012 = true;
-            o_0003.O_0003(e.getStatus(), e.getReason());
+            o_0003.O_0003(((org.eclipse.jetty.http.O_0005) e).getStatus(), ((org.eclipse.jetty.http.O_0005) e).getReason());
             if (!z) {
                 return;
             }

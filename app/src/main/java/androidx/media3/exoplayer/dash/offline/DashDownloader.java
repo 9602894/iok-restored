@@ -81,7 +81,7 @@ public final class DashDownloader extends SegmentDownloader<DashManifest> {
         }
     }
 
-    private void addSegmentsForAdaptationSet(DataSource dataSource, AdaptationSet adaptationSet, long j, long j2, boolean z, ArrayList<SegmentDownloader.Segment> arrayList) throws IOException {
+    private void addSegmentsForAdaptationSet(DataSource dataSource, AdaptationSet adaptationSet, long j, long j2, boolean z, ArrayList<SegmentDownloader.Segment> arrayList) throws IOException, InterruptedException {
         for (int i = 0; i < adaptationSet.representations.size(); i++) {
             Representation representation = adaptationSet.representations.get(i);
             try {
@@ -126,7 +126,7 @@ public final class DashDownloader extends SegmentDownloader<DashManifest> {
     }
 
     @Nullable
-    private DashSegmentIndex getSegmentIndex(final DataSource dataSource, final int i, final Representation representation, boolean z) {
+    private DashSegmentIndex getSegmentIndex(final DataSource dataSource, final int i, final Representation representation, boolean z) throws IOException, InterruptedException {
         DashSegmentIndex index = representation.getIndex();
         if (index != null) {
             return index;
@@ -150,7 +150,7 @@ public final class DashDownloader extends SegmentDownloader<DashManifest> {
     }
 
     @Override // androidx.media3.exoplayer.offline.SegmentDownloader
-    public List<SegmentDownloader.Segment> getSegments(DataSource dataSource, DashManifest dashManifest, boolean z) throws IOException {
+    public List<SegmentDownloader.Segment> getSegments(DataSource dataSource, DashManifest dashManifest, boolean z) throws IOException, InterruptedException {
         ArrayList<SegmentDownloader.Segment> arrayList = new ArrayList<>();
         for (int i = 0; i < dashManifest.getPeriodCount(); i++) {
             Period period = dashManifest.getPeriod(i);

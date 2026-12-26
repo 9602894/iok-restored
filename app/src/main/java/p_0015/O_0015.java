@@ -189,7 +189,7 @@ public final class O_0015 implements O_0010, Runnable, Comparable, p_0035.O_0005
         try {
             o_0035O_0006 = O_0006(this.f286O_0028, this.O_0040, this.f285O_0026);
         } catch (Exception e) {
-            e.setLoggingDetails(this.f284O_0031, this.f285O_0026);
+            ((O_0041) e).setLoggingDetails(this.f284O_0031, this.f285O_0026);
             this.f262O_0002.add(e);
             o_0035O_0006 = null;
         }

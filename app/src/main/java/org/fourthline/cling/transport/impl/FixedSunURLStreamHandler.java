@@ -2,6 +2,7 @@ package org.fourthline.cling.transport.impl;
 
 import p_0008.O_0001;
 import androidx.media3.exoplayer.hls.playlist.HlsMediaPlaylist;
+import java.io.IOException;
 import java.io.OutputStream;
 import java.net.ProtocolException;
 import java.net.Proxy;
@@ -10,8 +11,7 @@ import java.net.URLConnection;
 import java.net.URLStreamHandler;
 import java.net.URLStreamHandlerFactory;
 import java.util.logging.Logger;
-import sun.net.www.protocol.http.Handler;
-import sun.net.www.protocol.http.HttpURLConnection;
+import java.net.HttpURLConnection;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class FixedSunURLStreamHandler implements URLStreamHandlerFactory {
@@ -23,11 +23,11 @@ public class FixedSunURLStreamHandler implements URLStreamHandlerFactory {
     public static class UpnpURLConnection extends HttpURLConnection {
         private static final String[] methods = {"GET", HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST, "HEAD", "OPTIONS", "PUT", "DELETE", "SUBSCRIBE", "UNSUBSCRIBE", "NOTIFY"};
 
-        public UpnpURLConnection(URL url, Handler handler) {
-            super(url, handler);
+        public UpnpURLConnection(URL url, URLStreamHandler handler) {
+            super(url);
         }
 
-        public synchronized OutputStream getOutputStream() {
+        public synchronized OutputStream getOutputStream() throws IOException {
             OutputStream outputStream;
             try {
                 String str = this.method;
@@ -44,6 +44,20 @@ public class FixedSunURLStreamHandler implements URLStreamHandlerFactory {
             return outputStream;
         }
 
+        @Override
+        public void connect() throws IOException {
+            this.connected = true;
+        }
+
+        @Override
+        public void disconnect() {
+        }
+
+        @Override
+        public boolean usingProxy() {
+            return false;
+        }
+
         public void setRequestMethod(String str) throws ProtocolException {
             if (this.connected) {
                 throw new ProtocolException("Cannot reset method once connected");
@@ -58,7 +72,7 @@ public class FixedSunURLStreamHandler implements URLStreamHandlerFactory {
         }
 
         public UpnpURLConnection(URL url, String str, int i) {
-            super(url, str, i);
+            super(url);
         }
     }
 
@@ -66,7 +80,7 @@ public class FixedSunURLStreamHandler implements URLStreamHandlerFactory {
     public URLStreamHandler createURLStreamHandler(String str) {
         log.fine("Creating new URLStreamHandler for protocol: " + str);
         if ("http".equals(str)) {
-            return new Handler() { // from class: org.fourthline.cling.transport.impl.FixedSunURLStreamHandler.1
+            return new URLStreamHandler() { // from class: org.fourthline.cling.transport.impl.FixedSunURLStreamHandler.1
                 public URLConnection openConnection(URL url) {
                     return openConnection(url, null);
                 }

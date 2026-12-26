@@ -72,7 +72,7 @@ public final class OggPageHeader {
         this.bodySize = 0;
     }
 
-    public boolean skipToNextPage(ExtractorInput extractorInput) {
+    public boolean skipToNextPage(ExtractorInput extractorInput) throws EOFException {
         return skipToNextPage(extractorInput, -1L);
     }
 

@@ -83,7 +83,12 @@ public final class O_0012 {
             ((p_0034.O_0005) o_0006).O_0006("Channels with connection pending: {}", Integer.valueOf(o_0022.f4260O_0012.f4266O_0005.size()));
         }
         org.eclipse.jetty.client.O_0013 o_0013 = (org.eclipse.jetty.client.O_0013) selectionKey.attachment();
-        O_0009 o_00092 = new O_0009(socketChannel, this, selectionKey, (int) o_0022.f4260O_0012.f4264O_0003.f4233O_0014);
+        O_0009 o_00092;
+        try {
+            o_00092 = new O_0009(socketChannel, this, selectionKey, (int) o_0022.f4260O_0012.f4264O_0003.f4233O_0014);
+        } catch (java.net.SocketException e) {
+            throw new RuntimeException(e);
+        }
         if (o_0013.f4247O_0008) {
             ((p_0034.O_0005) o_0006).O_0006("secure to {}, proxied={}", socketChannel, Boolean.FALSE);
             p_0139.O_0001 o_0001 = o_0013.f4248O_0010;

@@ -120,7 +120,7 @@ public final class O_0026 extends FilterInputStream {
     }
 
     @Override // java.io.FilterInputStream, java.io.InputStream
-    public final synchronized int read() {
+    public final synchronized int read() throws IOException {
         byte[] bArr = this.f628O_0001;
         InputStream inputStream = this.in;
         if (bArr == null || inputStream == null) {
@@ -156,7 +156,7 @@ public final class O_0026 extends FilterInputStream {
     }
 
     @Override // java.io.FilterInputStream, java.io.InputStream
-    public final synchronized long skip(long j) {
+    public final synchronized long skip(long j) throws IOException {
         if (j < 1) {
             return 0L;
         }
@@ -201,7 +201,7 @@ public final class O_0026 extends FilterInputStream {
     }
 
     @Override // java.io.FilterInputStream, java.io.InputStream
-    public final synchronized int read(byte[] bArr, int i, int i2) {
+    public final synchronized int read(byte[] bArr, int i, int i2) throws IOException {
         int i3;
         int i4;
         byte[] bArr2 = this.f628O_0001;

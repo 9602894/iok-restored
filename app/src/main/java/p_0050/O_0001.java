@@ -158,8 +158,12 @@ public final class O_0001 implements O_0019, p_0004.O_0006, O_0043, O_0004, O_00
     public int read(byte[] bArr, int i) throws O_0013 {
         int i2 = 0;
         int i3 = 0;
-        while (i2 < i && (i3 = ((InputStream) this.f841O_0002).read(bArr, i2, i - i2)) != -1) {
-            i2 += i3;
+        try {
+            while (i2 < i && (i3 = ((InputStream) this.f841O_0002).read(bArr, i2, i - i2)) != -1) {
+                i2 += i3;
+            }
+        } catch (IOException e) {
+            throw new O_0013();
         }
         if (i2 == 0 && i3 == -1) {
             throw new O_0013();

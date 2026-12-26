@@ -39,9 +39,13 @@ public final class O_0050 extends O_0160 implements ScheduledFuture, O_0032, Fut
         return zO_0001;
     }
 
-    // java.lang.Comparable
+    @Override // java.lang.Comparable
     public final int compareTo(Object obj) {
-        return this.f3784O_0002.compareTo((Delayed) obj);
+        return compareTo((Delayed) obj);
+    }
+
+    public final int compareTo(Delayed delayed) {
+        return this.f3784O_0002.compareTo(delayed);
     }
 
     @Override // com.google.common.collect.O_0160

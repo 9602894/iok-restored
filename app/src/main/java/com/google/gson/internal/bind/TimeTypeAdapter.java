@@ -28,7 +28,7 @@ public final class TimeTypeAdapter extends TypeAdapter<Time> {
     private final DateFormat format = new SimpleDateFormat("hh:mm:ss a");
 
     @Override // com.google.gson.TypeAdapter
-    public synchronized Time read(JsonReader jsonReader) {
+    public synchronized Time read(JsonReader jsonReader) throws java.io.IOException {
         if (jsonReader.peek() == JsonToken.NULL) {
             try { jsonReader.nextNull(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return null;

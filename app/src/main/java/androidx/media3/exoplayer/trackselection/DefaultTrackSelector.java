@@ -2479,10 +2479,11 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
                 break;
             }
         }
+        final boolean zFinal = z;
         return selectTracksForType(1, mappedTrackInfo, iArr, new TrackInfo.Factory() { // from class: androidx.media3.exoplayer.trackselection.O_0006
             @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo.Factory
             public final List create(int i2, TrackGroup trackGroup, int[] iArr3) {
-                return DefaultTrackSelector.this.lambda$selectAudioTrack$3(parameters, z, iArr2, i2, trackGroup, iArr3);
+                return DefaultTrackSelector.this.lambda$selectAudioTrack$3(parameters, zFinal, iArr2, i2, trackGroup, iArr3);
             }
         }, new O_0001(2));
     }
@@ -2579,10 +2580,11 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         if (parameters.isViewportSizeLimitedByPhysicalDisplaySize && (context = this.context) != null) {
             currentDisplayModeSize = Util.getCurrentDisplayModeSize(context);
         }
+        final Point currentDisplayModeSizeFinal = currentDisplayModeSize;
         return selectTracksForType(2, mappedTrackInfo, iArr, new TrackInfo.Factory() { // from class: androidx.media3.exoplayer.trackselection.O_0003
             @Override // androidx.media3.exoplayer.trackselection.DefaultTrackSelector.TrackInfo.Factory
             public final List create(int i, TrackGroup trackGroup, int[] iArr3) {
-                return DefaultTrackSelector.lambda$selectVideoTrack$1(parameters, str, iArr2, currentDisplayModeSize, i, trackGroup, iArr3);
+                return DefaultTrackSelector.lambda$selectVideoTrack$1(parameters, str, iArr2, currentDisplayModeSizeFinal, i, trackGroup, iArr3);
             }
         }, new O_0001(1));
     }

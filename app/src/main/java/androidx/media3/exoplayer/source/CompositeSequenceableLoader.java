@@ -57,7 +57,7 @@ public final class CompositeSequenceableLoader implements SequenceableLoader {
 
     @Deprecated
     public CompositeSequenceableLoader(SequenceableLoader[] sequenceableLoaderArr) {
-        this(O_0027.copyOf(sequenceableLoaderArr), Collections.nCopies(sequenceableLoaderArr.length, O_0027.of(-1)));
+        this((List) O_0027.copyOf(sequenceableLoaderArr), (List) Collections.nCopies(sequenceableLoaderArr.length, O_0027.of(-1)));
     }
 
     @Override // androidx.media3.exoplayer.source.SequenceableLoader

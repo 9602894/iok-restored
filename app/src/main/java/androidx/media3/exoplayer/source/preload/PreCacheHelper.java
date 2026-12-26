@@ -397,7 +397,7 @@ public final class PreCacheHelper {
                 } catch (CancellationException unused2) {
                 }
             } catch (Exception e2) {
-                this.finalException = e2;
+                this.finalException = (IOException) e2;
             }
             DownloadCallback downloadCallback = this.downloadCallback;
             if (downloadCallback != null) {

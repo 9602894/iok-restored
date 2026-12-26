@@ -185,7 +185,7 @@ final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutput, Load
                         this.progressiveMediaExtractor.seek(currentInputPosition, this.seekTimeUs);
                         this.pendingExtractorSeek = false;
                     }
-                    while (true) {
+                    {
                         long j3 = currentInputPosition;
                         while (true) {
                             if (i != 0 || this.loadCanceled) {

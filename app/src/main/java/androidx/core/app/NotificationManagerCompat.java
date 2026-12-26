@@ -398,7 +398,7 @@ public final class NotificationManagerCompat {
                 return;
             }
             this.mCachedEnabledPackages = enabledListenerPackages;
-            HashSet hashSet = new HashSet();
+            HashSet<ComponentName> hashSet = new HashSet<>();
             for (String str : enabledListenerPackages) {
                 List<ResolveInfo> listQueryIntentServices = this.mContext.getPackageManager().queryIntentServices(new Intent(NotificationManagerCompat.ACTION_BIND_SIDE_CHANNEL).setPackage(str), 0);
                 for (ResolveInfo resolveInfo : listQueryIntentServices) {

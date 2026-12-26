@@ -361,7 +361,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     static {
         String str;
         int iM152 = C0013.m152("۠ۥۣ");
-        while (true) {
+        staticInitLoop: while (true) {
             switch (iM152) {
                 case 1747838:
                     f4short = new short[]{1869, 1797, 1869, 720, 710, 709, 737, 748, 744, 749, 748, 763, 762, 954, 957, 929, 934, 2599, 2619, 2614, 2606, 2610, 2597, 2739, 2730, 2746, 2742, 2749, 2748, 548, 564, 566, 571, 562, 1197, 1198, 1199, 1189, 1184, 680, 693, 674, 687, 696, 683, 672, 702, 3074, 3103, 3097, 3086, 3083, 2166, 2166, 2166, 2166, 2082, 2114, 2114, 2082, 2155, 2155, 1030, 1043, 1028, 1052, SilenceSkippingAudioProcessor.DEFAULT_SILENCE_THRESHOLD_LEVEL, 1026, SilenceSkippingAudioProcessor.DEFAULT_SILENCE_THRESHOLD_LEVEL, 1035, 1030, 1052, 1037, 1046, 1039, 1039, 2708, 2690, 2699, 2690, 2692, 2707, 2791, 2733, 2740, 2728, 2729, 2712, 2723, 2726, 2739, 2726, 2791, 2689, 2709, 2696, 2698, 2791, 2722, 2743, 2720, 2712, 2723, 2726, 2739, 2726, 2791, 2704, 2703, 2690, 2709, 2690, 2791, 2724, 2735, 2726, 2729, 2729, 2722, 2731, 2712, 2732, 2722, 2750, 2791, 2810, 2791, 2808, 700, 697, 678, 693, 655, 693, 672, 695, 655, 700, 697, 675, 676, 1685, 1664, 1665, 3283, 3294, 3278, 3271, 2152, 2110, 2091, 2090, 326, 271, 274, 1434, 1496, 1501, 1480, 1497, 1409, 651, 668, 670, 292, 339, 3159, 3165, 3140, 3131, 3112, 3114, 3104, 3104, 700, 681, 678, 682, 674, 698, 2676, 2667, 2670, 2683, 2666, 2674, 3036, 2944, 2955, 3038, 3173, 3174, 3170, 3168, 529, 529, 529, 529, 549, 549, 524, 524, 1022, 930, 937, 928, 943, 943, 932, 941, 1020, 2166, 2167, 2145, 2161, 2724, 2734, 2722, 2723, 1863, 1878, 1841, 1846, 763, 1703, 1701, 1720, 1712, 1701, 1718, 1722, 28308, 28150, 27609, -30746, 18423, 26745, 2396, 2391, 2398, 2385, 2385, 2394, 2387, 2400, 2385, 2398, 2386, 2394, 769, 772, 785, 768, 260, 259, 278, 261, 259, 1981, 1974, 1980, 2051, 2078, 2051, 2075, 2066, 1283, 1302, 1281, 1337, 1282, 1287, 1298, 1287, 1151, 1130, 1128, 1086, 933, 943, 943, 970, 971, 962, 973, 961, 25723, 26393, 24886, -29431, 19736, 25238, 31637, 22594, -31319, 29125, 1479, 1499, 1473, 1478, 1495, 1489, 967, -28883, 23387, 23943, 27149, 1366, 1371, 1353, 1358, 1381, 1366, 1371, 1352, 1373, 1375, 1381, 1366, 1363, 1356, 1375, 1381, 1373, 1352, 1365, 1359, 1354, 1381, 1363, 1364, 1374, 1375, 1346, 1752, 1749, 1735, 1728, 1771, 1752, 1757, 1730, 1745, 1771, 1747, 1734, 1755, 1729, 1732, 1771, 1757, 1754, 1744, 1745, 1740, 2198, 2203, 2185, 2190, 2213, 2198, 2195, 2188, 2207, 2213, 2201, 2194, 2203, 2196, 2196, 2207, 2198, 2213, 2195, 2196, 2206, 2207, 2178, 897, 927, 897, 30144, -31088, 2852, 1294, 1283, 1297, 1302, 1341, 1294, 1291, 1300, 1287, 1341, 1285, 1296, 1293, 1303, 1298, 1341, 1291, 1292, 1286, 1287, 1306, 705, 716, 734, 729, 754, 705, 708, 731, 712, 754, 718, 709, 716, 707, 707, 712, 705, 754, 708, 707, 713, 712, 725, 3168, 3181, 3199, 3192, 3155, 3168, 3181, 3198, 3179, 3177, 3155, 3168, 3173, 3194, 3177, 3155, 3179, 3198, 3171, 3193, 3196, 3155, 3173, 3170, 3176, 3177, 3188, 2463, 2498, 2526, 2500, 2499, 2514, 2516, 1134, 1136, 1134, 30958, -29762, 2861, 22895, -26862, 18459, 26517, 28661, 23623, 22876, 28603, 28863, 23157, 24962, 22288, -26259, -25350, 22307, 2484, 2484, 2487, 2487, 2486, 2486, 2481, 2481, 2480, 2480, 2483, 2483, 2482, 2482, 2493, 2493, 2492, 2492, 2485, 2485, -25350, 22307, -25350, 22307, -25350, 22307, -25350, 22307, -25350, 22307, -25350, 22307, -25350, 22307, -25350, 22307, -25350, 22307, -25350, 22307, -25922, -30239, 24542, 25641, 21179, -25402, -26287, 21128, 3103, 3103, 3100, 3100, 3101, 3101, 3098, 3098, 3099, 3099, 3096, 3096, 3097, 3097, 3094, 3094, 3095, 3095, 3102, 3102, -26287, 21128, -26287, 21128, -26287, 21128, -26287, 21128, -26287, 21128, -26287, 21128, -26287, 21128, 1288, 1777, 1305, 1006, 995, 995, 976, 999, 1002, 1006, 1003, 1002, 1021, 1020, 976, 999, 1006, 1020, 999, 994, 1006, 1023, 1207, 1195, 1190, 1214, 1186, 1205, 1167, 1190, 1204, 1199, 1162, 1190, 1207, 1225, 1237, -29938, 31468, 26452, 24034, 549, 514, 542, 537, 1335, 1281, 1281, 1295, 1318, 1285, 1287, 1295, 1329, 1302, 1288, 21381, 24677, 27996, -29027, 30087, 26590, 1603, 1615, 1614, 1620, 1605, 1624, 1620, 27861, 29649, 30138, -25868, 2515, 2497, 2502, 2514, 2509, 2497, 2515, 2243, 2261, 2256, 2255, 2268, 3061, 3050, 3047, 3046, 3052, 1231, 1235, 1236, 1226, 822, 818, 815, 813, 1550, 1607, 1550, 1842, 1914, 1842, 1814, 1873, 1814, 695, 753, 695, 2623, 2682, 2623, 879, 811, 879, 1451, 1512, 1451, 698, 760, 698, 1082, 1064, 1071, 1083, 1060, 1064, 1082, 1143, 1122, 1122, 1125, 1085, 1070, 1143, 1122, 1122, 1073, 1056, 1058, 1071, 1060, 1057, 1064, 1143, 1122, 1122, 1124, 1138, 1125, 1061, 1081, 1081, 1085, 1123, 1127, 1124, 3103, 3133, 3112, 3131, 3134, 3134, 3123, 3197, 3175, 3196, 3170, 3186, 3194, 3077, 3131, 3132, 3126, 3133, 3109, 3105, 3186, 3100, 3078, 3186, 3171, 3170, 3196, 3170, 3177, 3186, 3077, 3131, 3132, 3172, 3174, 3177, 3186, 3114, 3172, 3174, 3195, 3186, 3091, 3106, 3106, 3134, 3127, 3077, 3127, 3120, 3097, 3131, 3110, 3197, 3175, 3169, 3173, 3196, 3169, 3172, 3186, 3194, 3097, 3098, 3078, 3103, 3102, 3198, 3186, 3134, 3131, 3129, 3127, 3186, 3093, 3127, 3121, 3129, 3133, 3195, 3186, 3089, 3130, 3104, 3133, 3135, 3127, 3197, 3171, 3169, 3169, 3196, 3170, 3196, 3170, 3196, 3170, 3186, 3073, 3123, 3124, 3123, 3104, 3131, 3197, 3175, 3169, 3173, 3196, 3169, 3172, 3134, 3132, 3121, 3130, 3135, 3126, 3177, 3196, 3196, 1935, 1965, 1976, 1963, 1966, 1966, 1955, 2029, 2039, 2028, 2034, 2018, 2026, 1934, 1963, 1964, 1975, 1978, 2041, 2018, 1923, 1964, 1958, 1968, 1965, 1963, 1958, 2018, 2035, 2038, 2041, 2018, 1938, 1963, 1978, 1959, 1966, 2018, 2037, 2027, 2018, 1923, 1970, 1970, 1966, 1959, 1941, 1959, 1952, 1929, 1963, 1974, 2029, 2039, 2033, 2037, 2028, 2033, 2036, 2018, 2026, 1929, 1930, 1942, 1935, 1934, 2030, 2018, 1966, 1963, 1961, 1959, 2018, 1925, 1959, 1953, 1961, 1965, 2027, 2018, 1921, 1962, 1968, 1965, 1967, 1959, 2029, 2035, 2032, 2034, 2028, 2034, 2028, 2034, 2028, 2034, 2018, 1935, 1965, 1952, 1963, 1966, 1959, 2018, 1937, 1955, 1956, 1955, 1968, 1963, 2029, 2039, 2033, 2037, 2028, 2033, 2036, 2952, 2990, 3000, 2991, 3056, 2972, 3002, 3000, 2995, 2985, 1557, 1560, 1564, 1561, 1560, 1551, 1550, 2315, 2327, 2330, 2306, 2334, 2313, 787, 801, 806, 786, 813, 801, 819, -26694, 24801, -30041, 25812, 23157, -29087, 868, 1723, 1791, 1761, 
@@ -384,7 +384,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                 case 1752615:
                     f2961O_0077 = new HashSet();
                     iM152 = (C0015.f6 + C0015.f6) ^ (-1747220);
-                    break;
+                    break staticInitLoop;
+                default:
+                    break staticInitLoop;
             }
         }
     }
@@ -19048,6 +19050,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                         }
                                                         if (!C0014.m254(arrayList2)) {
                                                             break;
+                                                        }
                                                             if (C0014.m254(arrayList2)) {
                                                                 C0016.m623(arrayList2);
                                                                 mapM445 = m445();
@@ -19084,7 +19087,6 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                                 }
                                                                 C0016.m589(m286(o_0009), strM104, arrayList2);
                                                             }
-                                                        }
                                                     }
                                                 } catch (Exception e5) {
                                                 }
@@ -19149,6 +19151,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                                         }
                                                                         if (!C0014.m254(arrayList2)) {
                                                                             break;
+                                                                        }
                                                                             if (C0014.m254(arrayList2)) {
                                                                                 C0016.m623(arrayList2);
                                                                                 mapM445 = m445();
@@ -19185,7 +19188,6 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                                                 }
                                                                                 C0016.m589(m286(o_0009), strM104, arrayList2);
                                                                             }
-                                                                        }
                                                                     }
                                                                 }
                                                                 if (!C0016.m584(strM605) && !C0016.m584(strM372) && !C0016.m584(strM373)) {
@@ -19234,6 +19236,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                                         }
                                                                         if (!C0014.m254(arrayList2)) {
                                                                             break;
+                                                                        }
                                                                             if (C0014.m254(arrayList2)) {
                                                                                 C0016.m623(arrayList2);
                                                                                 mapM445 = m445();
@@ -19270,7 +19273,6 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                                                 }
                                                                                 C0016.m589(m286(o_0009), strM104, arrayList2);
                                                                             }
-                                                                        }
                                                                     }
                                                                 }
                                                             } catch (Exception e9) {
@@ -22142,10 +22144,11 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1748741:
+                    final int iM284Final = iM284;
                     C0013.m145(this, new Runnable() { // from class: O_0060.O_0002
                         @Override // java.lang.Runnable
                         public final void run() {
-                            LivePlayActivity.f2958O_0069.f3094O_0038.notifyItemChanged(iM284, 0);
+                            LivePlayActivity.f2958O_0069.f3094O_0038.notifyItemChanged(iM284Final, 0);
                         }
                     });
                     iM152 = (C0017.f10 ^ C0013.f2) + 1750404;
@@ -27551,17 +27554,17 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:86:0x041f. Please report as an issue. */
     @Override // com.github.tvbox.osc.base.O_0001
     public final void init() {
-        boolean z;
-        Bitmap bitmapM124;
-        int i;
+        boolean z = false;
+        Bitmap bitmapM124 = null;
+        int i = 0;
         O_0001 o_0001M344 = m344(this);
         O_0012 o_0012M360 = m360();
         int i2 = 1616;
-        while (true) {
+        loopI2: while (true) {
             i2 ^= 1633;
             switch (i2) {
                 case 14:
-                    break;
+                    break loopI2;
                 case 49:
                     i2 = o_0012M360 == null ? 1709 : 1678;
                     break;
@@ -27570,22 +27573,22 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                         try {
                             O_0012 o_0012M361 = m360();
                             int i3 = 1740;
-                            while (true) {
+                            loopI3: while (true) {
                                 i3 ^= 1757;
                                 switch (i3) {
                                     case 17:
                                         i3 = o_0012M361 == null ? 1833 : 1802;
                                         break;
                                     case 54:
-                                        break;
+                                        break loopI3;
                                     case 471:
-                                        break;
+                                        break loopI3;
                                     case TbsListener.ErrorCode.INFO_CODE_MINIQB /* 500 */:
                                         O_0012 o_0012 = new O_0012();
                                         o_0012.f1606O_0001 = o_0001M344;
                                         boolean zM364 = m364();
                                         int i4 = 1864;
-                                        while (true) {
+                                        loopI4: while (true) {
                                             i4 ^= 1881;
                                             switch (i4) {
                                                 case 17:
@@ -27598,14 +27601,14 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                     C0016.m589(map, C0014.m239(m359(), 1085, 21, 2179), boolM270);
                                                     m423(map);
                                                     m453(o_0001M344, new p_0056.O_0007());
-                                                    break;
+                                                    break loopI4;
                                                 case 47417:
                                                     int i5 = 48767;
-                                                    while (true) {
+                                                    loopI5: while (true) {
                                                         i5 ^= 48784;
                                                         switch (i5) {
                                                             case 14:
-                                                                break;
+                                                                break loopI5;
                                                             case TbsListener.ErrorCode.DECOUPLE_TPATCH_FAIL /* 239 */:
                                                                 i5 = 48798;
                                                                 continue;
@@ -27615,18 +27618,18 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                     }
 
                                                 case 47483:
-                                                    break;
+                                                    break loopI4;
                                                 default:
-                                                    break;
+                                                    break loopI4;
                                             }
                                         }
 
                                         int i6 = 48891;
-                                        while (true) {
+                                        loopI6: while (true) {
                                             i6 ^= 48908;
                                             switch (i6) {
                                                 case 22:
-                                                    break;
+                                                    break loopI6;
                                                 case 503:
                                                     i6 = 48922;
                                                     continue;
@@ -27634,9 +27637,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                     continue;
                                             }
                                         }
-                                        break;
+                                        break loopI3;
                                     default:
-                                        break;
+                                        break loopI3;
                                 }
                             }
 
@@ -27655,11 +27658,12 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                         }
                     }
 
-                    while (true) {
+                    int i8 = 49790;
+                    loopI8: while (true) {
                         i8 ^= 49807;
                         switch (i8) {
                             case 18:
-                                break;
+                                break loopI8;
                             case TbsListener.ErrorCode.TPATCH_BACKUP_NOT_VALID /* 241 */:
                                 i8 = 49821;
                                 continue;
@@ -27667,11 +27671,11 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                 continue;
                         }
                     }
-                    break;
+                    break loopI2;
                 case TbsListener.ErrorCode.DECOUPLE_TPATCH_FAIL /* 239 */:
-                    break;
+                    break loopI2;
                 default:
-                    break;
+                    break loopI2;
             }
         }
 
@@ -27697,14 +27701,14 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         p_0042.O_0001 o_0001M386 = m386();
         p_0042.O_0005 o_0005 = (p_0042.O_0005) m399(o_0001M386);
         int i9 = 49914;
-        while (true) {
+        loopI9: while (true) {
             i9 ^= 49931;
             switch (i9) {
                 case 497:
                     i9 = o_0005 != null ? 50658 : 50627;
                     break;
                 case 1711:
-                    break;
+                    break loopI9;
                 case 1736:
                     while (true) {
                         int iM478 = m478();
@@ -27746,14 +27750,14 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                             m438(o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1);
                             int iM629 = C0016.m629(C0013.m177());
                             int i10 = 50813;
-                            while (true) {
+                            loopI10: while (true) {
                                 i10 ^= 50830;
                                 switch (i10) {
                                     case 18:
-                                        break;
+                                        break loopI10;
                                     case 53:
                                         z = false;
-                                        break;
+                                        break loopI10;
                                     case 243:
                                         i10 = iM629 > 0 ? 51557 : 50875;
                                         break;
@@ -27773,18 +27777,18 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                             }
                                             break;
                                         }
-                                        break;
+                                        break loopI10;
                                     default:
-                                        break;
+                                        break loopI10;
                                 }
                             }
                             m437(z, m478());
                             int i12 = 51712;
-                            while (true) {
+                            loopI12: while (true) {
                                 i12 ^= 51729;
                                 switch (i12) {
                                     case 14:
-                                        break;
+                                        break loopI12;
                                     case 15:
                                     case 16:
                                     default:
@@ -27799,53 +27803,54 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                             m415((p_0042.O_0005) m399(o_0001M386));
                             int iM479 = m478();
                             int i13 = 51836;
-                            while (true) {
+                            loopI13: while (true) {
                                 i13 ^= 51853;
                                 switch (i13) {
                                     case TbsListener.ErrorCode.TPATCH_BACKUP_NOT_VALID /* 241 */:
                                         i13 = iM479 >= 9999 ? 52580 : 52549;
                                         break;
                                     case 1963:
-                                        break;
+                                        break loopI13;
                                     case 1992:
                                         int i14 = 1509425;
-                                        while (true) {
+                                        loopI14: while (true) {
                                             i14 ^= 1509442;
                                             switch (i14) {
                                                 case 18:
-                                                    break;
+                                                    break loopI14;
                                                 case 115:
                                                     i14 = 1509456;
                                                     break;
                                             }
                                         }
-                                        break;
+                                        break loopI13;
                                     case 2025:
-                                        break;
+                                        break loopI13;
                                     default:
-                                        break;
+                                        break loopI13;
                                 }
                             }
                         }
+                            break;
                     }
-                    break;
+                    break loopI9;
                 case 1769:
                     int i15 = 50689;
-                    while (true) {
+                    loopI15: while (true) {
                         i15 ^= 50706;
                         switch (i15) {
                             case 19:
                                 i15 = 50720;
                                 continue;
                             case 50:
-                                break;
+                                break loopI15;
                             default:
                                 continue;
                         }
                     }
-                    break;
+                    break loopI9;
                 default:
-                    break;
+                    break loopI9;
             }
         }
         String strM462 = m462(m329(C0014.m239(m359(), 1327, 7, 2256), m278(m355((p_0042.O_0005) m399(m386()))), C0013.m171(m359(), 1334, 1, 2609)), C0013.m171(m359(), 1335, 1, 1878), m478());
@@ -27859,101 +27864,11 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         try {
             BitMatrix bitMatrixM390 = m390(qRCodeWriter, strM462, m481(), iM288, iM289, map2);
             int[] iArr = new int[iM288 * iM289];
-            int i16 = 0;
-            while (true) {
-                int i17 = 52611;
-                while (true) {
-                    i17 ^= 52628;
-                    switch (i17) {
-                        case 23:
-                            i17 = i16 < iM289 ? 52704 : 52673;
-                            break;
-                        case 54:
-                            break;
-                        case 85:
-                            break;
-                        case 116:
-                            int i18 = 0;
-                            while (true) {
-                                int i19 = 52735;
-                                while (true) {
-                                    i19 ^= 52752;
-                                    switch (i19) {
-                                        case 14:
-                                            break;
-                                        case 45:
-                                            break;
-                                        case 1007:
-                                            i19 = i18 < iM288 ? 53479 : 52797;
-                                            break;
-                                        case 7927:
-                                            boolean zM345 = m345(bitMatrixM390, i18, i16);
-                                            int i20 = 53510;
-                                            while (true) {
-                                                i20 ^= 53527;
-                                                switch (i20) {
-                                                    case 17:
-                                                        i20 = zM345 ? 53603 : 53572;
-                                                        break;
-                                                    case 50:
-                                                        break;
-                                                    case 83:
-                                                        iArr[(i16 * iM288) + i18] = -1;
-                                                        break;
-                                                    case 116:
-                                                        iArr[(i16 * iM288) + i18] = 0;
-                                                        int i21 = 53634;
-                                                        while (true) {
-                                                            i21 ^= 53651;
-                                                            switch (i21) {
-                                                                case 17:
-                                                                    i21 = 53665;
-                                                                    break;
-                                                                case 50:
-                                                                    break;
-                                                                default:
-                                                                    break;
-                                                            }
-                                                        }
-                                                        break;
-                                                    default:
-                                                        break;
-                                                }
-                                            }
-                                            i18++;
-                                            int i22 = 54533;
-                                            while (true) {
-                                                i22 ^= 54550;
-                                                switch (i22) {
-                                                    case 19:
-                                                        i22 = 54564;
-                                                        break;
-                                                    case 50:
-                                                        break;
-                                                }
-                                            }
-                                            break;
-                                        default:
-                                            break;
-                                    }
-                                    i16++;
-                                    int i23 = 54657;
-                                    while (true) {
-                                        i23 ^= 54674;
-                                        switch (i23) {
-                                            case 19:
-                                                i23 = 54688;
-                                                break;
-                                            case 50:
-                                                break;
-                                        }
-                                    }
-                                }
-                            }
-                            break;
-                        default:
-                            break;
-                    }
+            for (int i16 = 0; i16 < iM289; i16++) {
+                for (int i18 = 0; i18 < iM288; i18++) {
+                    iArr[(i16 * iM288) + i18] = m345(bitMatrixM390, i18, i16) ? 0 : -1;
+                }
+            }
                     bitmapM124 = C0013.m124(iArr, 0, iM288, iM288, iM289, C0014.m188());
                     int i24 = 55432;
                     while (true) {
@@ -28002,37 +27917,37 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                 C0013.m107(textView2, 8);
                                 SubtitleView subtitleViewM729 = C0017.m729();
                                 int i26 = 55680;
-                                while (true) {
+                                loopI26: while (true) {
                                     i26 ^= 55697;
                                     switch (i26) {
                                         case 17:
                                             i26 = subtitleViewM729 == null ? 56424 : 56393;
                                             break;
                                         case 1467:
-                                            break;
+                                            break loopI26;
                                         case 1496:
                                             m280(subtitleViewM729);
                                             m336(C0017.m729(), false);
                                             m317(C0017.m729(), false);
                                             m467(C0017.m729(), new CaptionStyleCompat(-1, 0, 0, 2, -16777216, null));
-                                            break;
+                                            break loopI26;
                                         case 1529:
                                             int i27 = 56455;
-                                            while (true) {
+                                            loopI27: while (true) {
                                                 i27 ^= 56472;
                                                 switch (i27) {
                                                     case 31:
                                                         i27 = 56486;
                                                         continue;
                                                     case 62:
-                                                        break;
+                                                        break loopI27;
                                                     default:
                                                         continue;
                                                 }
                                             }
-                                            break;
+                                            break loopI26;
                                         default:
-                                            break;
+                                            break loopI26;
                                     }
                                 }
                                 this.f2978O_0014 = (LinearLayout) C0013.m105(this, R.id.tvBottomLayout);
@@ -28061,33 +27976,34 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                 this.f3004O_0083 = textView4;
                                 boolean zM167 = C0013.m167(C0013.m177());
                                 int i28 = 56579;
-                                while (true) {
+                                loopI28: while (true) {
                                     i28 ^= 56596;
                                     switch (i28) {
                                         case 23:
                                             if (zM167) {
                                                 i28 = 1507472;
+                                                continue;
                                             }
                                             break;
                                         case 54:
                                             break;
                                         case 85:
                                             i = 8;
-                                            break;
+                                            break loopI28;
                                         case 1564036:
                                             i = 0;
                                             int i29 = 1507503;
-                                            while (true) {
+                                            loopI29: while (true) {
                                                 i29 ^= 1507520;
                                                 switch (i29) {
                                                     case 14:
-                                                        break;
+                                                        break loopI29;
                                                     case 111:
                                                         i29 = 1507534;
                                                         break;
                                                 }
                                             }
-                                            break;
+                                            break loopI28;
                                         default:
                                             continue;
                                     }
@@ -28120,21 +28036,21 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                 C0013.m182(o_0018M177);
                                 Appoint appoint2 = (Appoint) m460(C0016.m627(m359(), 1350, 11, 2683), appoint);
                                 int i30 = 1507627;
-                                while (true) {
+                                loopI30: while (true) {
                                     i30 ^= 1507644;
                                     switch (i30) {
                                         case 23:
                                             i30 = appoint2 != null ? 1507720 : 1507689;
                                             break;
                                         case 85:
-                                            break;
+                                            break loopI30;
                                         case 118:
-                                            break;
+                                            break loopI30;
                                         case 180:
                                             long jM645 = C0016.m645() / 1000;
                                             long jM371 = m371(appoint2);
                                             int i31 = 1507751;
-                                            while (true) {
+                                            loopI31: while (true) {
                                                 i31 ^= 1507768;
                                                 switch (i31) {
                                                     case 31:
@@ -28142,48 +28058,48 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                         break;
                                                     case 1335:
                                                         int i32 = 1508526;
-                                                        while (true) {
+                                                        loopI32: while (true) {
                                                             i32 ^= 1508543;
                                                             switch (i32) {
                                                                 case 17:
                                                                     i32 = 1508557;
                                                                     continue;
                                                                 case 114:
-                                                                    break;
+                                                                    break loopI32;
                                                                 default:
                                                                     continue;
                                                             }
                                                         }
-                                                        break;
+                                                        break loopI31;
                                                     case 1480:
                                                         int i33 = 1508650;
-                                                        while (true) {
+                                                        loopI33: while (true) {
                                                             i33 ^= 1508667;
                                                             switch (i33) {
                                                                 case 17:
                                                                     i33 = jM371 > jM645 ? 1509394 : 1508712;
                                                                     break;
                                                                 case 83:
-                                                                    break;
+                                                                    break loopI33;
                                                                 case 114:
-                                                                    break;
+                                                                    break loopI33;
                                                                 case 3369:
                                                                     C0013.m134(C0017.m671(this), 26248, (jM371 - jM645) * 1000);
-                                                                    break;
+                                                                    break loopI33;
                                                                 default:
-                                                                    break;
+                                                                    break loopI33;
                                                             }
                                                         }
-                                                        break;
+                                                        break loopI31;
                                                     case 1513:
-                                                        break;
+                                                        break loopI31;
                                                     default:
-                                                        break;
+                                                        break loopI31;
                                                 }
                                             }
-                                            break;
+                                            break loopI30;
                                         default:
-                                            break;
+                                            break loopI30;
                                     }
                                 }
                                 m430(new p_0060.O_0001(this, 0));
@@ -28197,11 +28113,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                             m479(1, C0013.m171(m359(), 1342, 8, 1534));
                         }
                     }
-                }
-            }
-        } catch (WriterException e3) {
+        } catch (Exception e3) {
             int i34 = 53758;
-            while (true) {
+            loopI34: while (true) {
                 i34 ^= 53775;
                 switch (i34) {
                     case 1009:
@@ -28210,7 +28124,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     case 1703:
                         C0016.m597(e3);
                         bitmapM124 = null;
-                        break;
+                        break loopI34;
                     default:
                         continue;
                 }
@@ -28880,52 +28794,53 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:83:0x018e. Please report as an issue. */
     @Override // androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
     public final void onDestroy() {
-        int i;
-        int i2;
+        int i = 0;
+        int i2 = 0;
         super.onDestroy();
         ObjectAnimator objectAnimatorM607 = C0016.m607(this);
         int i3 = 1616;
-        while (true) {
+        loopD3: while (true) {
             i3 ^= 1633;
             switch (i3) {
                 case 14:
-                    break;
+                    break loopD3;
                 case 49:
                     i3 = objectAnimatorM607 != null ? 1709 : 1678;
                     break;
                 case TbsListener.ErrorCode.APK_INVALID /* 204 */:
                     C0013.m184(objectAnimatorM607);
-                    break;
+                    break loopD3;
                 case TbsListener.ErrorCode.DECOUPLE_TPATCH_FAIL /* 239 */:
-                    break;
+                    break loopD3;
                 default:
-                    break;
+                    break loopD3;
             }
         }
 
 
+        O_0022 o_0022M197 = null;
 
 
         int i4 = 1740;
-        while (true) {
+        loopD4: while (true) {
             i4 ^= 1757;
             switch (i4) {
                 case 17:
                     i4 = o_0022M197 != null ? 1833 : 1802;
                     break;
                 case 54:
-                    break;
+                    break loopD4;
                 case 471:
-                    break;
+                    break loopD4;
                 case TbsListener.ErrorCode.INFO_CODE_MINIQB /* 500 */:
                     C0016.m623(m417(m308(o_0022M197)));
                     m374(m351(o_0022M197), o_0022M197);
                     App appM573 = C0016.m573();
                     m361(appM573, C0013.m171(m359(), 1413, 7, 3030));
                     C0013.m176(appM573, m388());
-                    break;
+                    break loopD4;
                 default:
-                    break;
+                    break loopD4;
             }
         }
         C0013.m176(this, this);
@@ -28937,6 +28852,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                 case 17:
                     if (o_0002M382 != null) {
                         i5 = 48736;
+                        continue;
                     }
                     break;
                 case 47384:
@@ -28947,37 +28863,38 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     com.android.cast.dlna.dmr.service.O_0005.f2828O_0001 = null;
                     VideoView videoViewM101 = C0013.m101(this);
                     int i6 = 48767;
-                    while (true) {
+                    loopD6: while (true) {
                         i6 ^= 48784;
                         switch (i6) {
                             case 14:
-                                break;
+                                break loopD6;
                             case 45:
-                                break;
+                                break loopD6;
                             case 76:
                                 m413(videoViewM101);
                                 m401(C0013.m101(this));
                                 this.f2970O_0003 = null;
-                                break;
+                                break loopD6;
                             case TbsListener.ErrorCode.DECOUPLE_TPATCH_FAIL /* 239 */:
                                 i6 = videoViewM101 != null ? 48860 : 48829;
                                 break;
                             default:
-                                break;
+                                break loopD6;
                         }
                     }
                     ZLives zLivesM115 = C0013.m115(this);
                     int i7 = 48891;
-                    while (true) {
+                    loopD7: while (true) {
                         i7 ^= 48908;
                         switch (i7) {
                             case 22:
-                                break;
+                                break loopD7;
                             case 53:
-                                break;
+                                break loopD7;
                             case 503:
                                 if (zLivesM115 != null) {
                                     i7 = 49635;
+                                    continue;
                                 }
                                 break;
                             case 32495:
@@ -28991,39 +28908,39 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     p_0042.O_0005 o_0005 = (p_0042.O_0005) m399(m386());
                     int i8 = 49666;
-                    while (true) {
+                    loopD8: while (true) {
                         i8 ^= 49683;
                         switch (i8) {
                             case 17:
                                 i8 = o_0005 != null ? 49759 : 49728;
                                 break;
                             case 50:
-                                break;
+                                break loopD8;
                             case 76:
                                 boolean zM463 = m463(o_0005);
                                 int i9 = 49790;
-                                while (true) {
+                                loopD9: while (true) {
                                     i9 ^= 49807;
                                     switch (i9) {
                                         case 18:
-                                            break;
+                                            break loopD9;
                                         case 51:
-                                            break;
+                                            break loopD9;
                                         case 84:
                                             m415(o_0005);
-                                            break;
+                                            break loopD9;
                                         case TbsListener.ErrorCode.TPATCH_BACKUP_NOT_VALID /* 241 */:
                                             i9 = zM463 ? 49883 : 49852;
                                             break;
                                         default:
-                                            break;
+                                            break loopD9;
                                     }
                                 }
-                                break;
+                                break loopD8;
                             case 83:
-                                break;
+                                break loopD8;
                             default:
-                                break;
+                                break loopD8;
                         }
                     }
                     p_0080.O_0006 o_0006M330 = m330();
@@ -29032,27 +28949,27 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                         try {
                             List list = (List) C0017.m655(m354(o_0006M330), this);
                             int i10 = 49914;
-                            while (true) {
+                            loopD10: while (true) {
                                 i10 ^= 49931;
                                 switch (i10) {
                                     case 497:
                                         i10 = list != null ? 50658 : 50627;
                                         break;
                                     case 1711:
-                                        break;
+                                        break loopD10;
                                     case 1736:
                                         O_0007 o_0007M375 = m375(o_0006M330);
                                         Level levelM269 = C0014.m269();
                                         StringBuilder sb = new StringBuilder(strM171);
                                         C0013.m174(sb, C0013.m182(this));
                                         m443(o_0007M375, levelM269, C0014.m231(sb));
-                                        break;
+                                        break loopD10;
                                     case 1769:
                                         Iterator itM709 = C0017.m709(list);
-                                        while (true) {
+                                        loopIter: while (true) {
                                             boolean zM157 = C0013.m157(itM709);
                                             int i11 = 50689;
-                                            while (true) {
+                                            loopD11: while (true) {
                                                 i11 ^= 50706;
                                                 switch (i11) {
                                                     case 19:
@@ -29065,90 +28982,90 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                     case 76:
                                                         List list2 = (List) C0017.m655(m450(o_0006M330), (Class) C0014.m218(itM709));
                                                         int i12 = 50813;
-                                                        while (true) {
+                                                        loopD12: while (true) {
                                                             i12 ^= 50830;
                                                             switch (i12) {
                                                                 case 18:
-                                                                    break;
+                                                                    break loopD12;
                                                                 case 53:
-                                                                    break;
+                                                                    break loopD12;
                                                                 case 243:
                                                                     i12 = list2 != null ? 51557 : 50875;
                                                                     break;
                                                                 case 4075:
                                                                     int iM156 = C0013.m156(list2);
                                                                     int i13 = 0;
-                                                                    while (true) {
+                                                                    loopD13: while (true) {
                                                                         int i14 = 51588;
-                                                                        while (true) {
+                                                                        loopD14: while (true) {
                                                                             i14 ^= 51605;
                                                                             switch (i14) {
                                                                                 case 17:
                                                                                     i14 = i13 < iM156 ? 51681 : 51650;
                                                                                     break;
                                                                                 case 54:
-                                                                                    break;
+                                                                                    break loopD14;
                                                                                 case 87:
-                                                                                    break;
+                                                                                    break loopD13;
                                                                                 case 116:
                                                                                     p_0080.O_0015 o_0015 = (p_0080.O_0015) C0016.m562(list2, i13);
                                                                                     com.github.tvbox.osc.ui.dialog.O_0003 o_0003M447 = m447(o_0015);
                                                                                     int i15 = 51712;
-                                                                                    while (true) {
+                                                                                    loopD15: while (true) {
                                                                                         i15 ^= 51729;
                                                                                         switch (i15) {
                                                                                             case 14:
-                                                                                                break;
+                                                                                                break loopD15;
                                                                                             case 17:
                                                                                                 i15 = (Object) o_0003M447 == this ? 51805 : 51774;
                                                                                                 break;
                                                                                             case 47:
                                                                                                 i2 = i13;
-                                                                                                break;
+                                                                                                break loopD15;
                                                                                             case 76:
                                                                                                 o_0015.f2127O_0003 = false;
                                                                                                 C0013.m163(list2, i13);
                                                                                                 i2 = i13 - 1;
                                                                                                 iM156--;
-                                                                                                break;
+                                                                                                break loopD15;
                                                                                             default:
-                                                                                                break;
+                                                                                                break loopD15;
                                                                                         }
                                                                                     }
                                                                                     i13 = i2 + 1;
                                                                                     int i16 = 51836;
-                                                                                    while (true) {
+                                                                                    loopD16: while (true) {
                                                                                         i16 ^= 51853;
                                                                                         switch (i16) {
                                                                                             case TbsListener.ErrorCode.TPATCH_BACKUP_NOT_VALID /* 241 */:
                                                                                                 i16 = 52518;
                                                                                                 break;
                                                                                             case 1963:
-                                                                                                break;
+                                                                                                break loopD16;
                                                                                         }
                                                                                     }
-                                                                                    break;
+                                                                                    break loopD14;
                                                                                 default:
-                                                                                    break;
+                                                                                    break loopD14;
                                                                             }
                                                                         }
                                                                     }
-                                                                    break;
+                                                                    break loopD12;
                                                                 default:
-                                                                    break;
+                                                                    break loopD12;
                                                             }
                                                         }
-                                                        break;
+                                                        break loopD11;
                                                     default:
                                                         break;
                                                 }
                                                 C0014.m263(m354(o_0006M330), this);
                                                 int i17 = 52735;
-                                                while (true) {
+                                                loopD17: while (true) {
                                                     i17 ^= 52752;
                                                     switch (i17) {
                                                         case 14:
-                                                            break;
+                                                            break loopD17;
                                                         case 1007:
                                                             i17 = 52766;
                                                             continue;
@@ -29156,11 +29073,12 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                             continue;
                                                     }
                                                 }
+                                                break loopIter;
                                             }
                                         }
-                                        break;
+                                        break loopD10;
                                     default:
-                                        break;
+                                        break loopD10;
                                 }
                             }
                         } catch (Throwable th) {
@@ -29179,87 +29097,88 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     p_0015.O_0008 o_0008M99 = C0013.m99(this);
                     int i19 = 53510;
-                    while (true) {
+                    loopD19: while (true) {
                         i19 ^= 53527;
                         switch (i19) {
                             case 17:
                                 i19 = o_0008M99 != null ? 53603 : 53572;
                                 break;
                             case 50:
-                                break;
+                                break loopD19;
                             case 83:
-                                break;
+                                break loopD19;
                             case 116:
                                 HashSet hashSet = (HashSet) m292(o_0008M99);
                                 try {
                                     try {
                                         boolean zM274 = C0014.m274(hashSet);
                                         int i20 = 53634;
-                                        while (true) {
+                                        loopD20: while (true) {
                                             i20 ^= 53651;
                                             switch (i20) {
                                                 case 17:
                                                     i20 = !zM274 ? 53727 : 53696;
                                                     break;
                                                 case 50:
-                                                    break;
+                                                    break loopD20;
                                                 case 76:
                                                     C0013.m176((LivePlayActivity) m457(o_0008M99), (p_0076.O_0002) m434(o_0008M99));
                                                     int i21 = 53758;
-                                                    while (true) {
+                                                    loopD21: while (true) {
                                                         i21 ^= 53775;
                                                         switch (i21) {
                                                             case 1009:
                                                                 i21 = 54440;
                                                                 continue;
                                                             case 1703:
-                                                                break;
+                                                                break loopD21;
                                                             default:
                                                                 continue;
                                                         }
                                                     }
-                                                    break;
+                                                    break loopD20;
                                                 case 83:
-                                                    break;
+                                                    break loopD20;
                                                 default:
-                                                    break;
+                                                    break loopD20;
                                             }
                                         }
-                                        while (true) {
+                                        i = 55432;
+                                        loopDestroyI: while (true) {
                                             i ^= 55449;
                                             switch (i) {
                                                 case 17:
                                                     i = 55463;
                                                     continue;
                                                 case 62:
-                                                    break;
+                                                    break loopDestroyI;
                                                 default:
                                                     continue;
                                             }
                                         }
                                     } catch (Exception e) {
                                         int i22 = 54657;
-                                        while (true) {
+                                        loopD22: while (true) {
                                             i22 ^= 54674;
                                             switch (i22) {
                                                 case 19:
                                                     i22 = 54688;
                                                     break;
                                                 case 50:
-                                                    break;
+                                                    break loopD22;
                                                 default:
-                                                    break;
+                                                    break loopD22;
                                             }
                                             C0016.m597(e);
                                             int i23 = 55556;
-                                            while (true) {
+                                            loopD23: while (true) {
                                                 i23 ^= 55573;
                                                 switch (i23) {
                                                     case 17:
                                                         i23 = 55587;
                                                         continue;
                                                     case 54:
-                                                        break;
+                                                        break loopD23;
                                                     default:
                                                         continue;
                                                 }
@@ -29282,9 +29201,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                         }
                                     }
                                 }
-                                break;
+                                break loopD19;
                             default:
-                                break;
+                                break loopD19;
                         }
                     }
                     m366(m414(C0016.m573()));

@@ -274,7 +274,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
                 HttpEngineDataSource.this.currentUrlRequestWrapper = urlRequestWrapperBuildRequestWrapper;
                 HttpEngineDataSource.this.currentUrlRequestWrapper.start();
             } catch (Exception e) {
-                HttpEngineDataSource.this.exception = e;
+                HttpEngineDataSource.this.exception = (IOException) e;
             }
         }
 

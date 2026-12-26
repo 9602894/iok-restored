@@ -243,7 +243,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
         String str2;
         String str3;
         int iM552 = C0015.m552("ۨۨ۠");
-        while (true) {
+        __initLoop: while (true) {
             switch (iM552) {
                 case 56327:
                     f3064O_0064 = 0L;
@@ -264,7 +264,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     iM552 = C0013.m152(str2);
                     break;
                 case 1748858:
-                    break;
+                    break __initLoop;
                 case 1751743:
                     f3065O_0092 = 0L;
                     iM552 = (C0016.f9 ^ (C0013.f2 ^ (-8595))) <= 0 ? C0017.m657("ۥۣ۟") : C0015.m552("ۥۢۧ");
@@ -333,9 +333,8 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                     }
                     break;
                 default:
-                    break;
+                    break __initLoop;
             }
-
         }
     }
 
@@ -5187,6 +5186,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
     /* JADX WARN: Code duplicated, block: B:228:0x034e A[SYNTHETIC] */
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000f. Please report as an issue. */
     public final void O_0021() {
+        String str6 = null;
         ViewGroup.LayoutParams layoutParams;
         ViewGroup.LayoutParams layoutParams2;
         String str;
@@ -5424,7 +5424,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
                 case 1753662:
                     layoutParams6.width = (int) this.f3101O_0050.getPaint().measureText("一级分组的宽度");
                     this.f3079O_0004.setLayoutParams(layoutParams6);
-                    String str6 = C0015.m553() >= 0 ? "ۣۧۧ" : "۟ۧۢ";
+                    str6 = C0015.m553() >= 0 ? "ۣۧۧ" : "۟ۧۢ";
                     iM221 = C0017.m657(str6);
                     break;
                 case 1753702:

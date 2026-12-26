@@ -71,7 +71,7 @@ public final class AztecReader implements Reader {
                 errorsCorrected = 0;
                 errorsCorrected2 = errorsCorrected;
                 points2 = points;
-                formatException = e3;
+                formatException = (FormatException) e3;
                 e3 = null;
                 if (decoderResultDecode == null) {
                     try {
@@ -81,7 +81,7 @@ public final class AztecReader implements Reader {
                         decoderResultDecode = new Decoder().decode(aztecDetectorResultDetect2);
                     } catch (FormatException | NotFoundException e4) {
                         if (e3 != null) {
-                            throw e3;
+                            throw (FormatException) e3;
                         }
                         if (formatException != null) {
                             throw formatException;

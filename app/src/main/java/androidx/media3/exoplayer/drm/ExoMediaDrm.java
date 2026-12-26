@@ -171,7 +171,7 @@ public interface ExoMediaDrm {
     byte[] openSession() throws MediaDrmException;
 
     @Nullable
-    byte[] provideKeyResponse(byte[] bArr, byte[] bArr2);
+    byte[] provideKeyResponse(byte[] bArr, byte[] bArr2) throws DeniedByServerException, NotProvisionedException;
 
     void provideProvisionResponse(byte[] bArr) throws DeniedByServerException;
 
