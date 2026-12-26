@@ -456,7 +456,7 @@ class k {
                 return;
             }
         }
-        try { Thread.sleep(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { Thread.sleep(j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static void a(Context context) {
@@ -488,7 +488,7 @@ class k {
 
     private void a(String str) throws ProtocolException {
         URL url = null;
-        try { url = new URL(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { url = new URL(str); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         HttpURLConnection httpURLConnection = this.t;
         if (httpURLConnection != null) {
             try {
@@ -498,7 +498,7 @@ class k {
             }
         }
         HttpURLConnection httpURLConnection2 = null;
-        try { httpURLConnection2 = (HttpURLConnection) url.openConnection(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { httpURLConnection2 = (HttpURLConnection) url.openConnection(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.t = httpURLConnection2;
         httpURLConnection2.setRequestProperty("User-Agent", TbsDownloader.b(this.g));
         this.t.setRequestProperty(O_0001.HEAD_KEY_ACCEPT_ENCODING, "identity");

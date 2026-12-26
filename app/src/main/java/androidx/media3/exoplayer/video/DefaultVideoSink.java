@@ -76,7 +76,7 @@ final class DefaultVideoSink implements VideoSink {
                 formatBuild = new Format.Builder().build();
             }
             DefaultVideoSink.this.videoFrameMetadataListener.onVideoFrameAboutToBeRendered(j2, j, formatBuild, null);
-            try { ((VideoSink.VideoFrameHandler) DefaultVideoSink.this.videoFrameHandlers.remove()).render(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { ((VideoSink.VideoFrameHandler) DefaultVideoSink.this.videoFrameHandlers.remove()).render(j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

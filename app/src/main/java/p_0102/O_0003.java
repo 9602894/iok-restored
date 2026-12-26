@@ -105,7 +105,7 @@ public class O_0003 extends org.eclipse.jetty.util.component.O_0001 implements O
     @Override // org.eclipse.jetty.util.component.O_0001
     public final void doStart() {
         BlockingQueue o_0001;
-        try { super.doStart(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { super.doStart(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         AtomicInteger atomicInteger = this.f2041O_0001;
         atomicInteger.set(0);
         if (this.f2046O_0009 == null) {

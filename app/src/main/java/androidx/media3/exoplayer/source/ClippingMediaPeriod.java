@@ -49,7 +49,7 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
 
         @Override // androidx.media3.exoplayer.source.SampleStream
         public void maybeThrowError() {
-            try { this.childStream.maybeThrowError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.childStream.maybeThrowError(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // androidx.media3.exoplayer.source.SampleStream
@@ -199,7 +199,7 @@ public final class ClippingMediaPeriod implements MediaPeriod, MediaPeriod.Callb
         if (illegalClippingException != null) {
             throw illegalClippingException;
         }
-        try { this.mediaPeriod.maybeThrowPrepareError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.mediaPeriod.maybeThrowPrepareError(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.source.MediaPeriod.Callback

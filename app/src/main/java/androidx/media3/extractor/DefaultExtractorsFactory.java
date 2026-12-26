@@ -204,14 +204,14 @@ public final class DefaultExtractorsFactory implements ExtractorsFactory {
     @Nullable
     public static Constructor<? extends Extractor> getFlacExtractorConstructor() {
         if (Boolean.TRUE.equals(Class.forName("androidx.media3.decoder.flac.FlacLibrary").getMethod("isAvailable", null).invoke(null, null))) {
-            try { return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(Extractor.class).getConstructor(Integer.TYPE); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(Extractor.class).getConstructor(Integer.TYPE); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return null;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static Constructor<? extends Extractor> getMidiExtractorConstructor() {
-        try { return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(Extractor.class).getConstructor(null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(Extractor.class).getConstructor(null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.ExtractorsFactory

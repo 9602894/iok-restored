@@ -56,7 +56,7 @@ public final class MultiDex {
 
             @Override // androidx.multidex.MultiDex.V14.ElementConstructor
             public Object newInstance(File file, DexFile dexFile) {
-                try { return this.elementConstructor.newInstance(file, new ZipFile(file), dexFile); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return this.elementConstructor.newInstance(file, new ZipFile(file), dexFile); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
 
@@ -71,7 +71,7 @@ public final class MultiDex {
 
             @Override // androidx.multidex.MultiDex.V14.ElementConstructor
             public Object newInstance(File file, DexFile dexFile) {
-                try { return this.elementConstructor.newInstance(file, file, dexFile); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return this.elementConstructor.newInstance(file, file, dexFile); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
 
@@ -86,7 +86,7 @@ public final class MultiDex {
 
             @Override // androidx.multidex.MultiDex.V14.ElementConstructor
             public Object newInstance(File file, DexFile dexFile) {
-                try { return this.elementConstructor.newInstance(file, Boolean.FALSE, file, dexFile); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return this.elementConstructor.newInstance(file, Boolean.FALSE, file, dexFile); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
 
@@ -100,7 +100,7 @@ public final class MultiDex {
                     jBMR2ElementConstructor = new JBMR2ElementConstructor(cls);
                 }
             } catch (NoSuchMethodException unused2) {
-                try { jBMR2ElementConstructor = new JBMR11ElementConstructor(cls); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { jBMR2ElementConstructor = new JBMR11ElementConstructor(cls); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             this.elementConstructor = jBMR2ElementConstructor;
         }
@@ -108,7 +108,7 @@ public final class MultiDex {
         public static void install(ClassLoader classLoader, List<? extends File> list) throws IllegalAccessException, NoSuchFieldException {
             Object obj = MultiDex.findField(classLoader, "pathList").get(classLoader);
             Object[] objArrMakeDexElements = null;
-            try { objArrMakeDexElements = new V14().makeDexElements(list); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { objArrMakeDexElements = new V14().makeDexElements(list); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             try {
                 MultiDex.expandFieldArray(obj, "dexElements", objArrMakeDexElements);
             } catch (NoSuchFieldException e) {
@@ -122,7 +122,7 @@ public final class MultiDex {
             Object[] objArr = new Object[size];
             for (int i = 0; i < size; i++) {
                 File file = list.get(i);
-                try { objArr[i] = this.elementConstructor.newInstance(file, DexFile.loadDex(file.getPath(), optimizedPathFor(file), 0)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { objArr[i] = this.elementConstructor.newInstance(file, DexFile.loadDex(file.getPath(), optimizedPathFor(file), 0)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             return objArr;
         }
@@ -166,7 +166,7 @@ public final class MultiDex {
         }
 
         private static Object[] makeDexElements(Object obj, ArrayList<File> arrayList, File file, ArrayList<IOException> arrayList2) {
-            try { return (Object[]) MultiDex.findMethod(obj, "makeDexElements", ArrayList.class, File.class, ArrayList.class).invoke(obj, arrayList, file, arrayList2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return (Object[]) MultiDex.findMethod(obj, "makeDexElements", ArrayList.class, File.class, ArrayList.class).invoke(obj, arrayList, file, arrayList2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -191,8 +191,8 @@ public final class MultiDex {
                 int iPreviousIndex = listIterator.previousIndex();
                 strArr[iPreviousIndex] = absolutePath;
                 fileArr[iPreviousIndex] = next;
-                try { zipFileArr[iPreviousIndex] = new ZipFile(next); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                try { dexFileArr[iPreviousIndex] = DexFile.loadDex(absolutePath, absolutePath + ".dex", 0); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { zipFileArr[iPreviousIndex] = new ZipFile(next); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                try { dexFileArr[iPreviousIndex] = DexFile.loadDex(absolutePath, absolutePath + ".dex", 0); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             fieldFindField.set(classLoader, sb.toString());
             MultiDex.expandFieldArray(classLoader, "mPaths", strArr);
@@ -272,7 +272,7 @@ public final class MultiDex {
                     throw th2;
                 }
             } catch (Throwable th3) {
-                try { throw th3; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th3; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }

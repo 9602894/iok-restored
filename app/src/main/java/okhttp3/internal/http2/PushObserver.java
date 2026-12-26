@@ -8,7 +8,7 @@ public interface PushObserver {
     public static final PushObserver CANCEL = new PushObserver() { // from class: okhttp3.internal.http2.PushObserver.1
         @Override // okhttp3.internal.http2.PushObserver
         public boolean onData(int i, BufferedSource bufferedSource, int i2, boolean z) {
-            try { bufferedSource.skip(i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { bufferedSource.skip(i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return true;
         }
 

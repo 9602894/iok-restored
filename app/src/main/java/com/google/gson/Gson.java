@@ -59,7 +59,7 @@ public final class Gson {
         public T read(JsonReader jsonReader) {
             TypeAdapter<T> typeAdapter = this.delegate;
             if (typeAdapter != null) {
-                try { return typeAdapter.read(jsonReader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return typeAdapter.read(jsonReader); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             throw new IllegalStateException();
         }
@@ -77,7 +77,7 @@ public final class Gson {
             if (typeAdapter == null) {
                 throw new IllegalStateException();
             }
-            try { typeAdapter.write(jsonWriter, t); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { typeAdapter.write(jsonWriter, t); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -399,7 +399,7 @@ public final class Gson {
             jsonWriter.setLenient(zIsLenient);
             jsonWriter.setHtmlSafe(zIsHtmlSafe);
             jsonWriter.setSerializeNulls(serializeNulls);
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -429,7 +429,7 @@ public final class Gson {
             }
         } catch (Throwable th) {
             jsonReader.setLenient(zIsLenient);
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

@@ -48,7 +48,7 @@ public final class AesCipherDataSource implements DataSource {
     @Override // androidx.media3.datasource.DataSource
     public long open(DataSpec dataSpec) {
         long jOpen = 0;
-        try { jOpen = this.upstream.open(dataSpec); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { jOpen = this.upstream.open(dataSpec); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.cipher = new AesFlushingCipher(2, this.secretKey, dataSpec.key, dataSpec.position + dataSpec.uriPositionOffset);
         return jOpen;
     }
@@ -59,7 +59,7 @@ public final class AesCipherDataSource implements DataSource {
             return 0;
         }
         int i3 = 0;
-        try { i3 = this.upstream.read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { i3 = this.upstream.read(bArr, i, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (i3 == -1) {
             return -1;
         }

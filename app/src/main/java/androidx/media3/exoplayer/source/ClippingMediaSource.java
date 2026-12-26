@@ -278,7 +278,7 @@ public final class ClippingMediaSource extends WrappingMediaSource {
         if (illegalClippingException != null) {
             throw illegalClippingException;
         }
-        try { super.maybeThrowSourceInfoRefreshError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { super.maybeThrowSourceInfoRefreshError(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.source.WrappingMediaSource

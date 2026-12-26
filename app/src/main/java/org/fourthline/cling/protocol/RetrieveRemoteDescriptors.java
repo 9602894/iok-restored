@@ -106,7 +106,7 @@ public class RetrieveRemoteDescriptors implements Runnable {
                 return null;
             }
             logger.fine("Received service descriptor, hydrating service model: " + streamResponseMessageSend);
-            try { return (RemoteService) getUpnpService().getConfiguration().getServiceDescriptorBinderUDA10().describe(remoteService, bodyString); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return (RemoteService) getUpnpService().getConfiguration().getServiceDescriptorBinderUDA10().describe(remoteService, bodyString); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (IllegalArgumentException unused) {
             log.warning("Could not normalize service descriptor URL: " + remoteService.getDescriptorURI());
             return null;
@@ -214,7 +214,7 @@ public class RetrieveRemoteDescriptors implements Runnable {
                 }
                 logger.fine("Adding fully hydrated remote device to registry: " + remoteDeviceDescribeServices);
                 getUpnpService().getRegistry().addDevice(remoteDeviceDescribeServices);
-            } catch (Exception e) {
+            } catch (DescriptorBindingException e) {
                 remoteDevice = remoteDevice2;
                 Logger logger2 = log;
                 logger2.warning("Could not hydrate device or its services from descriptor: " + this.rd);
@@ -223,7 +223,11 @@ public class RetrieveRemoteDescriptors implements Runnable {
                     return;
                 }
                 getUpnpService().getRegistry().notifyDiscoveryFailure(remoteDevice, e);
-            }
+            } catch (ValidationException e2) {
+                remoteDevice = remoteDevice2;
+                if (this.errorsAlreadyLogged.contains(this.rd.getIdentity().getUdn())) {
+                    return;
+                }
                 this.errorsAlreadyLogged.add(this.rd.getIdentity().getUdn());
                 log.warning("Could not validate device model: " + this.rd);
                 Iterator<ValidationError> it = e2.getErrors().iterator();
@@ -234,7 +238,14 @@ public class RetrieveRemoteDescriptors implements Runnable {
                     return;
                 }
                 getUpnpService().getRegistry().notifyDiscoveryFailure(remoteDevice, e2);
-            }
+            } catch (RegistrationException e3) {
+                remoteDevice = remoteDevice2;
+                Logger logger3 = log;
+                logger3.warning("Adding hydrated device to registry failed: " + this.rd);
+                logger3.warning("Cause was: " + e3.toString());
+                if (remoteDevice == null || 0 == 0) {
+                    return;
+                }
                 getUpnpService().getRegistry().notifyDiscoveryFailure(remoteDevice, e3);
             }
         } catch (DescriptorBindingException e4) {

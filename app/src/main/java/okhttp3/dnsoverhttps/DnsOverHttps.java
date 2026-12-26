@@ -208,7 +208,7 @@ public class DnsOverHttps implements Dns {
             buildRequest(str, arrayList, arrayList3, arrayList2, 28);
         }
         executeRequests(str, arrayList, arrayList3, arrayList2);
-        try { return !arrayList3.isEmpty() ? arrayList3 : Dns.SYSTEM.lookup(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return !arrayList3.isEmpty() ? arrayList3 : Dns.SYSTEM.lookup(str); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -242,7 +242,7 @@ public class DnsOverHttps implements Dns {
             throw new IOException("response size exceeds limit (65536 bytes): " + responseBodyBody.contentLength() + " bytes");
         } catch (Throwable th) {
             response.close();
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

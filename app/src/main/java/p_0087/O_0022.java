@@ -294,7 +294,7 @@ public final class O_0022 implements p_0104.O_0003 {
         }
         O_0009 o_0009 = this.f1932O_0001;
         if (o_0009.f1878O_0015 == null) {
-            try { o_0009.f1878O_0015 = new O_0003(o_0009); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { o_0009.f1878O_0015 = new O_0003(o_0009); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         O_0003 o_0003 = o_0009.f1878O_0015;
         this.f1938O_0008 = 1;

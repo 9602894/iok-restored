@@ -3455,7 +3455,7 @@ public class MatroskaExtractor implements Extractor {
             ParsableByteArray parsableByteArray = this.scratch;
             parsableByteArray.ensureCapacity(Math.max(parsableByteArray.capacity() * 2, i));
         }
-        try { extractorInput.readFully(this.scratch.getData(), this.scratch.limit(), i - this.scratch.limit()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.readFully(this.scratch.getData(), this.scratch.limit(), i - this.scratch.limit()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.scratch.setLimit(i);
     }
 
@@ -3524,7 +3524,7 @@ public class MatroskaExtractor implements Extractor {
             if (track.hasContentEncryption) {
                 this.blockFlags &= -1073741825;
                 if (!this.sampleSignalByteRead) {
-                    try { extractorInput.readFully(this.scratch.getData(), 0, 1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { extractorInput.readFully(this.scratch.getData(), 0, 1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     this.sampleBytesRead++;
                     if ((this.scratch.getData()[0] & 128) == 128) {
                         throw ParserException.createForMalformedContainer("Extension bit is set in signal byte", null);
@@ -3537,7 +3537,7 @@ public class MatroskaExtractor implements Extractor {
                     boolean z2 = (b & 2) == 2;
                     this.blockFlags |= 1073741824;
                     if (!this.sampleInitializationVectorRead) {
-                        try { extractorInput.readFully(this.encryptionInitializationVector.getData(), 0, 8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { extractorInput.readFully(this.encryptionInitializationVector.getData(), 0, 8); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                         this.sampleBytesRead += 8;
                         this.sampleInitializationVectorRead = true;
                         this.scratch.getData()[0] = (byte) ((z2 ? 128 : 0) | 8);
@@ -3550,7 +3550,7 @@ public class MatroskaExtractor implements Extractor {
                     }
                     if (z2) {
                         if (!this.samplePartitionCountRead) {
-                            try { extractorInput.readFully(this.scratch.getData(), 0, 1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                            try { extractorInput.readFully(this.scratch.getData(), 0, 1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                             this.sampleBytesRead++;
                             this.scratch.setPosition(0);
                             this.samplePartitionCount = this.scratch.readUnsignedByte();
@@ -3558,7 +3558,7 @@ public class MatroskaExtractor implements Extractor {
                         }
                         int i3 = this.samplePartitionCount * 4;
                         this.scratch.reset(i3);
-                        try { extractorInput.readFully(this.scratch.getData(), 0, i3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { extractorInput.readFully(this.scratch.getData(), 0, i3); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                         this.sampleBytesRead += i3;
                         short s = (short) ((this.samplePartitionCount / 2) + 1);
                         int i4 = (s * 6) + 2;
@@ -3671,7 +3671,7 @@ public class MatroskaExtractor implements Extractor {
         } else {
             System.arraycopy(bArr, 0, this.subtitleSample.getData(), 0, bArr.length);
         }
-        try { extractorInput.readFully(this.subtitleSample.getData(), bArr.length, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.readFully(this.subtitleSample.getData(), bArr.length, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.subtitleSample.setPosition(0);
         this.subtitleSample.setLimit(length);
     }
@@ -3679,7 +3679,7 @@ public class MatroskaExtractor implements Extractor {
     private int writeToOutput(ExtractorInput extractorInput, TrackOutput trackOutput, int i) {
         int iBytesLeft = this.sampleStrippedBytes.bytesLeft();
         if (iBytesLeft <= 0) {
-            try { return trackOutput.sampleData((DataReader) extractorInput, i, false); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return trackOutput.sampleData((DataReader) extractorInput, i, false); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         int iMin = Math.min(i, iBytesLeft);
         trackOutput.sampleData(this.sampleStrippedBytes, iMin);
@@ -3688,7 +3688,7 @@ public class MatroskaExtractor implements Extractor {
 
     private void writeToTarget(ExtractorInput extractorInput, byte[] bArr, int i, int i2) {
         int iMin = Math.min(i2, this.sampleStrippedBytes.bytesLeft());
-        try { extractorInput.readFully(bArr, i + iMin, i2 - iMin); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.readFully(bArr, i + iMin, i2 - iMin); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (iMin > 0) {
             this.sampleStrippedBytes.readBytes(bArr, i, iMin);
         }
@@ -3723,18 +3723,18 @@ public class MatroskaExtractor implements Extractor {
                 assertInTrackEntry(i);
                 byte[] bArr = new byte[i2];
                 this.currentTrack.sampleStrippedBytes = bArr;
-                try { extractorInput.readFully(bArr, 0, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.readFully(bArr, 0, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 return;
             }
             if (i == ID_CONTENT_ENCRYPTION_KEY_ID) {
                 byte[] bArr2 = new byte[i2];
-                try { extractorInput.readFully(bArr2, 0, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.readFully(bArr2, 0, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 getCurrentTrack(i).cryptoData = new TrackOutput.CryptoData(1, bArr2, 0, 0);
                 return;
             }
             if (i == ID_SEEK_ID) {
                 Arrays.fill(this.seekEntryIdBytes.getData(), (byte) 0);
-                try { extractorInput.readFully(this.seekEntryIdBytes.getData(), 4 - i2, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.readFully(this.seekEntryIdBytes.getData(), 4 - i2, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 this.seekEntryIdBytes.setPosition(0);
                 this.seekEntryId = (int) this.seekEntryIdBytes.readUnsignedInt();
                 return;
@@ -3743,7 +3743,7 @@ public class MatroskaExtractor implements Extractor {
                 assertInTrackEntry(i);
                 byte[] bArr3 = new byte[i2];
                 this.currentTrack.codecPrivate = bArr3;
-                try { extractorInput.readFully(bArr3, 0, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.readFully(bArr3, 0, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 return;
             }
             if (i != ID_PROJECTION_PRIVATE) {
@@ -3752,7 +3752,7 @@ public class MatroskaExtractor implements Extractor {
             assertInTrackEntry(i);
             byte[] bArr4 = new byte[i2];
             this.currentTrack.projectionData = bArr4;
-            try { extractorInput.readFully(bArr4, 0, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.readFully(bArr4, 0, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return;
         }
         if (this.blockState == 0) {
@@ -3764,7 +3764,7 @@ public class MatroskaExtractor implements Extractor {
         }
         Track track4 = this.tracks.get(this.blockTrackNumber);
         if (track4 == null) {
-            try { extractorInput.skipFully(i2 - this.blockTrackNumberLength); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully(i2 - this.blockTrackNumberLength); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             this.blockState = 0;
             return;
         }
@@ -4043,7 +4043,7 @@ public class MatroskaExtractor implements Extractor {
     @CallSuper
     public void floatElement(int i, double d) {
         if (i == ID_SAMPLING_FREQUENCY) {
-            try { getCurrentTrack(i).sampleRate = (int) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { getCurrentTrack(i).sampleRate = (int) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         if (i == ID_DURATION) {
             this.durationTimecode = (long) d;
@@ -4051,45 +4051,45 @@ public class MatroskaExtractor implements Extractor {
         }
         switch (i) {
             case ID_PRIMARY_R_CHROMATICITY_X /* 21969 */:
-                try { getCurrentTrack(i).primaryRChromaticityX = (float) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { getCurrentTrack(i).primaryRChromaticityX = (float) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 break;
             case ID_PRIMARY_R_CHROMATICITY_Y /* 21970 */:
-                try { getCurrentTrack(i).primaryRChromaticityY = (float) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { getCurrentTrack(i).primaryRChromaticityY = (float) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 break;
             case ID_PRIMARY_G_CHROMATICITY_X /* 21971 */:
-                try { getCurrentTrack(i).primaryGChromaticityX = (float) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { getCurrentTrack(i).primaryGChromaticityX = (float) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 break;
             case ID_PRIMARY_G_CHROMATICITY_Y /* 21972 */:
-                try { getCurrentTrack(i).primaryGChromaticityY = (float) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { getCurrentTrack(i).primaryGChromaticityY = (float) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 break;
             case ID_PRIMARY_B_CHROMATICITY_X /* 21973 */:
-                try { getCurrentTrack(i).primaryBChromaticityX = (float) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { getCurrentTrack(i).primaryBChromaticityX = (float) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 break;
             case ID_PRIMARY_B_CHROMATICITY_Y /* 21974 */:
-                try { getCurrentTrack(i).primaryBChromaticityY = (float) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { getCurrentTrack(i).primaryBChromaticityY = (float) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 break;
             case ID_WHITE_POINT_CHROMATICITY_X /* 21975 */:
-                try { getCurrentTrack(i).whitePointChromaticityX = (float) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { getCurrentTrack(i).whitePointChromaticityX = (float) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 break;
             case ID_WHITE_POINT_CHROMATICITY_Y /* 21976 */:
-                try { getCurrentTrack(i).whitePointChromaticityY = (float) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { getCurrentTrack(i).whitePointChromaticityY = (float) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 break;
             case ID_LUMNINANCE_MAX /* 21977 */:
-                try { getCurrentTrack(i).maxMasteringLuminance = (float) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { getCurrentTrack(i).maxMasteringLuminance = (float) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 break;
             case ID_LUMNINANCE_MIN /* 21978 */:
-                try { getCurrentTrack(i).minMasteringLuminance = (float) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { getCurrentTrack(i).minMasteringLuminance = (float) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 break;
             default:
                 switch (i) {
                     case ID_PROJECTION_POSE_YAW /* 30323 */:
-                        try { getCurrentTrack(i).projectionPoseYaw = (float) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { getCurrentTrack(i).projectionPoseYaw = (float) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                         break;
                     case ID_PROJECTION_POSE_PITCH /* 30324 */:
-                        try { getCurrentTrack(i).projectionPosePitch = (float) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { getCurrentTrack(i).projectionPosePitch = (float) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                         break;
                     case ID_PROJECTION_POSE_ROLL /* 30325 */:
-                        try { getCurrentTrack(i).projectionPoseRoll = (float) d; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { getCurrentTrack(i).projectionPoseRoll = (float) d; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                         break;
                 }
                 break;
@@ -4219,20 +4219,20 @@ public class MatroskaExtractor implements Extractor {
 
     public void handleBlockAddIDExtraData(Track track, ExtractorInput extractorInput, int i) {
         if (track.blockAddIdType != 1685485123 && track.blockAddIdType != 1685480259) {
-            try { extractorInput.skipFully(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully(i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return;
         }
         byte[] bArr = new byte[i];
         track.dolbyVisionConfigBytes = bArr;
-        try { extractorInput.readFully(bArr, 0, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.readFully(bArr, 0, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void handleBlockAdditionalData(Track track, int i, ExtractorInput extractorInput, int i2) {
         if (i != 4 || !CODEC_ID_VP9.equals(track.codecId)) {
-            try { extractorInput.skipFully(i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully(i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
             this.supplementalData.reset(i2);
-            try { extractorInput.readFully(this.supplementalData.getData(), 0, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.readFully(this.supplementalData.getData(), 0, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -4465,7 +4465,7 @@ public class MatroskaExtractor implements Extractor {
         this.haveOutputSample = false;
         boolean z = true;
         while (z && !this.haveOutputSample) {
-            try { z = this.reader.read(extractorInput); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { z = this.reader.read(extractorInput); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (z && maybeSeekForCues(positionHolder, extractorInput.getPosition())) {
                 return 1;
             }

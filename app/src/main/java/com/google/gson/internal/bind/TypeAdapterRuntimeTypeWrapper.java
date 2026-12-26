@@ -29,7 +29,7 @@ final class TypeAdapterRuntimeTypeWrapper<T> extends TypeAdapter<T> {
 
     @Override // com.google.gson.TypeAdapter
     public T read(JsonReader jsonReader) {
-        try { return this.delegate.read(jsonReader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.delegate.read(jsonReader); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.gson.TypeAdapter
@@ -45,6 +45,6 @@ final class TypeAdapterRuntimeTypeWrapper<T> extends TypeAdapter<T> {
                 }
             }
         }
-        try { adapter.write(jsonWriter, t); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { adapter.write(jsonWriter, t); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

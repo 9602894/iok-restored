@@ -112,7 +112,7 @@ public final class AacUtil {
     }
 
     public static Config parseAudioSpecificConfig(byte[] bArr) {
-        try { return parseAudioSpecificConfig(new ParsableBitArray(bArr), false); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return parseAudioSpecificConfig(new ParsableBitArray(bArr), false); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static void parseGaSpecificConfig(ParsableBitArray parsableBitArray, int i, int i2) {

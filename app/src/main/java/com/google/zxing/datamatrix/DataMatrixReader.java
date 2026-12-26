@@ -71,7 +71,7 @@ public final class DataMatrixReader implements Reader {
 
     @Override // com.google.zxing.Reader
     public Result decode(BinaryBitmap binaryBitmap) {
-        try { return decode(binaryBitmap, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return decode(binaryBitmap, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.Reader

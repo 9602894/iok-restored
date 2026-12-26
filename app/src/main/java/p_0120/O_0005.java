@@ -25,7 +25,7 @@ public class O_0005 extends O_0008 {
     @Override // p_0120.O_0008, p_0120.O_0009
     public final InputStream O_0001() {
         O_0005();
-        try { return !this.f2018O_0006.endsWith("!/") ? new O_0006(this, super.O_0001()) : new URL(p_0008.O_0001.O_0006(2, 4, this.f2018O_0006)).openStream(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return !this.f2018O_0006.endsWith("!/") ? new O_0006(this, super.O_0001()) : new URL(p_0008.O_0001.O_0006(2, 4, this.f2018O_0006)).openStream(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0120.O_0008, p_0120.O_0009

@@ -37,13 +37,13 @@ public final class GzipSink implements Sink {
     }
 
     private void writeFooter() {
-        try { this.sink.writeIntLe((int) this.crc.getValue()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { this.sink.writeIntLe((int) this.deflater.getBytesRead()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.writeIntLe((int) this.crc.getValue()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.writeIntLe((int) this.deflater.getBytesRead()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private void writeHeader() {
         Buffer buffer = null;
-        try { buffer = this.sink.buffer(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { buffer = this.sink.buffer(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         buffer.writeShort(8075);
         buffer.writeByte(8);
         buffer.writeByte(0);
@@ -95,7 +95,7 @@ public final class GzipSink implements Sink {
 
     @Override // okio.Sink
     public Timeout timeout() {
-        try { return this.sink.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.sink.timeout(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okio.Sink

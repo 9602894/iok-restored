@@ -48,7 +48,7 @@ public abstract class RequestBody {
 
             @Override // okhttp3.RequestBody
             public void writeTo(BufferedSink bufferedSink) {
-                try { bufferedSink.write(byteString); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { bufferedSink.write(byteString); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         };
     }
@@ -74,7 +74,7 @@ public abstract class RequestBody {
 
                 @Override // okhttp3.RequestBody
                 public void writeTo(BufferedSink bufferedSink) {
-                    try { bufferedSink.write(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { bufferedSink.write(bArr, i, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             };
         }
@@ -100,7 +100,7 @@ public abstract class RequestBody {
                     Source source = null;
                     try {
                         source = Okio.source(file);
-                        try { bufferedSink.writeAll(source); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { bufferedSink.writeAll(source); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     } finally {
                         Util.closeQuietly(source);
                     }

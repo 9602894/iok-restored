@@ -26,7 +26,7 @@ public final class O_0012 implements O_0004, p_0004.O_0012 {
 
     @Override // p_0020.O_0004
     public int O_0003() {
-        try { return (O_0009() << 8) | O_0009(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return (O_0009() << 8) | O_0009(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0020.O_0004

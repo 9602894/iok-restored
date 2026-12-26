@@ -91,7 +91,7 @@ public final class O_0004 extends O_0009 implements O_0031, Comparable {
                 O_0016();
             }
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this.f4443O_0014;
     }

@@ -48,7 +48,7 @@ final class SefReader {
 
     private void checkForSefData(ExtractorInput extractorInput, PositionHolder positionHolder) {
         ParsableByteArray parsableByteArray = new ParsableByteArray(8);
-        try { extractorInput.readFully(parsableByteArray.getData(), 0, 8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.readFully(parsableByteArray.getData(), 0, 8); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.tailLength = parsableByteArray.readLittleEndianInt() + 8;
         if (parsableByteArray.readInt() != SAMSUNG_TAIL_SIGNATURE) {
             positionHolder.position = 0L;
@@ -80,7 +80,7 @@ final class SefReader {
         long length = extractorInput.getLength();
         int i = this.tailLength - 20;
         ParsableByteArray parsableByteArray = new ParsableByteArray(i);
-        try { extractorInput.readFully(parsableByteArray.getData(), 0, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.readFully(parsableByteArray.getData(), 0, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         for (int i2 = 0; i2 < i / 12; i2++) {
             parsableByteArray.skipBytes(2);
             short littleEndianShort = parsableByteArray.readLittleEndianShort();
@@ -102,7 +102,7 @@ final class SefReader {
         long position = extractorInput.getPosition();
         int length = (int) ((extractorInput.getLength() - extractorInput.getPosition()) - ((long) this.tailLength));
         ParsableByteArray parsableByteArray = new ParsableByteArray(length);
-        try { extractorInput.readFully(parsableByteArray.getData(), 0, length); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.readFully(parsableByteArray.getData(), 0, length); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         for (int i = 0; i < this.dataReferences.size(); i++) {
             DataReference dataReference = this.dataReferences.get(i);
             parsableByteArray.setPosition((int) (dataReference.startOffset - position));
@@ -153,7 +153,7 @@ final class SefReader {
             if (i != 3) {
                 throw new IllegalStateException();
             }
-            try { readSefData(extractorInput, list); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { readSefData(extractorInput, list); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             positionHolder.position = 0L;
         }
         return 1;

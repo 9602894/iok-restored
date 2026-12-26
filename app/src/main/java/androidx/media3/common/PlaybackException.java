@@ -114,7 +114,7 @@ public class PlaybackException extends Exception {
     }
 
     private static Throwable createThrowable(Class<?> cls, @Nullable String str) {
-        try { return (Throwable) cls.getConstructor(String.class).newInstance(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return (Throwable) cls.getConstructor(String.class).newInstance(str); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @UnstableApi

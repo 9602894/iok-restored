@@ -22,7 +22,7 @@ public final class O_0064 extends kotlinx.coroutines.internal.O_0011 {
         Object objO_0002 = kotlinx.coroutines.internal.O_0018.O_0002(context, null);
         O_0064 o_0064O_0014 = objO_0002 != kotlinx.coroutines.internal.O_0018.f4156O_0001 ? O_0026.O_0014(o_0008, context, objO_0002) : null;
         try {
-            try { o_0008.resumeWith(objO_0010); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { o_0008.resumeWith(objO_0010); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             if (o_0064O_0014 == null || o_0064O_0014.O_0030()) {
                 kotlinx.coroutines.internal.O_0018.O_0001(context, objO_0002);

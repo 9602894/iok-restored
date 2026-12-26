@@ -130,14 +130,14 @@ public interface Library {
             }
             Object obj3 = functionInfo.methodHandle;
             if (obj3 != null) {
-                try { return ReflectionUtils.invokeDefaultMethod(obj, obj3, objArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return ReflectionUtils.invokeDefaultMethod(obj, obj3, objArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             if (functionInfo.isVarArgs) {
                 objArr = Function.concatenateVarArgs(objArr);
             }
             Object[] objArr2 = objArr;
             InvocationHandler invocationHandler2 = functionInfo.handler;
-            try { return invocationHandler2 != null ? invocationHandler2.invoke(obj, method, objArr2) : functionInfo.function.invoke(method, functionInfo.parameterTypes, method.getReturnType(), objArr2, functionInfo.options); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return invocationHandler2 != null ? invocationHandler2.invoke(obj, method, objArr2) : functionInfo.function.invoke(method, functionInfo.parameterTypes, method.getReturnType(), objArr2, functionInfo.options); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         public static final class FunctionInfo {

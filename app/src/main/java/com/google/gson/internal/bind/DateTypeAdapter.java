@@ -48,9 +48,9 @@ public final class DateTypeAdapter extends TypeAdapter<Date> {
                 throw new JsonSyntaxException(str, e);
             }
         } catch (Exception unused2) {
-            try { return this.iso8601Format.parse(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.iso8601Format.parse(str); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
-        try { return this.localFormat.parse(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.localFormat.parse(str); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.gson.TypeAdapter
@@ -71,7 +71,7 @@ public final class DateTypeAdapter extends TypeAdapter<Date> {
                 jsonWriter.value(this.enUsFormat.format(date));
             }
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

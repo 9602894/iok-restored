@@ -416,7 +416,7 @@ public final class O_0015 extends p_0024.O_0006 implements O_0001 {
                 }
                 return z;
             } catch (Throwable th2) {
-                try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th2; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }
@@ -496,7 +496,7 @@ public final class O_0015 extends p_0024.O_0006 implements O_0001 {
                     z = false;
                 }
             } catch (Throwable th2) {
-                try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th2; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return z;

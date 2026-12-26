@@ -446,7 +446,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
 
     public static boolean getTbsNeedReboot() {
         c();
-        try { return com.tencent.smtt.sdk.f.a(true).g(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return com.tencent.smtt.sdk.f.a(true).g(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static int getTbsSDKVersion(Context context) {

@@ -90,7 +90,7 @@ public class LastChange {
 
     public LastChange(LastChangeParser lastChangeParser, String str) {
         if (str != null && str.length() > 0) {
-            try { this.event = lastChangeParser.parse(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.event = lastChangeParser.parse(str); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
             this.event = new Event();
         }

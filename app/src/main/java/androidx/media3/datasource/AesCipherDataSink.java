@@ -23,12 +23,12 @@ public final class AesCipherDataSink implements DataSink {
     @Override // androidx.media3.datasource.DataSink
     public void close() {
         this.cipher = null;
-        try { this.wrappedDataSink.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.wrappedDataSink.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.datasource.DataSink
     public void open(DataSpec dataSpec) {
-        try { this.wrappedDataSink.open(dataSpec); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.wrappedDataSink.open(dataSpec); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.cipher = new AesFlushingCipher(1, this.secretKey, dataSpec.key, dataSpec.position + dataSpec.uriPositionOffset);
     }
 
@@ -36,14 +36,14 @@ public final class AesCipherDataSink implements DataSink {
     public void write(byte[] bArr, int i, int i2) {
         if (this.scratch == null) {
             ((AesFlushingCipher) Util.castNonNull(this.cipher)).updateInPlace(bArr, i, i2);
-            try { this.wrappedDataSink.write(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.wrappedDataSink.write(bArr, i, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return;
         }
         int i3 = 0;
         while (i3 < i2) {
             int iMin = Math.min(i2 - i3, this.scratch.length);
             ((AesFlushingCipher) Util.castNonNull(this.cipher)).update(bArr, i + i3, iMin, this.scratch, 0);
-            try { this.wrappedDataSink.write(this.scratch, 0, iMin); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.wrappedDataSink.write(this.scratch, 0, iMin); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             i3 += iMin;
         }
     }

@@ -215,7 +215,7 @@ final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutput, Load
                         this.positionHolder.position = this.progressiveMediaExtractor.getCurrentInputPosition();
                     }
                     DataSourceUtil.closeQuietly(this.dataSource);
-                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
         }

@@ -23,7 +23,7 @@ public class AppComponentFactory extends android.app.AppComponentFactory {
     @NonNull
     public Activity instantiateActivityCompat(@NonNull ClassLoader classLoader, @NonNull String str, @Nullable Intent intent) {
         try {
-            try { return (Activity) Class.forName(str, false, classLoader).asSubclass(Activity.class).getDeclaredConstructor(null).newInstance(null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return (Activity) Class.forName(str, false, classLoader).asSubclass(Activity.class).getDeclaredConstructor(null).newInstance(null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception e) {
             throw new RuntimeException("Couldn't call constructor", e);
         }
@@ -38,7 +38,7 @@ public class AppComponentFactory extends android.app.AppComponentFactory {
     @NonNull
     public Application instantiateApplicationCompat(@NonNull ClassLoader classLoader, @NonNull String str) {
         try {
-            try { return (Application) Class.forName(str, false, classLoader).asSubclass(Application.class).getDeclaredConstructor(null).newInstance(null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return (Application) Class.forName(str, false, classLoader).asSubclass(Application.class).getDeclaredConstructor(null).newInstance(null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception e) {
             throw new RuntimeException("Couldn't call constructor", e);
         }
@@ -53,7 +53,7 @@ public class AppComponentFactory extends android.app.AppComponentFactory {
     @NonNull
     public ContentProvider instantiateProviderCompat(@NonNull ClassLoader classLoader, @NonNull String str) {
         try {
-            try { return (ContentProvider) Class.forName(str, false, classLoader).asSubclass(ContentProvider.class).getDeclaredConstructor(null).newInstance(null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return (ContentProvider) Class.forName(str, false, classLoader).asSubclass(ContentProvider.class).getDeclaredConstructor(null).newInstance(null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception e) {
             throw new RuntimeException("Couldn't call constructor", e);
         }
@@ -68,7 +68,7 @@ public class AppComponentFactory extends android.app.AppComponentFactory {
     @NonNull
     public BroadcastReceiver instantiateReceiverCompat(@NonNull ClassLoader classLoader, @NonNull String str, @Nullable Intent intent) {
         try {
-            try { return (BroadcastReceiver) Class.forName(str, false, classLoader).asSubclass(BroadcastReceiver.class).getDeclaredConstructor(null).newInstance(null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return (BroadcastReceiver) Class.forName(str, false, classLoader).asSubclass(BroadcastReceiver.class).getDeclaredConstructor(null).newInstance(null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception e) {
             throw new RuntimeException("Couldn't call constructor", e);
         }
@@ -83,7 +83,7 @@ public class AppComponentFactory extends android.app.AppComponentFactory {
     @NonNull
     public Service instantiateServiceCompat(@NonNull ClassLoader classLoader, @NonNull String str, @Nullable Intent intent) {
         try {
-            try { return (Service) Class.forName(str, false, classLoader).asSubclass(Service.class).getDeclaredConstructor(null).newInstance(null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return (Service) Class.forName(str, false, classLoader).asSubclass(Service.class).getDeclaredConstructor(null).newInstance(null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception e) {
             throw new RuntimeException("Couldn't call constructor", e);
         }

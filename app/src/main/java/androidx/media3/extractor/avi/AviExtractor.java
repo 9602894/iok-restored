@@ -143,7 +143,7 @@ public final class AviExtractor implements Extractor {
 
     private static void alignInputToEvenPosition(ExtractorInput extractorInput) {
         if ((extractorInput.getPosition() & 1) == 1) {
-            try { extractorInput.skipFully(1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully(1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -268,12 +268,12 @@ public final class AviExtractor implements Extractor {
         ChunkReader chunkReader = this.currentChunkReader;
         if (chunkReader == null) {
             alignInputToEvenPosition(extractorInput);
-            try { extractorInput.peekFully(this.scratch.getData(), 0, 12); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.peekFully(this.scratch.getData(), 0, 12); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             this.scratch.setPosition(0);
             int littleEndianInt = this.scratch.readLittleEndianInt();
             if (littleEndianInt == 1414744396) {
                 this.scratch.setPosition(8);
-                try { extractorInput.skipFully(this.scratch.readLittleEndianInt() != 1769369453 ? 8 : 12); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.skipFully(this.scratch.readLittleEndianInt() != 1769369453 ? 8 : 12); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 extractorInput.resetPeekPosition();
                 return 0;
             }
@@ -282,7 +282,7 @@ public final class AviExtractor implements Extractor {
                 this.pendingReposition = extractorInput.getPosition() + ((long) littleEndianInt2) + 8;
                 return 0;
             }
-            try { extractorInput.skipFully(8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully(8); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             extractorInput.resetPeekPosition();
             ChunkReader chunkReader2 = getChunkReader(littleEndianInt);
             if (chunkReader2 == null) {
@@ -306,7 +306,7 @@ public final class AviExtractor implements Extractor {
                 positionHolder.position = j;
                 z = true;
             } else {
-                try { extractorInput.skipFully((int) (j - position)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.skipFully((int) (j - position)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 z = false;
             }
         } else {
@@ -346,11 +346,11 @@ public final class AviExtractor implements Extractor {
                 if (!sniff(extractorInput)) {
                     throw ParserException.createForMalformedContainer("AVI Header List not found", null);
                 }
-                try { extractorInput.skipFully(12); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.skipFully(12); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 this.state = 1;
                 return 0;
             case 1:
-                try { extractorInput.readFully(this.scratch.getData(), 0, 12); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.readFully(this.scratch.getData(), 0, 12); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 this.scratch.setPosition(0);
                 this.chunkHeaderHolder.populateWithListHeaderFrom(this.scratch);
                 ChunkHeaderHolder chunkHeaderHolder = this.chunkHeaderHolder;
@@ -363,7 +363,7 @@ public final class AviExtractor implements Extractor {
             case 2:
                 int i = this.hdrlSize - 4;
                 ParsableByteArray parsableByteArray = new ParsableByteArray(i);
-                try { extractorInput.readFully(parsableByteArray.getData(), 0, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.readFully(parsableByteArray.getData(), 0, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 parseHdrlBody(parsableByteArray);
                 this.state = 3;
                 return 0;
@@ -376,14 +376,14 @@ public final class AviExtractor implements Extractor {
                         return 0;
                     }
                 }
-                try { extractorInput.peekFully(this.scratch.getData(), 0, 12); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.peekFully(this.scratch.getData(), 0, 12); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 extractorInput.resetPeekPosition();
                 this.scratch.setPosition(0);
                 this.chunkHeaderHolder.populateFrom(this.scratch);
                 int littleEndianInt = this.scratch.readLittleEndianInt();
                 int i2 = this.chunkHeaderHolder.chunkType;
                 if (i2 == 1179011410) {
-                    try { extractorInput.skipFully(12); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { extractorInput.skipFully(12); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     return 0;
                 }
                 if (i2 != 1414744396 || littleEndianInt != 1769369453) {
@@ -406,7 +406,7 @@ public final class AviExtractor implements Extractor {
                 this.state = 6;
                 return 0;
             case 4:
-                try { extractorInput.readFully(this.scratch.getData(), 0, 8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.readFully(this.scratch.getData(), 0, 8); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 this.scratch.setPosition(0);
                 int littleEndianInt2 = this.scratch.readLittleEndianInt();
                 int littleEndianInt3 = this.scratch.readLittleEndianInt();
@@ -419,7 +419,7 @@ public final class AviExtractor implements Extractor {
                 return 0;
             case 5:
                 ParsableByteArray parsableByteArray2 = new ParsableByteArray(this.idx1BodySize);
-                try { extractorInput.readFully(parsableByteArray2.getData(), 0, this.idx1BodySize); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.readFully(parsableByteArray2.getData(), 0, this.idx1BodySize); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 parseIdx1Body(parsableByteArray2);
                 this.state = 6;
                 this.pendingReposition = this.moviStart;
@@ -453,7 +453,7 @@ public final class AviExtractor implements Extractor {
 
     @Override // androidx.media3.extractor.Extractor
     public boolean sniff(ExtractorInput extractorInput) {
-        try { extractorInput.peekFully(this.scratch.getData(), 0, 12); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 12); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.scratch.setPosition(0);
         if (this.scratch.readLittleEndianInt() != 1179011410) {
             return false;

@@ -67,7 +67,7 @@ public class DefaultServiceManager<T> implements ServiceManager<T> {
             return new PropertyChangeSupport(t);
         }
         log.fine("Service implementation instance offers PropertyChangeSupport, using that: ".concat(t.getClass().getName()));
-        try { return (PropertyChangeSupport) methodO_0021.invoke(t, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return (PropertyChangeSupport) methodO_0021.invoke(t, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public T createServiceInstance() {
@@ -76,10 +76,10 @@ public class DefaultServiceManager<T> implements ServiceManager<T> {
             throw new IllegalStateException("Subclass has to provide service class or override createServiceInstance()");
         }
         try {
-            try { return cls.getConstructor(LocalService.class).newInstance(getService()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return cls.getConstructor(LocalService.class).newInstance(getService()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception unused) {
             log.fine("Creating new service implementation instance with no-arg constructor: ".concat(this.serviceClass.getName()));
-            try { return this.serviceClass.newInstance(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.serviceClass.newInstance(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

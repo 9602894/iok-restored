@@ -482,7 +482,7 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
                 i3++;
             }
         } else {
-            try { playingPeriod.mediaPeriod.maybeThrowPrepareError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { playingPeriod.mediaPeriod.maybeThrowPrepareError(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             z = true;
             z2 = true;
         }

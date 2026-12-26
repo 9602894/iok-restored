@@ -34,112 +34,34 @@ public class DrawableUtils {
         /* JADX WARN: Code duplicated, block: B:26:0x0056  */
         /* JADX WARN: Code duplicated, block: B:27:0x0063  */
         static {
-            Method method;
-            Field field;
-            Field field2 = null;
-            Field field3 = null;
-            Field field4 = null;
-            boolean z = false;
             try {
                 Class<?> cls = Class.forName("android.graphics.Insets");
-                method = Drawable.class.getMethod("getOpticalInsets", null);
-                try {
-                    field = cls.getField(TtmlNode.LEFT);
-                    try {
-                        field2 = cls.getField("top");
-                        try {
-                            field3 = cls.getField(TtmlNode.RIGHT);
-                            try {
-                                field4 = cls.getField("bottom");
-                                z = true;
-                            } catch (Exception unused) {
-                                field4 = null;
-                                z = false;
-                            }
-                        } catch (Exception unused2) {
-                            field3 = null;
-                        }
-                    } catch (Exception unused3) {
-                        field2 = null;
-                        field3 = field2;
-                        field4 = null;
-                        z = false;
-                        if (z) {
-                            sGetOpticalInsets = method;
-                            sLeft = field;
-                            sTop = field2;
-                            sRight = field3;
-                            sBottom = field4;
-                            sReflectionSuccessful = true;
-
-                        }
-                        sGetOpticalInsets = null;
-                        sLeft = null;
-                        sTop = null;
-                        sRight = null;
-                        sBottom = null;
-                        sReflectionSuccessful = false;
-                    }
-                        sGetOpticalInsets = null;
-                        sLeft = null;
-                        sTop = null;
-                        sRight = null;
-                        sBottom = null;
-                        sReflectionSuccessful = false;
-                    }
-                        sGetOpticalInsets = null;
-                        sLeft = null;
-                        sTop = null;
-                        sRight = null;
-                        sBottom = null;
-                        sReflectionSuccessful = false;
-                    }
-                } catch (Exception unused6) {
-                    field = null;
-                    field2 = field;
-                    field3 = field2;
-                    field4 = null;
-                    z = false;
-                    if (z) {
-                        sGetOpticalInsets = method;
-                        sLeft = field;
-                        sTop = field2;
-                        sRight = field3;
-                        sBottom = field4;
-                        sReflectionSuccessful = true;
-
-                    }
-                    sGetOpticalInsets = null;
-                    sLeft = null;
-                    sTop = null;
-                    sRight = null;
-                    sBottom = null;
-                    sReflectionSuccessful = false;
-                }
-                    sGetOpticalInsets = null;
-                    sLeft = null;
-                    sTop = null;
-                    sRight = null;
-                    sBottom = null;
-                    sReflectionSuccessful = false;
-                }
-                    sGetOpticalInsets = null;
-                    sLeft = null;
-                    sTop = null;
-                    sRight = null;
-                    sBottom = null;
-                    sReflectionSuccessful = false;
-                }
-            } catch (ClassNotFoundException unused9) {
-                method = null;
-                field = null;
-            } catch (Exception unused10) {
-                method = null;
-                field = null;
-            } catch (IllegalAccessException | InvocationTargetException unused) {
-                }
+                sGetOpticalInsets = Drawable.class.getMethod("getOpticalInsets");
+                sLeft = cls.getField(TtmlNode.LEFT);
+                sTop = cls.getField("top");
+                sRight = cls.getField(TtmlNode.RIGHT);
+                sBottom = cls.getField("bottom");
+                sReflectionSuccessful = true;
+            } catch (Exception unused) {
+                sGetOpticalInsets = null;
+                sLeft = null;
+                sTop = null;
+                sRight = null;
+                sBottom = null;
+                sReflectionSuccessful = false;
             }
-            return DrawableUtils.INSETS_NONE;
+        }
+
+        public static Rect getOpticalInsets(Drawable drawable) {
+            if (!sReflectionSuccessful) {
+                return DrawableUtils.INSETS_NONE;
+            }
+            try {
+                Object insets = sGetOpticalInsets.invoke(drawable);
+                return new Rect(sLeft.getInt(insets), sTop.getInt(insets), sRight.getInt(insets), sBottom.getInt(insets));
+            } catch (IllegalAccessException | InvocationTargetException unused) {
+                return DrawableUtils.INSETS_NONE;
+            }
         }
     }
 

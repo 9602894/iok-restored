@@ -1097,41 +1097,40 @@ public final class LocationManagerCompat {
                     throw new IllegalStateException(handler + " is shutting down");
                 }
                 try {
-                    try {
-                        long nanos = TimeUnit.SECONDS.toNanos(5L);
-                        long jNanoTime = System.nanoTime() + nanos;
-                        boolean z2 = false;
-                        while (((Boolean) futureTask.get(nanos, TimeUnit.NANOSECONDS)).booleanValue()) {
-                            try {
-                                try {
-                                    GnssListenersHolder.sGnssStatusListeners.put(callback, gpsStatusTransport);
-                                    if (z2) {
-                                        Thread.currentThread().interrupt();
-                                    }
-                                    return true;
+                    long nanos = TimeUnit.SECONDS.toNanos(5L);
+                    long jNanoTime = System.nanoTime() + nanos;
+                    boolean z2 = false;
+                    while (true) {
+                        try {
+                            if (((Boolean) futureTask.get(nanos, TimeUnit.NANOSECONDS)).booleanValue()) {
+                                GnssListenersHolder.sGnssStatusListeners.put(callback, gpsStatusTransport);
+                                if (z2) {
+                                    Thread.currentThread().interrupt();
                                 }
-                                    throw ((RuntimeException) e.getCause());
-                                }
-                                    throw th;
-                                }
+                                return true;
                             }
-                                throw ((RuntimeException) e3.getCause());
+                            break;
+                        } catch (ExecutionException e) {
+                            throw ((RuntimeException) e.getCause());
+                        } catch (InterruptedException e2) {
+                            z2 = true;
+                            nanos = jNanoTime - System.nanoTime();
+                            if (nanos <= 0) {
+                                break;
                             }
-                                throw th2;
-                            }
+                        } catch (TimeoutException e3) {
+                            break;
                         }
-                        if (z2) {
-                            Thread.currentThread().interrupt();
-                        }
-                        return false;
-                    } catch (ExecutionException e5) {
-                    } catch (TimeoutException e6) {
-                        
                     }
-                } catch (Throwable th3) {
+                    if (z2) {
+                        Thread.currentThread().interrupt();
+                    }
+                    return false;
+                } catch (RuntimeException | Error th4) {
+                    throw th4;
                 }
-            } catch (Throwable th4) {
-                throw th4;
+            } catch (RuntimeException | Error th5) {
+                throw th5;
             }
         }
     }

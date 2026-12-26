@@ -635,7 +635,7 @@ public final class TypeAdapters {
                     @Override // com.google.gson.TypeAdapter
                     public Timestamp read(JsonReader jsonReader) {
                         Date date = null;
-                        try { date = (Date) adapter.read(jsonReader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { date = (Date) adapter.read(jsonReader); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                         if (date != null) {
                             return new Timestamp(date.getTime());
                         }
@@ -644,7 +644,7 @@ public final class TypeAdapters {
 
                     @Override // com.google.gson.TypeAdapter
                     public void write(JsonWriter jsonWriter, Timestamp timestamp) {
-                        try { adapter.write(jsonWriter, (T) timestamp); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { adapter.write(jsonWriter, (T) timestamp); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 };
             }

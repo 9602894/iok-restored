@@ -88,7 +88,7 @@ public abstract class O_0001 {
             this.O_0016();
         } else {
             o_0016.close();
-            try { throw new p_0024.O_0017("timeout"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new p_0024.O_0017("timeout"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

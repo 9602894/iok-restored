@@ -147,7 +147,7 @@ public final class O_0009 implements O_0017, com.bumptech.glide.load.data.O_0006
 
     @Override // p_0004.O_0006
     public boolean O_0012(Object obj, File file, p_0004.O_0013 o_0013) {
-        try { return ((p_0020.O_0002) this.f83O_0003).O_0012(new p_0020.O_0006((p_0016.O_0002) this.f82O_0002, ((BitmapDrawable) ((O_0035) obj).get()).getBitmap()), file, o_0013); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return ((p_0020.O_0002) this.f83O_0003).O_0012(new p_0020.O_0006((p_0016.O_0002) this.f82O_0002, ((BitmapDrawable) ((O_0035) obj).get()).getBitmap()), file, o_0013); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0020.O_0017
@@ -313,7 +313,7 @@ public final class O_0009 implements O_0017, com.bumptech.glide.load.data.O_0006
                 wait(1000);
             }
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return O_0018();
     }
@@ -401,7 +401,7 @@ public final class O_0009 implements O_0017, com.bumptech.glide.load.data.O_0006
             case 13:
                 return new O_0009((com.lzy.okgo.request.base.O_0005) this.f83O_0003);
             default:
-                try { return super.clone(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return super.clone(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

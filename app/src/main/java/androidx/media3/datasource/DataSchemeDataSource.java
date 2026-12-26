@@ -65,7 +65,7 @@ public final class DataSchemeDataSource extends BaseDataSource {
                 throw ParserException.createForMalformedDataOfUnknownType("Error while parsing Base64 encoded string: " + str, e);
             }
         } else {
-            try { this.data = Util.getUtf8Bytes(URLDecoder.decode(str, StandardCharsets.US_ASCII.name())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.data = Util.getUtf8Bytes(URLDecoder.decode(str, StandardCharsets.US_ASCII.name())); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         long j = dataSpec.position;
         byte[] bArr = this.data;

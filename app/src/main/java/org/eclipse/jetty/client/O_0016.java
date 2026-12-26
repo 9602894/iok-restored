@@ -218,7 +218,7 @@ public abstract class O_0016 {
                 }
                 return null;
             } catch (Throwable th) {
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }
@@ -794,7 +794,7 @@ public abstract class O_0016 {
                 try {
                     wait();
                 } catch (Throwable th) {
-                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
             i = this._status.get();

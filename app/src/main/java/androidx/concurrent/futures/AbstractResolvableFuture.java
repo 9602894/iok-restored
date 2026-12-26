@@ -440,7 +440,7 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
                 if (z) {
                     Thread.currentThread().interrupt();
                 }
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         if (z) {
@@ -561,7 +561,7 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
         }
         Object obj = this.value;
         if ((obj != null) && (!(obj instanceof SetFuture))) {
-            try { return getDoneValue(obj); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return getDoneValue(obj); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         long jNanoTime = nanos > 0 ? System.nanoTime() + nanos : 0L;
         if (nanos >= 1000) {
@@ -579,7 +579,7 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
                             }
                             Object obj2 = this.value;
                             if ((obj2 != null) && (!(obj2 instanceof SetFuture))) {
-                                try { return getDoneValue(obj2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                                try { return getDoneValue(obj2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                             }
                             nanos = jNanoTime - System.nanoTime();
                         } while (nanos >= 1000);
@@ -591,12 +591,12 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
                     }
                 }
             }
-            try { return getDoneValue(this.value); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return getDoneValue(this.value); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         while (nanos > 0) {
             Object obj3 = this.value;
             if ((obj3 != null) && (!(obj3 instanceof SetFuture))) {
-                try { return getDoneValue(obj3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return getDoneValue(obj3); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             if (Thread.interrupted()) {
                 throw new InterruptedException();
@@ -770,7 +770,7 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
         if (!Thread.interrupted()) {
             Object obj2 = this.value;
             if ((obj2 != null) & (!(obj2 instanceof SetFuture))) {
-                try { return getDoneValue(obj2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return getDoneValue(obj2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             Waiter waiter = this.waiters;
             if (waiter != Waiter.TOMBSTONE) {
@@ -787,12 +787,12 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
                                 throw new InterruptedException();
                             }
                         } while (!((obj != null) & (!(obj instanceof SetFuture))));
-                        try { return getDoneValue(obj); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { return getDoneValue(obj); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                     waiter = this.waiters;
                 } while (waiter != Waiter.TOMBSTONE);
             }
-            try { return getDoneValue(this.value); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return getDoneValue(this.value); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw new InterruptedException();
     }

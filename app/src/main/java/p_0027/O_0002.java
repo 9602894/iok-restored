@@ -101,7 +101,7 @@ public final class O_0002 extends p_0087.O_0001 {
         if (serverSocket == null || serverSocket.isClosed()) {
             String str = this.f1840O_0005;
             int i = this.f1841O_0009;
-            try { this.f1958O_0018 = str == null ? new ServerSocket(i, 0) : new ServerSocket(i, 0, InetAddress.getByName(str)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.f1958O_0018 = str == null ? new ServerSocket(i, 0) : new ServerSocket(i, 0, InetAddress.getByName(str)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         this.f1958O_0018.setReuseAddress(this.f1843O_0010);
         this.f1960O_0019 = this.f1958O_0018.getLocalPort();
@@ -114,7 +114,7 @@ public final class O_0002 extends p_0087.O_0001 {
     @Override // p_0087.O_0001, org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
     public final void doStart() {
         this.f1959O_0021.clear();
-        try { super.doStart(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { super.doStart(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0087.O_0001, org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001

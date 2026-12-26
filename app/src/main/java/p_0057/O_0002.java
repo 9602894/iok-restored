@@ -41,13 +41,13 @@ public final class O_0002 extends InputStream {
             nativeGCMCipher.O_0003();
         } catch (Throwable th) {
             nativeGCMCipher.O_0003();
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     @Override // java.io.InputStream
     public final int available() {
-        try { return this.f854O_0001.available(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.f854O_0001.available(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
@@ -103,7 +103,7 @@ public final class O_0002 extends InputStream {
 
     @Override // java.io.InputStream
     public final int read(byte[] bArr) {
-        try { return read(bArr, 0, bArr.length); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return read(bArr, 0, bArr.length); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.io.InputStream

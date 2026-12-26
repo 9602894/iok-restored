@@ -188,7 +188,7 @@ public final class RtspMessageChannel implements Closeable {
             if (RtspMessageChannel.this.closed) {
                 return;
             }
-            try { RtspMessageChannel.this.messageListener.onRtspMessageReceived(this.messageParser.parseNext(b, this.dataInputStream)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { RtspMessageChannel.this.messageListener.onRtspMessageReceived(this.messageParser.parseNext(b, this.dataInputStream)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
@@ -270,7 +270,7 @@ public final class RtspMessageChannel implements Closeable {
             this.receiverLoader.release();
             Socket socket = this.socket;
             if (socket != null) {
-                try { socket.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { socket.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         } finally {
             this.closed = true;
@@ -279,8 +279,8 @@ public final class RtspMessageChannel implements Closeable {
 
     public void open(Socket socket) {
         this.socket = socket;
-        try { this.sender = new Sender(socket.getOutputStream()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { this.receiverLoader.startLoading(new Receiver(socket.getInputStream()), new LoaderCallbackImpl(), 0); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sender = new Sender(socket.getOutputStream()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.receiverLoader.startLoading(new Receiver(socket.getInputStream()), new LoaderCallbackImpl(), 0); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void registerInterleavedBinaryDataListener(int i, InterleavedBinaryDataListener interleavedBinaryDataListener) {

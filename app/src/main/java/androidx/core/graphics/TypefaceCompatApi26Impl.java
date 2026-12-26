@@ -140,7 +140,7 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
     @Nullable
     public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i) {
         if (!isFontFamilyPrivateAPIAvailable()) {
-            try { return super.createFromFontFamilyFilesResourceEntry(context, fontFamilyFilesResourceEntry, resources, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return super.createFromFontFamilyFilesResourceEntry(context, fontFamilyFilesResourceEntry, resources, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         Object objNewFamily = newFamily();
         if (objNewFamily == null) {
@@ -250,17 +250,17 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
     }
 
     public Method obtainAbortCreationMethod(Class<?> cls) {
-        try { return cls.getMethod(ABORT_CREATION_METHOD, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return cls.getMethod(ABORT_CREATION_METHOD, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Method obtainAddFontFromAssetManagerMethod(Class<?> cls) {
         Class<?> cls2 = Integer.TYPE;
-        try { return cls.getMethod(ADD_FONT_FROM_ASSET_MANAGER_METHOD, AssetManager.class, String.class, cls2, Boolean.TYPE, cls2, cls2, cls2, FontVariationAxis[].class); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return cls.getMethod(ADD_FONT_FROM_ASSET_MANAGER_METHOD, AssetManager.class, String.class, cls2, Boolean.TYPE, cls2, cls2, cls2, FontVariationAxis[].class); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Method obtainAddFontFromBufferMethod(Class<?> cls) {
         Class<?> cls2 = Integer.TYPE;
-        try { return cls.getMethod(ADD_FONT_FROM_BUFFER_METHOD, ByteBuffer.class, cls2, FontVariationAxis[].class, cls2, cls2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return cls.getMethod(ADD_FONT_FROM_BUFFER_METHOD, ByteBuffer.class, cls2, FontVariationAxis[].class, cls2, cls2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Method obtainCreateFromFamiliesWithDefaultMethod(Class<?> cls) throws NoSuchMethodException {
@@ -271,14 +271,14 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
     }
 
     public Class<?> obtainFontFamily() {
-        try { return Class.forName(FONT_FAMILY_CLASS); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return Class.forName(FONT_FAMILY_CLASS); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Constructor<?> obtainFontFamilyCtor(Class<?> cls) {
-        try { return cls.getConstructor(null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return cls.getConstructor(null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Method obtainFreezeMethod(Class<?> cls) {
-        try { return cls.getMethod(FREEZE_METHOD, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return cls.getMethod(FREEZE_METHOD, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

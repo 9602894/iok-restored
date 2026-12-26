@@ -477,7 +477,7 @@ public final class Http2Connection implements Closeable {
 
     public synchronized void awaitPong() {
         while (this.awaitPongsReceived < this.awaitPingsSent) {
-            try { wait(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { wait(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -667,7 +667,7 @@ public final class Http2Connection implements Closeable {
         synchronized (this.writer) {
             synchronized (this) {
                 if (this.shutdown) {
-                    try { throw new ConnectionShutdownException(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { throw new ConnectionShutdownException(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
                 this.okHttpSettings.merge(settings);
             }
@@ -725,7 +725,7 @@ public final class Http2Connection implements Closeable {
                             throw new InterruptedIOException();
                         }
                     } catch (Throwable th) {
-                        try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 }
                 iMin = Math.min((int) Math.min(j, j2), this.writer.maxDataLength());
@@ -825,7 +825,7 @@ public final class Http2Connection implements Closeable {
                     this.writer.pushPromise(i, i2, list);
                 }
             } catch (Throwable th2) {
-                try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th2; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         if (z2) {
@@ -927,7 +927,7 @@ public final class Http2Connection implements Closeable {
         }
 
         public Builder socket(Socket socket) {
-            try { return socket(socket, ((InetSocketAddress) socket.getRemoteSocketAddress()).getHostName(), Okio.buffer(Okio.source(socket)), Okio.buffer(Okio.sink(socket))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return socket(socket, ((InetSocketAddress) socket.getRemoteSocketAddress()).getHostName(), Okio.buffer(Okio.source(socket)), Okio.buffer(Okio.sink(socket))); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         public Builder socket(Socket socket, String str, BufferedSource bufferedSource, BufferedSink bufferedSink) {

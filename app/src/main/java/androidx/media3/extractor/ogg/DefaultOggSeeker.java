@@ -123,7 +123,7 @@ final class DefaultOggSeeker implements OggSeeker {
                 extractorInput.resetPeekPosition();
                 return;
             } else {
-                try { extractorInput.skipFully(oggPageHeader.headerSize + oggPageHeader.bodySize); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.skipFully(oggPageHeader.headerSize + oggPageHeader.bodySize); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 this.start = extractorInput.getPosition();
                 this.startGranule = this.pageHeader.granulePosition;
             }
@@ -171,7 +171,7 @@ final class DefaultOggSeeker implements OggSeeker {
         }
         this.pageHeader.populate(extractorInput, false);
         OggPageHeader oggPageHeader = this.pageHeader;
-        try { extractorInput.skipFully(oggPageHeader.headerSize + oggPageHeader.bodySize); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.skipFully(oggPageHeader.headerSize + oggPageHeader.bodySize); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         long j = this.pageHeader.granulePosition;
         while (true) {
             OggPageHeader oggPageHeader2 = this.pageHeader;

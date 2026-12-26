@@ -150,6 +150,6 @@ public final class GzipSource implements Source {
 
     @Override // okio.Source
     public Timeout timeout() {
-        try { return this.source.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.source.timeout(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

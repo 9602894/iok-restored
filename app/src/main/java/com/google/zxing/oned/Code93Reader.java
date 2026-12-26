@@ -244,7 +244,7 @@ public final class Code93Reader extends OneDReader {
                 sb.setLength(sb.length() - 2);
                 float f = i;
                 Result result = null;
-                try { result = new Result(decodeExtended(sb), null, new ResultPoint[]{new ResultPoint((iArrFindAsteriskPattern[1] + iArrFindAsteriskPattern[0]) / 2.0f, f), new ResultPoint((i4 / 2.0f) + nextSet, f)}, BarcodeFormat.CODE_93); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { result = new Result(decodeExtended(sb), null, new ResultPoint[]{new ResultPoint((iArrFindAsteriskPattern[1] + iArrFindAsteriskPattern[0]) / 2.0f, f), new ResultPoint((i4 / 2.0f) + nextSet, f)}, BarcodeFormat.CODE_93); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 result.putMetadata(ResultMetadataType.SYMBOLOGY_IDENTIFIER, "]G0");
                 return result;
             }

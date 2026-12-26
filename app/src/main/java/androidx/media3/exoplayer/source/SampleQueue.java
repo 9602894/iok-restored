@@ -582,7 +582,7 @@ public class SampleQueue implements TrackOutput {
     public void maybeThrowError() {
         DrmSession drmSession = this.currentDrmSession;
         if (drmSession != null && drmSession.getState() == 1) {
-            try { throw ((DrmSession.DrmSessionException) Assertions.checkNotNull(this.currentDrmSession.getError())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw ((DrmSession.DrmSessionException) Assertions.checkNotNull(this.currentDrmSession.getError())); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -759,7 +759,7 @@ public class SampleQueue implements TrackOutput {
 
     @Override // androidx.media3.extractor.TrackOutput
     public final int sampleData(DataReader dataReader, int i, boolean z, int i2) {
-        try { return this.sampleDataQueue.sampleData(dataReader, i, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.sampleDataQueue.sampleData(dataReader, i, z); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Deprecated

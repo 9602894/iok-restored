@@ -147,7 +147,7 @@ public final class ExternallyLoadedImageDecoder implements ImageDecoder {
                 }
             } catch (Throwable th) {
                 this.pendingDecode = null;
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return null;

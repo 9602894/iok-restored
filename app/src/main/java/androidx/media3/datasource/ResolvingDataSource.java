@@ -73,11 +73,11 @@ public final class ResolvingDataSource implements DataSource {
     public long open(DataSpec dataSpec) {
         DataSpec dataSpecResolveDataSpec = this.resolver.resolveDataSpec(dataSpec);
         this.upstreamOpened = true;
-        try { return this.upstreamDataSource.open(dataSpecResolveDataSpec); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.upstreamDataSource.open(dataSpecResolveDataSpec); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.common.DataReader
     public int read(byte[] bArr, int i, int i2) {
-        try { return this.upstreamDataSource.read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.upstreamDataSource.read(bArr, i, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

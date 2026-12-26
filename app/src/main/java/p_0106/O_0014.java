@@ -79,7 +79,7 @@ public abstract class O_0014 extends org.eclipse.jetty.util.component.O_0001 {
             o_0012Arr[i2] = new O_0012(this, i2);
             i2++;
         }
-        try { super.doStart(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { super.doStart(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         for (int i3 = 0; i3 < i; i3++) {
             if (!dispatch(new O_0008(this, i3, 0))) {
                 throw new IllegalStateException("!Selecting");

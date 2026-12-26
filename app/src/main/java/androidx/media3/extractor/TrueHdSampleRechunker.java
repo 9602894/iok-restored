@@ -50,7 +50,7 @@ public final class TrueHdSampleRechunker {
         if (this.foundSyncframe) {
             return;
         }
-        try { extractorInput.peekFully(this.syncframePrefix, 0, 10); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(this.syncframePrefix, 0, 10); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         extractorInput.resetPeekPosition();
         if (Ac3Util.parseTrueHdSyncframeAudioSampleCount(this.syncframePrefix) == 0) {
             return;

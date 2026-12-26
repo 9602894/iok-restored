@@ -59,7 +59,7 @@ final class RealBufferedSink implements BufferedSink {
         }
         long size = this.buffer.size();
         if (size > 0) {
-            try { this.sink.write(this.buffer, size); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.sink.write(this.buffer, size); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this;
     }
@@ -71,7 +71,7 @@ final class RealBufferedSink implements BufferedSink {
         }
         long jCompleteSegmentByteCount = this.buffer.completeSegmentByteCount();
         if (jCompleteSegmentByteCount > 0) {
-            try { this.sink.write(this.buffer, jCompleteSegmentByteCount); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.sink.write(this.buffer, jCompleteSegmentByteCount); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this;
     }
@@ -84,9 +84,9 @@ final class RealBufferedSink implements BufferedSink {
         Buffer buffer = this.buffer;
         long j = buffer.size;
         if (j > 0) {
-            try { this.sink.write(buffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.sink.write(buffer, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
-        try { this.sink.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.nio.channels.Channel
@@ -140,7 +140,7 @@ final class RealBufferedSink implements BufferedSink {
 
     @Override // okio.Sink
     public Timeout timeout() {
-        try { return this.sink.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.sink.timeout(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public String toString() {
@@ -164,7 +164,7 @@ final class RealBufferedSink implements BufferedSink {
         long j = 0;
         while (true) {
             long j2 = 0;
-            try { j2 = source.read(this.buffer, 8192L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { j2 = source.read(this.buffer, 8192L); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (j2 == -1) {
                 return j;
             }
@@ -340,7 +340,7 @@ final class RealBufferedSink implements BufferedSink {
     public BufferedSink write(Source source, long j) throws EOFException {
         while (j > 0) {
             long j2 = 0;
-            try { j2 = source.read(this.buffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { j2 = source.read(this.buffer, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (j2 != -1) {
                 j -= j2;
                 emitCompleteSegments();

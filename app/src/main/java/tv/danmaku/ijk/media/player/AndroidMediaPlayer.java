@@ -104,7 +104,7 @@ public class AndroidMediaPlayer extends AbstractMediaPlayer {
 
         @Override // java.io.Closeable, java.lang.AutoCloseable
         public void close() {
-            try { this.mMediaDataSource.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.mMediaDataSource.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // android.media.MediaDataSource

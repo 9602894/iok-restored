@@ -103,7 +103,7 @@ public class SubtitleExtractor implements Extractor {
         byte[] bArr2 = this.subtitleData;
         int i = this.bytesRead;
         int i2 = 0;
-        try { i2 = extractorInput.read(bArr2, i, bArr2.length - i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { i2 = extractorInput.read(bArr2, i, bArr2.length - i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (i2 != -1) {
             this.bytesRead += i2;
         }
@@ -112,7 +112,7 @@ public class SubtitleExtractor implements Extractor {
     }
 
     private boolean skipInput(ExtractorInput extractorInput) {
-        try { return extractorInput.skip((extractorInput.getLength() > (-1L) ? 1 : (extractorInput.getLength() == (-1L) ? 0 : -1)) != 0 ? com.bumptech.glide.O_0003.O_0002(extractorInput.getLength()) : 1024) == -1; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return extractorInput.skip((extractorInput.getLength() > (-1L) ? 1 : (extractorInput.getLength() == (-1L) ? 0 : -1)) != 0 ? com.bumptech.glide.O_0003.O_0002(extractorInput.getLength()) : 1024) == -1; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private void writeToOutput() {

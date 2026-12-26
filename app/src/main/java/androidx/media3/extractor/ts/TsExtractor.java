@@ -353,7 +353,7 @@ public final class TsExtractor implements Extractor {
         while (this.tsPacketBuffer.bytesLeft() < 188) {
             int iLimit = this.tsPacketBuffer.limit();
             int i = 0;
-            try { i = extractorInput.read(data, iLimit, 9400 - iLimit); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { i = extractorInput.read(data, iLimit, 9400 - iLimit); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (i == -1) {
                 return false;
             }
@@ -558,12 +558,12 @@ public final class TsExtractor implements Extractor {
     @Override // androidx.media3.extractor.Extractor
     public boolean sniff(ExtractorInput extractorInput) {
         byte[] data = this.tsPacketBuffer.getData();
-        try { extractorInput.peekFully(data, 0, 940); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(data, 0, 940); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         for (int i = 0; i < 188; i++) {
             int i2 = 0;
             while (true) {
                 if (i2 >= 5) {
-                    try { extractorInput.skipFully(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { extractorInput.skipFully(i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     return true;
                 }
                 if (data[(i2 * 188) + i] != 71) {

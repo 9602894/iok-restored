@@ -20,7 +20,7 @@ public final class AtomicFile {
         private final FileOutputStream fileOutputStream;
 
         public AtomicFileOutputStream(File file) {
-            try { this.fileOutputStream = new FileOutputStream(file); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.fileOutputStream = new FileOutputStream(file); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
@@ -87,7 +87,7 @@ public final class AtomicFile {
 
     public InputStream openRead() {
         restoreBackup();
-        try { return new FileInputStream(this.baseName); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new FileInputStream(this.baseName); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public OutputStream startWrite() throws IOException {

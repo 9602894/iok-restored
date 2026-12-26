@@ -44,12 +44,12 @@ class Aes128DataSource implements DataSource {
     public void close() {
         if (this.cipherInputStream != null) {
             this.cipherInputStream = null;
-            try { this.upstream.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.upstream.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     public Cipher getCipherInstance() {
-        try { return Cipher.getInstance("AES/CBC/PKCS7Padding"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return Cipher.getInstance("AES/CBC/PKCS7Padding"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.datasource.DataSource

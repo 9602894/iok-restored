@@ -69,7 +69,7 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
                 while (jsonReader.hasNext()) {
                     jsonReader.beginArray();
                     K k = null;
-                    try { k = this.keyTypeAdapter.read(jsonReader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { k = this.keyTypeAdapter.read(jsonReader); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     if (mapConstruct.put(k, this.valueTypeAdapter.read(jsonReader)) != null) {
                         throw new JsonSyntaxException("duplicate key: " + k);
                     }
@@ -81,7 +81,7 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
                 while (jsonReader.hasNext()) {
                     JsonReaderInternalAccess.INSTANCE.promoteNameToValue(jsonReader);
                     K k2 = null;
-                    try { k2 = this.keyTypeAdapter.read(jsonReader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { k2 = this.keyTypeAdapter.read(jsonReader); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     if (mapConstruct.put(k2, this.valueTypeAdapter.read(jsonReader)) != null) {
                         throw new JsonSyntaxException("duplicate key: " + k2);
                     }
@@ -101,7 +101,7 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
                 jsonWriter.beginObject();
                 for (Map.Entry<K, V> entry : map.entrySet()) {
                     jsonWriter.name(String.valueOf(entry.getKey()));
-                    try { this.valueTypeAdapter.write(jsonWriter, entry.getValue()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { this.valueTypeAdapter.write(jsonWriter, entry.getValue()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
                 jsonWriter.endObject();
                 return;
@@ -120,7 +120,7 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
                 jsonWriter.beginObject();
                 while (i < arrayList.size()) {
                     jsonWriter.name(keyToString((JsonElement) arrayList.get(i)));
-                    try { this.valueTypeAdapter.write(jsonWriter, (V) arrayList2.get(i)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { this.valueTypeAdapter.write(jsonWriter, (V) arrayList2.get(i)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     i++;
                 }
                 jsonWriter.endObject();
@@ -130,7 +130,7 @@ public final class MapTypeAdapterFactory implements TypeAdapterFactory {
             while (i < arrayList.size()) {
                 jsonWriter.beginArray();
                 Streams.write((JsonElement) arrayList.get(i), jsonWriter);
-                try { this.valueTypeAdapter.write(jsonWriter, (V) arrayList2.get(i)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { this.valueTypeAdapter.write(jsonWriter, (V) arrayList2.get(i)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 jsonWriter.endArray();
                 i++;
             }

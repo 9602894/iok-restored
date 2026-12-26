@@ -87,7 +87,7 @@ public final class CalendarParsedResult extends ParsedResult {
     }
 
     private static long parseDateTimeString(String str) {
-        try { return new SimpleDateFormat("yyyyMMdd'T'HHmmss", Locale.ENGLISH).parse(str).getTime(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new SimpleDateFormat("yyyyMMdd'T'HHmmss", Locale.ENGLISH).parse(str).getTime(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static long parseDurationMS(CharSequence charSequence) {

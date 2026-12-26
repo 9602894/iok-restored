@@ -98,7 +98,7 @@ public final class O_0014 extends O_0009 {
             threadLocal.set(null);
             o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo02.O_0007();
             o_0014.O_0010();
-            try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th2; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

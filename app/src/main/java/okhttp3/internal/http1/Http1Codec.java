@@ -53,7 +53,7 @@ public final class Http1Codec implements HttpCodec {
         protected final ForwardingTimeout timeout;
 
         private AbstractSource() {
-            try { this.timeout = new ForwardingTimeout(Http1Codec.this.source.timeout()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.timeout = new ForwardingTimeout(Http1Codec.this.source.timeout()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             this.bytesRead = 0L;
         }
 
@@ -100,7 +100,7 @@ public final class Http1Codec implements HttpCodec {
         private final ForwardingTimeout timeout;
 
         public ChunkedSink() {
-            try { this.timeout = new ForwardingTimeout(Http1Codec.this.sink.timeout()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.timeout = new ForwardingTimeout(Http1Codec.this.sink.timeout()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // okio.Sink, java.io.Closeable, java.lang.AutoCloseable
@@ -109,7 +109,7 @@ public final class Http1Codec implements HttpCodec {
                 return;
             }
             this.closed = true;
-            try { Http1Codec.this.sink.writeUtf8("0\r\n\r\n"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { Http1Codec.this.sink.writeUtf8("0\r\n\r\n"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             Http1Codec.this.detachTimeout(this.timeout);
             Http1Codec.this.state = 3;
         }
@@ -119,7 +119,7 @@ public final class Http1Codec implements HttpCodec {
             if (this.closed) {
                 return;
             }
-            try { Http1Codec.this.sink.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { Http1Codec.this.sink.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // okio.Sink
@@ -135,10 +135,10 @@ public final class Http1Codec implements HttpCodec {
             if (j == 0) {
                 return;
             }
-            try { Http1Codec.this.sink.writeHexadecimalUnsignedLong(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-            try { Http1Codec.this.sink.writeUtf8("\r\n"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-            try { Http1Codec.this.sink.write(buffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-            try { Http1Codec.this.sink.writeUtf8("\r\n"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { Http1Codec.this.sink.writeHexadecimalUnsignedLong(j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+            try { Http1Codec.this.sink.writeUtf8("\r\n"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+            try { Http1Codec.this.sink.write(buffer, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+            try { Http1Codec.this.sink.writeUtf8("\r\n"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -157,12 +157,12 @@ public final class Http1Codec implements HttpCodec {
 
         private void readChunkSize() throws ProtocolException {
             if (this.bytesRemainingInChunk != -1) {
-                try { Http1Codec.this.source.readUtf8LineStrict(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { Http1Codec.this.source.readUtf8LineStrict(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             try {
-                try { this.bytesRemainingInChunk = Http1Codec.this.source.readHexadecimalUnsignedLong(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { this.bytesRemainingInChunk = Http1Codec.this.source.readHexadecimalUnsignedLong(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 String strTrim = null;
-                try { strTrim = Http1Codec.this.source.readUtf8LineStrict().trim(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { strTrim = Http1Codec.this.source.readUtf8LineStrict().trim(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 if (this.bytesRemainingInChunk < 0 || !(strTrim.isEmpty() || strTrim.startsWith(";"))) {
                     throw new ProtocolException("expected chunk size and optional extensions but was \"" + this.bytesRemainingInChunk + strTrim + "\"");
                 }
@@ -222,7 +222,7 @@ public final class Http1Codec implements HttpCodec {
         private final ForwardingTimeout timeout;
 
         public FixedLengthSink(long j) {
-            try { this.timeout = new ForwardingTimeout(Http1Codec.this.sink.timeout()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.timeout = new ForwardingTimeout(Http1Codec.this.sink.timeout()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             this.bytesRemaining = j;
         }
 
@@ -244,7 +244,7 @@ public final class Http1Codec implements HttpCodec {
             if (this.closed) {
                 return;
             }
-            try { Http1Codec.this.sink.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { Http1Codec.this.sink.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // okio.Sink
@@ -259,7 +259,7 @@ public final class Http1Codec implements HttpCodec {
             }
             Util.checkOffsetAndCount(buffer.size(), 0L, j);
             if (j <= this.bytesRemaining) {
-                try { Http1Codec.this.sink.write(buffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { Http1Codec.this.sink.write(buffer, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 this.bytesRemaining -= j;
             } else {
                 throw new ProtocolException("expected " + this.bytesRemaining + " bytes but received " + j);
@@ -364,7 +364,7 @@ public final class Http1Codec implements HttpCodec {
 
     private String readHeaderLine() {
         String utf8LineStrict = null;
-        try { utf8LineStrict = this.source.readUtf8LineStrict(this.headerLimit); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { utf8LineStrict = this.source.readUtf8LineStrict(this.headerLimit); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.headerLimit -= (long) utf8LineStrict.length();
         return utf8LineStrict;
     }
@@ -397,12 +397,12 @@ public final class Http1Codec implements HttpCodec {
 
     @Override // okhttp3.internal.http.HttpCodec
     public void finishRequest() {
-        try { this.sink.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okhttp3.internal.http.HttpCodec
     public void flushRequest() {
-        try { this.sink.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public boolean isClosed() {
@@ -509,12 +509,12 @@ public final class Http1Codec implements HttpCodec {
         if (this.state != 0) {
             throw new IllegalStateException("state: " + this.state);
         }
-        try { this.sink.writeUtf8(str).writeUtf8("\r\n"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.writeUtf8(str).writeUtf8("\r\n"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         int size = headers.size();
         for (int i = 0; i < size; i++) {
-            try { this.sink.writeUtf8(headers.name(i)).writeUtf8(": ").writeUtf8(headers.value(i)).writeUtf8("\r\n"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.sink.writeUtf8(headers.name(i)).writeUtf8(": ").writeUtf8(headers.value(i)).writeUtf8("\r\n"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
-        try { this.sink.writeUtf8("\r\n"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.writeUtf8("\r\n"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.state = 1;
     }
 

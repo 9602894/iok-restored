@@ -22,6 +22,8 @@ public class Md5Utils {
             try {
                 try {
                     messageDigest = MessageDigest.getInstance("MD5");
+                    fileInputStream = new FileInputStream(file);
+                    bArr = new byte[8192];
                     while (true) {
                         int i = fileInputStream.read(bArr);
                         if (i == -1) {
@@ -50,7 +52,7 @@ public class Md5Utils {
                     }
                     return null;
                 } catch (Throwable th) {
-                    
+                    fileInputStream2 = fileInputStream;
                     if (fileInputStream2 != null) {
                         try {
                             fileInputStream2.close();
@@ -78,15 +80,6 @@ public class Md5Utils {
             }
             return null;
         }
-            return null;
-        } catch (Throwable th2) {
-            fileInputStream2 = fileInputStream;
-            if (fileInputStream2 != null) {
-                fileInputStream2.close();
-            }
-            throw th2;
-        }
-        fileInputStream = new FileInputStream(file);
     }
 
     public static String getMD5(String str) {

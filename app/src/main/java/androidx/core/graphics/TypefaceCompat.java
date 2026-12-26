@@ -85,7 +85,7 @@ public class TypefaceCompat {
     @Nullable
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
     public static Typeface createFromFontInfo(@NonNull Context context, @Nullable CancellationSignal cancellationSignal, @NonNull FontsContractCompat.FontInfo[] fontInfoArr, int i) {
-        try { return sTypefaceCompatImpl.createFromFontInfo(context, cancellationSignal, fontInfoArr, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return sTypefaceCompatImpl.createFromFontInfo(context, cancellationSignal, fontInfoArr, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Nullable
@@ -103,7 +103,7 @@ public class TypefaceCompat {
             }
             typefaceCreateFromFontFamilyFilesResourceEntry = FontsContractCompat.requestFont(context, providerResourceEntry.getRequest(), i3, !z ? fontCallback != null : providerResourceEntry.getFetchStrategy() != 0, z ? providerResourceEntry.getTimeout() : -1, ResourcesCompat.FontCallback.getHandler(handler), new ResourcesCallbackAdapter(fontCallback));
         } else {
-            try { typefaceCreateFromFontFamilyFilesResourceEntry = sTypefaceCompatImpl.createFromFontFamilyFilesResourceEntry(context, (FontResourcesParserCompat.FontFamilyFilesResourceEntry) familyResourceEntry, resources, i3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { typefaceCreateFromFontFamilyFilesResourceEntry = sTypefaceCompatImpl.createFromFontFamilyFilesResourceEntry(context, (FontResourcesParserCompat.FontFamilyFilesResourceEntry) familyResourceEntry, resources, i3); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (fontCallback != null) {
                 if (typefaceCreateFromFontFamilyFilesResourceEntry != null) {
                     fontCallback.callbackSuccessAsync(typefaceCreateFromFontFamilyFilesResourceEntry, handler);
@@ -145,7 +145,7 @@ public class TypefaceCompat {
         if (fontFamily == null) {
             return null;
         }
-        try { return typefaceCompatBaseImpl.createFromFontFamilyFilesResourceEntry(context, fontFamily, context.getResources(), i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return typefaceCompatBaseImpl.createFromFontFamilyFilesResourceEntry(context, fontFamily, context.getResources(), i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static Typeface getSystemFontFamily(@Nullable String str) {

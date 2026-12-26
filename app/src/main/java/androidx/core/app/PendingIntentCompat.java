@@ -168,7 +168,7 @@ public final class PendingIntentCompat {
             } catch (Throwable th2) {
                 th.addSuppressed(th2);
             }
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -204,7 +204,7 @@ public final class PendingIntentCompat {
             } catch (Throwable th2) {
                 th.addSuppressed(th2);
             }
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

@@ -150,9 +150,9 @@ public final class Response implements Closeable {
 
     public ResponseBody peekBody(long j) {
         BufferedSource bufferedSourceSource = this.body.source();
-        try { bufferedSourceSource.request(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { bufferedSourceSource.request(j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         Buffer bufferClone = null;
-        try { bufferClone = bufferedSourceSource.buffer().clone(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { bufferClone = bufferedSourceSource.buffer().clone(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (bufferClone.size() > j) {
             Buffer buffer = new Buffer();
             buffer.write(bufferClone, j);

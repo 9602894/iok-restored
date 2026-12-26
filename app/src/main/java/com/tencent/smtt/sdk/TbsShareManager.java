@@ -73,7 +73,7 @@ public class TbsShareManager {
                 return null;
             }
         }
-        try { return context.createPackageContext(str, 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return context.createPackageContext(str, 2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Deprecated

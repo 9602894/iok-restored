@@ -174,7 +174,7 @@ public final class O_0001 implements Serializable {
         }
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(FORMAT_HTTP_DATA, Locale.US);
         simpleDateFormat.setTimeZone(GMT_TIME_ZONE);
-        try { return simpleDateFormat.parse(str).getTime(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return simpleDateFormat.parse(str).getTime(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static void setAcceptLanguage(String str) {

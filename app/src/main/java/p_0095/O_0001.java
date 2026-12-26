@@ -51,6 +51,6 @@ public abstract class O_0001 extends org.eclipse.jetty.util.component.O_0003 imp
     @Override // org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
     public void doStop() {
         ((p_0034.O_0005) f1961O_0006).O_0006("stopping {}", this);
-        try { super.doStop(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { super.doStop(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

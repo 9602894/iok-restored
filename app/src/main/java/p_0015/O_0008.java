@@ -140,7 +140,7 @@ public class O_0008 implements p_0028.O_0002, org.eclipse.jetty.client.O_0004 {
             case 4:
                 p_0020.O_0026 o_0026 = (p_0020.O_0026) ((com.bumptech.glide.load.data.O_0010) this.f232O_0002).f2901O_0002;
                 o_0026.reset();
-                try { return p_0050.O_0003.O_0004((ArrayList) this.f234O_0006, o_0026, (p_0016.O_0008) this.f233O_0003); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return p_0050.O_0003.O_0004((ArrayList) this.f234O_0006, o_0026, (p_0016.O_0008) this.f233O_0003); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             default:
                 com.bumptech.glide.load.data.O_0010 o_0010 = (com.bumptech.glide.load.data.O_0010) this.f234O_0006;
                 p_0016.O_0008 o_0008 = (p_0016.O_0008) this.f232O_0002;

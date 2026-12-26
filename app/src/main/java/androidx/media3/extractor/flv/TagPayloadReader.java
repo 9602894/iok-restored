@@ -19,7 +19,7 @@ abstract class TagPayloadReader {
     }
 
     public final boolean consume(ParsableByteArray parsableByteArray, long j) {
-        try { return parseHeader(parsableByteArray) && parsePayload(parsableByteArray, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return parseHeader(parsableByteArray) && parsePayload(parsableByteArray, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public abstract boolean parseHeader(ParsableByteArray parsableByteArray) throws UnsupportedFormatException;

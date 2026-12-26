@@ -36,7 +36,7 @@ public final class DataSourceBitmapLoader implements BitmapLoader {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ Bitmap lambda$decodeBitmap$1(byte[] bArr) {
-        try { return BitmapUtil.decode(bArr, bArr.length, this.options, this.maximumOutputDimension); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return BitmapUtil.decode(bArr, bArr.length, this.options, this.maximumOutputDimension); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -55,11 +55,11 @@ public final class DataSourceBitmapLoader implements BitmapLoader {
 
     private static Bitmap load(DataSource dataSource, Uri uri, @Nullable BitmapFactory.Options options, int i) {
         try {
-            try { dataSource.open(new DataSpec(uri)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { dataSource.open(new DataSpec(uri)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             byte[] toEnd = DataSourceUtil.readToEnd(dataSource);
-            try { return BitmapUtil.decode(toEnd, toEnd.length, options, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return BitmapUtil.decode(toEnd, toEnd.length, options, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
-            try { dataSource.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { dataSource.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

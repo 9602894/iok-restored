@@ -143,7 +143,7 @@ public final class Mp3Extractor implements Extractor {
     }
 
     private Seeker getConstantBitrateSeeker(ExtractorInput extractorInput, boolean z) {
-        try { extractorInput.peekFully(this.scratch.getData(), 0, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.scratch.setPosition(0);
         this.synchronizedHeader.setForHeaderData(this.scratch.readInt());
         return new ConstantBitrateSeeker(extractorInput.getLength(), extractorInput.getPosition(), this.synchronizedHeader, z);
@@ -218,7 +218,7 @@ public final class Mp3Extractor implements Extractor {
         int i;
         int i2;
         ParsableByteArray parsableByteArray = new ParsableByteArray(this.synchronizedHeader.frameSize);
-        try { extractorInput.peekFully(parsableByteArray.getData(), 0, this.synchronizedHeader.frameSize); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(parsableByteArray.getData(), 0, this.synchronizedHeader.frameSize); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         MpegAudioUtil.Header header = this.synchronizedHeader;
         int i3 = 21;
         if ((header.version & 1) != 0) {
@@ -232,7 +232,7 @@ public final class Mp3Extractor implements Extractor {
         if (seekFrameHeader != SEEK_HEADER_INFO) {
             if (seekFrameHeader == SEEK_HEADER_VBRI) {
                 VbriSeeker vbriSeekerCreate = VbriSeeker.create(extractorInput.getLength(), extractorInput.getPosition(), this.synchronizedHeader, parsableByteArray);
-                try { extractorInput.skipFully(this.synchronizedHeader.frameSize); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.skipFully(this.synchronizedHeader.frameSize); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 return vbriSeekerCreate;
             }
             if (seekFrameHeader != SEEK_HEADER_XING) {
@@ -250,7 +250,7 @@ public final class Mp3Extractor implements Extractor {
         if (extractorInput.getLength() != -1 && xingFrame.dataSize != -1 && extractorInput.getLength() != xingFrame.dataSize + position) {
             Log.i(TAG, "Data size mismatch between stream (" + extractorInput.getLength() + ") and Xing frame (" + (xingFrame.dataSize + position) + "), using Xing value.");
         }
-        try { extractorInput.skipFully(this.synchronizedHeader.frameSize); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.skipFully(this.synchronizedHeader.frameSize); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return seekFrameHeader == SEEK_HEADER_XING ? XingSeeker.create(xingFrame, position) : getConstantBitrateSeeker(position, xingFrame, extractorInput.getLength());
     }
 
@@ -276,7 +276,7 @@ public final class Mp3Extractor implements Extractor {
             }
         }
         try {
-            try { return !extractorInput.peekFully(this.scratch.getData(), 0, 4, true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return !extractorInput.peekFully(this.scratch.getData(), 0, 4, true); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception unused) {
             return true;
         }
@@ -305,7 +305,7 @@ public final class Mp3Extractor implements Extractor {
             long position = extractorInput.getPosition();
             long j = this.firstSamplePosition;
             if (position < j) {
-                try { extractorInput.skipFully((int) (j - position)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.skipFully((int) (j - position)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return readSample(extractorInput);
@@ -321,7 +321,7 @@ public final class Mp3Extractor implements Extractor {
             this.scratch.setPosition(0);
             int i = this.scratch.readInt();
             if (!headersMatch(i, this.synchronizedHeaderData) || MpegAudioUtil.getFrameSize(i) == -1) {
-                try { extractorInput.skipFully(1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.skipFully(1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 this.synchronizedHeaderData = 0;
                 return 0;
             }
@@ -347,7 +347,7 @@ public final class Mp3Extractor implements Extractor {
             }
         }
         int iSampleData = 0;
-        try { iSampleData = this.currentTrackOutput.sampleData((DataReader) extractorInput, this.sampleBytesRemaining, true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { iSampleData = this.currentTrackOutput.sampleData((DataReader) extractorInput, this.sampleBytesRemaining, true); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (iSampleData == -1) {
             return -1;
         }
@@ -380,7 +380,7 @@ public final class Mp3Extractor implements Extractor {
             }
             peekPosition = (int) extractorInput.getPeekPosition();
             if (!z) {
-                try { extractorInput.skipFully(peekPosition); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.skipFully(peekPosition); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             i = 0;
         } else {
@@ -409,7 +409,7 @@ public final class Mp3Extractor implements Extractor {
                     this.synchronizedHeader.setForHeaderData(i5);
                     i = i5;
                 }
-                try { extractorInput.advancePeekPosition(frameSize - 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.advancePeekPosition(frameSize - 4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             } else {
                 int i6 = i4 + 1;
                 if (i4 == i2) {
@@ -421,9 +421,9 @@ public final class Mp3Extractor implements Extractor {
                 }
                 if (z) {
                     extractorInput.resetPeekPosition();
-                    try { extractorInput.advancePeekPosition(peekPosition + i6); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { extractorInput.advancePeekPosition(peekPosition + i6); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 } else {
-                    try { extractorInput.skipFully(1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { extractorInput.skipFully(1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
                 i4 = i6;
                 i = 0;
@@ -431,7 +431,7 @@ public final class Mp3Extractor implements Extractor {
             }
         }
         if (z) {
-            try { extractorInput.skipFully(peekPosition + i4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully(peekPosition + i4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
             extractorInput.resetPeekPosition();
         }
@@ -498,7 +498,7 @@ public final class Mp3Extractor implements Extractor {
 
     @Override // androidx.media3.extractor.Extractor
     public boolean sniff(ExtractorInput extractorInput) {
-        try { return synchronize(extractorInput, true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return synchronize(extractorInput, true); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Mp3Extractor(int i) {

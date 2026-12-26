@@ -12,14 +12,14 @@ public abstract class O_0003 {
         O_0002 o_0002;
         try {
             Object objNewInstance = null;
-            try { objNewInstance = p_0185.O_0002.class.newInstance(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { objNewInstance = p_0185.O_0002.class.newInstance(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             O_0007.O_0006(objNewInstance, "forName(\"kotlin.internal…entations\").newInstance()");
             try {
                 try {
                     o_0002 = (O_0002) objNewInstance;
                 } catch (Exception unused) {
                     Object objNewInstance2 = null;
-                    try { objNewInstance2 = p_0186.O_0002.class.newInstance(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { objNewInstance2 = p_0186.O_0002.class.newInstance(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     O_0007.O_0006(objNewInstance2, "forName(\"kotlin.internal…entations\").newInstance()");
                     try {
                         try {
@@ -47,7 +47,7 @@ public abstract class O_0003 {
             }
         } catch (ClassNotFoundException unused3) {
             Object objNewInstance3 = null;
-            try { objNewInstance3 = Class.forName("kotlin.internal.JRE8PlatformImplementations").newInstance(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { objNewInstance3 = Class.forName("kotlin.internal.JRE8PlatformImplementations").newInstance(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             O_0007.O_0006(objNewInstance3, "forName(\"kotlin.internal…entations\").newInstance()");
             try {
                 try {
@@ -62,7 +62,7 @@ public abstract class O_0003 {
                 }
             } catch (ClassNotFoundException unused4) {
                 Object objNewInstance4 = null;
-                try { objNewInstance4 = Class.forName("kotlin.internal.JRE7PlatformImplementations").newInstance(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { objNewInstance4 = Class.forName("kotlin.internal.JRE7PlatformImplementations").newInstance(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 O_0007.O_0006(objNewInstance4, "forName(\"kotlin.internal…entations\").newInstance()");
                 try {
                     o_0002 = (O_0002) objNewInstance4;
@@ -72,7 +72,7 @@ public abstract class O_0003 {
                     if (O_0007.O_0001(classLoader7, classLoader8)) {
                         throw e4;
                     }
-                    try { throw new ClassNotFoundException("Instance class was loaded from a different classloader: " + classLoader7 + ", base type classloader: " + classLoader8, e4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { throw new ClassNotFoundException("Instance class was loaded from a different classloader: " + classLoader7 + ", base type classloader: " + classLoader8, e4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
         }

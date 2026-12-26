@@ -36,7 +36,7 @@ public final class O_0002 extends kotlin.coroutines.O_0001 implements O_0012 {
             this._preHandler = declaredMethod;
         }
         Object objInvoke = null;
-        try { objInvoke = declaredMethod != null ? declaredMethod.invoke(null, null) : null; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { objInvoke = declaredMethod != null ? declaredMethod.invoke(null, null) : null; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         Thread.UncaughtExceptionHandler uncaughtExceptionHandler = objInvoke instanceof Thread.UncaughtExceptionHandler ? (Thread.UncaughtExceptionHandler) objInvoke : null;
         if (uncaughtExceptionHandler != null) {
             uncaughtExceptionHandler.uncaughtException(Thread.currentThread(), th);

@@ -147,7 +147,7 @@ public class ChildProcessService extends Service {
                 a(intent, new IllegalArgumentException("installationDirectory: " + stringExtra + ", dexFile: " + stringExtra2 + ", className: " + stringExtra3));
                 return null;
             } catch (Throwable th) {
-                try { a(intent, th); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { a(intent, th); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 return null;
             }
         }

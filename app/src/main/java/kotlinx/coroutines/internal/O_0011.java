@@ -20,7 +20,7 @@ public class O_0011 extends kotlinx.coroutines.O_0001 implements p_0081.O_0006 {
 
     @Override // kotlinx.coroutines.O_0042
     public void O_0003(Object obj) {
-        try { this.f4154O_0003.resumeWith(O_0026.O_0010(obj)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.f4154O_0003.resumeWith(O_0026.O_0010(obj)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // kotlinx.coroutines.O_0042

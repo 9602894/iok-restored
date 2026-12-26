@@ -358,7 +358,7 @@ public class FileProvider extends ContentProvider {
     @Override // android.content.ContentProvider
     @SuppressLint({"UnknownNullness"})
     public ParcelFileDescriptor openFile(@NonNull Uri uri, @NonNull String str) {
-        try { return ParcelFileDescriptor.open(getLocalPathStrategy().getFileForUri(uri), modeToMode(str)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return ParcelFileDescriptor.open(getLocalPathStrategy().getFileForUri(uri), modeToMode(str)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // android.content.ContentProvider

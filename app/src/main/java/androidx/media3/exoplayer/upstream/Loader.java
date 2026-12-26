@@ -340,14 +340,14 @@ public final class Loader implements LoaderErrorThrower {
     public void maybeThrowError(int i) {
         IOException iOException = this.fatalError;
         if (iOException != null) {
-            try { throw iOException; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw iOException; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         LoadTask<? extends Loadable> loadTask = this.currentTask;
         if (loadTask != null) {
             if (i == Integer.MIN_VALUE) {
                 i = loadTask.defaultMinRetryCount;
             }
-            try { loadTask.maybeThrowError(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { loadTask.maybeThrowError(i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

@@ -106,7 +106,7 @@ public final class PsExtractor implements Extractor {
             this.pesScratch.setPosition(0);
             parseHeaderExtension();
             this.pesPayloadReader.packetStarted(this.timeUs, 4);
-            try { this.pesPayloadReader.consume(parsableByteArray); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.pesPayloadReader.consume(parsableByteArray); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             this.pesPayloadReader.packetFinished(false);
         }
 
@@ -179,19 +179,19 @@ public final class PsExtractor implements Extractor {
             return -1;
         }
         if (i == PACK_START_CODE) {
-            try { extractorInput.peekFully(this.psPacketBuffer.getData(), 0, 10); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.peekFully(this.psPacketBuffer.getData(), 0, 10); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             this.psPacketBuffer.setPosition(9);
-            try { extractorInput.skipFully((this.psPacketBuffer.readUnsignedByte() & 7) + 14); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully((this.psPacketBuffer.readUnsignedByte() & 7) + 14); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return 0;
         }
         if (i == SYSTEM_HEADER_START_CODE) {
-            try { extractorInput.peekFully(this.psPacketBuffer.getData(), 0, 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.peekFully(this.psPacketBuffer.getData(), 0, 2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             this.psPacketBuffer.setPosition(0);
-            try { extractorInput.skipFully(this.psPacketBuffer.readUnsignedShort() + 6); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully(this.psPacketBuffer.readUnsignedShort() + 6); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return 0;
         }
         if (((i & InputDeviceCompat.SOURCE_ANY) >> 8) != 1) {
-            try { extractorInput.skipFully(1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully(1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return 0;
         }
         int i2 = i & 255;
@@ -224,14 +224,14 @@ public final class PsExtractor implements Extractor {
                 this.output.endTracks();
             }
         }
-        try { extractorInput.peekFully(this.psPacketBuffer.getData(), 0, 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(this.psPacketBuffer.getData(), 0, 2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.psPacketBuffer.setPosition(0);
         int unsignedShort = this.psPacketBuffer.readUnsignedShort() + 6;
         if (pesReader == null) {
-            try { extractorInput.skipFully(unsignedShort); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully(unsignedShort); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
             this.psPacketBuffer.reset(unsignedShort);
-            try { extractorInput.readFully(this.psPacketBuffer.getData(), 0, unsignedShort); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.readFully(this.psPacketBuffer.getData(), 0, unsignedShort); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             this.psPacketBuffer.setPosition(6);
             pesReader.consume(this.psPacketBuffer);
             ParsableByteArray parsableByteArray = this.psPacketBuffer;
@@ -266,12 +266,12 @@ public final class PsExtractor implements Extractor {
     @Override // androidx.media3.extractor.Extractor
     public boolean sniff(ExtractorInput extractorInput) {
         byte[] bArr = new byte[14];
-        try { extractorInput.peekFully(bArr, 0, 14); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(bArr, 0, 14); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (PACK_START_CODE != (((bArr[0] & 255) << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255)) || (bArr[4] & 196) != 68 || (bArr[6] & 4) != 4 || (bArr[8] & 4) != 4 || (bArr[9] & 1) != 1 || (bArr[12] & 3) != 3) {
             return false;
         }
-        try { extractorInput.advancePeekPosition(bArr[13] & 7); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { extractorInput.peekFully(bArr, 0, 3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.advancePeekPosition(bArr[13] & 7); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(bArr, 0, 3); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return 1 == ((((bArr[0] & 255) << 16) | ((bArr[1] & 255) << 8)) | (bArr[2] & 255));
     }
 

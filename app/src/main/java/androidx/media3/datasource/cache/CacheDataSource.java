@@ -329,10 +329,10 @@ public final class CacheDataSource implements DataSource {
                 closeCurrentSource();
             } catch (Throwable th) {
                 if (!((CacheSpan) Util.castNonNull(cacheSpanStartReadWrite)).isHoleSpan()) {
-                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
                 this.cache.releaseHoleSpan(cacheSpanStartReadWrite);
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         if (cacheSpanStartReadWrite != null && cacheSpanStartReadWrite.isHoleSpan()) {
@@ -342,7 +342,7 @@ public final class CacheDataSource implements DataSource {
         this.currentDataSpec = dataSpecBuild;
         this.currentDataSourceBytesRead = 0L;
         long jOpen = 0;
-        try { jOpen = dataSource.open(dataSpecBuild); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { jOpen = dataSource.open(dataSpecBuild); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         ContentMetadataMutations contentMetadataMutations = new ContentMetadataMutations();
         if (dataSpecBuild.length == -1 && jOpen != -1) {
             this.bytesRemaining = jOpen;
@@ -457,7 +457,7 @@ public final class CacheDataSource implements DataSource {
             return j4 != -1 ? j4 : this.bytesRemaining;
         } catch (Throwable th) {
             handleBeforeThrow(th);
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -518,7 +518,7 @@ public final class CacheDataSource implements DataSource {
             return i3;
         } catch (Throwable th) {
             handleBeforeThrow(th);
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

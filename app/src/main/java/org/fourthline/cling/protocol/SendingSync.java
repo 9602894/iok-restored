@@ -17,7 +17,7 @@ public abstract class SendingSync<IN extends StreamRequestMessage, OUT extends S
 
     @Override // org.fourthline.cling.protocol.SendingAsync
     public final void execute() {
-        try { this.outputMessage = (OUT) executeSync(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.outputMessage = (OUT) executeSync(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public abstract OUT executeSync() throws RouterException;

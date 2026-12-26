@@ -145,7 +145,7 @@ final class ChunkReader {
     public boolean onChunkData(ExtractorInput extractorInput) {
         int i = this.bytesRemainingInCurrentChunk;
         int iSampleData = 0;
-        try { iSampleData = i - this.trackOutput.sampleData((DataReader) extractorInput, i, false); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { iSampleData = i - this.trackOutput.sampleData((DataReader) extractorInput, i, false); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.bytesRemainingInCurrentChunk = iSampleData;
         boolean z = iSampleData == 0;
         if (z) {

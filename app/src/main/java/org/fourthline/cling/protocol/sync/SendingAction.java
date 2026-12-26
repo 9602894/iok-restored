@@ -117,6 +117,6 @@ public class SendingAction extends SendingSync<OutgoingActionRequestMessage, Inc
 
     @Override // org.fourthline.cling.protocol.SendingSync
     public IncomingActionResponseMessage executeSync() {
-        try { return invokeRemote(getInputMessage()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return invokeRemote(getInputMessage()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

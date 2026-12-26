@@ -112,7 +112,7 @@ public final class PDF417Writer implements Writer {
             i4 = 30;
             z = false;
         }
-        try { return bitMatrixFromEncoder(pdf417, str, i3, i, i2, i4, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return bitMatrixFromEncoder(pdf417, str, i3, i, i2, i4, z); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.Writer

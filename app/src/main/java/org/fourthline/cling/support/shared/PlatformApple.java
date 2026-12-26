@@ -48,6 +48,6 @@ public class PlatformApple {
         System.setProperty("com.apple.mrj.application.apple.menu.about.name", str);
         System.setProperty("apple.awt.showGrowBox", "true");
         Class<?> cls = Class.forName("com.apple.eawt.Application");
-        try { cls.getDeclaredMethod("addApplicationListener", Class.forName("com.apple.eawt.ApplicationListener")).invoke(cls.newInstance(), AppListenerProxy.newInstance(Class.forName("com.apple.eawt.ApplicationAdapter").newInstance(), o_0003)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { cls.getDeclaredMethod("addApplicationListener", Class.forName("com.apple.eawt.ApplicationListener")).invoke(cls.newInstance(), AppListenerProxy.newInstance(Class.forName("com.apple.eawt.ApplicationAdapter").newInstance(), o_0003)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

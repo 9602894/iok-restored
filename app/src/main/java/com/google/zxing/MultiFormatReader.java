@@ -48,14 +48,14 @@ public final class MultiFormatReader implements Reader {
     @Override // com.google.zxing.Reader
     public Result decode(BinaryBitmap binaryBitmap) {
         setHints(null);
-        try { return decodeInternal(binaryBitmap); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return decodeInternal(binaryBitmap); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Result decodeWithState(BinaryBitmap binaryBitmap) {
         if (this.readers == null) {
             setHints(null);
         }
-        try { return decodeInternal(binaryBitmap); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return decodeInternal(binaryBitmap); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.Reader
@@ -116,6 +116,6 @@ public final class MultiFormatReader implements Reader {
     @Override // com.google.zxing.Reader
     public Result decode(BinaryBitmap binaryBitmap, Map<DecodeHintType, ?> map) {
         setHints(map);
-        try { return decodeInternal(binaryBitmap); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return decodeInternal(binaryBitmap); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

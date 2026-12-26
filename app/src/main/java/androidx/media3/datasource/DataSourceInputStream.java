@@ -23,7 +23,7 @@ public final class DataSourceInputStream extends InputStream {
         if (this.opened) {
             return;
         }
-        try { this.dataSource.open(this.dataSpec); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.dataSource.open(this.dataSpec); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.opened = true;
     }
 
@@ -62,7 +62,7 @@ public final class DataSourceInputStream extends InputStream {
         Assertions.checkState(!this.closed);
         checkOpened();
         int i3 = 0;
-        try { i3 = this.dataSource.read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { i3 = this.dataSource.read(bArr, i, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (i3 == -1) {
             return -1;
         }

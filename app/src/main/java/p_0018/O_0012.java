@@ -67,7 +67,7 @@ public final class O_0012 implements p_0004.O_0010 {
                 }
                 this.f494O_0005 = Uri.encode(string, "@#&=*+-_.,:!?()/~'%;$");
             }
-            try { this.f495O_0009 = new URL(this.f494O_0005); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.f495O_0009 = new URL(this.f494O_0005); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this.f495O_0009;
     }

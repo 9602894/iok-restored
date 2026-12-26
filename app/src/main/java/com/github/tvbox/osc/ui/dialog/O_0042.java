@@ -7145,7 +7145,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     iM221 = C0016.m643("ۢۨۧ");
                     break;
                 case 1752673:
-                    try { jSONObject.put("pl", i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { jSONObject.put("pl", i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     if ((C0016.f9 | (C0017.f10 + 2728)) <= 0) {
                         C0017.f10 = 41;
                         strM171 = str7;

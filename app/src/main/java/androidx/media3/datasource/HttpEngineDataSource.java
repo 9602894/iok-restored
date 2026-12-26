@@ -401,7 +401,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
     /* JADX INFO: Access modifiers changed from: private */
     public UrlRequestWrapper buildRequestWrapper(DataSpec dataSpec) {
         UrlRequestCallback urlRequestCallback = new UrlRequestCallback();
-        try { return new UrlRequestWrapper(buildRequestBuilder(dataSpec, urlRequestCallback).build(), urlRequestCallback); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new UrlRequestWrapper(buildRequestBuilder(dataSpec, urlRequestCallback).build(), urlRequestCallback); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static int copyByteBuffer(ByteBuffer byteBuffer, ByteBuffer byteBuffer2) {
@@ -446,13 +446,16 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
             if (!this.operation.block(this.readTimeoutMs)) {
                 throw new SocketTimeoutException();
             }
-        } catch (Exception unused) {
+        } catch (InterruptedException unused) {
             if (byteBuffer == this.readBuffer) {
                 this.readBuffer = null;
             }
             Thread.currentThread().interrupt();
             this.exception = new InterruptedIOException();
-        }
+        } catch (SocketTimeoutException e) {
+            if (byteBuffer == this.readBuffer) {
+                this.readBuffer = null;
+            }
             this.exception = new HttpDataSource.HttpDataSourceException(e, dataSpec, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT, 2);
         }
         IOException iOException = this.exception;

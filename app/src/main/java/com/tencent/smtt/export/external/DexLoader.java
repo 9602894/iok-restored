@@ -44,7 +44,7 @@ public class DexLoader {
         public Class<?> loadClass(String str, boolean z) {
             ClassLoader parent;
             if (str == null) {
-                try { return super.loadClass(str, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return super.loadClass(str, z); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             for (String str2 : DexLoader.mPrivatePrefix) {
                 if (str.startsWith(str2)) {
@@ -56,10 +56,10 @@ public class DexLoader {
                         clsFindLoadedClass = findClass(str);
                     } catch (ClassNotFoundException unused) {
                     }
-                    try { return (clsFindLoadedClass != null || (parent = getParent()) == null) ? clsFindLoadedClass : parent.loadClass(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { return (clsFindLoadedClass != null || (parent = getParent()) == null) ? clsFindLoadedClass : parent.loadClass(str); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
-            try { return super.loadClass(str, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return super.loadClass(str, z); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

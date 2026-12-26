@@ -166,9 +166,9 @@ public final class O_0015 {
     public final boolean O_0009() {
         p_0024.O_0008 o_0008;
         boolean z = false;
-        try { z = O_0008() > 0; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { z = O_0008() > 0; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         while (!O_0003() && (o_0008 = this.f4346O_0009) != null && ((p_0024.O_0001) o_0008).O_0020() > 0 && !this.f4353O_0004.O_0021()) {
-            try { z |= O_0008() > 0; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { z |= O_0008() > 0; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return z;
     }
@@ -277,7 +277,7 @@ public final class O_0015 {
                                     p_0024.O_0001 o_00013 = (p_0024.O_0001) o_0008O_0005;
                                     this.f4358O_0022 += (long) o_00013.O_0020();
                                     o_0025.O_0053(o_00013);
-                                    try { r10.O_0002(o_00013); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                                    try { r10.O_0002(o_00013); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                                 } catch (O_0005 e3) {
                                 }
                             }

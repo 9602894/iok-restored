@@ -83,7 +83,7 @@ public final class TeeAudioProcessor extends BaseAudioProcessor {
                 Log.w(TAG, "Error updating file size", e);
             }
             try {
-                try { randomAccessFile.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { randomAccessFile.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             } finally {
                 this.randomAccessFile = null;
             }

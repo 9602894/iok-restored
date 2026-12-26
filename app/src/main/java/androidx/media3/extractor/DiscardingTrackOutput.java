@@ -38,7 +38,7 @@ public final class DiscardingTrackOutput implements TrackOutput {
     @Override // androidx.media3.extractor.TrackOutput
     public int sampleData(DataReader dataReader, int i, boolean z, int i2) throws EOFException {
         int i3 = 0;
-        try { i3 = dataReader.read(this.readBuffer, 0, Math.min(this.readBuffer.length, i)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { i3 = dataReader.read(this.readBuffer, 0, Math.min(this.readBuffer.length, i)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (i3 != -1) {
             return i3;
         }

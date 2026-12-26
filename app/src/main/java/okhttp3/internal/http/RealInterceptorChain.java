@@ -117,7 +117,7 @@ public final class RealInterceptorChain implements Interceptor.Chain {
         RealInterceptorChain realInterceptorChain = new RealInterceptorChain(this.interceptors, streamAllocation, httpCodec, realConnection, this.index + 1, request, this.call, this.eventListener, this.connectTimeout, this.readTimeout, this.writeTimeout);
         Interceptor interceptor = this.interceptors.get(this.index);
         Response responseIntercept = null;
-        try { responseIntercept = interceptor.intercept(realInterceptorChain); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { responseIntercept = interceptor.intercept(realInterceptorChain); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (httpCodec != null && this.index + 1 < this.interceptors.size() && realInterceptorChain.calls != 1) {
             throw new IllegalStateException("network interceptor " + interceptor + " must call proceed() exactly once");
         }

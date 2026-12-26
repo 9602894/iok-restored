@@ -421,11 +421,11 @@ public final class RealConnection extends Http2Connection.Listener implements Co
         }
         this.socket.setSoTimeout(chain.readTimeoutMillis());
         Timeout timeout = null;
-        try { timeout = this.source.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { timeout = this.source.timeout(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         long timeoutMillis = chain.readTimeoutMillis();
         TimeUnit timeUnit = TimeUnit.MILLISECONDS;
         timeout.timeout(timeoutMillis, timeUnit);
-        try { this.sink.timeout().timeout(chain.writeTimeoutMillis(), timeUnit); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.timeout().timeout(chain.writeTimeoutMillis(), timeUnit); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return new Http1Codec(okHttpClient, streamAllocation, this.source, this.sink);
     }
 

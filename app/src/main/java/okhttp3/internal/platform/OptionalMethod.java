@@ -49,7 +49,7 @@ class OptionalMethod<T> {
             throw new AssertionError("Method " + this.methodName + " not supported for object " + t);
         }
         try {
-            try { return method.invoke(t, objArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return method.invoke(t, objArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception e) {
             AssertionError assertionError = new AssertionError("Unexpectedly could not call: " + method);
             assertionError.initCause(e);
@@ -63,7 +63,7 @@ class OptionalMethod<T> {
             return null;
         }
         try {
-            try { return method.invoke(t, objArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return method.invoke(t, objArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception unused) {
             return null;
         }

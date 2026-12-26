@@ -130,7 +130,7 @@ public abstract class O_0009 extends p_0024.O_0006 {
                 o_0014.O_0013(TbsListener.ErrorCode.INFO_CODE_MINIQB, null);
                 o_0014.O_0015(o_0012, true);
                 o_0014.O_0002();
-                try { throw new org.eclipse.jetty.http.O_0005(TbsListener.ErrorCode.INFO_CODE_MINIQB); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw new org.eclipse.jetty.http.O_0005(TbsListener.ErrorCode.INFO_CODE_MINIQB); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         if (z) {

@@ -224,7 +224,7 @@ class MetadataListReader {
 
     public static MetadataList read(ByteBuffer byteBuffer) {
         ByteBuffer byteBufferDuplicate = byteBuffer.duplicate();
-        try { byteBufferDuplicate.position((int) findOffsetInfo(new ByteBufferReader(byteBufferDuplicate)).getStartOffset()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { byteBufferDuplicate.position((int) findOffsetInfo(new ByteBufferReader(byteBufferDuplicate)).getStartOffset()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return MetadataList.getRootAsMetadataList(byteBufferDuplicate);
     }
 

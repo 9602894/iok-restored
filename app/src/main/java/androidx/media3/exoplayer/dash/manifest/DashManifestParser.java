@@ -245,7 +245,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
 
     public static long parseDateTime(XmlPullParser xmlPullParser, String str, long j) {
         String attributeValue = xmlPullParser.getAttributeValue(null, str);
-        try { return attributeValue == null ? j : Util.parseXsDateTime(attributeValue); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return attributeValue == null ? j : Util.parseXsDateTime(attributeValue); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static Descriptor parseDescriptor(XmlPullParser xmlPullParser, String str) throws XmlPullParserException, IOException {
@@ -1117,7 +1117,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
     }
 
     public Label parseLabel(XmlPullParser xmlPullParser) {
-        try { return new Label(xmlPullParser.getAttributeValue(null, "lang"), parseText(xmlPullParser, "Label")); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new Label(xmlPullParser.getAttributeValue(null, "lang"), parseText(xmlPullParser, "Label")); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     /* JADX WARN: Code duplicated, block: B:66:0x0198  */
@@ -1936,7 +1936,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
             XmlPullParser xmlPullParserNewPullParser = this.xmlParserFactory.newPullParser();
             xmlPullParserNewPullParser.setInput(inputStream, null);
             if (xmlPullParserNewPullParser.next() == 2 && "MPD".equals(xmlPullParserNewPullParser.getName())) {
-                try { return parseMediaPresentationDescription(xmlPullParserNewPullParser, uri); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return parseMediaPresentationDescription(xmlPullParserNewPullParser, uri); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             throw ParserException.createForMalformedManifest("inputStream does not contain a valid media presentation description", null);
         } catch (XmlPullParserException e) {

@@ -178,7 +178,7 @@ public final class PDF417ScanningDecoder {
         for (int i4 = 0; i4 < size; i4++) {
             iArr2[i4] = (int[]) arrayList2.get(i4);
         }
-        try { return createDecoderResultFromAmbiguousValues(detectionResult.getBarcodeECLevel(), iArr, PDF417Common.toIntArray(arrayList), PDF417Common.toIntArray(arrayList3), iArr2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return createDecoderResultFromAmbiguousValues(detectionResult.getBarcodeECLevel(), iArr, PDF417Common.toIntArray(arrayList), PDF417Common.toIntArray(arrayList3), iArr2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static DecoderResult createDecoderResultFromAmbiguousValues(int i, int[] iArr, int[] iArr2, int[] iArr3, int[][] iArr4) throws ChecksumException {
@@ -194,7 +194,7 @@ public final class PDF417ScanningDecoder {
                 iArr[iArr3[i4]] = iArr4[i4][iArr5[i4]];
             }
             try {
-                try { return decodeCodewords(iArr, i, iArr2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return decodeCodewords(iArr, i, iArr2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             } catch (Exception unused) {
                 if (length == 0) {
                     throw ChecksumException.getChecksumInstance();

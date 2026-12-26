@@ -94,7 +94,7 @@ public final class CacheDataSink implements DataSink {
             File file2 = (File) Util.castNonNull(this.file);
             this.file = null;
             file2.delete();
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -102,7 +102,7 @@ public final class CacheDataSink implements DataSink {
         long j = dataSpec.length;
         this.file = this.cache.startFile((String) Util.castNonNull(dataSpec.key), dataSpec.position + this.dataSpecBytesWritten, j != -1 ? Math.min(j - this.dataSpecBytesWritten, this.dataSpecFragmentSize) : -1L);
         FileOutputStream fileOutputStream = null;
-        try { fileOutputStream = new FileOutputStream(this.file); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { fileOutputStream = new FileOutputStream(this.file); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (this.bufferSize > 0) {
             ReusableBufferedOutputStream reusableBufferedOutputStream = this.bufferedOutputStream;
             if (reusableBufferedOutputStream == null) {

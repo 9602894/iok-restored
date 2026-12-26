@@ -133,7 +133,7 @@ public abstract class O_0009 extends O_0002 {
     public void doStop() {
         org.eclipse.jetty.util.component.O_0008 o_0008 = this.f1979O_0005;
         if (o_0008 != null) {
-            try { ((org.eclipse.jetty.util.component.O_0001) o_0008).stop(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { ((org.eclipse.jetty.util.component.O_0001) o_0008).stop(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         super.doStop();
     }

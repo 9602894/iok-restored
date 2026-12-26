@@ -423,7 +423,7 @@ public final class MediaExtractorCompat {
         this.offsetInCurrentFile = dataSpec.position;
         this.currentDataSource = dataSource;
         ExtractorInput defaultExtractorInput = null;
-        try { defaultExtractorInput = new DefaultExtractorInput(this.currentDataSource, 0L, dataSource.open(dataSpec)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { defaultExtractorInput = new DefaultExtractorInput(this.currentDataSource, 0L, dataSource.open(dataSpec)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         Extractor extractorSelectExtractor = selectExtractor(defaultExtractorInput);
         Throwable e = null;
         extractorSelectExtractor.init(new ExtractorOutputImpl());
@@ -454,7 +454,7 @@ public final class MediaExtractorCompat {
         Uri uri = (Uri) Assertions.checkNotNull(dataSource.getUri());
         DataSourceUtil.closeQuietly(dataSource);
         long jOpen = 0;
-        try { jOpen = dataSource.open(buildDataSpec(uri, this.offsetInCurrentFile + j)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { jOpen = dataSource.open(buildDataSpec(uri, this.offsetInCurrentFile + j)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (jOpen != -1) {
             jOpen += j;
         }
@@ -779,11 +779,11 @@ public final class MediaExtractorCompat {
                     } catch (Throwable th2) {
                         th.addSuppressed(th2);
                     }
-                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
             if (assetFileDescriptorOpenAssetFileDescriptor != null) {
-                try { assetFileDescriptorOpenAssetFileDescriptor.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { assetFileDescriptorOpenAssetFileDescriptor.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             setDataSource(uri.toString(), map);
         } catch (FileNotFoundException | SecurityException unused) {

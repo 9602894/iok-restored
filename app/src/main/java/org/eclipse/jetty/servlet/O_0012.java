@@ -179,9 +179,60 @@ public final class O_0012 extends p_0095.O_0008 {
                             if (o_0004 != null) {
                                 o_0017.f1916O_0012 = true;
                             }
-                        } catch (Exception e) {
+                        } catch (p_0024.O_0017 e) {
                             throw e;
+                        } catch (O_0018 e2) {
+                            throw e2;
                         }
+                    } catch (p_0062.O_0001 e3) {
+                        throw e3;
+                    } catch (Error e4) {
+                        if (!p_0065.O_0006.REQUEST.equals(o_0006) && !p_0065.O_0006.ASYNC.equals(o_0006)) {
+                            throw e4;
+                        }
+                        StringBuilder sb = new StringBuilder("Error for ");
+                        o_00172 = (O_0017) o_0002;
+                        sb.append(o_00172.O_0008());
+                        ((p_0034.O_0005) o_00062).O_0011(sb.toString(), e4);
+                        if (((p_0034.O_0005) o_00062).O_0004()) {
+                            ((p_0034.O_0005) o_00062).O_0006(o_00172.toString(), new Object[0]);
+                        }
+                        o_00172.O_0014(e4.getClass(), "javax.servlet.error.exception_type");
+                        o_00172.O_0014(e4, "javax.servlet.error.exception");
+                        if (o_0003.O_0012()) {
+                            ((p_0034.O_0005) o_00062).O_0003("Response already committed for handling ", e4);
+                        } else {
+                            o_0003.O_0009(TbsListener.ErrorCode.INFO_CODE_MINIQB);
+                        }
+                        if (o_0004 != null) {
+                            o_0017.f1916O_0012 = true;
+                        }
+                        if (!o_00172.f1907O_0001.O_0014()) {
+                            return;
+                        }
+                        o_00172.O_0001().O_0009();
+                    }
+                } catch (Exception e5) {
+                    if (!p_0065.O_0006.REQUEST.equals(o_0006) && !p_0065.O_0006.ASYNC.equals(o_0006)) {
+                        if (e5 instanceof IOException) {
+                            throw ((IOException) e5);
+                        }
+                        if (e5 instanceof RuntimeException) {
+                            throw ((RuntimeException) e5);
+                        }
+                        if (e5 instanceof p_0065.O_0007) {
+                            throw ((p_0065.O_0007) e5);
+                        }
+                    }
+                    try {
+                        if (!(e5 instanceof O_0015)) {
+                            if (e5 instanceof p_0065.O_0007) {
+                                ((p_0034.O_0005) o_00062).O_0016(e5);
+                                Throwable rootCause = ((p_0065.O_0007) e5).getRootCause();
+                                if (rootCause != null) {
+                                    e5 = (Exception) rootCause;
+                                }
+                            }
                             if (!(e5 instanceof org.eclipse.jetty.http.O_0005)) {
                                 throw ((org.eclipse.jetty.http.O_0005) e5);
                             }
@@ -347,7 +398,7 @@ public final class O_0012 extends p_0095.O_0008 {
             o_0017.f1926O_0021 = o_0004;
             p_0095.O_0008 o_0008 = this.f1982O_0008;
             if (o_0008 != null) {
-                try { o_0008.O_0017(str, o_0017, o_0002, o_0003); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { o_0008.O_0017(str, o_0017, o_0002, o_0003); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             } else {
                 p_0095.O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001 = this.f1981O_0009;
                 if (o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001 != null) {
@@ -616,7 +667,7 @@ public final class O_0012 extends p_0095.O_0008 {
                 O_0021();
             }
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -706,7 +757,7 @@ public final class O_0012 extends p_0095.O_0008 {
                         break;
 
                     }
-                    try { this.f4429O_0011[i].stop(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { this.f4429O_0011[i].stop(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     o_0004 = this.f4429O_0011[i];
                     if (o_0004.f4410O_0001 != O_0005.EMBEDDED) {
                         this.f4434O_0018.remove(o_0004.f4416O_0008);

@@ -52,14 +52,14 @@ public final class DefaultMediaCodecAdapterFactory implements MediaCodecAdapter.
         int i;
         O_0026 o_0026;
         if (Build.VERSION.SDK_INT < 23 || !((i = this.asynchronousMode) == 1 || (i == 0 && shouldUseAsynchronousAdapterInDefaultMode()))) {
-            try { return new SynchronousMediaCodecAdapter.Factory().createAdapter(configuration); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return new SynchronousMediaCodecAdapter.Factory().createAdapter(configuration); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         int trackType = MimeTypes.getTrackType(configuration.format.sampleMimeType);
         Log.i(TAG, "Creating an asynchronous MediaCodec adapter for track type " + Util.getTrackTypeString(trackType));
         O_0026 o_00262 = this.callbackThreadSupplier;
         AsynchronousMediaCodecAdapter.Factory factory = (o_00262 == null || (o_0026 = this.queueingThreadSupplier) == null) ? new AsynchronousMediaCodecAdapter.Factory(trackType) : new AsynchronousMediaCodecAdapter.Factory(o_00262, o_0026);
         factory.experimentalSetAsyncCryptoFlagEnabled(this.asyncCryptoFlagEnabled);
-        try { return factory.createAdapter(configuration); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return factory.createAdapter(configuration); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @CanIgnoreReturnValue

@@ -45,7 +45,7 @@ public final class O_0001 extends InputStream {
     public final synchronized void reset() {
         int i = this.f805O_0002;
         if (i == -1) {
-            try { throw new IOException("Cannot reset to unset mark position"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new IOException("Cannot reset to unset mark position"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         this.f804O_0001.position(i);
     }

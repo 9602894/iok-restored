@@ -91,7 +91,7 @@ public final class O_0009 {
                     arrayList.add(new p_0033.O_0003(date, strOptString, strOptString2, strOptString3, str3));
                 }
             }
-            try { O_0001(arrayList, date); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { O_0001(arrayList, date); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return string;
         } catch (JSONException unused2) {
             return null;

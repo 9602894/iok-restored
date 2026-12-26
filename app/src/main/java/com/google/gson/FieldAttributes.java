@@ -17,7 +17,7 @@ public final class FieldAttributes {
     }
 
     public Object get(Object obj) {
-        try { return this.field.get(obj); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.field.get(obj); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public <T extends Annotation> T getAnnotation(Class<T> cls) {

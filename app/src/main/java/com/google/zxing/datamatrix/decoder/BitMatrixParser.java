@@ -223,7 +223,7 @@ final class BitMatrixParser {
     }
 
     private static Version readVersion(BitMatrix bitMatrix) {
-        try { return Version.getVersionForDimensions(bitMatrix.getHeight(), bitMatrix.getWidth()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return Version.getVersionForDimensions(bitMatrix.getHeight(), bitMatrix.getWidth()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Version getVersion() {

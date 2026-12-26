@@ -60,7 +60,7 @@ public final class ITFReader extends OneDReader {
             return iArrFindGuardPattern;
         } catch (Throwable th) {
             bitArray.reverse();
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

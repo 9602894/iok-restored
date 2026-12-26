@@ -38,16 +38,16 @@ final class DefaultEbmlReader implements EbmlReader {
     private long maybeResyncToNextLevel1Element(ExtractorInput extractorInput) {
         extractorInput.resetPeekPosition();
         while (true) {
-            try { extractorInput.peekFully(this.scratch, 0, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.peekFully(this.scratch, 0, 4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             int unsignedVarintLength = VarintReader.parseUnsignedVarintLength(this.scratch[0]);
             if (unsignedVarintLength != -1 && unsignedVarintLength <= 4) {
                 int iAssembleVarint = (int) VarintReader.assembleVarint(this.scratch, unsignedVarintLength, false);
                 if (this.processor.isLevel1Element(iAssembleVarint)) {
-                    try { extractorInput.skipFully(unsignedVarintLength); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { extractorInput.skipFully(unsignedVarintLength); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     return iAssembleVarint;
                 }
             }
-            try { extractorInput.skipFully(1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully(1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -57,7 +57,7 @@ final class DefaultEbmlReader implements EbmlReader {
     }
 
     private long readInteger(ExtractorInput extractorInput, int i) {
-        try { extractorInput.readFully(this.scratch, 0, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.readFully(this.scratch, 0, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         long j = 0;
         for (int i2 = 0; i2 < i; i2++) {
             j = (j << 8) | ((long) (this.scratch[i2] & 255));
@@ -70,7 +70,7 @@ final class DefaultEbmlReader implements EbmlReader {
             return "";
         }
         byte[] bArr = new byte[i];
-        try { extractorInput.readFully(bArr, 0, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.readFully(bArr, 0, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         while (i > 0 && bArr[i - 1] == 0) {
             i--;
         }
@@ -149,7 +149,7 @@ final class DefaultEbmlReader implements EbmlReader {
                 }
                 throw ParserException.createForMalformedContainer("Invalid float size: " + this.elementContentSize, null);
             }
-            try { extractorInput.skipFully((int) this.elementContentSize); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully((int) this.elementContentSize); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             this.elementState = 0;
         }
     }

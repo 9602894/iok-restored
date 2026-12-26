@@ -258,7 +258,7 @@ public final class O_0031 extends HashMap implements Externalizable {
 
     @Override // java.io.Externalizable
     public void readExternal(ObjectInput objectInput) {
-        try { putAll((HashMap) objectInput.readObject()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { putAll((HashMap) objectInput.readObject()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map

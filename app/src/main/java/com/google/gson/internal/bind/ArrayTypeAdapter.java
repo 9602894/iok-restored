@@ -44,7 +44,7 @@ public final class ArrayTypeAdapter<E> extends TypeAdapter<Object> {
         ArrayList arrayList = new ArrayList();
         jsonReader.beginArray();
         while (jsonReader.hasNext()) {
-            try { arrayList.add(this.componentTypeAdapter.read(jsonReader)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { arrayList.add(this.componentTypeAdapter.read(jsonReader)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         jsonReader.endArray();
         Object objNewInstance = Array.newInstance((Class<?>) this.componentType, arrayList.size());
@@ -63,7 +63,7 @@ public final class ArrayTypeAdapter<E> extends TypeAdapter<Object> {
         jsonWriter.beginArray();
         int length = Array.getLength(obj);
         for (int i = 0; i < length; i++) {
-            try { this.componentTypeAdapter.write(jsonWriter, (E) Array.get(obj, i)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.componentTypeAdapter.write(jsonWriter, (E) Array.get(obj, i)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         jsonWriter.endArray();
     }

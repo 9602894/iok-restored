@@ -78,7 +78,7 @@ public abstract class RunnableFutureTask<R, E extends Exception> implements Runn
     @UnknownNull
     public final R get() {
         this.finished.block();
-        try { return getResult(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return getResult(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.util.concurrent.Future
@@ -134,7 +134,7 @@ public abstract class RunnableFutureTask<R, E extends Exception> implements Runn
     @UnknownNull
     public final R get(long j, TimeUnit timeUnit) throws TimeoutException {
         if (this.finished.block(TimeUnit.MILLISECONDS.convert(j, timeUnit))) {
-            try { return getResult(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return getResult(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw new TimeoutException();
     }

@@ -15,7 +15,7 @@ public abstract class NamedRunnable implements Runnable {
         String name = Thread.currentThread().getName();
         Thread.currentThread().setName(this.name);
         try {
-            try { execute(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { execute(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             Thread.currentThread().setName(name);
         }

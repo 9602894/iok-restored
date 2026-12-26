@@ -134,8 +134,25 @@ public class DeviceProfileWriter {
     private InputStream getProfileInputStream(AssetManager assetManager) {
         try {
             return openStreamFromAssets(assetManager, this.mProfileSourceLocation);
+        } catch (FileNotFoundException e) {
+            this.mDiagnostics.onResultReceived(6, e);
+            return null;
+        } catch (IOException e2) {
+            this.mDiagnostics.onResultReceived(7, e2);
+            return null;
         }
-        } catch (Exception e) {
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$result$0(int i, Object obj) {
+        this.mDiagnostics.onResultReceived(i, obj);
+    }
+
+    @Nullable
+    private InputStream openStreamFromAssets(AssetManager assetManager, String str) throws IOException {
+        try {
+            return assetManager.openFd(str).createInputStream();
+        } catch (FileNotFoundException e) {
             String message = e.getMessage();
             if (message != null && message.contains("compressed")) {
                 this.mDiagnostics.onDiagnosticReceived(5, null);

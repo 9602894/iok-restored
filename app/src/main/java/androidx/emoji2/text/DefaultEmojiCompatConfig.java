@@ -122,7 +122,7 @@ public final class DefaultEmojiCompatConfig {
 
         @NonNull
         public Signature[] getSigningSignatures(@NonNull PackageManager packageManager, @NonNull String str) {
-            try { return packageManager.getPackageInfo(str, 64).signatures; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return packageManager.getPackageInfo(str, 64).signatures; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @NonNull
@@ -153,7 +153,7 @@ public final class DefaultEmojiCompatConfig {
         @Override // androidx.emoji2.text.DefaultEmojiCompatConfig.DefaultEmojiCompatConfigHelper
         @NonNull
         public Signature[] getSigningSignatures(@NonNull PackageManager packageManager, @NonNull String str) {
-            try { return packageManager.getPackageInfo(str, 64).signatures; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return packageManager.getPackageInfo(str, 64).signatures; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

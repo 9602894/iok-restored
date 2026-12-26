@@ -96,7 +96,7 @@ public final class Streams {
     }
 
     public static void write(JsonElement jsonElement, JsonWriter jsonWriter) {
-        try { TypeAdapters.JSON_ELEMENT.write(jsonWriter, jsonElement); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { TypeAdapters.JSON_ELEMENT.write(jsonWriter, jsonElement); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static Writer writerForAppendable(Appendable appendable) {

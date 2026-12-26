@@ -84,27 +84,27 @@ public final class FlacFrameReader {
     public static boolean checkFrameHeaderFromPeek(ExtractorInput extractorInput, FlacStreamMetadata flacStreamMetadata, int i, SampleNumberHolder sampleNumberHolder) {
         long peekPosition = extractorInput.getPeekPosition();
         byte[] bArr = new byte[2];
-        try { extractorInput.peekFully(bArr, 0, 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(bArr, 0, 2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if ((((bArr[0] & 255) << 8) | (bArr[1] & 255)) != i) {
             extractorInput.resetPeekPosition();
-            try { extractorInput.advancePeekPosition((int) (peekPosition - extractorInput.getPosition())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.advancePeekPosition((int) (peekPosition - extractorInput.getPosition())); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return false;
         }
         ParsableByteArray parsableByteArray = new ParsableByteArray(16);
         System.arraycopy(bArr, 0, parsableByteArray.getData(), 0, 2);
         parsableByteArray.setLimit(ExtractorUtil.peekToLength(extractorInput, parsableByteArray.getData(), 2, 14));
         extractorInput.resetPeekPosition();
-        try { extractorInput.advancePeekPosition((int) (peekPosition - extractorInput.getPosition())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.advancePeekPosition((int) (peekPosition - extractorInput.getPosition())); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return checkAndReadFrameHeader(parsableByteArray, flacStreamMetadata, i, sampleNumberHolder);
     }
 
     public static long getFirstSampleNumber(ExtractorInput extractorInput, FlacStreamMetadata flacStreamMetadata) throws ParserException {
         extractorInput.resetPeekPosition();
-        try { extractorInput.advancePeekPosition(1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.advancePeekPosition(1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         byte[] bArr = new byte[1];
-        try { extractorInput.peekFully(bArr, 0, 1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(bArr, 0, 1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         boolean z = (bArr[0] & 1) == 1;
-        try { extractorInput.advancePeekPosition(2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.advancePeekPosition(2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         int i = z ? 7 : 6;
         ParsableByteArray parsableByteArray = new ParsableByteArray(i);
         parsableByteArray.setLimit(ExtractorUtil.peekToLength(extractorInput, parsableByteArray.getData(), 0, i));

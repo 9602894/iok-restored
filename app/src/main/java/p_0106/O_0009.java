@@ -163,7 +163,7 @@ public final class O_0009 extends O_0002 implements p_0024.O_0005, p_0024.O_0011
         p_0102.O_0008 o_0008;
         synchronized (this) {
             if (O_0012()) {
-                try { throw new O_0017(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw new O_0017(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             long j2 = this.f1773O_0014.f1793O_0001.f2066O_0003;
             long j3 = j2 + j;
@@ -241,7 +241,7 @@ public final class O_0009 extends O_0002 implements p_0024.O_0005, p_0024.O_0011
         p_0102.O_0008 o_0008;
         synchronized (this) {
             if (O_0007()) {
-                try { throw new O_0017(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw new O_0017(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             long j2 = this.f1773O_0014.f1793O_0001.f2066O_0003;
             long j3 = j2 + j;

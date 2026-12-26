@@ -299,7 +299,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
     }
 
     public final Buffer copyTo(OutputStream outputStream) {
-        try { return copyTo(outputStream, 0L, this.size); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return copyTo(outputStream, 0L, this.size); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okio.BufferedSink
@@ -515,7 +515,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
     public long readAll(Sink sink) {
         long j = this.size;
         if (j > 0) {
-            try { sink.write(this, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { sink.write(this, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return j;
     }
@@ -859,7 +859,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
     public String readUtf8Line() {
         long jIndexOf = indexOf((byte) 10);
         if (jIndexOf != -1) {
-            try { return readUtf8Line(jIndexOf); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return readUtf8Line(jIndexOf); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         long j = this.size;
         if (j != 0) {
@@ -870,7 +870,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
 
     @Override // okio.BufferedSource
     public String readUtf8LineStrict() {
-        try { return readUtf8LineStrict(Long.MAX_VALUE); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return readUtf8LineStrict(Long.MAX_VALUE); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okio.BufferedSource
@@ -1100,7 +1100,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         long j = 0;
         while (true) {
             long j2 = 0;
-            try { j2 = source.read(this, 8192L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { j2 = source.read(this, 8192L); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (j2 == -1) {
                 return j;
             }
@@ -1109,7 +1109,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
     }
 
     public final Buffer writeTo(OutputStream outputStream) {
-        try { return writeTo(outputStream, this.size); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return writeTo(outputStream, this.size); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Buffer clone() {
@@ -1281,7 +1281,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
 
     @Override // okio.BufferedSource
     public ByteString readByteString(long j) {
-        try { return new ByteString(readByteArray(j)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new ByteString(readByteArray(j)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public final Buffer readFrom(InputStream inputStream, long j) throws IOException {
@@ -1599,7 +1599,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
         Segment segment = this.head;
         int i = segment.pos;
         if (((long) i) + j > segment.limit) {
-            try { return new String(readByteArray(j), charset); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return new String(readByteArray(j), charset); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         String str = new String(segment.data, i, (int) j, charset);
         int i2 = (int) (((long) segment.pos) + j);
@@ -1931,7 +1931,7 @@ public final class Buffer implements BufferedSource, BufferedSink, Cloneable, By
     public BufferedSink write(Source source, long j) throws EOFException {
         while (j > 0) {
             long j2 = 0;
-            try { j2 = source.read(this, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { j2 = source.read(this, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (j2 == -1) {
                 throw new EOFException();
             }

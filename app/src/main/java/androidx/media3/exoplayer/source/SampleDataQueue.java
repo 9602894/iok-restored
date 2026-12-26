@@ -294,7 +294,7 @@ class SampleDataQueue {
         int iPreAppend = preAppend(i);
         AllocationNode allocationNode = this.writeAllocationNode;
         int i2 = 0;
-        try { i2 = dataReader.read(allocationNode.allocation.data, allocationNode.translateOffset(this.totalBytesWritten), iPreAppend); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { i2 = dataReader.read(allocationNode.allocation.data, allocationNode.translateOffset(this.totalBytesWritten), iPreAppend); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (i2 != -1) {
             postAppend(i2);
             return i2;

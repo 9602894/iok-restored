@@ -206,11 +206,11 @@ class RendererHolder {
         if (i == 0 || i == 2 || i == 4) {
             this.primaryRequiresReset = true;
             this.primaryRenderer.enable(rendererConfiguration, formats, sampleStream, j, z, z2, j2, j3, mediaPeriodId);
-            try { defaultMediaClock.onRendererEnabled(this.primaryRenderer); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { defaultMediaClock.onRendererEnabled(this.primaryRenderer); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
             this.secondaryRequiresReset = true;
             ((Renderer) Assertions.checkNotNull(this.secondaryRenderer)).enable(rendererConfiguration, formats, sampleStream, j, z, z2, j2, j3, mediaPeriodId);
-            try { defaultMediaClock.onRendererEnabled(this.secondaryRenderer); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { defaultMediaClock.onRendererEnabled(this.secondaryRenderer); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -339,13 +339,13 @@ class RendererHolder {
 
     public void render(long j, long j2) {
         if (isRendererEnabled(this.primaryRenderer)) {
-            try { this.primaryRenderer.render(j, j2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.primaryRenderer.render(j, j2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         Renderer renderer = this.secondaryRenderer;
         if (renderer == null || !isRendererEnabled(renderer)) {
             return;
         }
-        try { this.secondaryRenderer.render(j, j2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.secondaryRenderer.render(j, j2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public int replaceStreamsOrDisableRendererForTransition(MediaPeriodHolder mediaPeriodHolder, TrackSelectorResult trackSelectorResult, DefaultMediaClock defaultMediaClock) {

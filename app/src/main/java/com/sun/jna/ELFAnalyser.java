@@ -444,13 +444,13 @@ class ELFAnalyser {
 
     private void runDetection() {
         RandomAccessFile randomAccessFile = null;
-        try { randomAccessFile = new RandomAccessFile(this.filename, "r"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { randomAccessFile = new RandomAccessFile(this.filename, "r"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         try {
             boolean z = true;
             if (randomAccessFile.length() > 4) {
                 byte[] bArr = new byte[4];
-                try { randomAccessFile.seek(0L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                try { randomAccessFile.read(bArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { randomAccessFile.seek(0L); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                try { randomAccessFile.read(bArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 if (Arrays.equals(bArr, ELF_MAGIC)) {
                     this.ELF = true;
                 }
@@ -462,16 +462,16 @@ class ELFAnalyser {
                     return;
                 }
             }
-            try { randomAccessFile.seek(4L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { randomAccessFile.seek(4L); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             byte b = 0;
-            try { b = randomAccessFile.readByte(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { b = randomAccessFile.readByte(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             byte b2 = 0;
-            try { b2 = randomAccessFile.readByte(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { b2 = randomAccessFile.readByte(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             this._64Bit = b == 2;
             this.bigEndian = b2 == 2;
-            try { randomAccessFile.seek(0L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { randomAccessFile.seek(0L); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             ByteBuffer byteBufferAllocate = ByteBuffer.allocate(this._64Bit ? 64 : 52);
-            try { randomAccessFile.getChannel().read(byteBufferAllocate, 0L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { randomAccessFile.getChannel().read(byteBufferAllocate, 0L); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             byteBufferAllocate.order(this.bigEndian ? ByteOrder.BIG_ENDIAN : ByteOrder.LITTLE_ENDIAN);
             boolean z2 = byteBufferAllocate.get(18) == 40;
             this.arm = z2;
@@ -482,7 +482,7 @@ class ELFAnalyser {
                     z = false;
                 }
                 this.armSoftFloatFlag = z;
-                try { parseEabiAapcsVfp(byteBufferAllocate, randomAccessFile); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { parseEabiAapcsVfp(byteBufferAllocate, randomAccessFile); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         } finally {
             try {

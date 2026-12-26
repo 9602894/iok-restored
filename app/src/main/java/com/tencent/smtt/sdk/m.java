@@ -369,7 +369,7 @@ class m {
     }
 
     public int d(Context context, int i2) {
-        try { return a(e(context, i2)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return a(e(context, i2)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public File e(Context context, int i2) {
@@ -2353,7 +2353,7 @@ class m {
                     }
                 } catch (Throwable th4) {
                     TbsLog.i("TbsInstaller", "TbsInstaller-unzipTbs done");
-                    try { throw th4; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { throw th4; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
             TbsLogReport.getInstance(context).setInstallErrorCode(TbsListener.ErrorCode.UNZIP_DIR_ERROR, "tmp unzip dir is null!");

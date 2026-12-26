@@ -187,7 +187,7 @@ public final class MediaParserChunkExtractor implements ChunkExtractor {
     public boolean read(ExtractorInput extractorInput) {
         maybeExecutePendingSeek();
         this.inputReaderAdapter.setDataReader(extractorInput, extractorInput.getLength());
-        try { return this.mediaParser.advance(this.inputReaderAdapter); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.mediaParser.advance(this.inputReaderAdapter); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor

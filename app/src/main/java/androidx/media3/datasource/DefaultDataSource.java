@@ -250,13 +250,13 @@ public final class DefaultDataSource implements DataSource {
         } else {
             this.dataSource = this.baseDataSource;
         }
-        try { return this.dataSource.open(dataSpec); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.dataSource.open(dataSpec); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.common.DataReader
     @UnstableApi
     public int read(byte[] bArr, int i, int i2) {
-        try { return ((DataSource) Assertions.checkNotNull(this.dataSource)).read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return ((DataSource) Assertions.checkNotNull(this.dataSource)).read(bArr, i, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @UnstableApi

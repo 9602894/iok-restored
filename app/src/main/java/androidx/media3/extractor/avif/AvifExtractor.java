@@ -22,7 +22,7 @@ public final class AvifExtractor implements Extractor {
 
     private boolean readAndCompareFourBytes(ExtractorInput extractorInput, int i) {
         this.scratch.reset(4);
-        try { extractorInput.peekFully(this.scratch.getData(), 0, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return this.scratch.readUnsignedInt() == ((long) i);
     }
 
@@ -57,7 +57,7 @@ public final class AvifExtractor implements Extractor {
 
     @Override // androidx.media3.extractor.Extractor
     public boolean sniff(ExtractorInput extractorInput) {
-        try { extractorInput.advancePeekPosition(4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.advancePeekPosition(4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return readAndCompareFourBytes(extractorInput, 1718909296) && readAndCompareFourBytes(extractorInput, AVIF_FILE_SIGNATURE_PART_2);
     }
 }

@@ -252,14 +252,14 @@ class ProfileTranscoder {
 
     public static byte[] readHeader(@NonNull InputStream inputStream, @NonNull byte[] bArr) {
         if (Arrays.equals(bArr, Encoding.read(inputStream, bArr.length))) {
-            try { return Encoding.read(inputStream, ProfileVersion.V010_P.length); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return Encoding.read(inputStream, ProfileVersion.V010_P.length); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw Encoding.error("Invalid magic");
     }
 
     private static void readHotMethodRegion(@NonNull InputStream inputStream, @NonNull DexProfileData dexProfileData) {
         int iAvailable = 0;
-        try { iAvailable = inputStream.available() - dexProfileData.hotMethodRegionSize; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { iAvailable = inputStream.available() - dexProfileData.hotMethodRegionSize; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         int uInt16 = 0;
         while (inputStream.available() > iAvailable) {
             uInt16 += Encoding.readUInt16(inputStream);
@@ -279,10 +279,10 @@ class ProfileTranscoder {
             if (Arrays.equals(ProfileVersion.V015_S, bArr2)) {
                 throw Encoding.error("Requires new Baseline Profile Metadata. Please rebuild the APK with Android Gradle Plugin 7.2 Canary 7 or higher");
             }
-            try { return readMetadata001(inputStream, bArr, dexProfileDataArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return readMetadata001(inputStream, bArr, dexProfileDataArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         if (Arrays.equals(bArr, ProfileVersion.METADATA_V002)) {
-            try { return readMetadataV002(inputStream, bArr2, dexProfileDataArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return readMetadataV002(inputStream, bArr2, dexProfileDataArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw Encoding.error("Unsupported meta version");
     }
@@ -390,7 +390,7 @@ class ProfileTranscoder {
 
     private static void readMethodBitmap(@NonNull InputStream inputStream, @NonNull DexProfileData dexProfileData) {
         BitSet bitSetValueOf = null;
-        try { bitSetValueOf = BitSet.valueOf(Encoding.read(inputStream, Encoding.bitsToBytes(dexProfileData.numMethodIds * 2))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { bitSetValueOf = BitSet.valueOf(Encoding.read(inputStream, Encoding.bitsToBytes(dexProfileData.numMethodIds * 2))); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         int i = 0;
         while (true) {
             int i2 = dexProfileData.numMethodIds;

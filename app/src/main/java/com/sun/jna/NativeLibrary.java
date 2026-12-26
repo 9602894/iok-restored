@@ -79,7 +79,7 @@ public class NativeLibrary {
             }
             if (Platform.isLinux()) {
                 ArrayList<String> linuxLdPaths = null;
-                try { linuxLdPaths = getLinuxLdPaths(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { linuxLdPaths = getLinuxLdPaths(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 for (int length = strArr.length - 1; length >= 0; length--) {
                     int iIndexOf = linuxLdPaths.indexOf(strArr[length]);
                     if (iIndexOf != -1) {
@@ -766,7 +766,7 @@ public class NativeLibrary {
                     }
                 }
             } catch (Throwable th) {
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return nativeLibrary;

@@ -183,19 +183,7 @@ public abstract class O_0016 extends p_0069.O_0001 implements O_0032 {
                 return new O_0003(e3.getCause());
             }
             return new O_0001(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + o_0032, e3));
-        } catch (InterruptedException unused) {
-                z = true;
-            } catch (Throwable th) {
-                if (z) {
-                    Thread.currentThread().interrupt();
-                }
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-            }
         }
-        if (z) {
-            Thread.currentThread().interrupt();
-        }
-        return obj;
     }
 
     @Override // p_0069.O_0001
@@ -222,10 +210,6 @@ public abstract class O_0016 extends p_0069.O_0001 implements O_0032 {
             sb.append("FAILURE, cause=[");
             sb.append(e.getCause());
             sb.append("]");
-        }
-            sb.append(obj.getClass().getName());
-            sb.append("@");
-            sb.append(Integer.toHexString(System.identityHashCode(obj)));
         }
     }
 
@@ -451,7 +435,7 @@ public abstract class O_0016 extends p_0069.O_0001 implements O_0032 {
         if (!Thread.interrupted()) {
             Object obj2 = this.f3759O_0001;
             if ((obj2 != null) & (!(obj2 instanceof O_0009))) {
-                try { return O_0008(obj2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return O_0008(obj2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             O_0015 o_0015 = this.f3761O_0003;
             O_0015 o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo01 = O_0015.f3752O_0003;
@@ -470,14 +454,14 @@ public abstract class O_0016 extends p_0069.O_0001 implements O_0032 {
                                 throw new InterruptedException();
                             }
                         } while (!((obj != null) & (!(obj instanceof O_0009))));
-                        try { return O_0008(obj); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { return O_0008(obj); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                     o_0015 = this.f3761O_0003;
                 } while (o_0015 != o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo01);
             }
             Object obj3 = this.f3759O_0001;
             Objects.requireNonNull(obj3);
-            try { return O_0008(obj3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return O_0008(obj3); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw new InterruptedException();
     }

@@ -270,7 +270,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             }
             long j2 = j + this.inputBufferTimestampAdjustmentUs;
             this.lastFramePresentationTimeUs = j2;
-            try { videoFrameHandler.render(j2 * 1000); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { videoFrameHandler.render(j2 * 1000); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return true;
         }
 
@@ -716,7 +716,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void render(long j, long j2) {
-        try { this.defaultVideoSink.render(j, j2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.defaultVideoSink.render(j, j2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     /* JADX INFO: Access modifiers changed from: private */

@@ -60,7 +60,7 @@ final class TsBinarySearchSeeker extends BinarySearchSeeker {
             long position = extractorInput.getPosition();
             int iMin = (int) Math.min(this.timestampSearchBytes, extractorInput.getLength() - position);
             this.packetBuffer.reset(iMin);
-            try { extractorInput.peekFully(this.packetBuffer.getData(), 0, iMin); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.peekFully(this.packetBuffer.getData(), 0, iMin); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return searchForPcrValueInBuffer(this.packetBuffer, j, position);
         }
     }

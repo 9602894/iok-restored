@@ -113,7 +113,7 @@ public final class O_0011 implements p_0024.O_0005 {
                 o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo01.f1835O_0022 = true;
                 o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo01.f1822O_0005.closeOutbound();
             } catch (Exception e) {
-                try { throw new IOException(e); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw new IOException(e); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         flush();

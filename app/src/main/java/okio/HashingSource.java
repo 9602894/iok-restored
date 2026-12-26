@@ -49,7 +49,7 @@ public final class HashingSource extends ForwardingSource {
     @Override // okio.ForwardingSource, okio.Source
     public long read(Buffer buffer, long j) {
         long j2 = 0;
-        try { j2 = super.read(buffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { j2 = super.read(buffer, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (j2 != -1) {
             long j3 = buffer.size;
             long j4 = j3 - j2;

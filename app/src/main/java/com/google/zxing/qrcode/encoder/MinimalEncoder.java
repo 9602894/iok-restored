@@ -333,7 +333,7 @@ final class MinimalEncoder {
     }
 
     public static ResultList encode(String str, Version version, Charset charset, boolean z, ErrorCorrectionLevel errorCorrectionLevel) {
-        try { return new MinimalEncoder(str, charset, z, errorCorrectionLevel).encode(version); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new MinimalEncoder(str, charset, z, errorCorrectionLevel).encode(version); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static int getCompactedOrdinal(Mode mode) {

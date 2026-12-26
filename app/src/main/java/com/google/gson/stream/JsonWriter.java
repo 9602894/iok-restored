@@ -208,11 +208,11 @@ public class JsonWriter implements Closeable, Flushable {
     }
 
     public JsonWriter endArray() {
-        try { return close(1, 2, "]"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return close(1, 2, "]"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public JsonWriter endObject() {
-        try { return close(3, 5, "}"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return close(3, 5, "}"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void flush() throws IOException {

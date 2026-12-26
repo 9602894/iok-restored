@@ -29,11 +29,11 @@ public final class SqlDateTypeAdapter extends TypeAdapter<Date> {
     @Override // com.google.gson.TypeAdapter
     public synchronized Date read(JsonReader jsonReader) {
         if (jsonReader.peek() == JsonToken.NULL) {
-            try { jsonReader.nextNull(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { jsonReader.nextNull(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return null;
         }
         try {
-            try { return new Date(this.format.parse(jsonReader.nextString()).getTime()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return new Date(this.format.parse(jsonReader.nextString()).getTime()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception e) {
             throw new JsonSyntaxException(e);
         }
@@ -41,6 +41,6 @@ public final class SqlDateTypeAdapter extends TypeAdapter<Date> {
 
     @Override // com.google.gson.TypeAdapter
     public synchronized void write(JsonWriter jsonWriter, Date date) {
-        try { jsonWriter.value(date == null ? null : this.format.format((java.util.Date) date)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { jsonWriter.value(date == null ? null : this.format.format((java.util.Date) date)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

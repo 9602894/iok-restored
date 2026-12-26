@@ -128,7 +128,7 @@ public abstract class O_0001 extends org.eclipse.jetty.util.component.O_0003 imp
         } catch (IOException e) {
             ((p_0034.O_0005) f1837O_0022).O_0016(e);
         }
-        try { super.doStop(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { super.doStop(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         synchronized (this) {
             threadArr = this.f1847O_0013;
             this.f1847O_0013 = null;

@@ -27,7 +27,7 @@ public class ForwardingTrackOutput implements TrackOutput {
 
     @Override // androidx.media3.extractor.TrackOutput
     public int sampleData(DataReader dataReader, int i, boolean z) {
-        try { return this.trackOutput.sampleData(dataReader, i, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.trackOutput.sampleData(dataReader, i, z); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.TrackOutput
@@ -42,7 +42,7 @@ public class ForwardingTrackOutput implements TrackOutput {
 
     @Override // androidx.media3.extractor.TrackOutput
     public int sampleData(DataReader dataReader, int i, boolean z, int i2) {
-        try { return this.trackOutput.sampleData(dataReader, i, z, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.trackOutput.sampleData(dataReader, i, z, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.TrackOutput

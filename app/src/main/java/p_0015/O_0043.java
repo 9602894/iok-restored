@@ -49,7 +49,7 @@ public final class O_0043 {
             throw new O_0041(this.f372O_0003, new ArrayList(list));
         } catch (Throwable th) {
             o_0006.release(list);
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

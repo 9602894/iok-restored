@@ -101,7 +101,7 @@ public final class FlacExtractor implements Extractor {
     }
 
     private void getFrameStartMarker(ExtractorInput extractorInput) {
-        try { this.frameStartMarker = FlacMetadataReader.getFrameStartMarker(extractorInput); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.frameStartMarker = FlacMetadataReader.getFrameStartMarker(extractorInput); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         ((ExtractorOutput) Util.castNonNull(this.extractorOutput)).seekMap(getSeekMap(extractorInput.getPosition(), extractorInput.getLength()));
         this.state = 5;
     }
@@ -123,7 +123,7 @@ public final class FlacExtractor implements Extractor {
 
     private void getStreamMarkerAndInfoBlockBytes(ExtractorInput extractorInput) {
         byte[] bArr = this.streamMarkerAndInfoBlock;
-        try { extractorInput.peekFully(bArr, 0, bArr.length); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(bArr, 0, bArr.length); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         extractorInput.resetPeekPosition();
         this.state = 2;
     }
@@ -146,13 +146,13 @@ public final class FlacExtractor implements Extractor {
             return this.binarySearchSeeker.handlePendingSeek(extractorInput, positionHolder);
         }
         if (this.currentFrameFirstSampleNumber == -1) {
-            try { this.currentFrameFirstSampleNumber = FlacFrameReader.getFirstSampleNumber(extractorInput, this.flacStreamMetadata); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.currentFrameFirstSampleNumber = FlacFrameReader.getFirstSampleNumber(extractorInput, this.flacStreamMetadata); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return 0;
         }
         int iLimit = this.buffer.limit();
         if (iLimit < 32768) {
             int i = 0;
-            try { i = extractorInput.read(this.buffer.getData(), iLimit, 32768 - iLimit); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { i = extractorInput.read(this.buffer.getData(), iLimit, 32768 - iLimit); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             z = i == -1;
             if (!z) {
                 this.buffer.setLimit(iLimit + i);

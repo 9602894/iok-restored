@@ -164,7 +164,7 @@ public final class GlUtil {
     }
 
     public static EGLContext createEglContext(EGLDisplay eGLDisplay) {
-        try { return createEglContext(EGL14.EGL_NO_CONTEXT, eGLDisplay, 2, EGL_CONFIG_ATTRIBUTES_RGBA_8888); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return createEglContext(EGL14.EGL_NO_CONTEXT, eGLDisplay, 2, EGL_CONFIG_ATTRIBUTES_RGBA_8888); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static EGLSurface createEglSurface(EGLDisplay eGLDisplay, Object obj, int i, boolean z) throws GlException {
@@ -251,7 +251,7 @@ public final class GlUtil {
     }
 
     public static int createRgb10A2Texture(int i, int i2) {
-        try { return createTextureUninitialized(i, i2, 32857, 33640); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return createTextureUninitialized(i, i2, 32857, 33640); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static int createTexture(Bitmap bitmap) throws GlException {
@@ -418,7 +418,7 @@ public final class GlUtil {
 
     private static boolean isExtensionSupported(String str) {
         String strEglQueryString = null;
-        try { strEglQueryString = EGL14.eglQueryString(getDefaultEglDisplay(), 12373); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { strEglQueryString = EGL14.eglQueryString(getDefaultEglDisplay(), 12373); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return strEglQueryString != null && strEglQueryString.contains(str);
     }
 
@@ -524,8 +524,8 @@ public final class GlUtil {
 
     public static int createTexture(int i, int i2, boolean z) {
         if (z) {
-            try { return createTextureUninitialized(i, i2, 34842, 5131); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return createTextureUninitialized(i, i2, 34842, 5131); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
-        try { return createTextureUninitialized(i, i2, 6408, 5121); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return createTextureUninitialized(i, i2, 6408, 5121); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

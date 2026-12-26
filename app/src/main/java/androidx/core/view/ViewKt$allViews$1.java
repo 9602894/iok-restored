@@ -81,6 +81,6 @@ public final class ViewKt$allViews$1 extends p_0081.O_0010 implements Function2<
 
     @Override // kotlin.jvm.functions.Function2
     public final Object invoke(kotlin.sequences.O_0010 o_0010, kotlin.coroutines.O_0008 o_0008) {
-        try { return ((ViewKt$allViews$1) create(o_0010, o_0008)).invokeSuspend(p_0048.O_0013.f1681O_0001); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return ((ViewKt$allViews$1) create(o_0010, o_0008)).invokeSuspend(p_0048.O_0013.f1681O_0001); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

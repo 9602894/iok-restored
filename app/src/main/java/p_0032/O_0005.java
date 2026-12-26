@@ -35,14 +35,14 @@ public final class O_0005 extends FilterInputStream {
 
     @Override // java.io.FilterInputStream, java.io.InputStream
     public final synchronized int available() {
-        try { return (int) Math.max(this.f811O_0001 - ((long) this.f812O_0002), this.in.available()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return (int) Math.max(this.f811O_0001 - ((long) this.f812O_0002), this.in.available()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.io.FilterInputStream, java.io.InputStream
     public final synchronized int read() {
         int i;
-        try { i = super.read(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { O_0001(i >= 0 ? 1 : -1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { i = super.read(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { O_0001(i >= 0 ? 1 : -1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return i;
     }
 
@@ -54,8 +54,8 @@ public final class O_0005 extends FilterInputStream {
     @Override // java.io.FilterInputStream, java.io.InputStream
     public final synchronized int read(byte[] bArr, int i, int i2) {
         int i3;
-        try { i3 = super.read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { O_0001(i3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { i3 = super.read(bArr, i, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { O_0001(i3); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return i3;
     }
 }

@@ -44,7 +44,7 @@ public class O_0008 extends O_0009 {
     @Override // p_0120.O_0009
     public synchronized InputStream O_0001() throws FileNotFoundException {
         if (!O_0005()) {
-            try { throw new IOException("Invalid resource"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new IOException("Invalid resource"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         try {
             InputStream inputStream = this.f2020O_0009;
@@ -58,7 +58,7 @@ public class O_0008 extends O_0009 {
             return inputStream2;
         } catch (Throwable th) {
             this.f2019O_0005 = null;
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

@@ -145,7 +145,7 @@ final class SubtitleTranscodingTrackOutput implements TrackOutput {
         }
         ensureSampleDataCapacity(i);
         int i3 = 0;
-        try { i3 = dataReader.read(this.sampleData, this.sampleDataEnd, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { i3 = dataReader.read(this.sampleData, this.sampleDataEnd, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (i3 != -1) {
             this.sampleDataEnd += i3;
             return i3;

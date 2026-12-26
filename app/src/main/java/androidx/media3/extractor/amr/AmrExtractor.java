@@ -180,13 +180,13 @@ public final class AmrExtractor implements Extractor {
     private static boolean peekAmrSignature(ExtractorInput extractorInput, byte[] bArr) {
         extractorInput.resetPeekPosition();
         byte[] bArr2 = new byte[bArr.length];
-        try { extractorInput.peekFully(bArr2, 0, bArr.length); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(bArr2, 0, bArr.length); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return Arrays.equals(bArr2, bArr);
     }
 
     private int peekNextSampleSize(ExtractorInput extractorInput) throws ParserException {
         extractorInput.resetPeekPosition();
-        try { extractorInput.peekFully(this.scratch, 0, 1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(this.scratch, 0, 1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         byte b = this.scratch[0];
         if ((b & 131) <= 0) {
             return getFrameSizeInBytes((b >> 3) & 15);
@@ -198,7 +198,7 @@ public final class AmrExtractor implements Extractor {
         byte[] bArr = amrSignatureNb;
         if (peekAmrSignature(extractorInput, bArr)) {
             this.isWideBand = false;
-            try { extractorInput.skipFully(bArr.length); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully(bArr.length); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return true;
         }
         byte[] bArr2 = amrSignatureWb;
@@ -206,7 +206,7 @@ public final class AmrExtractor implements Extractor {
             return false;
         }
         this.isWideBand = true;
-        try { extractorInput.skipFully(bArr2.length); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.skipFully(bArr2.length); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return true;
     }
 
@@ -242,7 +242,7 @@ public final class AmrExtractor implements Extractor {
             }
         }
         int iSampleData = 0;
-        try { iSampleData = this.currentTrackOutput.sampleData((DataReader) extractorInput, this.currentSampleBytesRemaining, true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { iSampleData = this.currentTrackOutput.sampleData((DataReader) extractorInput, this.currentSampleBytesRemaining, true); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (iSampleData == -1) {
             return -1;
         }

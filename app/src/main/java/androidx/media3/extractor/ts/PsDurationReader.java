@@ -44,7 +44,7 @@ final class PsDurationReader {
         }
         this.packetBuffer.reset(iMin);
         extractorInput.resetPeekPosition();
-        try { extractorInput.peekFully(this.packetBuffer.getData(), 0, iMin); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(this.packetBuffer.getData(), 0, iMin); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.firstScrValue = readFirstScrValueFromBuffer(this.packetBuffer);
         this.isFirstScrValueRead = true;
         return 0;
@@ -74,7 +74,7 @@ final class PsDurationReader {
         }
         this.packetBuffer.reset(iMin);
         extractorInput.resetPeekPosition();
-        try { extractorInput.peekFully(this.packetBuffer.getData(), 0, iMin); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(this.packetBuffer.getData(), 0, iMin); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.lastScrValue = readLastScrValueFromBuffer(this.packetBuffer);
         this.isLastScrValueRead = true;
         return 0;

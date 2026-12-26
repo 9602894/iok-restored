@@ -99,7 +99,7 @@ public final class O_0001 extends p_0066.O_0001 implements Runnable, O_0011 {
                         } catch (IOException e) {
                             ((O_0005) O_0002.f1957O_0020).O_0014(e);
                         }
-                    } catch (Exception e2) {
+                    } catch (SocketException e2) {
                         ((O_0005) O_0002.f1957O_0020).O_0003("EOF", e2);
                         try {
                             close();
@@ -127,8 +127,7 @@ public final class O_0001 extends p_0066.O_0001 implements Runnable, O_0011 {
                             }
                         }
                     } catch (Exception e6) {
-                            ((O_0005) O_0002.f1957O_0020).O_0014(e6);
-                        }
+                        ((O_0005) O_0002.f1957O_0020).O_0014(e6);
                         O_0002.O_0016(this.f1956O_0013, this.f1954O_0012);
                         synchronized (this.f1956O_0013.f1959O_0021) {
                             this.f1956O_0013.f1959O_0021.remove(this);

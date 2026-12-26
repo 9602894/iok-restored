@@ -469,13 +469,13 @@ public class zy {
                     }
                 } else {
                     if (fileOutputStream != null) {
-                        try { fileOutputStream.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { fileOutputStream.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                     if (bufferedInputStream != null) {
-                        try { bufferedInputStream.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { bufferedInputStream.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                     if (this.mClientSocket != null) {
-                        try { this.mClientSocket.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { this.mClientSocket.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 }
                 throw th;
@@ -659,10 +659,10 @@ public class zy {
                     }
                 } else {
                     if (fileOutputStream != null) {
-                        try { fileOutputStream.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { fileOutputStream.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                     if (this.mSocket != null) {
-                        try { this.mSocket.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { this.mSocket.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 }
                 throw th;
@@ -1424,10 +1424,10 @@ public class zy {
                 }
             }
             if (outputStream != null) {
-                try { outputStream.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { outputStream.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             if (this.mSocket != null) {
-                try { this.mSocket.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { this.mSocket.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }
@@ -1613,10 +1613,10 @@ public class zy {
                         }
                     } else {
                         if (outputStream != null) {
-                            try { outputStream.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                            try { outputStream.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                         }
                         if (this.socket != null) {
-                            try { this.socket.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                            try { this.socket.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                         }
                     }
                     throw th;

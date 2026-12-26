@@ -165,7 +165,7 @@ public final class O_0017 extends AbstractMap implements Externalizable {
     public void readExternal(ObjectInput objectInput) throws IOException {
         boolean z = objectInput.readBoolean();
         HashMap map = null;
-        try { map = (HashMap) objectInput.readObject(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { map = (HashMap) objectInput.readObject(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         setIgnoreCase(z);
         putAll(map);
     }

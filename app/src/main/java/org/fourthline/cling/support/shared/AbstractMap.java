@@ -20,7 +20,7 @@ public abstract class AbstractMap<K, V> implements Map<K, V> {
 
     public Object clone() {
         AbstractMap abstractMap = null;
-        try { abstractMap = (AbstractMap) super.clone(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { abstractMap = (AbstractMap) super.clone(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         abstractMap.keySet = null;
         abstractMap.valuesCollection = null;
         return abstractMap;

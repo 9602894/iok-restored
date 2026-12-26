@@ -290,7 +290,7 @@ public final class StreamAllocation {
     public HttpCodec newStream(OkHttpClient okHttpClient, Interceptor.Chain chain, boolean z) {
         try {
             HttpCodec httpCodecNewCodec = null;
-            try { httpCodecNewCodec = findHealthyConnection(chain.connectTimeoutMillis(), chain.readTimeoutMillis(), chain.writeTimeoutMillis(), okHttpClient.pingIntervalMillis(), okHttpClient.retryOnConnectionFailure(), z).newCodec(okHttpClient, chain, this); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { httpCodecNewCodec = findHealthyConnection(chain.connectTimeoutMillis(), chain.readTimeoutMillis(), chain.writeTimeoutMillis(), okHttpClient.pingIntervalMillis(), okHttpClient.retryOnConnectionFailure(), z).newCodec(okHttpClient, chain, this); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             synchronized (this.connectionPool) {
                 this.codec = httpCodecNewCodec;
             }

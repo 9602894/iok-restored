@@ -37,7 +37,7 @@ public class O_0001 extends O_0002 {
         this.f1748O_0009 = socket;
         this.f1749O_0008 = (InetSocketAddress) socket.getLocalSocketAddress();
         this.f1750O_0010 = (InetSocketAddress) socket.getRemoteSocketAddress();
-        try { this.f1753O_0003 = socket.getSoTimeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.f1753O_0003 = socket.getSoTimeout(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0024.O_0016

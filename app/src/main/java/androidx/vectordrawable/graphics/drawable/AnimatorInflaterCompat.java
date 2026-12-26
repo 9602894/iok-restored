@@ -75,7 +75,7 @@ public class AnimatorInflaterCompat {
     }
 
     private static Animator createAnimatorFromXml(Context context, Resources resources, Resources.Theme theme, XmlPullParser xmlPullParser, float f) {
-        try { return createAnimatorFromXml(context, resources, theme, xmlPullParser, Xml.asAttributeSet(xmlPullParser), null, 0, f); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return createAnimatorFromXml(context, resources, theme, xmlPullParser, Xml.asAttributeSet(xmlPullParser), null, 0, f); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static Keyframe createNewKeyframe(Keyframe keyframe, float f) {

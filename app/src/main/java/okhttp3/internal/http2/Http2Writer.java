@@ -34,14 +34,14 @@ final class Http2Writer implements Closeable {
             long j2 = iMin;
             j -= j2;
             frameHeader(i, iMin, (byte) 9, j == 0 ? (byte) 4 : (byte) 0);
-            try { this.sink.write(this.hpackBuffer, j2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.sink.write(this.hpackBuffer, j2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     private static void writeMedium(BufferedSink bufferedSink, int i) {
-        try { bufferedSink.writeByte((i >>> 16) & 255); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { bufferedSink.writeByte((i >>> 8) & 255); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { bufferedSink.writeByte(i & 255); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { bufferedSink.writeByte((i >>> 16) & 255); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { bufferedSink.writeByte((i >>> 8) & 255); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { bufferedSink.writeByte(i & 255); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public synchronized void applyAndAckSettings(Settings settings) {
@@ -56,14 +56,14 @@ final class Http2Writer implements Closeable {
             frameHeader(0, 0, (byte) 4, (byte) 1);
             this.sink.flush();
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
     public synchronized void close() {
         this.closed = true;
-        try { this.sink.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public synchronized void connectionPreface() {
@@ -80,13 +80,13 @@ final class Http2Writer implements Closeable {
                 this.sink.flush();
             }
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     public synchronized void data(boolean z, int i, Buffer buffer, int i2) {
         if (this.closed) {
-            try { throw new IOException("closed"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new IOException("closed"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         dataFrame(i, z ? (byte) 1 : (byte) 0, buffer, i2);
     }
@@ -94,15 +94,15 @@ final class Http2Writer implements Closeable {
     public void dataFrame(int i, byte b, Buffer buffer, int i2) {
         frameHeader(i, i2, (byte) 0, b);
         if (i2 > 0) {
-            try { this.sink.write(buffer, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.sink.write(buffer, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     public synchronized void flush() {
         if (this.closed) {
-            try { throw new IOException("closed"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new IOException("closed"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
-        try { this.sink.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void frameHeader(int i, int i2, byte b, byte b2) {
@@ -118,9 +118,9 @@ final class Http2Writer implements Closeable {
             throw Http2.illegalArgument("reserved bit set: %s", Integer.valueOf(i));
         }
         writeMedium(this.sink, i2);
-        try { this.sink.writeByte(b & 255); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { this.sink.writeByte(b2 & 255); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { this.sink.writeInt(i & Integer.MAX_VALUE); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.writeByte(b & 255); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.writeByte(b2 & 255); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.writeInt(i & Integer.MAX_VALUE); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public synchronized void goAway(int i, ErrorCode errorCode, byte[] bArr) {
@@ -139,15 +139,15 @@ final class Http2Writer implements Closeable {
             }
             this.sink.flush();
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     public synchronized void headers(int i, List<Header> list) {
         if (this.closed) {
-            try { throw new IOException("closed"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new IOException("closed"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
-        try { headers(false, i, list); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { headers(false, i, list); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public int maxDataLength() {
@@ -156,25 +156,25 @@ final class Http2Writer implements Closeable {
 
     public synchronized void ping(boolean z, int i, int i2) {
         if (this.closed) {
-            try { throw new IOException("closed"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new IOException("closed"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         frameHeader(0, 8, (byte) 6, z ? (byte) 1 : (byte) 0);
-        try { this.sink.writeInt(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { this.sink.writeInt(i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { this.sink.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.writeInt(i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.writeInt(i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public synchronized void pushPromise(int i, int i2, List<Header> list) {
         if (this.closed) {
-            try { throw new IOException("closed"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new IOException("closed"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         this.hpackWriter.writeHeaders(list);
         long size = this.hpackBuffer.size();
         int iMin = (int) Math.min(this.maxFrameSize - 4, size);
         long j = iMin;
         frameHeader(i, iMin + 4, (byte) 5, size == j ? (byte) 4 : (byte) 0);
-        try { this.sink.writeInt(i2 & Integer.MAX_VALUE); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { this.sink.write(this.hpackBuffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.writeInt(i2 & Integer.MAX_VALUE); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.write(this.hpackBuffer, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (size > j) {
             writeContinuationFrames(i, size - j);
         }
@@ -182,14 +182,14 @@ final class Http2Writer implements Closeable {
 
     public synchronized void rstStream(int i, ErrorCode errorCode) {
         if (this.closed) {
-            try { throw new IOException("closed"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new IOException("closed"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         if (errorCode.httpCode == -1) {
             throw new IllegalArgumentException();
         }
         frameHeader(i, 4, (byte) 3, (byte) 0);
-        try { this.sink.writeInt(errorCode.httpCode); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { this.sink.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.writeInt(errorCode.httpCode); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public synchronized void settings(Settings settings) {
@@ -214,34 +214,34 @@ final class Http2Writer implements Closeable {
             }
             this.sink.flush();
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     public synchronized void synReply(boolean z, int i, List<Header> list) {
         if (this.closed) {
-            try { throw new IOException("closed"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new IOException("closed"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
-        try { headers(z, i, list); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { headers(z, i, list); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public synchronized void synStream(boolean z, int i, int i2, List<Header> list) {
         if (this.closed) {
-            try { throw new IOException("closed"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new IOException("closed"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
-        try { headers(z, i, list); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { headers(z, i, list); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public synchronized void windowUpdate(int i, long j) {
         if (this.closed) {
-            try { throw new IOException("closed"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new IOException("closed"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         if (j == 0 || j > 2147483647L) {
             throw Http2.illegalArgument("windowSizeIncrement == 0 || windowSizeIncrement > 0x7fffffffL: %s", Long.valueOf(j));
         }
         frameHeader(i, 4, (byte) 8, (byte) 0);
-        try { this.sink.writeInt((int) j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { this.sink.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.writeInt((int) j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void headers(boolean z, int i, List<Header> list) throws IOException {

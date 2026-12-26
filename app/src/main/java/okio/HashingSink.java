@@ -75,7 +75,7 @@ public final class HashingSink extends ForwardingSink {
             j2 += (long) iMin;
             segment = segment.next;
         }
-        try { super.write(buffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { super.write(buffer, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private HashingSink(Sink sink, ByteString byteString, String str) {

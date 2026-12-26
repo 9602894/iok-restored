@@ -20,7 +20,7 @@ import java.util.Map;
 public final class AztecReader implements Reader {
     @Override // com.google.zxing.Reader
     public Result decode(BinaryBitmap binaryBitmap) {
-        try { return decode(binaryBitmap, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return decode(binaryBitmap, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.Reader
@@ -60,13 +60,13 @@ public final class AztecReader implements Reader {
                     errorsCorrected2 = errorsCorrected;
                     points2 = points;
                     
-                } catch (Exception e2) {
+                } catch (NotFoundException e2) {
                     
                     errorsCorrected2 = errorsCorrected;
                     points2 = points;
                     formatException = null;
                 }
-            } catch (Exception e3) {
+            } catch (FormatException e3) {
                 
                 errorsCorrected = 0;
                 errorsCorrected2 = errorsCorrected;
@@ -108,7 +108,17 @@ public final class AztecReader implements Reader {
                 result.putMetadata(ResultMetadataType.ERRORS_CORRECTED, Integer.valueOf(decoderResultDecode.getErrorsCorrected().intValue() + i));
                 result.putMetadata(ResultMetadataType.SYMBOLOGY_IDENTIFIER, "]z" + decoderResultDecode.getSymbologyModifier());
                 return result;
-            }
+            } catch (NotFoundException e5) {
+                errorsCorrected = 0;
+                errorsCorrected2 = errorsCorrected;
+                points2 = points;
+                formatException = null;
+                if (decoderResultDecode == null) {
+                    AztecDetectorResult aztecDetectorResultDetect3 = detector.detect(true);
+                    points2 = aztecDetectorResultDetect3.getPoints();
+                    errorsCorrected2 = aztecDetectorResultDetect3.getErrorsCorrected();
+                    decoderResultDecode = new Decoder().decode(aztecDetectorResultDetect3);
+                }
                 resultPointArr = points2;
                 int i2 = errorsCorrected2;
                 if (map != null) {

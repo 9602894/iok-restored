@@ -132,7 +132,7 @@ public final class CallbackToFutureAdapter {
 
         @Override // java.util.concurrent.Future
         public T get() {
-            try { return this.delegate.get(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.delegate.get(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // java.util.concurrent.Future
@@ -159,7 +159,7 @@ public final class CallbackToFutureAdapter {
 
         @Override // java.util.concurrent.Future
         public T get(long j, @NonNull TimeUnit timeUnit) {
-            try { return this.delegate.get(j, timeUnit); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.delegate.get(j, timeUnit); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

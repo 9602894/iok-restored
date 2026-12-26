@@ -244,7 +244,7 @@ public class AVTransportService<T extends AVTransport> extends AbstractAVTranspo
                 }
                 log.fine("Found transport control with ID '" + jLongValue + "'");
             } catch (Throwable th) {
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return aVTransportStateMachineCreateStateMachine;

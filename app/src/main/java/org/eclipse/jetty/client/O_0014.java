@@ -128,7 +128,7 @@ public final class O_0014 extends org.eclipse.jetty.util.component.O_0003 implem
         O_0007 o_0021 = i == 2 ? new O_0021(this) : new O_0019(this);
         this.f4232O_0012 = o_0021;
         O_0013(o_0021, true);
-        try { super.doStart(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { super.doStart(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.f4231O_0007.dispatch(new O_0010(this));
     }
 
@@ -148,7 +148,7 @@ public final class O_0014 extends org.eclipse.jetty.util.component.O_0003 implem
         }
         this.f4236O_0011.O_0001();
         this.f4237O_0015.O_0001();
-        try { super.doStop(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { super.doStop(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         p_0102.O_0005 o_0001 = this.f4231O_0007;
         if (o_0001 instanceof O_0012) {
             O_0004(o_0001);

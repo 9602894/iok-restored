@@ -64,7 +64,7 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
                 try {
                     this.lock.wait();
                 } catch (Throwable th) {
-                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
             if (this.released) {
@@ -249,7 +249,7 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
     public final I dequeueInputBuffer() {
         I i;
         synchronized (this.lock) {
-            try { maybeThrowException(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { maybeThrowException(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             Assertions.checkState(this.dequeuedInputBuffer == null);
             int i2 = this.availableInputBufferCount;
             if (i2 == 0) {
@@ -276,7 +276,7 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
                 }
                 return this.queuedOutputBuffers.removeFirst();
             } catch (Throwable th) {
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }
@@ -284,7 +284,7 @@ public abstract class SimpleDecoder<I extends DecoderInputBuffer, O extends Deco
     @Override // androidx.media3.decoder.Decoder
     public final void queueInputBuffer(I i) {
         synchronized (this.lock) {
-            try { maybeThrowException(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { maybeThrowException(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             Assertions.checkArgument(i == this.dequeuedInputBuffer);
             this.queuedInputBuffers.addLast(i);
             maybeNotifyDecodeLoop();

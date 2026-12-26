@@ -37,7 +37,7 @@ public final class CollectionTypeAdapterFactory implements TypeAdapterFactory {
             Collection<E> collectionConstruct = this.constructor.construct();
             jsonReader.beginArray();
             while (jsonReader.hasNext()) {
-                try { collectionConstruct.add(this.elementTypeAdapter.read(jsonReader)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { collectionConstruct.add(this.elementTypeAdapter.read(jsonReader)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             jsonReader.endArray();
             return collectionConstruct;
@@ -52,7 +52,7 @@ public final class CollectionTypeAdapterFactory implements TypeAdapterFactory {
             jsonWriter.beginArray();
             Iterator<E> it = collection.iterator();
             while (it.hasNext()) {
-                try { this.elementTypeAdapter.write(jsonWriter, it.next()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { this.elementTypeAdapter.write(jsonWriter, it.next()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             jsonWriter.endArray();
         }

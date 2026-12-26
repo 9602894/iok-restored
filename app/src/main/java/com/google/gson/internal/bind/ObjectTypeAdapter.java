@@ -99,7 +99,7 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
         }
         TypeAdapter adapter = this.gson.getAdapter(obj.getClass());
         if (!(adapter instanceof ObjectTypeAdapter)) {
-            try { adapter.write(jsonWriter, obj); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { adapter.write(jsonWriter, obj); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
             jsonWriter.beginObject();
             jsonWriter.endObject();

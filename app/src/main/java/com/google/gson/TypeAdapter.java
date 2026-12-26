@@ -14,12 +14,12 @@ import java.io.Writer;
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class TypeAdapter<T> {
     public final T fromJson(Reader reader) throws IOException {
-        try { return read(new JsonReader(reader)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return read(new JsonReader(reader)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public final T fromJsonTree(JsonElement jsonElement) {
         try {
-            try { return read(new JsonTreeReader(jsonElement)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return read(new JsonTreeReader(jsonElement)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception e) {
             throw new JsonIOException(e);
         }
@@ -50,13 +50,13 @@ public abstract class TypeAdapter<T> {
     public abstract T read(JsonReader jsonReader) throws IOException, IllegalAccessException;
 
     public final void toJson(Writer writer, T t) throws IOException {
-        try { write(new JsonWriter(writer), t); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { write(new JsonWriter(writer), t); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public final JsonElement toJsonTree(T t) {
         try {
             JsonTreeWriter jsonTreeWriter = new JsonTreeWriter();
-            try { write(jsonTreeWriter, t); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { write(jsonTreeWriter, t); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return jsonTreeWriter.get();
         } catch (Exception e) {
             throw new JsonIOException(e);
@@ -66,7 +66,7 @@ public abstract class TypeAdapter<T> {
     public abstract void write(JsonWriter jsonWriter, T t) throws IOException, IllegalAccessException;
 
     public final T fromJson(String str) {
-        try { return fromJson(new StringReader(str)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return fromJson(new StringReader(str)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public final String toJson(T t) {

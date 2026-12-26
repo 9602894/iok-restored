@@ -55,7 +55,7 @@ public final class HevcConfig {
     }
 
     public static HevcConfig parse(ParsableByteArray parsableByteArray) {
-        try { return parseImpl(parsableByteArray, false, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return parseImpl(parsableByteArray, false, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static HevcConfig parseImpl(ParsableByteArray parsableByteArray, boolean z, @Nullable NalUnitUtil.H265VpsData h265VpsData) throws ParserException {
@@ -174,6 +174,6 @@ public final class HevcConfig {
     }
 
     public static HevcConfig parseLayered(ParsableByteArray parsableByteArray, NalUnitUtil.H265VpsData h265VpsData) {
-        try { return parseImpl(parsableByteArray, true, h265VpsData); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return parseImpl(parsableByteArray, true, h265VpsData); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

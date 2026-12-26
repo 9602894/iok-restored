@@ -231,7 +231,7 @@ public final class O_0022 {
         boolean zBooleanValue = ((Boolean) o_0013.O_0003(f606O_0010)).booleanValue();
         p_0004.O_0014 o_0014 = f607O_0007;
         try {
-            try { return O_0006.O_0002(this.f611O_0001, O_0002(o_0008, options2, o_0015, o_0002, o_0004, o_0013.O_0003(o_0014) != null && ((Boolean) o_0013.O_0003(o_0014)).booleanValue(), i, i2, zBooleanValue, o_0017)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return O_0006.O_0002(this.f611O_0001, O_0002(o_0008, options2, o_0015, o_0002, o_0004, o_0013.O_0003(o_0014) != null && ((Boolean) o_0013.O_0003(o_0014)).booleanValue(), i, i2, zBooleanValue, o_0017)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             O_0005(options2);
             this.f613O_0003.O_0010(bArr);

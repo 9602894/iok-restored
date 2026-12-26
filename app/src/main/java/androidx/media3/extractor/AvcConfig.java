@@ -110,7 +110,7 @@ public final class AvcConfig {
             }
             return new AvcConfig(arrayList, unsignedByte, i, i2, i3, i4, i5, i6, i7, i8, f, strBuildAvcCodecString);
         } catch (ArrayIndexOutOfBoundsException e) {
-            try { throw ParserException.createForMalformedContainer("Error parsing AVC config", e); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw ParserException.createForMalformedContainer("Error parsing AVC config", e); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

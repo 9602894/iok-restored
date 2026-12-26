@@ -29,12 +29,12 @@ class ExifInterfaceUtils {
 
         @DoNotInline
         public static FileDescriptor dup(FileDescriptor fileDescriptor) {
-            try { return Os.dup(fileDescriptor); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return Os.dup(fileDescriptor); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @DoNotInline
         public static long lseek(FileDescriptor fileDescriptor, long j, int i) {
-            try { return Os.lseek(fileDescriptor, j, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return Os.lseek(fileDescriptor, j, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

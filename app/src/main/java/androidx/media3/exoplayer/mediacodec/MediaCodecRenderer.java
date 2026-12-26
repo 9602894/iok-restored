@@ -265,7 +265,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
                         if (Objects.equals(format.sampleMimeType, MimeTypes.AUDIO_OPUS) && !this.outputFormat.initializationData.isEmpty()) {
                             this.outputFormat = this.outputFormat.buildUpon().setEncoderDelay(OpusUtil.getPreSkipSamples(this.outputFormat.initializationData.get(0))).build();
                         }
-                        try { onOutputFormatChanged(this.outputFormat, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { onOutputFormatChanged(this.outputFormat, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                         this.waitingForFirstSampleInFormat = false;
                     }
                     this.bypassSampleBuffer.flip();
@@ -783,7 +783,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
             onCodecInitialized(str, mediaCodecConfiguration, jElapsedRealtime2, jElapsedRealtime2 - jElapsedRealtime);
         } catch (Throwable th) {
             TraceUtil.endSection();
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -1149,7 +1149,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
                 }
                 maybeInitCodecWithFallback(this.mediaCrypto, z);
             } catch (DecoderInitializationException e) {
-                try { throw createRendererException(e, format, PlaybackException.ERROR_CODE_DECODER_INIT_FAILED); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw createRendererException(e, format, PlaybackException.ERROR_CODE_DECODER_INIT_FAILED); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         MediaCrypto mediaCrypto = this.mediaCrypto;
@@ -1200,7 +1200,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         Format formatBuild = (Format) Assertions.checkNotNull(formatHolder.format);
         String str = formatBuild.sampleMimeType;
         if (str == null) {
-            try { throw createRendererException(new IllegalArgumentException("Sample MIME type is null."), formatBuild, PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw createRendererException(new IllegalArgumentException("Sample MIME type is null."), formatBuild, PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         if ((Objects.equals(str, MimeTypes.VIDEO_AV1) || Objects.equals(formatBuild.sampleMimeType, MimeTypes.VIDEO_VP9)) && !formatBuild.initializationData.isEmpty()) {
             formatBuild = formatBuild.buildUpon().setInitializationData(null).build();
@@ -1631,7 +1631,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         } else if (!this.codecOutputMediaFormatChanged || this.outputFormat == null) {
             return;
         }
-        try { onOutputFormatChanged((Format) Assertions.checkNotNull(this.outputFormat), this.codecOutputMediaFormat); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { onOutputFormatChanged((Format) Assertions.checkNotNull(this.outputFormat), this.codecOutputMediaFormat); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.codecOutputMediaFormatChanged = false;
         this.needToNotifyOutputFormatChangeAfterStreamChange = false;
     }

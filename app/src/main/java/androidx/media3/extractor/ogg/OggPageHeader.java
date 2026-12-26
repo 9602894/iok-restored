@@ -87,13 +87,13 @@ public final class OggPageHeader {
                 extractorInput.resetPeekPosition();
                 return true;
             }
-            try { extractorInput.skipFully(1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully(1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         try { do {
             if (j != -1 && extractorInput.getPosition() >= j) {
                 break;
             }
-        } while (extractorInput.skip(1) != -1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        } while (extractorInput.skip(1) != -1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return false;
     }
 }

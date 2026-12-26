@@ -414,7 +414,7 @@ public abstract class O_0003 extends O_0008 implements O_0018 {
                 O_0018(obj, str3);
             }
         }
-        try { super.doStart(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { super.doStart(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0095.O_0008, p_0095.O_0009, p_0095.O_0001, org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001

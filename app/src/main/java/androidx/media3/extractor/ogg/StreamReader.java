@@ -106,7 +106,7 @@ abstract class StreamReader {
     @RequiresNonNull({"trackOutput", "oggSeeker", "extractorOutput"})
     private int readPayload(ExtractorInput extractorInput, PositionHolder positionHolder) {
         long j = 0;
-        try { j = this.oggSeeker.read(extractorInput); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { j = this.oggSeeker.read(extractorInput); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (j >= 0) {
             positionHolder.position = j;
             return 1;
@@ -167,7 +167,7 @@ abstract class StreamReader {
             return readHeadersAndUpdateState(extractorInput);
         }
         if (i == 1) {
-            try { extractorInput.skipFully((int) this.payloadStartPosition); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.skipFully((int) this.payloadStartPosition); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             this.state = 2;
             return 0;
         }

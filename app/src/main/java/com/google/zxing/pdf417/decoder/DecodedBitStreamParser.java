@@ -599,7 +599,7 @@ final class DecodedBitStreamParser {
                     }
                 }
             }
-            try { eCIStringBuilder.append(decodeBase900toBase10(iArr2, i2)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { eCIStringBuilder.append(decodeBase900toBase10(iArr2, i2)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
     }

@@ -65,11 +65,11 @@ public class PullSOAPActionProcessorImpl extends SOAPActionProcessorImpl {
     }
 
     public void readActionInputArguments(XmlPullParser xmlPullParser, ActionInvocation actionInvocation) {
-        try { actionInvocation.setInput(readArgumentValues(xmlPullParser, actionInvocation.getAction().getInputArguments())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { actionInvocation.setInput(readArgumentValues(xmlPullParser, actionInvocation.getAction().getInputArguments())); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void readActionOutputArguments(XmlPullParser xmlPullParser, ActionInvocation actionInvocation) {
-        try { actionInvocation.setOutput(readArgumentValues(xmlPullParser, actionInvocation.getAction().getOutputArguments())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { actionInvocation.setOutput(readArgumentValues(xmlPullParser, actionInvocation.getAction().getOutputArguments())); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public ActionArgumentValue[] readArgumentValues(XmlPullParser xmlPullParser, ActionArgument[] actionArgumentArr) throws XmlPullParserException, ActionException, IOException {

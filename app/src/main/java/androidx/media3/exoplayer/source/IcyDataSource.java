@@ -44,7 +44,7 @@ final class IcyDataSource implements DataSource {
         int i3 = 0;
         while (i2 > 0) {
             int i4 = 0;
-            try { i4 = this.upstream.read(bArr, i3, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { i4 = this.upstream.read(bArr, i3, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (i4 == -1) {
                 return false;
             }
@@ -96,7 +96,7 @@ final class IcyDataSource implements DataSource {
             this.bytesUntilMetadata = this.metadataIntervalBytes;
         }
         int i3 = 0;
-        try { i3 = this.upstream.read(bArr, i, Math.min(this.bytesUntilMetadata, i2)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { i3 = this.upstream.read(bArr, i, Math.min(this.bytesUntilMetadata, i2)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (i3 != -1) {
             this.bytesUntilMetadata -= i3;
         }

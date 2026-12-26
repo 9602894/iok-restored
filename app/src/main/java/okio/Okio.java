@@ -27,7 +27,7 @@ public final class Okio {
 
     public static Sink appendingSink(File file) {
         if (file != null) {
-            try { return sink(new FileOutputStream(file, true)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return sink(new FileOutputStream(file, true)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw new IllegalArgumentException("file == null");
     }
@@ -214,7 +214,7 @@ public final class Okio {
 
     public static Source source(File file) {
         if (file != null) {
-            try { return source(new FileInputStream(file)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return source(new FileInputStream(file)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw new IllegalArgumentException("file == null");
     }
@@ -222,7 +222,7 @@ public final class Okio {
     @IgnoreJRERequirement
     public static Source source(Path path, OpenOption... openOptionArr) {
         if (path != null) {
-            try { return source(Files.newInputStream(path, openOptionArr)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return source(Files.newInputStream(path, openOptionArr)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw new IllegalArgumentException("path == null");
     }
@@ -240,7 +240,7 @@ public final class Okio {
 
     public static Sink sink(File file) {
         if (file != null) {
-            try { return sink(new FileOutputStream(file)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return sink(new FileOutputStream(file)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw new IllegalArgumentException("file == null");
     }
@@ -248,7 +248,7 @@ public final class Okio {
     @IgnoreJRERequirement
     public static Sink sink(Path path, OpenOption... openOptionArr) {
         if (path != null) {
-            try { return sink(Files.newOutputStream(path, openOptionArr)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return sink(Files.newOutputStream(path, openOptionArr)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw new IllegalArgumentException("path == null");
     }

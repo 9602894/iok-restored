@@ -93,7 +93,7 @@ public final class O_0001 implements O_0011 {
             }
         }
         try {
-            try { return O_0003(byteBuffer, i, i2, o_0003, o_0013); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return O_0003(byteBuffer, i, i2, o_0003, o_0013); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             this.f658O_0003.O_0006(o_0003);
         }

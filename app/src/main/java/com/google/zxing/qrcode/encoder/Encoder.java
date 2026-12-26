@@ -90,15 +90,15 @@ public final class Encoder {
             return;
         }
         if (i == 2) {
-            try { appendAlphanumericBytes(str, bitArray); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { appendAlphanumericBytes(str, bitArray); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return;
         }
         if (i == 3) {
             append8BitBytes(str, bitArray, charset);
         } else if (i == 4) {
-            try { appendKanjiBytes(str, bitArray); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { appendKanjiBytes(str, bitArray); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
-            try { throw new WriterException("Invalid mode: " + mode); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new WriterException("Invalid mode: " + mode); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -208,7 +208,7 @@ public final class Encoder {
     }
 
     public static QRCode encode(String str, ErrorCorrectionLevel errorCorrectionLevel) {
-        try { return encode(str, errorCorrectionLevel, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return encode(str, errorCorrectionLevel, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static byte[] generateECBytes(byte[] bArr, int i) {
@@ -331,7 +331,7 @@ public final class Encoder {
     }
 
     private static Version recommendVersion(ErrorCorrectionLevel errorCorrectionLevel, Mode mode, BitArray bitArray, BitArray bitArray2) {
-        try { return chooseVersion(calculateBitsNeeded(mode, bitArray, bitArray2, chooseVersion(calculateBitsNeeded(mode, bitArray, bitArray2, Version.getVersionForNumber(1)), errorCorrectionLevel)), errorCorrectionLevel); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return chooseVersion(calculateBitsNeeded(mode, bitArray, bitArray2, chooseVersion(calculateBitsNeeded(mode, bitArray, bitArray2, Version.getVersionForNumber(1)), errorCorrectionLevel)), errorCorrectionLevel); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static void terminateBits(int i, BitArray bitArray) throws WriterException {

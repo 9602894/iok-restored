@@ -68,7 +68,7 @@ public final class O_0031 implements com.bumptech.glide.load.data.O_0005, com.bu
         this.f521O_0006 = o_0008;
         this.f522O_0005 = o_0006;
         this.f523O_0009 = (List) this.f519O_0002.acquire();
-        try { ((com.bumptech.glide.load.data.O_0005) this.f518O_0001.get(this.f520O_0003)).O_0006(o_0008, this); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { ((com.bumptech.glide.load.data.O_0005) this.f518O_0001.get(this.f520O_0003)).O_0006(o_0008, this); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (this.f524O_0008) {
             cancel();
         }

@@ -35,7 +35,7 @@ public abstract class MappingTrackSelector extends TrackSelector {
             RendererCapabilities rendererCapabilities = rendererCapabilitiesArr[i2];
             int iMax = 0;
             for (int i3 = 0; i3 < trackGroup.length; i3++) {
-                try { iMax = Math.max(iMax, O_0071.O_0014(rendererCapabilities.supportsFormat(trackGroup.getFormat(i3)))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { iMax = Math.max(iMax, O_0071.O_0014(rendererCapabilities.supportsFormat(trackGroup.getFormat(i3)))); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             boolean z3 = iArr[i2] == 0;
             if (iMax > i || (iMax == i && z && !z2 && z3)) {
@@ -50,7 +50,7 @@ public abstract class MappingTrackSelector extends TrackSelector {
     private static int[] getFormatSupport(RendererCapabilities rendererCapabilities, TrackGroup trackGroup) {
         int[] iArr = new int[trackGroup.length];
         for (int i = 0; i < trackGroup.length; i++) {
-            try { iArr[i] = rendererCapabilities.supportsFormat(trackGroup.getFormat(i)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { iArr[i] = rendererCapabilities.supportsFormat(trackGroup.getFormat(i)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return iArr;
     }

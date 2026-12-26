@@ -140,7 +140,7 @@ final class Hpack {
         }
 
         private int readByte() {
-            try { return this.source.readByte() & 255; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.source.readByte() & 255; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         private void readIndexedHeader(int i) throws IOException {
@@ -160,11 +160,11 @@ final class Hpack {
         }
 
         private void readLiteralHeaderWithIncrementalIndexingIndexedName(int i) {
-            try { insertIntoDynamicTable(-1, new Header(getName(i), readByteString())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { insertIntoDynamicTable(-1, new Header(getName(i), readByteString())); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         private void readLiteralHeaderWithIncrementalIndexingNewName() {
-            try { insertIntoDynamicTable(-1, new Header(Hpack.checkLowercase(readByteString()), readByteString())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { insertIntoDynamicTable(-1, new Header(Hpack.checkLowercase(readByteString()), readByteString())); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         private void readLiteralHeaderWithoutIndexingIndexedName(int i) throws IOException {
@@ -189,7 +189,7 @@ final class Hpack {
             int i = readByte();
             boolean z = (i & 128) == 128;
             int i2 = readInt(i, 127);
-            try { return z ? ByteString.of(Huffman.get().decode(this.source.readByteArray(i2))) : this.source.readByteString(i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return z ? ByteString.of(Huffman.get().decode(this.source.readByteArray(i2))) : this.source.readByteString(i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         public void readHeaders() throws IOException {

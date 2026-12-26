@@ -22,7 +22,7 @@ public class GetterStateVariableAccessor extends StateVariableAccessor {
 
     @Override // org.fourthline.cling.model.state.StateVariableAccessor
     public Object read(Object obj) {
-        try { return O_0007.O_0031(obj, getGetter(), new Object[0]); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return O_0007.O_0031(obj, getGetter(), new Object[0]); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // org.fourthline.cling.model.state.StateVariableAccessor

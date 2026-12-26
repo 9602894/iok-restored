@@ -32,7 +32,7 @@ final class RealBufferedSource implements BufferedSource {
             return;
         }
         this.closed = true;
-        try { this.source.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.source.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.buffer.clear();
     }
 
@@ -41,7 +41,7 @@ final class RealBufferedSource implements BufferedSource {
         if (this.closed) {
             throw new IllegalStateException("closed");
         }
-        try { return this.buffer.exhausted() && this.source.read(this.buffer, 8192L) == -1; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.buffer.exhausted() && this.source.read(this.buffer, 8192L) == -1; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okio.BufferedSource
@@ -142,7 +142,7 @@ final class RealBufferedSource implements BufferedSource {
             long jCompleteSegmentByteCount = this.buffer.completeSegmentByteCount();
             if (jCompleteSegmentByteCount > 0) {
                 j += jCompleteSegmentByteCount;
-                try { sink.write(this.buffer, jCompleteSegmentByteCount); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { sink.write(this.buffer, jCompleteSegmentByteCount); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         if (this.buffer.size() <= 0) {
@@ -150,7 +150,7 @@ final class RealBufferedSource implements BufferedSource {
         }
         long size = j + this.buffer.size();
         Buffer buffer = this.buffer;
-        try { sink.write(buffer, buffer.size()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { sink.write(buffer, buffer.size()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return size;
     }
 
@@ -306,18 +306,18 @@ final class RealBufferedSource implements BufferedSource {
     public String readUtf8Line() {
         long jIndexOf = indexOf((byte) 10);
         if (jIndexOf != -1) {
-            try { return this.buffer.readUtf8Line(jIndexOf); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.buffer.readUtf8Line(jIndexOf); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         long j = this.buffer.size;
         if (j != 0) {
-            try { return readUtf8(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return readUtf8(j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return null;
     }
 
     @Override // okio.BufferedSource
     public String readUtf8LineStrict() {
-        try { return readUtf8LineStrict(Long.MAX_VALUE); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return readUtf8LineStrict(Long.MAX_VALUE); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okio.BufferedSource
@@ -334,7 +334,7 @@ final class RealBufferedSource implements BufferedSource {
             if (buffer.size >= j) {
                 return true;
             }
-        } while (this.source.read(buffer, 8192L) != -1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        } while (this.source.read(buffer, 8192L) != -1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return false;
     }
 
@@ -359,7 +359,7 @@ final class RealBufferedSource implements BufferedSource {
                 this.buffer.skip(options.byteStrings[iSelectPrefix].size());
                 return iSelectPrefix;
             }
-        } while (this.source.read(this.buffer, 8192L) != -1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        } while (this.source.read(this.buffer, 8192L) != -1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return -1;
     }
 
@@ -381,7 +381,7 @@ final class RealBufferedSource implements BufferedSource {
 
     @Override // okio.Source
     public Timeout timeout() {
-        try { return this.source.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.source.timeout(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public String toString() {

@@ -81,7 +81,7 @@ final class Http2Reader implements Closeable {
 
         @Override // okio.Source
         public Timeout timeout() {
-            try { return this.source.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.source.timeout(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -186,7 +186,7 @@ final class Http2Reader implements Closeable {
     }
 
     public static int readMedium(BufferedSource bufferedSource) {
-        try { return (bufferedSource.readByte() & 255) | ((bufferedSource.readByte() & 255) << 16) | ((bufferedSource.readByte() & 255) << 8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return (bufferedSource.readByte() & 255) | ((bufferedSource.readByte() & 255) << 16) | ((bufferedSource.readByte() & 255) << 8); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private void readPing(Handler handler, int i, byte b, int i2) throws IOException {
@@ -284,7 +284,7 @@ final class Http2Reader implements Closeable {
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
     public void close() {
-        try { this.source.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.source.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public boolean nextFrame(boolean z, Handler handler) throws IOException {
@@ -362,7 +362,7 @@ final class Http2Reader implements Closeable {
 
     private void readPriority(Handler handler, int i) {
         int i2 = 0;
-        try { i2 = this.source.readInt(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { handler.priority(i, i2 & Integer.MAX_VALUE, (this.source.readByte() & 255) + 1, (Integer.MIN_VALUE & i2) != 0); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { i2 = this.source.readInt(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { handler.priority(i, i2 & Integer.MAX_VALUE, (this.source.readByte() & 255) + 1, (Integer.MIN_VALUE & i2) != 0); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

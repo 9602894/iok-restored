@@ -47,7 +47,7 @@ class MediaBrowserServiceCompatApi21 {
 
         @Override // android.service.media.MediaBrowserService
         public void onLoadChildren(String str, MediaBrowserService.Result<List<MediaBrowser.MediaItem>> result) {
-            try { this.mServiceProxy.onLoadChildren(str, new ResultWrapper<>(result)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.mServiceProxy.onLoadChildren(str, new ResultWrapper<>(result)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

@@ -237,7 +237,7 @@ public final class NotificationManagerCompat {
 
         @Override // androidx.core.app.NotificationManagerCompat.Task
         public void send(INotificationSideChannel iNotificationSideChannel) {
-            try { iNotificationSideChannel.notify(this.packageName, this.id, this.tag, this.notif); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { iNotificationSideChannel.notify(this.packageName, this.id, this.tag, this.notif); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @NonNull
@@ -372,8 +372,49 @@ public final class NotificationManagerCompat {
                     if (Log.isLoggable(NotificationManagerCompat.TAG, 3)) {
                         Log.d(NotificationManagerCompat.TAG, "Remote service has died: " + listenerRecord.componentName);
                     }
-                } else {
-                        hashSet.add(componentName);
+                }
+            }
+        }
+
+        private void scheduleListenerRetry(ListenerRecord listenerRecord) {
+            if (listenerRecord.retryCount >= NotificationManagerCompat.SIDE_CHANNEL_RETRY_MAX_COUNT) {
+                if (Log.isLoggable(NotificationManagerCompat.TAG, 3)) {
+                    Log.d(NotificationManagerCompat.TAG, "Giving up on delivering " + listenerRecord.taskQueue.size() + " tasks to " + listenerRecord.componentName + " after " + listenerRecord.retryCount + " retries");
+                }
+                listenerRecord.taskQueue.clear();
+                return;
+            }
+            listenerRecord.retryCount++;
+            int i = NotificationManagerCompat.SIDE_CHANNEL_RETRY_BASE_INTERVAL_MS * (1 << (listenerRecord.retryCount - 1));
+            if (Log.isLoggable(NotificationManagerCompat.TAG, 3)) {
+                Log.d(NotificationManagerCompat.TAG, "Scheduling retry for " + i + " ms");
+            }
+            this.mHandler.sendMessageDelayed(this.mHandler.obtainMessage(3, listenerRecord.componentName), i);
+        }
+
+        private void updateListenerMap() {
+            Set<String> enabledListenerPackages = NotificationManagerCompat.getEnabledListenerPackages(this.mContext);
+            if (enabledListenerPackages.equals(this.mCachedEnabledPackages)) {
+                return;
+            }
+            this.mCachedEnabledPackages = enabledListenerPackages;
+            HashSet hashSet = new HashSet();
+            for (String str : enabledListenerPackages) {
+                List<ResolveInfo> listQueryIntentServices = this.mContext.getPackageManager().queryIntentServices(new Intent(NotificationManagerCompat.ACTION_BIND_SIDE_CHANNEL).setPackage(str), 0);
+                for (ResolveInfo resolveInfo : listQueryIntentServices) {
+                    ServiceInfo serviceInfo = resolveInfo.serviceInfo;
+                    if (serviceInfo != null) {
+                        if (Log.isLoggable(NotificationManagerCompat.TAG, 3)) {
+                            Log.d(NotificationManagerCompat.TAG, "Found listener service: " + serviceInfo.packageName + "/" + serviceInfo.name);
+                        }
+                        ComponentName componentName = new ComponentName(serviceInfo.packageName, serviceInfo.name);
+                        if (serviceInfo.permission != null) {
+                            if (Log.isLoggable(NotificationManagerCompat.TAG, 3)) {
+                                Log.w(NotificationManagerCompat.TAG, "Permission present on component " + componentName + ", not adding listener record.");
+                            }
+                        } else {
+                            hashSet.add(componentName);
+                        }
                     }
                 }
             }
@@ -815,9 +856,9 @@ public final class NotificationManagerCompat {
         @Override // androidx.core.app.NotificationManagerCompat.Task
         public void send(INotificationSideChannel iNotificationSideChannel) {
             if (this.all) {
-                try { iNotificationSideChannel.cancelAll(this.packageName); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { iNotificationSideChannel.cancelAll(this.packageName); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             } else {
-                try { iNotificationSideChannel.cancel(this.packageName, this.id, this.tag); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { iNotificationSideChannel.cancel(this.packageName, this.id, this.tag); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
 

@@ -302,7 +302,7 @@ public class WidgetFrame {
         int size = cLObject.size();
         for (int i = 0; i < size; i++) {
             CLKey cLKey = null;
-            try { cLKey = (CLKey) cLObject.get(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { cLKey = (CLKey) cLObject.get(i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             cLKey.content();
             CLElement value = cLKey.getValue();
             String strContent = value.content();

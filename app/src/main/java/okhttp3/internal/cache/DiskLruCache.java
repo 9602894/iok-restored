@@ -296,7 +296,7 @@ public final class DiskLruCache implements Closeable, Flushable {
 
         public void writeLengths(BufferedSink bufferedSink) {
             for (long j : this.lengths) {
-                try { bufferedSink.writeByte(32).writeDecimalLong(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { bufferedSink.writeByte(32).writeDecimalLong(j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }
@@ -379,7 +379,7 @@ public final class DiskLruCache implements Closeable, Flushable {
     }
 
     private void processJournal() {
-        try { this.fileSystem.delete(this.journalFileTmp); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.fileSystem.delete(this.journalFileTmp); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         Iterator<Entry> it = this.lruEntries.values().iterator();
         while (it.hasNext()) {
             Entry next = it.next();
@@ -392,8 +392,8 @@ public final class DiskLruCache implements Closeable, Flushable {
             } else {
                 next.currentEditor = null;
                 while (i < this.valueCount) {
-                    try { this.fileSystem.delete(next.cleanFiles[i]); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                    try { this.fileSystem.delete(next.dirtyFiles[i]); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { this.fileSystem.delete(next.cleanFiles[i]); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { this.fileSystem.delete(next.dirtyFiles[i]); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     i++;
                 }
                 it.remove();
@@ -430,7 +430,7 @@ public final class DiskLruCache implements Closeable, Flushable {
             }
         } catch (Throwable th) {
             Util.closeQuietly(bufferedSourceBuffer);
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -494,7 +494,7 @@ public final class DiskLruCache implements Closeable, Flushable {
             }
             this.closed = true;
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -518,10 +518,10 @@ public final class DiskLruCache implements Closeable, Flushable {
         for (int i2 = 0; i2 < this.valueCount; i2++) {
             File file = entry.dirtyFiles[i2];
             if (!z) {
-                try { this.fileSystem.delete(file); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { this.fileSystem.delete(file); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             } else if (this.fileSystem.exists(file)) {
                 File file2 = entry.cleanFiles[i2];
-                try { this.fileSystem.rename(file, file2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { this.fileSystem.rename(file, file2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 long j = entry.lengths[i2];
                 long size = this.fileSystem.size(file2);
                 entry.lengths[i2] = size;
@@ -532,10 +532,10 @@ public final class DiskLruCache implements Closeable, Flushable {
         entry.currentEditor = null;
         if (entry.readable || z) {
             entry.readable = true;
-            try { this.journalWriter.writeUtf8(CLEAN).writeByte(32); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-            try { this.journalWriter.writeUtf8(entry.key); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.journalWriter.writeUtf8(CLEAN).writeByte(32); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.journalWriter.writeUtf8(entry.key); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             entry.writeLengths(this.journalWriter);
-            try { this.journalWriter.writeByte(10); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.journalWriter.writeByte(10); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (z) {
                 long j2 = this.nextSequenceNumber;
                 this.nextSequenceNumber = 1 + j2;
@@ -543,11 +543,11 @@ public final class DiskLruCache implements Closeable, Flushable {
             }
         } else {
             this.lruEntries.remove(entry.key);
-            try { this.journalWriter.writeUtf8(REMOVE).writeByte(32); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-            try { this.journalWriter.writeUtf8(entry.key); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-            try { this.journalWriter.writeByte(10); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.journalWriter.writeUtf8(REMOVE).writeByte(32); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.journalWriter.writeUtf8(entry.key); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.journalWriter.writeByte(10); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
-        try { this.journalWriter.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.journalWriter.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (this.size > this.maxSize || journalRebuildRequired()) {
             this.executor.execute(this.cleanupRunnable);
         }
@@ -555,7 +555,7 @@ public final class DiskLruCache implements Closeable, Flushable {
 
     public void delete() {
         close();
-        try { this.fileSystem.deleteContents(this.directory); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.fileSystem.deleteContents(this.directory); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Nullable
@@ -580,7 +580,7 @@ public final class DiskLruCache implements Closeable, Flushable {
         if (this.initialized) {
             checkNotClosed();
             trimToSize();
-            try { this.journalWriter.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.journalWriter.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -595,7 +595,7 @@ public final class DiskLruCache implements Closeable, Flushable {
                 return null;
             }
             this.redundantOpCount++;
-            try { this.journalWriter.writeUtf8(READ).writeByte(32).writeUtf8(str).writeByte(10); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.journalWriter.writeUtf8(READ).writeByte(32).writeUtf8(str).writeByte(10); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (journalRebuildRequired()) {
                 this.executor.execute(this.cleanupRunnable);
             }
@@ -646,7 +646,7 @@ public final class DiskLruCache implements Closeable, Flushable {
             rebuildJournal();
             this.initialized = true;
         } catch (Throwable th2) {
-            try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th2; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -698,7 +698,7 @@ public final class DiskLruCache implements Closeable, Flushable {
                 throw th;
             }
         } catch (Throwable th2) {
-            try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th2; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -723,14 +723,14 @@ public final class DiskLruCache implements Closeable, Flushable {
             editor.detach();
         }
         for (int i = 0; i < this.valueCount; i++) {
-            try { this.fileSystem.delete(entry.cleanFiles[i]); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.fileSystem.delete(entry.cleanFiles[i]); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             long j = this.size;
             long[] jArr = entry.lengths;
             this.size = j - jArr[i];
             jArr[i] = 0;
         }
         this.redundantOpCount++;
-        try { this.journalWriter.writeUtf8(REMOVE).writeByte(32).writeUtf8(entry.key).writeByte(10); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.journalWriter.writeUtf8(REMOVE).writeByte(32).writeUtf8(entry.key).writeByte(10); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.lruEntries.remove(entry.key);
         if (journalRebuildRequired()) {
             this.executor.execute(this.cleanupRunnable);
@@ -832,8 +832,8 @@ public final class DiskLruCache implements Closeable, Flushable {
             return null;
         }
         if (!this.mostRecentTrimFailed && !this.mostRecentRebuildFailed) {
-            try { this.journalWriter.writeUtf8(DIRTY).writeByte(32).writeUtf8(str).writeByte(10); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-            try { this.journalWriter.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.journalWriter.writeUtf8(DIRTY).writeByte(32).writeUtf8(str).writeByte(10); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.journalWriter.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (this.hasJournalErrors) {
                 return null;
             }

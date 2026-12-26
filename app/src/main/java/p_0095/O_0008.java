@@ -19,7 +19,7 @@ public abstract class O_0008 extends O_0009 {
     @Override // p_0095.O_0009, p_0087.O_0004
     public final void O_0006(String str, O_0017 o_0017, p_0104.O_0002 o_0002, p_0104.O_0003 o_0003) {
         if (this.f1981O_0009 == null) {
-            try { O_0017(str, o_0017, o_0002, o_0003); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { O_0017(str, o_0017, o_0002, o_0003); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
             O_0016(str, o_0017, o_0002, o_0003);
         }

@@ -73,7 +73,7 @@ public final class HttpMediaDrmCallback implements MediaDrmCallback {
 
     @Override // androidx.media3.exoplayer.drm.MediaDrmCallback
     public byte[] executeProvisionRequest(UUID uuid, ExoMediaDrm.ProvisionRequest provisionRequest) {
-        try { return DrmUtil.executePost(this.dataSourceFactory.createDataSource(), provisionRequest.getDefaultUrl() + "&signedRequest=" + Util.fromUtf8Bytes(provisionRequest.getData()), null, Collections.emptyMap()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return DrmUtil.executePost(this.dataSourceFactory.createDataSource(), provisionRequest.getDefaultUrl() + "&signedRequest=" + Util.fromUtf8Bytes(provisionRequest.getData()), null, Collections.emptyMap()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void setKeyRequestProperty(String str, String str2) {

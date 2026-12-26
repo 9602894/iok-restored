@@ -36,7 +36,7 @@ public final class O_0001 implements Thread.UncaughtExceptionHandler {
         }
         String str2 = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.CHINA).format(new Date(System.currentTimeMillis()));
         PrintWriter printWriter = null;
-        try { printWriter = new PrintWriter(new BufferedWriter(new FileWriter(file2))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { printWriter = new PrintWriter(new BufferedWriter(new FileWriter(file2))); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         printWriter.println("日志时间：" + str2);
         PackageInfo packageInfo = this.f891O_0001.getPackageManager().getPackageInfo(this.f891O_0001.getPackageName(), 1);
         printWriter.println("软件版本：" + packageInfo.versionName + "_" + packageInfo.versionCode);

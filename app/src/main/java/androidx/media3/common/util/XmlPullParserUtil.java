@@ -49,10 +49,10 @@ public final class XmlPullParserUtil {
     }
 
     public static boolean isEndTag(XmlPullParser xmlPullParser) {
-        try { return xmlPullParser.getEventType() == 3; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return xmlPullParser.getEventType() == 3; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static boolean isStartTag(XmlPullParser xmlPullParser) {
-        try { return xmlPullParser.getEventType() == 2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return xmlPullParser.getEventType() == 2; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

@@ -64,7 +64,7 @@ public final class O_0002 extends O_0008 {
 
     @Override // p_0120.O_0008, p_0120.O_0009
     public final InputStream O_0001() {
-        try { return new FileInputStream(this.f2002O_0007); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new FileInputStream(this.f2002O_0007); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0120.O_0008, p_0120.O_0009

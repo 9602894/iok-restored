@@ -49,7 +49,7 @@ public abstract class UPCEANReader extends OneDReader {
             return false;
         }
         int i = length - 1;
-        try { return getStandardUPCEANChecksum(charSequence.subSequence(0, i)) == Character.digit(charSequence.charAt(i), 10); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return getStandardUPCEANChecksum(charSequence.subSequence(0, i)) == Character.digit(charSequence.charAt(i), 10); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static int decodeDigit(BitArray bitArray, int[] iArr, int i, int[][] iArr2) throws NotFoundException {
@@ -71,7 +71,7 @@ public abstract class UPCEANReader extends OneDReader {
     }
 
     public static int[] findGuardPattern(BitArray bitArray, int i, boolean z, int[] iArr) {
-        try { return findGuardPattern(bitArray, i, z, iArr, new int[iArr.length]); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return findGuardPattern(bitArray, i, z, iArr, new int[iArr.length]); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static int[] findStartGuardPattern(BitArray bitArray) throws NotFoundException {
@@ -127,7 +127,7 @@ public abstract class UPCEANReader extends OneDReader {
 
     @Override // com.google.zxing.oned.OneDReader
     public Result decodeRow(int i, BitArray bitArray, Map<DecodeHintType, ?> map) {
-        try { return decodeRow(i, bitArray, findStartGuardPattern(bitArray), map); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return decodeRow(i, bitArray, findStartGuardPattern(bitArray), map); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public abstract BarcodeFormat getBarcodeFormat();

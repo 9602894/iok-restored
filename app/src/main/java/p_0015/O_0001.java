@@ -271,29 +271,6 @@ public final class O_0001 implements Runnable {
                                 o_0009.O_0028();
                             }
                             break;
-                        } catch (Exception e12) {
-                                ((p_0034.O_0005) p_0106.O_0009.f1771O_0026).O_0014(e12);
-                            }
-                            if (!o_0009.O_0040 && o_0009.O_0012() && o_0009.f1757O_0001.isOpen()) {
-                                o_0009.O_0040 = true;
-                                try {
-                                    o_0009.f1778O_0016.O_0003();
-                                } catch (Throwable th15) {
-                                    try {
-                                        ((p_0034.O_0005) p_0106.O_0009.f1771O_0026).O_0011("onInputShutdown failed", th15);
-                                        try {
-                                            o_0009.close();
-                                        } catch (Exception e13) {
-                                            ((p_0034.O_0005) p_0106.O_0009.f1771O_0026).O_0014(e13);
-                                        }
-                                    } catch (Throwable th16) {
-                                        o_0009.O_0028();
-                                        throw th16;
-                                    }
-                                }
-                                o_0009.O_0028();
-                            }
-                            break;
                         }
                         z = true;
                         if (z3) {
@@ -402,7 +379,7 @@ public final class O_0001 implements Runnable {
                                 }
                                 o_00032.remove(Thread.currentThread());
                                 return;
-                            }
+                            } catch (Throwable th20) {
                                 o_0003.f2044O_0006.remove(Thread.currentThread());
                                 throw th20;
                             }
@@ -410,8 +387,8 @@ public final class O_0001 implements Runnable {
                         atomicInteger.decrementAndGet();
                         o_0003.f2044O_0006.remove(Thread.currentThread());
                         return;
-                    }
-                        fileOutputStream.write(bArr, 0, i3);
+                    } catch (Throwable th21) {
+                        throw th21;
                     }
                 } catch (Exception e20) {
                     e20.printStackTrace();

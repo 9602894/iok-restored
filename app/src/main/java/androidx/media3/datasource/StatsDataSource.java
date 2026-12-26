@@ -59,7 +59,7 @@ public final class StatsDataSource implements DataSource {
         this.lastOpenedUri = dataSpec.uri;
         this.lastResponseHeaders = Collections.emptyMap();
         try {
-            try { return this.dataSource.open(dataSpec); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.dataSource.open(dataSpec); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             Uri uri = getUri();
             if (uri != null) {
@@ -72,7 +72,7 @@ public final class StatsDataSource implements DataSource {
     @Override // androidx.media3.common.DataReader
     public int read(byte[] bArr, int i, int i2) {
         int i3 = 0;
-        try { i3 = this.dataSource.read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { i3 = this.dataSource.read(bArr, i, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (i3 != -1) {
             this.bytesRead += (long) i3;
         }

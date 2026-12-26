@@ -17,7 +17,7 @@ final class ContinuationRunnable extends AtomicBoolean implements Runnable {
     @Override // java.lang.Runnable
     public void run() {
         if (compareAndSet(false, true)) {
-            try { this.continuation.resumeWith(O_0010.m1constructorimpl(O_0013.f1681O_0001)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.continuation.resumeWith(O_0010.m1constructorimpl(O_0013.f1681O_0001)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

@@ -28,7 +28,7 @@ final class TrackFragment {
     public final ParsableByteArray sampleEncryptionData = new ParsableByteArray();
 
     public void fillEncryptionData(ExtractorInput extractorInput) {
-        try { extractorInput.readFully(this.sampleEncryptionData.getData(), 0, this.sampleEncryptionData.limit()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.readFully(this.sampleEncryptionData.getData(), 0, this.sampleEncryptionData.limit()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.sampleEncryptionData.setPosition(0);
         this.sampleEncryptionDataNeedsFill = false;
     }

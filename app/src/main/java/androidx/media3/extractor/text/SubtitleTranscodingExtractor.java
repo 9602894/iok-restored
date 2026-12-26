@@ -39,7 +39,7 @@ public class SubtitleTranscodingExtractor implements Extractor {
 
     @Override // androidx.media3.extractor.Extractor
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) {
-        try { return this.delegate.read(extractorInput, positionHolder); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.delegate.read(extractorInput, positionHolder); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.Extractor

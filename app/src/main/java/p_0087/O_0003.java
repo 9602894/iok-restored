@@ -93,7 +93,7 @@ public final class O_0003 extends p_0065.O_0012 {
     public final void O_0006(Object obj) {
         p_0120.O_0009 o_0009;
         if (this.f1855O_0006) {
-            try { throw new IOException("Closed"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new IOException("Closed"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         if (this.f1854O_0003.f4278O_0007 > 0) {
             throw new IllegalStateException("!empty");
@@ -106,7 +106,7 @@ public final class O_0003 extends p_0065.O_0012 {
             o_0012.getClass();
             o_0012.O_0009(o_0010, new p_0024.O_0004(org.eclipse.jetty.http.O_0012.O_0003(jO_0002)));
             o_0009 = o_00092;
-            try { obj = o_00092.O_0001(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { obj = o_00092.O_0001(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
             o_0009 = null;
         }
@@ -121,19 +121,19 @@ public final class O_0003 extends p_0065.O_0012 {
         InputStream inputStream = (InputStream) obj;
         try {
             int iO_0013 = 0;
-            try { iO_0013 = this.f1854O_0003.f4285O_0016.O_0013(inputStream, this.f1854O_0003.O_0020()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { iO_0013 = this.f1854O_0003.f4285O_0016.O_0013(inputStream, this.f1854O_0003.O_0020()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             while (iO_0013 >= 0 && !this.f1860O_0007.f1726O_0002.O_0007()) {
                 this.f1854O_0003.O_0003();
-                try { this.f1860O_0007.f1878O_0015.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                try { iO_0013 = this.f1854O_0003.f4285O_0016.O_0013(inputStream, this.f1854O_0003.O_0020()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { this.f1860O_0007.f1878O_0015.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                try { iO_0013 = this.f1854O_0003.f4285O_0016.O_0013(inputStream, this.f1854O_0003.O_0020()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             this.f1854O_0003.O_0003();
-            try { this.f1860O_0007.f1878O_0015.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.f1860O_0007.f1878O_0015.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             if (o_0009 != null) {
                 o_0009.O_0006();
             } else {
-                try { inputStream.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { inputStream.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }

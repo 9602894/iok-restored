@@ -48,7 +48,7 @@ class Encoding {
             }
         } catch (Throwable th3) {
             deflater.end();
-            try { throw th3; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th3; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -102,13 +102,13 @@ class Encoding {
             throw error("Didn't read enough bytes during decompression. expected=" + i + " actual=" + i3);
         } catch (Throwable th) {
             inflater.end();
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     @NonNull
     public static String readString(InputStream inputStream, int i) {
-        try { return new String(read(inputStream, i), StandardCharsets.UTF_8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new String(read(inputStream, i), StandardCharsets.UTF_8); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static long readUInt(@NonNull InputStream inputStream, int i) throws IOException {
@@ -121,15 +121,15 @@ class Encoding {
     }
 
     public static int readUInt16(@NonNull InputStream inputStream) {
-        try { return (int) readUInt(inputStream, 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return (int) readUInt(inputStream, 2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static long readUInt32(@NonNull InputStream inputStream) {
-        try { return readUInt(inputStream, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return readUInt(inputStream, 4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static int readUInt8(@NonNull InputStream inputStream) {
-        try { return (int) readUInt(inputStream, 1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return (int) readUInt(inputStream, 1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static int utf8Length(@NonNull String str) {

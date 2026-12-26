@@ -10086,7 +10086,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0013.m152(str2);
                     break;
                 case 1755615:
-                    try { p_0023.O_0009.O_0001((ArrayList) obj, (Date) obj2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { p_0023.O_0009.O_0001((ArrayList) obj, (Date) obj2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     iM657 = (C0017.f10 * C0014.f3) + 1284496;
                     break;
                 default:
@@ -22472,7 +22472,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 56320:
-                    try { jSONObject = new JSONObject(str19); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { jSONObject = new JSONObject(str19); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     jSONObject2 = jSONObject6;
                     str15 = "ۧۥۨ";
                     jSONObject4 = jSONObject;
@@ -30174,7 +30174,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     public void onopenkubanclick(View view) {
         PackageManager packageManager = getPackageManager();
         String str = null;
-        try { str = "/storage/emulated/0/" + packageManager.getApplicationInfo(getPackageName(), 0).loadLabel(packageManager).toString() + "/backup/酷9伴侣.apk"; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { str = "/storage/emulated/0/" + packageManager.getApplicationInfo(getPackageName(), 0).loadLabel(packageManager).toString() + "/backup/酷9伴侣.apk"; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         try {
             getPackageManager().getPackageInfo("com.ku9banlu.myapp", 0);
             Intent intent = new Intent();

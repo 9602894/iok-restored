@@ -180,7 +180,7 @@ public class C0014 {
     /* JADX INFO: renamed from: ۣ۟ۢۡۡ, reason: not valid java name and contains not printable characters */
     public static String m201(Object obj, Object obj2) {
         if (m223() >= 0) {
-            try { return ((JSONObject) obj).getString((String) obj2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return ((JSONObject) obj).getString((String) obj2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return null;
     }

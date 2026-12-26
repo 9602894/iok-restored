@@ -2388,7 +2388,7 @@ public final class BoxParser {
         for (int i = 0; i < containerBox.containerChildren.size(); i++) {
             Mp4Box.ContainerBox containerBox2 = containerBox.containerChildren.get(i);
             if (containerBox2.type == 1953653099 && (track = (Track) o_0004.apply(parseTrak(containerBox2, (Mp4Box.LeafBox) Assertions.checkNotNull(containerBox.getLeafBoxOfType(Mp4Box.TYPE_mvhd)), j, drmInitData, z, z2))) != null) {
-                try { arrayList.add(parseStbl(track, (Mp4Box.ContainerBox) Assertions.checkNotNull(((Mp4Box.ContainerBox) Assertions.checkNotNull(((Mp4Box.ContainerBox) Assertions.checkNotNull(containerBox2.getContainerBoxOfType(Mp4Box.TYPE_mdia))).getContainerBoxOfType(Mp4Box.TYPE_minf))).getContainerBoxOfType(Mp4Box.TYPE_stbl)), gaplessInfoHolder)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { arrayList.add(parseStbl(track, (Mp4Box.ContainerBox) Assertions.checkNotNull(((Mp4Box.ContainerBox) Assertions.checkNotNull(((Mp4Box.ContainerBox) Assertions.checkNotNull(containerBox2.getContainerBoxOfType(Mp4Box.TYPE_mdia))).getContainerBoxOfType(Mp4Box.TYPE_minf))).getContainerBoxOfType(Mp4Box.TYPE_stbl)), gaplessInfoHolder)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return arrayList;

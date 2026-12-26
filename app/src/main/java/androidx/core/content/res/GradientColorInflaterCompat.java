@@ -72,7 +72,7 @@ final class GradientColorInflaterCompat {
         float namedFloat7 = TypedArrayUtils.getNamedFloat(typedArrayObtainAttributes, xmlPullParser, "gradientRadius", R.styleable.GradientColor_android_gradientRadius, 0.0f);
         typedArrayObtainAttributes.recycle();
         ColorStops colorStopsCheckColors = null;
-        try { colorStopsCheckColors = checkColors(inflateChildElements(resources, xmlPullParser, attributeSet, theme), namedColor, namedColor3, zHasAttribute, namedColor2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { colorStopsCheckColors = checkColors(inflateChildElements(resources, xmlPullParser, attributeSet, theme), namedColor, namedColor3, zHasAttribute, namedColor2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (namedInt != 1) {
             return namedInt != 2 ? new LinearGradient(namedFloat, namedFloat2, namedFloat3, namedFloat4, colorStopsCheckColors.mColors, colorStopsCheckColors.mOffsets, parseTileMode(namedInt2)) : new SweepGradient(namedFloat5, namedFloat6, colorStopsCheckColors.mColors, colorStopsCheckColors.mOffsets);
         }

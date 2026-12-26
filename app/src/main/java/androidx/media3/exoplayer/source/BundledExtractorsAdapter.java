@@ -108,7 +108,7 @@ public final class BundledExtractorsAdapter implements ProgressiveMediaExtractor
 
     @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor
     public int read(PositionHolder positionHolder) {
-        try { return ((Extractor) Assertions.checkNotNull(this.extractor)).read((ExtractorInput) Assertions.checkNotNull(this.extractorInput), positionHolder); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return ((Extractor) Assertions.checkNotNull(this.extractor)).read((ExtractorInput) Assertions.checkNotNull(this.extractorInput), positionHolder); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor

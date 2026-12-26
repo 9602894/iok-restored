@@ -44,9 +44,9 @@ public final class O_0001 implements O_0011 {
     public final O_0035 O_0002(Object obj, int i, int i2, O_0013 o_0013) {
         switch (this.f648O_0001) {
             case 0:
-                try { return O_0009.O_0004(ImageDecoder.createSource((ByteBuffer) obj), i, i2, o_0013); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return O_0009.O_0004(ImageDecoder.createSource((ByteBuffer) obj), i, i2, o_0013); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             default:
-                try { return O_0009.O_0004(ImageDecoder.createSource(p_0032.O_0003.O_0002((InputStream) obj)), i, i2, o_0013); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return O_0009.O_0004(ImageDecoder.createSource(p_0032.O_0003.O_0002((InputStream) obj)), i, i2, o_0013); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

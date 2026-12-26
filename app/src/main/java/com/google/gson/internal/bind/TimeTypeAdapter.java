@@ -30,11 +30,11 @@ public final class TimeTypeAdapter extends TypeAdapter<Time> {
     @Override // com.google.gson.TypeAdapter
     public synchronized Time read(JsonReader jsonReader) {
         if (jsonReader.peek() == JsonToken.NULL) {
-            try { jsonReader.nextNull(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { jsonReader.nextNull(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return null;
         }
         try {
-            try { return new Time(this.format.parse(jsonReader.nextString()).getTime()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return new Time(this.format.parse(jsonReader.nextString()).getTime()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception e) {
             throw new JsonSyntaxException(e);
         }
@@ -42,6 +42,6 @@ public final class TimeTypeAdapter extends TypeAdapter<Time> {
 
     @Override // com.google.gson.TypeAdapter
     public synchronized void write(JsonWriter jsonWriter, Time time) {
-        try { jsonWriter.value(time == null ? null : this.format.format((Date) time)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { jsonWriter.value(time == null ? null : this.format.format((Date) time)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

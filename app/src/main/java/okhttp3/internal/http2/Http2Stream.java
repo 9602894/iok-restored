@@ -261,7 +261,7 @@ public final class Http2Stream {
                             throw th;
                         }
                     } catch (Throwable th2) {
-                        try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { throw th2; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 }
             }
@@ -277,16 +277,16 @@ public final class Http2Stream {
                     z2 = this.readBuffer.size() + j > this.maxByteCount;
                 }
                 if (z2) {
-                    try { bufferedSource.skip(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { bufferedSource.skip(j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     Http2Stream.this.closeLater(ErrorCode.FLOW_CONTROL_ERROR);
                     return;
                 }
                 if (z) {
-                    try { bufferedSource.skip(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { bufferedSource.skip(j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     return;
                 }
                 long j2 = 0;
-                try { j2 = bufferedSource.read(this.receiveBuffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { j2 = bufferedSource.read(this.receiveBuffer, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 if (j2 == -1) {
                     throw new EOFException();
                 }
@@ -564,13 +564,13 @@ public final class Http2Stream {
             try {
                 waitForIo();
             } catch (Throwable th) {
-                try { this.readTimeout.exitAndThrowIfTimedOut(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { this.readTimeout.exitAndThrowIfTimedOut(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
-        try { this.readTimeout.exitAndThrowIfTimedOut(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.readTimeout.exitAndThrowIfTimedOut(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (this.headersQueue.isEmpty()) {
-            try { throw new StreamResetException(this.errorCode); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new StreamResetException(this.errorCode); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this.headersQueue.removeFirst();
     }

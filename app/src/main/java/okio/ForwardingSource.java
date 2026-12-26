@@ -15,7 +15,7 @@ public abstract class ForwardingSource implements Source {
 
     @Override // okio.Source, java.io.Closeable, java.lang.AutoCloseable
     public void close() {
-        try { this.delegate.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.delegate.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public final Source delegate() {
@@ -29,7 +29,7 @@ public abstract class ForwardingSource implements Source {
 
     @Override // okio.Source
     public Timeout timeout() {
-        try { return this.delegate.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.delegate.timeout(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public String toString() {

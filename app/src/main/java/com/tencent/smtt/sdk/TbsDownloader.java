@@ -482,7 +482,7 @@ public class TbsDownloader {
         stringBuffer.append(lowerCase);
         if ("REL".equals(Build.VERSION.CODENAME)) {
             strA = com.tencent.smtt.utils.s.a(context);
-            try { strA = new String(strA.getBytes("UTF-8"), "ISO8859-1"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { strA = new String(strA.getBytes("UTF-8"), "ISO8859-1"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (strA == null) {
                 stringBuffer.append("; ");
             } else if (strA.length() > 0) {
@@ -746,7 +746,7 @@ public class TbsDownloader {
         }
         if (e == null) {
             String strA = null;
-            try { strA = com.tencent.smtt.utils.b.a(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { strA = com.tencent.smtt.utils.b.a(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             e = strA;
             tbsDownloadConfig.mSyncMap.put(TbsDownloadConfig.TbsConfigKey.KEY_DEVICE_CPUABI, strA);
             tbsDownloadConfig.commit();

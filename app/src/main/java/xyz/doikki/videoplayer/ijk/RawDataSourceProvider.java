@@ -53,7 +53,7 @@ public class RawDataSourceProvider implements IMediaDataSource {
     public long getSize() {
         long length = this.mDescriptor.getLength();
         if (this.mMediaBytes == null) {
-            try { this.mMediaBytes = readBytes(this.mDescriptor.createInputStream()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.mMediaBytes = readBytes(this.mDescriptor.createInputStream()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return length;
     }

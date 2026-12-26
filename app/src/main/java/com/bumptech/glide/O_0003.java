@@ -134,7 +134,7 @@ public abstract class O_0003 {
                 if (z) {
                     Thread.currentThread().interrupt();
                 }
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         if (z) {

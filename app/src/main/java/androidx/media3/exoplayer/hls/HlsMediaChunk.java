@@ -201,7 +201,7 @@ final class HlsMediaChunk extends MediaChunk {
             DataSourceUtil.closeQuietly(dataSource);
         } catch (Throwable th2) {
             DataSourceUtil.closeQuietly(dataSource);
-            try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th2; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -236,7 +236,7 @@ final class HlsMediaChunk extends MediaChunk {
         extractorInput.resetPeekPosition();
         try {
             this.scratchId3Data.reset(10);
-            try { extractorInput.peekFully(this.scratchId3Data.getData(), 0, 10); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.peekFully(this.scratchId3Data.getData(), 0, 10); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (this.scratchId3Data.readUnsignedInt24() != 4801587) {
                 return C.TIME_UNSET;
             }
@@ -248,7 +248,7 @@ final class HlsMediaChunk extends MediaChunk {
                 this.scratchId3Data.reset(i);
                 System.arraycopy(data, 0, this.scratchId3Data.getData(), 0, 10);
             }
-            try { extractorInput.peekFully(this.scratchId3Data.getData(), 10, synchSafeInt); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.peekFully(this.scratchId3Data.getData(), 10, synchSafeInt); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             Metadata metadataDecode = this.id3Decoder.decode(this.scratchId3Data.getData(), synchSafeInt);
             if (metadataDecode == null) {
                 return C.TIME_UNSET;

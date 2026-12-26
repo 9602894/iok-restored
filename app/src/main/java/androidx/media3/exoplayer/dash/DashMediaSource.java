@@ -449,7 +449,7 @@ public final class DashMediaSource extends BaseMediaSource {
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // androidx.media3.exoplayer.upstream.ParsingLoadable.Parser
         public Long parse(Uri uri, InputStream inputStream) {
-            try { return Long.valueOf(Util.parseXsDateTime(new BufferedReader(new InputStreamReader(inputStream)).readLine())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return Long.valueOf(Util.parseXsDateTime(new BufferedReader(new InputStreamReader(inputStream)).readLine())); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -1019,7 +1019,7 @@ public final class DashMediaSource extends BaseMediaSource {
 
     @Override // androidx.media3.exoplayer.source.MediaSource
     public void maybeThrowSourceInfoRefreshError() {
-        try { this.manifestLoadErrorThrower.maybeThrowError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.manifestLoadErrorThrower.maybeThrowError(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void onDashManifestPublishTimeExpired(long j) {

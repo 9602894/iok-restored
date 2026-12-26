@@ -322,7 +322,7 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
 
         @Override // androidx.media3.extractor.Extractor
         public int read(ExtractorInput extractorInput, PositionHolder positionHolder) {
-            try { return extractorInput.skip(Integer.MAX_VALUE) == -1 ? -1 : 0; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return extractorInput.skip(Integer.MAX_VALUE) == -1 ? -1 : 0; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // androidx.media3.extractor.Extractor

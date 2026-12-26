@@ -42,7 +42,7 @@ public final class ProfileVerifier {
 
         @DoNotInline
         public static PackageInfo getPackageInfo(PackageManager packageManager, Context context) {
-            try { return packageManager.getPackageInfo(context.getPackageName(), PackageManager.PackageInfoFlags.of(0L)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return packageManager.getPackageInfo(context.getPackageName(), PackageManager.PackageInfoFlags.of(0L)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -160,7 +160,7 @@ public final class ProfileVerifier {
 
     private static long getPackageLastUpdateTime(Context context) {
         PackageManager packageManager = context.getApplicationContext().getPackageManager();
-        try { return Build.VERSION.SDK_INT >= 33 ? Api33Impl.getPackageInfo(packageManager, context).lastUpdateTime : packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return Build.VERSION.SDK_INT >= 33 ? Api33Impl.getPackageInfo(packageManager, context).lastUpdateTime : packageManager.getPackageInfo(context.getPackageName(), 0).lastUpdateTime; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static CompilationStatus setCompilationStatus(int i, boolean z, boolean z2) {

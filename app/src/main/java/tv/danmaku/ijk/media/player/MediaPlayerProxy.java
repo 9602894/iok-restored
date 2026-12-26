@@ -119,7 +119,7 @@ public class MediaPlayerProxy implements IMediaPlayer {
 
     @Override // tv.danmaku.ijk.media.player.IMediaPlayer
     public void setDataSource(Context context, Uri uri) {
-        try { this.mBackEndMediaPlayer.setDataSource(context, uri); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.mBackEndMediaPlayer.setDataSource(context, uri); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // tv.danmaku.ijk.media.player.IMediaPlayer
@@ -287,17 +287,17 @@ public class MediaPlayerProxy implements IMediaPlayer {
     @Override // tv.danmaku.ijk.media.player.IMediaPlayer
     @TargetApi(14)
     public void setDataSource(Context context, Uri uri, Map<String, String> map) {
-        try { this.mBackEndMediaPlayer.setDataSource(context, uri, map); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.mBackEndMediaPlayer.setDataSource(context, uri, map); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // tv.danmaku.ijk.media.player.IMediaPlayer
     public void setDataSource(FileDescriptor fileDescriptor) {
-        try { this.mBackEndMediaPlayer.setDataSource(fileDescriptor); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.mBackEndMediaPlayer.setDataSource(fileDescriptor); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // tv.danmaku.ijk.media.player.IMediaPlayer
     public void setDataSource(String str) {
-        try { this.mBackEndMediaPlayer.setDataSource(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.mBackEndMediaPlayer.setDataSource(str); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // tv.danmaku.ijk.media.player.IMediaPlayer

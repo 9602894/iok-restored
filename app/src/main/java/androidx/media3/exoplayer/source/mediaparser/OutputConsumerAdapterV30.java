@@ -91,7 +91,7 @@ public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsume
 
         @Override // androidx.media3.common.DataReader
         public int read(byte[] bArr, int i, int i2) {
-            try { return ((MediaParser.InputReader) Util.castNonNull(this.input)).read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return ((MediaParser.InputReader) Util.castNonNull(this.input)).read(bArr, i, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -366,7 +366,7 @@ public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsume
             trackOutputTrack = this.extractorOutput.track(i, -1);
             this.trackOutputs.set(i, trackOutputTrack);
         }
-        try { trackOutputTrack.sampleData((DataReader) this.scratchDataReaderAdapter, (int) inputReader.getLength(), true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { trackOutputTrack.sampleData((DataReader) this.scratchDataReaderAdapter, (int) inputReader.getLength(), true); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // android.media.MediaParser.OutputConsumer

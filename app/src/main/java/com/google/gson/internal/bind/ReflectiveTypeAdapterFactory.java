@@ -129,7 +129,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
             @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.BoundField
             public void read(JsonReader jsonReader, Object obj) throws IllegalAccessException {
                 Object obj2 = null;
-                try { obj2 = this.typeAdapter.read(jsonReader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { obj2 = this.typeAdapter.read(jsonReader); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 if (obj2 == null && this.val$isPrimitive) {
                     return;
                 }
@@ -143,7 +143,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
 
             @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.BoundField
             public boolean writeField(Object obj) {
-                try { return this.serialized && this.val$field.get(obj) != obj; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return this.serialized && this.val$field.get(obj) != obj; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         };
     }

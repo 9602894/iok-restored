@@ -201,7 +201,7 @@ public final class PublicSuffixDatabase {
             this.readCompleteLatch.countDown();
         } catch (Throwable th) {
             Util.closeQuietly(bufferedSourceBuffer);
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -209,12 +209,8 @@ public final class PublicSuffixDatabase {
         boolean z = false;
         while (true) {
             try {
-                try {
-                    readTheList();
-                    break;
-                }
-                    return;
-                }
+                readTheList();
+                break;
             } catch (Throwable th) {
                 if (z) {
                     Thread.currentThread().interrupt();

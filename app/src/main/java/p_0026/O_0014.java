@@ -31,7 +31,7 @@ public final class O_0014 implements O_0011 {
 
     @Override // p_0004.O_0011
     public final boolean O_0001(Object obj, O_0013 o_0013) {
-        try { return !((Boolean) o_0013.O_0003(O_0012.f697O_0002)).booleanValue() && p_0050.O_0003.O_0004(this.f698O_0001, (InputStream) obj, this.f700O_0003) == ImageHeaderParser$ImageType.GIF; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return !((Boolean) o_0013.O_0003(O_0012.f697O_0002)).booleanValue() && p_0050.O_0003.O_0004(this.f698O_0001, (InputStream) obj, this.f700O_0003) == ImageHeaderParser$ImageType.GIF; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0004.O_0011

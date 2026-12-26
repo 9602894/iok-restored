@@ -58,7 +58,7 @@ public class ConnectionManagerService {
         log.fine("Getting connection information of connection ID: " + i);
         connectionInfo = this.activeConnections.get(Integer.valueOf(i));
         if (connectionInfo == null) {
-            try { throw new ConnectionManagerException(ConnectionManagerErrorCode.INVALID_CONNECTION_REFERENCE, "Non-active connection ID: " + i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new ConnectionManagerException(ConnectionManagerErrorCode.INVALID_CONNECTION_REFERENCE, "Non-active connection ID: " + i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return connectionInfo;
     }

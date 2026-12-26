@@ -218,7 +218,7 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
         if (illegalMergeException != null) {
             throw illegalMergeException;
         }
-        try { super.maybeThrowSourceInfoRefreshError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { super.maybeThrowSourceInfoRefreshError(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource

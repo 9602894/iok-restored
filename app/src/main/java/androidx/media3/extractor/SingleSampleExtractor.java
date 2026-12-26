@@ -42,7 +42,7 @@ public final class SingleSampleExtractor implements Extractor {
 
     private void readSegment(ExtractorInput extractorInput) {
         int iSampleData = 0;
-        try { iSampleData = ((TrackOutput) Assertions.checkNotNull(this.trackOutput)).sampleData((DataReader) extractorInput, 1024, true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { iSampleData = ((TrackOutput) Assertions.checkNotNull(this.trackOutput)).sampleData((DataReader) extractorInput, 1024, true); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (iSampleData != -1) {
             this.size += iSampleData;
             return;
@@ -97,7 +97,7 @@ public final class SingleSampleExtractor implements Extractor {
     public boolean sniff(ExtractorInput extractorInput) {
         Assertions.checkState((this.fileSignature == -1 || this.fileSignatureLength == -1) ? false : true);
         ParsableByteArray parsableByteArray = new ParsableByteArray(this.fileSignatureLength);
-        try { extractorInput.peekFully(parsableByteArray.getData(), 0, this.fileSignatureLength); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(parsableByteArray.getData(), 0, this.fileSignatureLength); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return parsableByteArray.readUnsignedShort() == this.fileSignature;
     }
 }

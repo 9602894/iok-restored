@@ -16,7 +16,7 @@ public final class ContentResolverCompat {
     @Nullable
     @Deprecated
     public static Cursor query(@NonNull ContentResolver contentResolver, @NonNull Uri uri, @Nullable String[] strArr, @Nullable String str, @Nullable String[] strArr2, @Nullable String str2, @Nullable CancellationSignal cancellationSignal) {
-        try { return query(contentResolver, uri, strArr, str, strArr2, str2, cancellationSignal != null ? (android.os.CancellationSignal) cancellationSignal.getCancellationSignalObject() : null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return query(contentResolver, uri, strArr, str, strArr2, str2, cancellationSignal != null ? (android.os.CancellationSignal) cancellationSignal.getCancellationSignalObject() : null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Nullable

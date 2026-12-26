@@ -50,7 +50,7 @@ public class MediaDataSourceAdapter extends BaseDataSource {
         if (this.mediaDataSource.getSize() == -1) {
             this.bytesRemaining = -1L;
         } else {
-            try { this.bytesRemaining = this.mediaDataSource.getSize() - this.position; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.bytesRemaining = this.mediaDataSource.getSize() - this.position; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         long jMin = dataSpec.length;
         if (jMin != -1) {

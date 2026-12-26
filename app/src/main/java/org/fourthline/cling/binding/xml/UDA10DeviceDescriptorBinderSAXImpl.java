@@ -175,7 +175,7 @@ public class UDA10DeviceDescriptorBinderSAXImpl extends UDA10DeviceDescriptorBin
             if (elementValueOrNullOf == null) {
                 return;
             }
-            try { endElement(elementValueOrNullOf); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { endElement(elementValueOrNullOf); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // org.seamless.xml.O_0011

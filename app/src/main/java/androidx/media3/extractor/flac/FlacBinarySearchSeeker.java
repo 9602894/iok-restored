@@ -18,12 +18,12 @@ final class FlacBinarySearchSeeker extends BinarySearchSeeker {
 
         private long findNextFrame(ExtractorInput extractorInput) {
             while (extractorInput.getPeekPosition() < extractorInput.getLength() - 6 && !FlacFrameReader.checkFrameHeaderFromPeek(extractorInput, this.flacStreamMetadata, this.frameStartMarker, this.sampleNumberHolder)) {
-                try { extractorInput.advancePeekPosition(1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { extractorInput.advancePeekPosition(1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             if (extractorInput.getPeekPosition() < extractorInput.getLength() - 6) {
                 return this.sampleNumberHolder.sampleNumber;
             }
-            try { extractorInput.advancePeekPosition((int) (extractorInput.getLength() - extractorInput.getPeekPosition())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.advancePeekPosition((int) (extractorInput.getLength() - extractorInput.getPeekPosition())); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return this.flacStreamMetadata.totalSamples;
         }
 
@@ -37,7 +37,7 @@ final class FlacBinarySearchSeeker extends BinarySearchSeeker {
             long position = extractorInput.getPosition();
             long jFindNextFrame = findNextFrame(extractorInput);
             long peekPosition = extractorInput.getPeekPosition();
-            try { extractorInput.advancePeekPosition(Math.max(6, this.flacStreamMetadata.minFrameSize)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.advancePeekPosition(Math.max(6, this.flacStreamMetadata.minFrameSize)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             long jFindNextFrame2 = findNextFrame(extractorInput);
             long peekPosition2 = extractorInput.getPeekPosition();
             if (jFindNextFrame > j || jFindNextFrame2 <= j) {

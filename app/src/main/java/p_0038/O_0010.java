@@ -381,7 +381,7 @@ public final class O_0010 implements O_0003, p_0041.O_0008 {
                     O_0008("finished run method in " + O_0012.O_0001(this.f765O_0018));
                 }
             } catch (Throwable th) {
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }

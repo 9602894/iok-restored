@@ -95,7 +95,7 @@ public final class O_0005 implements Closeable {
             for (int i2 = 0; i2 < o_0005.f125O_0008; i2++) {
                 File file = o_0006.f115O_0006[i2];
                 if (!z) {
-                    try { O_0003(file); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { O_0003(file); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 } else if (file.exists()) {
                     File file2 = o_0006.f114O_0003[i2];
                     file.renameTo(file2);
@@ -109,22 +109,22 @@ public final class O_0005 implements Closeable {
             o_0006.f117O_0009 = null;
             if (o_0006.f116O_0005 || z) {
                 o_0006.f116O_0005 = true;
-                try { o_0005.f127O_0007.append((CharSequence) "CLEAN"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                try { o_0005.f127O_0007.append(' '); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                try { o_0005.f127O_0007.append((CharSequence) o_0006.f112O_0001); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                try { o_0005.f127O_0007.append((CharSequence) o_0006.O_0001()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                try { o_0005.f127O_0007.append('\n'); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { o_0005.f127O_0007.append((CharSequence) "CLEAN"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                try { o_0005.f127O_0007.append(' '); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                try { o_0005.f127O_0007.append((CharSequence) o_0006.f112O_0001); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                try { o_0005.f127O_0007.append((CharSequence) o_0006.O_0001()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                try { o_0005.f127O_0007.append('\n'); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 if (z) {
                     o_0005.f130O_0013++;
                 }
             } else {
                 o_0005.f128O_0012.remove(o_0006.f112O_0001);
-                try { o_0005.f127O_0007.append((CharSequence) "REMOVE"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                try { o_0005.f127O_0007.append(' '); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                try { o_0005.f127O_0007.append((CharSequence) o_0006.f112O_0001); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                try { o_0005.f127O_0007.append('\n'); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { o_0005.f127O_0007.append((CharSequence) "REMOVE"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                try { o_0005.f127O_0007.append(' '); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                try { o_0005.f127O_0007.append((CharSequence) o_0006.f112O_0001); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                try { o_0005.f127O_0007.append('\n'); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
-            try { O_0005(o_0005.f127O_0007); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { O_0005(o_0005.f127O_0007); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (o_0005.f126O_0010 > o_0005.f124O_0009 || o_0005.O_0008()) {
                 o_0005.f131O_0004.submit(o_0005.f132O_0011);
             }
@@ -227,7 +227,7 @@ public final class O_0005 implements Closeable {
                 O_0005(this.f127O_0007);
                 return o_0003;
             } catch (Throwable th) {
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }
@@ -249,10 +249,10 @@ public final class O_0005 implements Closeable {
             }
         }
         this.f129O_0014++;
-        try { this.f127O_0007.append((CharSequence) "READ"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { this.f127O_0007.append(' '); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { this.f127O_0007.append((CharSequence) str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { this.f127O_0007.append('\n'); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.f127O_0007.append((CharSequence) "READ"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.f127O_0007.append(' '); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.f127O_0007.append((CharSequence) str); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.f127O_0007.append('\n'); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (O_0008()) {
             this.f131O_0004.submit(this.f132O_0011);
         }
@@ -292,7 +292,7 @@ public final class O_0005 implements Closeable {
     public final void O_0012() {
         File file = this.f120O_0002;
         FileInputStream fileInputStream = null;
-        try { fileInputStream = new FileInputStream(file); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { fileInputStream = new FileInputStream(file); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         Charset charset = O_0010.f138O_0001;
         O_0008 o_0008 = new O_0008(fileInputStream);
         try {
@@ -333,7 +333,7 @@ public final class O_0005 implements Closeable {
                 throw e2;
             } catch (Exception unused3) {
             }
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -422,7 +422,7 @@ public final class O_0005 implements Closeable {
                 throw th;
             }
         } catch (Throwable th2) {
-            try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th2; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -457,7 +457,7 @@ public final class O_0005 implements Closeable {
                         }
                     }
                 } catch (Throwable th) {
-                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
         }
@@ -480,7 +480,7 @@ public final class O_0005 implements Closeable {
             O_0002(this.f127O_0007);
             this.f127O_0007 = null;
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

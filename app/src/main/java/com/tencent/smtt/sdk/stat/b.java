@@ -235,7 +235,7 @@ public class b {
         String string;
         String str;
         com.tencent.smtt.utils.b.b(context, o_0001.f20O_0005);
-        try { o_0001.f26O_0014 = com.tencent.smtt.utils.b.a(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { o_0001.f26O_0014 = com.tencent.smtt.utils.b.a(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         JSONObject jSONObjectB = null;
         if (a == null) {
             try {

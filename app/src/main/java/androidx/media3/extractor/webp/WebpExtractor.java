@@ -52,13 +52,13 @@ public final class WebpExtractor implements Extractor {
     @Override // androidx.media3.extractor.Extractor
     public boolean sniff(ExtractorInput extractorInput) {
         this.scratch.reset(4);
-        try { extractorInput.peekFully(this.scratch.getData(), 0, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (this.scratch.readUnsignedInt() != 1380533830) {
             return false;
         }
-        try { extractorInput.advancePeekPosition(4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.advancePeekPosition(4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.scratch.reset(4);
-        try { extractorInput.peekFully(this.scratch.getData(), 0, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return this.scratch.readUnsignedInt() == 1464156752;
     }
 }

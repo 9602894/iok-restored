@@ -235,7 +235,7 @@ public final class O_0005 extends O_0002 {
             } catch (Throwable th9) {
                 this.f4208O_0009.O_0007();
                 this.f4207O_0005.O_0010();
-                try { throw th9; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th9; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         this.f4208O_0009.O_0007();

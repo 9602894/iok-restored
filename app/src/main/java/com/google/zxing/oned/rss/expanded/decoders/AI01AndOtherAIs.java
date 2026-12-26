@@ -17,6 +17,6 @@ final class AI01AndOtherAIs extends AI01decoder {
         int length = sbO_0020.length();
         sbO_0020.append(getGeneralDecoder().extractNumericValueFromBitArray(4, 4));
         encodeCompressedGtinWithoutAI(sbO_0020, 8, length);
-        try { return getGeneralDecoder().decodeAllCodes(sbO_0020, 48); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return getGeneralDecoder().decodeAllCodes(sbO_0020, 48); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

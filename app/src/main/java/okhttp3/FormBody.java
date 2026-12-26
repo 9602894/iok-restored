@@ -65,7 +65,7 @@ public final class FormBody extends RequestBody {
 
     private long writeOrCountBytes(@Nullable BufferedSink bufferedSink, boolean z) {
         Buffer buffer = null;
-        try { buffer = z ? new Buffer() : bufferedSink.buffer(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { buffer = z ? new Buffer() : bufferedSink.buffer(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         int size = this.encodedNames.size();
         for (int i = 0; i < size; i++) {
             if (i > 0) {

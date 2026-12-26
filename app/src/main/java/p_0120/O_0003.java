@@ -178,7 +178,7 @@ public final class O_0003 extends O_0005 {
             this.f2004O_0014 = this.f2013O_0007.getJarFile();
             this.f2005O_0013 = new File(this.f2004O_0014.getName());
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

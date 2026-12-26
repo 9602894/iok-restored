@@ -10,11 +10,11 @@ import kotlin.jvm.internal.O_0007;
 /* JADX INFO: loaded from: classes.dex */
 public final class AtomicFileKt {
     public static final byte[] readBytes(android.util.AtomicFile atomicFile) {
-        try { return atomicFile.readFully(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return atomicFile.readFully(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static final String readText(android.util.AtomicFile atomicFile, Charset charset) {
-        try { return new String(atomicFile.readFully(), charset); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new String(atomicFile.readFully(), charset); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static /* synthetic */ String readText$default(android.util.AtomicFile atomicFile, Charset charset, int i, Object obj) {

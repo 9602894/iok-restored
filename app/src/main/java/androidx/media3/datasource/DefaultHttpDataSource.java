@@ -536,7 +536,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
 
     @VisibleForTesting
     public HttpURLConnection openConnection(URL url) {
-        try { return (HttpURLConnection) url.openConnection(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return (HttpURLConnection) url.openConnection(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.common.DataReader

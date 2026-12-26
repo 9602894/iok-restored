@@ -44,7 +44,7 @@ final class BoundingBox {
         if (boundingBox == null) {
             return boundingBox2;
         }
-        try { return boundingBox2 == null ? boundingBox : new BoundingBox(boundingBox.image, boundingBox.topLeft, boundingBox.bottomLeft, boundingBox2.topRight, boundingBox2.bottomRight); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return boundingBox2 == null ? boundingBox : new BoundingBox(boundingBox.image, boundingBox.topLeft, boundingBox.bottomLeft, boundingBox2.topRight, boundingBox2.bottomRight); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     /* JADX WARN: Code duplicated, block: B:17:0x002e A[DONT_INVERT] */
@@ -96,11 +96,11 @@ final class BoundingBox {
                     resultPoint4 = resultPoint6;
                     resultPoint3 = resultPoint8;
                 }
-                try { return new BoundingBox(this.image, resultPoint, resultPoint3, resultPoint2, resultPoint4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return new BoundingBox(this.image, resultPoint, resultPoint3, resultPoint2, resultPoint4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             resultPoint3 = resultPoint8;
             resultPoint4 = resultPoint10;
-            try { return new BoundingBox(this.image, resultPoint, resultPoint3, resultPoint2, resultPoint4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return new BoundingBox(this.image, resultPoint, resultPoint3, resultPoint2, resultPoint4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         resultPoint = resultPoint7;
         resultPoint2 = resultPoint9;
@@ -121,11 +121,11 @@ final class BoundingBox {
                 resultPoint4 = resultPoint6;
                 resultPoint3 = resultPoint8;
             }
-            try { return new BoundingBox(this.image, resultPoint, resultPoint3, resultPoint2, resultPoint4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return new BoundingBox(this.image, resultPoint, resultPoint3, resultPoint2, resultPoint4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         resultPoint3 = resultPoint8;
         resultPoint4 = resultPoint10;
-        try { return new BoundingBox(this.image, resultPoint, resultPoint3, resultPoint2, resultPoint4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new BoundingBox(this.image, resultPoint, resultPoint3, resultPoint2, resultPoint4); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public ResultPoint getBottomLeft() {

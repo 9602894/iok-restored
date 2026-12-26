@@ -18,7 +18,7 @@ public abstract class O_0008 extends O_0009 {
     }
 
     public final synchronized FileInputStream O_0006() {
-        try { return new FileInputStream(this._fileForUpload); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new FileInputStream(this._fileForUpload); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public synchronized File getFileForUpload() {
@@ -30,7 +30,7 @@ public abstract class O_0008 extends O_0009 {
         if (byteArrayOutputStream == null) {
             return null;
         }
-        try { return byteArrayOutputStream.toString(this._encoding); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return byteArrayOutputStream.toString(this._encoding); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public synchronized byte[] getResponseContentBytes() {
@@ -49,7 +49,7 @@ public abstract class O_0008 extends O_0009 {
             }
             o_0008.O_0003(this._responseContent);
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -98,7 +98,7 @@ public abstract class O_0008 extends O_0009 {
                 super.onRetry();
             }
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

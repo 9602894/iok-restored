@@ -113,7 +113,7 @@ public class C0016 {
     /* JADX INFO: renamed from: ۟۠۠ۥۥ, reason: not valid java name and contains not printable characters */
     public static JSONArray m561(Object obj, Object obj2) {
         if (C0013.m114() > 0) {
-            try { return ((JSONObject) obj).getJSONArray((String) obj2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return ((JSONObject) obj).getJSONArray((String) obj2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return null;
     }
@@ -223,7 +223,7 @@ public class C0016 {
     /* JADX INFO: renamed from: ۟ۢۥۢۧ, reason: not valid java name and contains not printable characters */
     public static boolean m575(Object obj) {
         if (C0013.m114() > 0) {
-            try { return ((File) obj).createNewFile(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return ((File) obj).createNewFile(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return false;
     }
@@ -247,7 +247,7 @@ public class C0016 {
     /* JADX INFO: renamed from: ۣۣ۟ۥ۠, reason: not valid java name and contains not printable characters */
     public static JSONObject m578(Object obj, Object obj2) {
         if (C0014.m223() >= 0) {
-            try { return ((JSONObject) obj).getJSONObject((String) obj2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return ((JSONObject) obj).getJSONObject((String) obj2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return null;
     }
@@ -561,7 +561,7 @@ public class C0016 {
     /* JADX INFO: renamed from: ۢۥ۠ۦ, reason: not valid java name and contains not printable characters */
     public static JSONObject m616(Object obj, Object obj2, Object obj3) {
         if (C0013.m114() >= 0) {
-            try { return ((JSONObject) obj).put((String) obj2, obj3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return ((JSONObject) obj).put((String) obj2, obj3); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return null;
     }

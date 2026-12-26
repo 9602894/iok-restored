@@ -15,7 +15,7 @@ public abstract class ForwardingSink implements Sink {
 
     @Override // okio.Sink, java.io.Closeable, java.lang.AutoCloseable
     public void close() {
-        try { this.delegate.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.delegate.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public final Sink delegate() {
@@ -24,12 +24,12 @@ public abstract class ForwardingSink implements Sink {
 
     @Override // okio.Sink, java.io.Flushable
     public void flush() {
-        try { this.delegate.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.delegate.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okio.Sink
     public Timeout timeout() {
-        try { return this.delegate.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.delegate.timeout(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public String toString() {
@@ -38,6 +38,6 @@ public abstract class ForwardingSink implements Sink {
 
     @Override // okio.Sink
     public void write(Buffer buffer, long j) throws EOFException {
-        try { this.delegate.write(buffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.delegate.write(buffer, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

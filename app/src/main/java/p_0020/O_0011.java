@@ -51,22 +51,22 @@ public final class O_0011 implements p_0004.O_0008 {
                 return ImageHeaderParser$ImageType.JPEG;
             }
             int iO_0009 = 0;
-            try { iO_0009 = (iO_0003 << 8) | o_0004.O_0009(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { iO_0009 = (iO_0003 << 8) | o_0004.O_0009(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (iO_0009 == 4671814) {
                 return ImageHeaderParser$ImageType.GIF;
             }
             int iO_00092 = 0;
-            try { iO_00092 = (iO_0009 << 8) | o_0004.O_0009(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { iO_00092 = (iO_0009 << 8) | o_0004.O_0009(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (iO_00092 == -1991225785) {
-                try { o_0004.skip(21L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { o_0004.skip(21L); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 try {
-                    try { return o_0004.O_0009() >= 3 ? ImageHeaderParser$ImageType.PNG_A : ImageHeaderParser$ImageType.PNG; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { return o_0004.O_0009() >= 3 ? ImageHeaderParser$ImageType.PNG_A : ImageHeaderParser$ImageType.PNG; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 } catch (Exception unused) {
                     return ImageHeaderParser$ImageType.PNG;
                 }
             }
             if (iO_00092 == 1380533830) {
-                try { o_0004.skip(4L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { o_0004.skip(4L); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 if (((o_0004.O_0003() << 16) | o_0004.O_0003()) != 1464156752) {
                     return ImageHeaderParser$ImageType.UNKNOWN;
                 }
@@ -79,12 +79,12 @@ public final class O_0011 implements p_0004.O_0008 {
                     if (i != 76) {
                         return ImageHeaderParser$ImageType.WEBP;
                     }
-                    try { o_0004.skip(4L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                    try { return (o_0004.O_0009() & 8) != 0 ? ImageHeaderParser$ImageType.WEBP_A : ImageHeaderParser$ImageType.WEBP; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { o_0004.skip(4L); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { return (o_0004.O_0009() & 8) != 0 ? ImageHeaderParser$ImageType.WEBP_A : ImageHeaderParser$ImageType.WEBP; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
-                try { o_0004.skip(4L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { o_0004.skip(4L); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 short sO_0009 = 0;
-                try { sO_0009 = o_0004.O_0009(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { sO_0009 = o_0004.O_0009(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 if ((sO_0009 & 2) != 0) {
                     return ImageHeaderParser$ImageType.ANIMATED_WEBP;
                 }
@@ -99,7 +99,7 @@ public final class O_0011 implements p_0004.O_0008 {
             }
             int i2 = 0;
             boolean z = iO_00033 == 1635150182;
-            try { o_0004.skip(4L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { o_0004.skip(4L); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             int i3 = iO_00092 - 16;
             if (i3 % 4 == 0) {
                 while (i2 < 5 && i3 > 0) {
@@ -127,14 +127,14 @@ public final class O_0011 implements p_0004.O_0008 {
         long jSkip;
         do {
             short sO_00092 = 0;
-            try { sO_00092 = o_0004.O_0009(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { sO_00092 = o_0004.O_0009(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (sO_00092 != 255) {
                 if (Log.isLoggable("DfltImageHeaderParser", 3)) {
                     Log.d("DfltImageHeaderParser", "Unknown segmentId=" + ((int) sO_00092));
                 }
                 return -1;
             }
-            try { sO_0009 = o_0004.O_0009(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { sO_0009 = o_0004.O_0009(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (sO_0009 == 218) {
                 return -1;
             }
@@ -149,7 +149,7 @@ public final class O_0011 implements p_0004.O_0008 {
                 return iO_0003;
             }
             j = iO_0003;
-            try { jSkip = o_0004.skip(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { jSkip = o_0004.skip(j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } while (jSkip == j);
         if (Log.isLoggable("DfltImageHeaderParser", 3)) {
             StringBuilder sbO_0016 = p_0008.O_0001.O_0016(sO_0009, iO_0003, "Unable to skip enough data, type: ", ", wanted to skip: ", ", but actually skipped: ");
@@ -162,7 +162,7 @@ public final class O_0011 implements p_0004.O_0008 {
     public static int O_0010(O_0004 o_0004, byte[] bArr, int i) {
         ByteOrder byteOrder;
         int i2 = 0;
-        try { i2 = o_0004.read(bArr, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { i2 = o_0004.read(bArr, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (i2 != i) {
             if (Log.isLoggable("DfltImageHeaderParser", 3)) {
                 Log.d("DfltImageHeaderParser", "Unable to read exif segment data, length: " + i + ", actually read: " + i2);

@@ -46,12 +46,12 @@ public final class PDF417Reader implements Reader, MultipleBarcodeReader {
 
     @Override // com.google.zxing.Reader
     public Result decode(BinaryBitmap binaryBitmap) {
-        try { return decode(binaryBitmap, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return decode(binaryBitmap, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.multi.MultipleBarcodeReader
     public Result[] decodeMultiple(BinaryBitmap binaryBitmap) {
-        try { return decodeMultiple(binaryBitmap, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return decodeMultiple(binaryBitmap, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.Reader

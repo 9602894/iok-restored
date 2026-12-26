@@ -358,7 +358,7 @@ public final class Decoder {
     }
 
     public static String highLevelDecode(boolean[] zArr) {
-        try { return getEncodedData(zArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return getEncodedData(zArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static byte readByte(boolean[] zArr, int i) {

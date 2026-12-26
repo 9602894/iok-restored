@@ -126,7 +126,7 @@ public abstract class UpnpMessage<O extends UpnpOperation> {
     }
 
     public void setBodyCharacters(byte[] bArr) {
-        try { setBody(BodyType.STRING, new String(bArr, getContentTypeCharset() != null ? getContentTypeCharset() : "UTF-8")); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { setBody(BodyType.STRING, new String(bArr, getContentTypeCharset() != null ? getContentTypeCharset() : "UTF-8")); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void setBodyType(BodyType bodyType) {

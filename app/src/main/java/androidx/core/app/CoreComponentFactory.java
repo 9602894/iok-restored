@@ -29,30 +29,30 @@ public class CoreComponentFactory extends android.app.AppComponentFactory {
     @Override // android.app.AppComponentFactory
     @NonNull
     public Activity instantiateActivity(@NonNull ClassLoader classLoader, @NonNull String str, @Nullable Intent intent) {
-        try { return (Activity) checkCompatWrapper(super.instantiateActivity(classLoader, str, intent)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return (Activity) checkCompatWrapper(super.instantiateActivity(classLoader, str, intent)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // android.app.AppComponentFactory
     @NonNull
     public Application instantiateApplication(@NonNull ClassLoader classLoader, @NonNull String str) {
-        try { return (Application) checkCompatWrapper(super.instantiateApplication(classLoader, str)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return (Application) checkCompatWrapper(super.instantiateApplication(classLoader, str)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // android.app.AppComponentFactory
     @NonNull
     public ContentProvider instantiateProvider(@NonNull ClassLoader classLoader, @NonNull String str) {
-        try { return (ContentProvider) checkCompatWrapper(super.instantiateProvider(classLoader, str)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return (ContentProvider) checkCompatWrapper(super.instantiateProvider(classLoader, str)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // android.app.AppComponentFactory
     @NonNull
     public BroadcastReceiver instantiateReceiver(@NonNull ClassLoader classLoader, @NonNull String str, @Nullable Intent intent) {
-        try { return (BroadcastReceiver) checkCompatWrapper(super.instantiateReceiver(classLoader, str, intent)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return (BroadcastReceiver) checkCompatWrapper(super.instantiateReceiver(classLoader, str, intent)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // android.app.AppComponentFactory
     @NonNull
     public Service instantiateService(@NonNull ClassLoader classLoader, @NonNull String str, @Nullable Intent intent) {
-        try { return (Service) checkCompatWrapper(super.instantiateService(classLoader, str, intent)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return (Service) checkCompatWrapper(super.instantiateService(classLoader, str, intent)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

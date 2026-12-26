@@ -89,7 +89,7 @@ public abstract class AbstractPeeringConnectionManagerService extends Connection
             connectionInfoCreateConnection = createConnection(newConnectionId, i, serviceReference, directionValueOf, protocolInfo);
             storeConnection(connectionInfoCreateConnection);
         } catch (Exception unused) {
-            try { throw new ConnectionManagerException(ErrorCode.ARGUMENT_VALUE_INVALID, "Unsupported direction: " + str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw new ConnectionManagerException(ErrorCode.ARGUMENT_VALUE_INVALID, "Unsupported direction: " + str); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return connectionInfoCreateConnection;
     }

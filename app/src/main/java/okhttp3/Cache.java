@@ -486,8 +486,8 @@ public final class Cache implements Closeable, Flushable {
                 }
                 source.close();
             } catch (Throwable th) {
-                try { source.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { source.close(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
 

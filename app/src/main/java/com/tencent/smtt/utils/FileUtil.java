@@ -541,7 +541,7 @@ public class FileUtil {
             return false;
         }
         if (file.isFile()) {
-            try { return b(file, file2, fileFilter, aVar); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return b(file, file2, fileFilter, aVar); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         File[] fileArrListFiles = file.listFiles(fileFilter);
         if (fileArrListFiles == null) {

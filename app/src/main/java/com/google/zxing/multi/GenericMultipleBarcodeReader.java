@@ -108,7 +108,7 @@ public final class GenericMultipleBarcodeReader implements MultipleBarcodeReader
 
     @Override // com.google.zxing.multi.MultipleBarcodeReader
     public Result[] decodeMultiple(BinaryBitmap binaryBitmap) {
-        try { return decodeMultiple(binaryBitmap, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return decodeMultiple(binaryBitmap, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.multi.MultipleBarcodeReader

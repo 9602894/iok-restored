@@ -20,7 +20,7 @@ public final class DeflaterSink implements Sink {
         Segment segmentWritableSegment;
         int iDeflate;
         Buffer buffer = null;
-        try { buffer = this.sink.buffer(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { buffer = this.sink.buffer(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         while (true) {
             segmentWritableSegment = buffer.writableSegment(1);
             if (z) {
@@ -37,7 +37,7 @@ public final class DeflaterSink implements Sink {
             if (iDeflate > 0) {
                 segmentWritableSegment.limit += iDeflate;
                 buffer.size += (long) iDeflate;
-                try { this.sink.emitCompleteSegments(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { this.sink.emitCompleteSegments(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             } else if (this.deflater.needsInput()) {
                 break;
             }
@@ -87,12 +87,12 @@ public final class DeflaterSink implements Sink {
     @Override // okio.Sink, java.io.Flushable
     public void flush() {
         deflate(true);
-        try { this.sink.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.flush(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okio.Sink
     public Timeout timeout() {
-        try { return this.sink.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.sink.timeout(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public String toString() {

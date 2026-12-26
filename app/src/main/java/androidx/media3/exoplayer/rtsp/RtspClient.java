@@ -473,7 +473,7 @@ final class RtspClient implements Closeable {
 
     private Socket getSocket(Uri uri) {
         Assertions.checkArgument(uri.getHost() != null);
-        try { return this.socketFactory.createSocket((String) Assertions.checkNotNull(uri.getHost()), uri.getPort() > 0 ? uri.getPort() : RtspMessageChannel.DEFAULT_RTSP_PORT); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.socketFactory.createSocket((String) Assertions.checkNotNull(uri.getHost()), uri.getPort() > 0 ? uri.getPort() : RtspMessageChannel.DEFAULT_RTSP_PORT); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     /* JADX INFO: Access modifiers changed from: private */

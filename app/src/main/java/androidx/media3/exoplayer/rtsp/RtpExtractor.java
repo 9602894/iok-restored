@@ -77,7 +77,7 @@ final class RtpExtractor implements Extractor {
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) {
         Assertions.checkNotNull(this.output);
         int i = 0;
-        try { i = extractorInput.read(this.rtpPacketScratchBuffer.getData(), 0, RtpPacket.MAX_SIZE); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { i = extractorInput.read(this.rtpPacketScratchBuffer.getData(), 0, RtpPacket.MAX_SIZE); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (i == -1) {
             return -1;
         }
@@ -123,7 +123,7 @@ final class RtpExtractor implements Extractor {
                     this.playbackStartTimeUs = C.TIME_UNSET;
                 }
             } catch (Throwable th) {
-                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return 0;

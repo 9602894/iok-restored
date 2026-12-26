@@ -34,7 +34,7 @@ public final class O_0003 implements O_0001 {
                 this.f450O_0005 = p_0014.O_0005.O_0010(this.f447O_0002, this.f448O_0003);
             }
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this.f450O_0005;
     }
@@ -120,7 +120,7 @@ public final class O_0003 implements O_0001 {
             }
         } catch (Throwable th3) {
             this.f449O_0006.O_0025(strO_0002);
-            try { throw th3; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th3; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

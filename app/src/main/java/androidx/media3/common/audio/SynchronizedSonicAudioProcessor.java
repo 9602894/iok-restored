@@ -16,7 +16,7 @@ class SynchronizedSonicAudioProcessor implements AudioProcessor {
     public final AudioProcessor.AudioFormat configure(AudioProcessor.AudioFormat audioFormat) {
         AudioProcessor.AudioFormat audioFormatConfigure;
         synchronized (this.lock) {
-            try { audioFormatConfigure = this.sonicAudioProcessor.configure(audioFormat); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { audioFormatConfigure = this.sonicAudioProcessor.configure(audioFormat); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return audioFormatConfigure;
     }

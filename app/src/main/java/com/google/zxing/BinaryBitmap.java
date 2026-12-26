@@ -21,13 +21,13 @@ public final class BinaryBitmap {
 
     public BitMatrix getBlackMatrix() {
         if (this.matrix == null) {
-            try { this.matrix = this.binarizer.getBlackMatrix(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.matrix = this.binarizer.getBlackMatrix(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this.matrix;
     }
 
     public BitArray getBlackRow(int i, BitArray bitArray) {
-        try { return this.binarizer.getBlackRow(i, bitArray); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.binarizer.getBlackRow(i, bitArray); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public int getHeight() {

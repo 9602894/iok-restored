@@ -75,6 +75,6 @@ public final class QRCodeWriter implements Writer {
                 i3 = Integer.parseInt(map.get(encodeHintType2).toString());
             }
         }
-        try { return renderResult(Encoder.encode(str, errorCorrectionLevelValueOf, map), i, i2, i3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return renderResult(Encoder.encode(str, errorCorrectionLevelValueOf, map), i, i2, i3); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

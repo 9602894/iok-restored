@@ -158,7 +158,7 @@ public class CLParser {
     }
 
     public static CLObject parse(String str) {
-        try { return new CLParser(str).parse(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new CLParser(str).parse(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     /* JADX WARN: Code duplicated, block: B:106:0x0149 A[EDGE_INSN: B:106:0x0149->B:116:? BREAK  A[LOOP:1: B:14:0x0036->B:86:0x0143], SYNTHETIC] */

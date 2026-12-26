@@ -117,7 +117,7 @@ public class RemoteDevice extends Device<RemoteDeviceIdentity, RemoteDevice, Rem
 
     @Override // org.fourthline.cling.model.meta.Device
     public RemoteService newInstance(ServiceType serviceType, ServiceId serviceId, URI uri, URI uri2, URI uri3, Action<RemoteService>[] actionArr, StateVariable<RemoteService>[] stateVariableArr) {
-        try { return new RemoteService(serviceType, serviceId, uri, uri2, uri3, actionArr, stateVariableArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new RemoteService(serviceType, serviceId, uri, uri2, uri3, actionArr, stateVariableArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public RemoteDevice(RemoteDeviceIdentity remoteDeviceIdentity, DeviceType deviceType, DeviceDetails deviceDetails, Icon icon, RemoteService remoteService, RemoteDevice remoteDevice) {

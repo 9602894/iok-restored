@@ -63,12 +63,12 @@ public final class PriorityDataSource implements DataSource {
     @Override // androidx.media3.datasource.DataSource
     public long open(DataSpec dataSpec) {
         this.priorityTaskManager.proceedOrThrow(this.priority);
-        try { return this.upstream.open(dataSpec); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.upstream.open(dataSpec); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.common.DataReader
     public int read(byte[] bArr, int i, int i2) {
         this.priorityTaskManager.proceedOrThrow(this.priority);
-        try { return this.upstream.read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.upstream.read(bArr, i, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

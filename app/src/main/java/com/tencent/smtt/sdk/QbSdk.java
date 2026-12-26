@@ -752,7 +752,7 @@ public class QbSdk {
                     String absolutePath = fileN.getAbsolutePath();
                     com.tencent.smtt.sdk.u.a().b(context);
                     com.tencent.smtt.utils.n.a(context);
-                    try { r = new DexLoader(file.getParent(), context, new String[]{file.getAbsolutePath()}, absolutePath, getSettings()).loadClass("com.tencent.tbs.sdk.extension.TbsSDKExtension"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { r = new DexLoader(file.getParent(), context, new String[]{file.getAbsolutePath()}, absolutePath, getSettings()).loadClass("com.tencent.tbs.sdk.extension.TbsSDKExtension"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     return;
                 }
                 str = "QbSdk initForinitAndNotLoadSo dexFile.exists()=false";

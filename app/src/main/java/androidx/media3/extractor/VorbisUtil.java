@@ -280,7 +280,7 @@ public final class VorbisUtil {
     }
 
     public static CommentHeader readVorbisCommentHeader(ParsableByteArray parsableByteArray) {
-        try { return readVorbisCommentHeader(parsableByteArray, true, true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return readVorbisCommentHeader(parsableByteArray, true, true); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static VorbisIdHeader readVorbisIdentificationHeader(ParsableByteArray parsableByteArray) throws ParserException {

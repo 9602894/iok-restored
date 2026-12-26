@@ -53,7 +53,7 @@ final class WebSocketReader {
         String utf8;
         long j = this.frameLength;
         if (j > 0) {
-            try { this.source.readFully(this.controlFrameBuffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.source.readFully(this.controlFrameBuffer, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             if (!this.isClient) {
                 this.controlFrameBuffer.readAndWriteUnsafe(this.maskCursor);
                 this.maskCursor.seek(0L);

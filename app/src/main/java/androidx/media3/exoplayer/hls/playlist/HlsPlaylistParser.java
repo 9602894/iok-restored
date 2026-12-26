@@ -310,16 +310,16 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
         int length = strO_0012.length() + str.indexOf(strO_0012);
         String strSubstring = str.substring(length, (str.length() == length + 1 ? 1 : 2) + length);
         if (strSubstring.startsWith("\"")) {
-            try { return new HlsMediaPlaylist.ClientDefinedAttribute(str2, parseStringAttr(str, Pattern.compile(str2 + "=\"((?:.|\f)+?)\""), map), 0); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return new HlsMediaPlaylist.ClientDefinedAttribute(str2, parseStringAttr(str, Pattern.compile(str2 + "=\"((?:.|\f)+?)\""), map), 0); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         if (strSubstring.equals("0x") || strSubstring.equals("0X")) {
-            try { return new HlsMediaPlaylist.ClientDefinedAttribute(str2, parseStringAttr(str, Pattern.compile(str2 + "=(0[xX][A-F0-9]+)"), map), 1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return new HlsMediaPlaylist.ClientDefinedAttribute(str2, parseStringAttr(str, Pattern.compile(str2 + "=(0[xX][A-F0-9]+)"), map), 1); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return new HlsMediaPlaylist.ClientDefinedAttribute(str2, parseDoubleAttr(str, Pattern.compile(str2 + "=([\\d\\.]+)\\b")));
     }
 
     private static double parseDoubleAttr(String str, Pattern pattern) {
-        try { return Double.parseDouble(parseStringAttr(str, pattern, Collections.emptyMap())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return Double.parseDouble(parseStringAttr(str, pattern, Collections.emptyMap())); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Nullable
@@ -346,11 +346,11 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
     }
 
     private static int parseIntAttr(String str, Pattern pattern) {
-        try { return Integer.parseInt(parseStringAttr(str, pattern, Collections.emptyMap())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return Integer.parseInt(parseStringAttr(str, pattern, Collections.emptyMap())); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static long parseLongAttr(String str, Pattern pattern) {
-        try { return Long.parseLong(parseStringAttr(str, pattern, Collections.emptyMap())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return Long.parseLong(parseStringAttr(str, pattern, Collections.emptyMap())); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     /*  JADX ERROR: Type inference failed
@@ -821,7 +821,7 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
     }
 
     private static long parseTimeSecondsToUs(String str, Pattern pattern) {
-        try { return new BigDecimal(parseStringAttr(str, pattern, Collections.emptyMap())).multiply(new BigDecimal(1000000L)).longValue(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return new BigDecimal(parseStringAttr(str, pattern, Collections.emptyMap())).multiply(new BigDecimal(1000000L)).longValue(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static String replaceVariableReferences(String str, Map<String, String> map) {
@@ -891,7 +891,7 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
             }
         } catch (Throwable th) {
             Util.closeQuietly(bufferedReader);
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

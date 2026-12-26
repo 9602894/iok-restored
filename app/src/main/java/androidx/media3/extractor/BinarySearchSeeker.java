@@ -258,7 +258,7 @@ public abstract class BinarySearchSeeker {
         if (position < 0 || position > 262144) {
             return false;
         }
-        try { extractorInput.skipFully((int) position); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.skipFully((int) position); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return true;
     }
 }

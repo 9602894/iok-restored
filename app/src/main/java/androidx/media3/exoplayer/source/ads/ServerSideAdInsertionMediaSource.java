@@ -408,11 +408,11 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
 
         public void maybeThrowError(int i) {
-            try { ((SampleStream) Util.castNonNull(this.sampleStreams[i])).maybeThrowError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { ((SampleStream) Util.castNonNull(this.sampleStreams[i])).maybeThrowError(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         public void maybeThrowPrepareError() {
-            try { this.actualMediaPeriod.maybeThrowPrepareError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.actualMediaPeriod.maybeThrowPrepareError(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         public void onDownstreamFormatChanged(MediaPeriodImpl mediaPeriodImpl, MediaLoadData mediaLoadData) {
@@ -697,7 +697,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
 
     @Override // androidx.media3.exoplayer.source.MediaSource
     public void maybeThrowSourceInfoRefreshError() {
-        try { this.mediaSource.maybeThrowSourceInfoRefreshError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.mediaSource.maybeThrowSourceInfoRefreshError(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.source.MediaSourceEventListener

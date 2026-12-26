@@ -70,7 +70,7 @@ public final class O_0006 extends org.eclipse.jetty.util.component.O_0001 implem
         int i5 = this.f4290O_0003;
         int i6 = this.f4292O_0005;
         this.f4298O_0014 = i6 >= 0 ? new p_0024.O_0022(o_00143, i4, o_00144, i5, o_00144, i6) : new p_0024.O_0019(o_00143, i4, o_00144, i5, o_00144);
-        try { super.doStart(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { super.doStart(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // org.eclipse.jetty.util.component.O_0001

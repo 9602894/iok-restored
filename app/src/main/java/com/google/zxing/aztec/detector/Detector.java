@@ -333,7 +333,7 @@ public final class Detector {
         int i = this.nbCenterLayers;
         float f2 = f - i;
         float f3 = f + i;
-        try { return gridSampler.sampleGrid(bitMatrix, dimension, dimension, f2, f2, f3, f2, f3, f3, f2, f3, resultPoint.getX(), resultPoint.getY(), resultPoint2.getX(), resultPoint2.getY(), resultPoint3.getX(), resultPoint3.getY(), resultPoint4.getX(), resultPoint4.getY()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return gridSampler.sampleGrid(bitMatrix, dimension, dimension, f2, f2, f3, f2, f3, f3, f2, f3, resultPoint.getX(), resultPoint.getY(), resultPoint2.getX(), resultPoint2.getY(), resultPoint3.getX(), resultPoint3.getY(), resultPoint4.getX(), resultPoint4.getY()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private int sampleLine(ResultPoint resultPoint, ResultPoint resultPoint2, int i) {
@@ -354,7 +354,7 @@ public final class Detector {
     }
 
     public AztecDetectorResult detect() {
-        try { return detect(false); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return detect(false); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static float distance(ResultPoint resultPoint, ResultPoint resultPoint2) {

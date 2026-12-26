@@ -124,8 +124,8 @@ public class AnimatedStateListDrawableCompat extends StateListDrawableCompat imp
 
         @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat.StateListState, androidx.appcompat.graphics.drawable.DrawableContainerCompat.DrawableContainerState
         public void mutate() {
-            try { this.mTransitions = this.mTransitions.m34clone(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-            try { this.mStateIds = this.mStateIds.m35clone(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.mTransitions = this.mTransitions.m34clone(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.mStateIds = this.mStateIds.m35clone(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat.StateListState, android.graphics.drawable.Drawable.ConstantState

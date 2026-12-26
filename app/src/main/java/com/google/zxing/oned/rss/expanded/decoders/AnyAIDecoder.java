@@ -12,6 +12,6 @@ final class AnyAIDecoder extends AbstractExpandedDecoder {
 
     @Override // com.google.zxing.oned.rss.expanded.decoders.AbstractExpandedDecoder
     public String parseInformation() {
-        try { return getGeneralDecoder().decodeAllCodes(new StringBuilder(), 5); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return getGeneralDecoder().decodeAllCodes(new StringBuilder(), 5); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

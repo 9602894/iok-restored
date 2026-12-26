@@ -57,7 +57,7 @@ public final class LifecycleCoroutineScopeImpl extends LifecycleCoroutineScope i
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(O_0020 o_0020, O_0008 o_0008) {
-            try { return ((AnonymousClass1) create(o_0020, o_0008)).invokeSuspend(O_0013.f1681O_0001); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return ((AnonymousClass1) create(o_0020, o_0008)).invokeSuspend(O_0013.f1681O_0001); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

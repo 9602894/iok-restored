@@ -25,7 +25,7 @@ public final class O_0002 extends ForwardingSink {
 
     @Override // okio.ForwardingSink, okio.Sink
     public final void write(Buffer buffer, long j) {
-        try { super.write(buffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { super.write(buffer, j); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         O_0008.changeProgress(this.f3789O_0001, j, new p_0042.O_0001(this, 9));
     }
 }

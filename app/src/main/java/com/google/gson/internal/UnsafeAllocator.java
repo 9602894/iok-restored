@@ -20,7 +20,7 @@ public abstract class UnsafeAllocator {
                     return new UnsafeAllocator() { // from class: com.google.gson.internal.UnsafeAllocator.1
                         @Override // com.google.gson.internal.UnsafeAllocator
                         public <T> T newInstance(Class<T> cls2) {
-                            try { return (T) method.invoke(obj, cls2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                            try { return (T) method.invoke(obj, cls2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                         }
                     };
                 } catch (Exception unused) {
@@ -40,18 +40,18 @@ public abstract class UnsafeAllocator {
                 return new UnsafeAllocator() { // from class: com.google.gson.internal.UnsafeAllocator.2
                     @Override // com.google.gson.internal.UnsafeAllocator
                     public <T> T newInstance(Class<T> cls2) {
-                        try { return (T) declaredMethod2.invoke(null, cls2, Integer.valueOf(iIntValue)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { return (T) declaredMethod2.invoke(null, cls2, Integer.valueOf(iIntValue)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 };
             }
         } catch (Exception unused3) {
             Method declaredMethod3 = null;
-            try { declaredMethod3 = ObjectInputStream.class.getDeclaredMethod("newInstance", Class.class, Class.class); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { declaredMethod3 = ObjectInputStream.class.getDeclaredMethod("newInstance", Class.class, Class.class); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             declaredMethod3.setAccessible(true);
             return new UnsafeAllocator() { // from class: com.google.gson.internal.UnsafeAllocator.3
                 @Override // com.google.gson.internal.UnsafeAllocator
                 public <T> T newInstance(Class<T> cls2) {
-                    try { return (T) declaredMethod3.invoke(null, cls2, Object.class); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { return (T) declaredMethod3.invoke(null, cls2, Object.class); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             };
         }

@@ -416,29 +416,22 @@ public final class O_0005 {
                             O_0004.O_0006(outputStream);
                             throw new SocketException("NanoHttpd Shutdown");
                         }
-                    } catch (Exception e2) {
-                        throw e2;
                     } catch (IOException e3) {
                         O_0004.O_0003(O_0007.INTERNAL_ERROR, "text/plain", "SERVER INTERNAL ERROR: IOException: " + e3.getMessage()).O_0006(outputStream);
                         O_0004.O_0006(outputStream);
+                    } catch (Exception e2) {
+                        throw new RuntimeException(e2);
                     }
-                } else if (strTrim.length() != 0) {
-                        map.put("postData", strTrim);
-                    }
-                } else {
-                    if (o_0002.f3960O_0006 == null) {
-                        throw new O_0014(O_0007.BAD_REQUEST, "BAD REQUEST: Content type is multipart/form-data but boundary missing. Usage: GET /example/file.html");
-                    }
-                    O_0002(o_0002, map2, this.f3972O_0010, map);
-                }
-            } else if (O_0009.PUT.equals(this.f3971O_0008)) {
-                map.put("content", O_0007(map2, 0, map2.limit()));
-            }
-            O_0004.O_0006(randomAccessFile2);
         } catch (Throwable th) {
             O_0004.O_0006(null);
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
+        } catch (Throwable th2) {
+            try { throw th2; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+            }
+        } catch (Throwable th3) {
+            try { throw th3; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+    }
     }
 
     public final String O_0007(ByteBuffer byteBuffer, int i, int i2) throws Throwable {

@@ -67,12 +67,11 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         }
     }
 
-    private FrameworkMediaDrm(UUID uuid) {
+    private FrameworkMediaDrm(UUID uuid) throws UnsupportedSchemeException {
         Assertions.checkNotNull(uuid);
         Assertions.checkArgument(!C.COMMON_PSSH_UUID.equals(uuid), "Use C.CLEARKEY_UUID instead");
         this.uuid = uuid;
-        MediaDrm mediaDrm = null;
-        try { mediaDrm = new MediaDrm(adjustUuid(uuid)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        MediaDrm mediaDrm = new MediaDrm(adjustUuid(uuid));
         this.mediaDrm = mediaDrm;
         this.referenceCount = 1;
         if (C.WIDEVINE_UUID.equals(uuid) && needsForceWidevineL3Workaround()) {
@@ -272,7 +271,10 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
     public static FrameworkMediaDrm newInstance(UUID uuid) throws UnsupportedDrmException {
         try {
             return new FrameworkMediaDrm(uuid);
-        }
+        } catch (UnsupportedSchemeException e) {
+            throw new UnsupportedDrmException(UnsupportedDrmException.REASON_UNSUPPORTED_SCHEME, e);
+        } catch (Exception e2) {
+            throw new UnsupportedDrmException(UnsupportedDrmException.REASON_INSTANTIATION_ERROR, e2);
         }
     }
 

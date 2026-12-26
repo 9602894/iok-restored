@@ -72,9 +72,36 @@ public final class TrackSelectionDialogBuilder {
             AlertDialog.Builder.class.getMethod("setPositiveButton", cls, DialogInterface.OnClickListener.class).invoke(objNewInstance, Integer.valueOf(android.R.string.ok), upDialogView);
             AlertDialog.Builder.class.getMethod("setNegativeButton", cls, DialogInterface.OnClickListener.class).invoke(objNewInstance, Integer.valueOf(android.R.string.cancel), null);
             return (Dialog) AlertDialog.Builder.class.getMethod("create", null).invoke(objNewInstance, null);
+        } catch (Exception unused) {
+            return null;
         }
-            player.setTrackSelectionParameters(builderBuildUpon.build());
+    }
+
+    private Dialog buildForPlatform() {
+        try {
+            Class cls = Integer.TYPE;
+            Object objNewInstance = android.app.AlertDialog.Builder.class.getConstructor(Context.class, cls).newInstance(this.context, Integer.valueOf(this.themeResId));
+            View viewInflate = LayoutInflater.from((Context) android.app.AlertDialog.Builder.class.getMethod("getContext", null).invoke(objNewInstance, null)).inflate(R.layout.exo_track_selection_dialog, (ViewGroup) null);
+            DialogInterface.OnClickListener upDialogView = setUpDialogView(viewInflate);
+            android.app.AlertDialog.Builder.class.getMethod("setTitle", CharSequence.class).invoke(objNewInstance, this.title);
+            android.app.AlertDialog.Builder.class.getMethod("setView", View.class).invoke(objNewInstance, viewInflate);
+            android.app.AlertDialog.Builder.class.getMethod("setPositiveButton", cls, DialogInterface.OnClickListener.class).invoke(objNewInstance, Integer.valueOf(android.R.string.ok), upDialogView);
+            android.app.AlertDialog.Builder.class.getMethod("setNegativeButton", cls, DialogInterface.OnClickListener.class).invoke(objNewInstance, Integer.valueOf(android.R.string.cancel), null);
+            return (Dialog) android.app.AlertDialog.Builder.class.getMethod("create", null).invoke(objNewInstance, null);
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
         }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$new$0(Player player, int i, boolean z, Map map) {
+        TrackSelectionParameters.Builder builderBuildUpon = player.getTrackSelectionParameters().buildUpon();
+        builderBuildUpon.setTrackTypeDisabled(i, z);
+        builderBuildUpon.clearOverridesOfType(i);
+        for (Object obj : map.values()) {
+            builderBuildUpon.addOverride((TrackSelectionOverride) obj);
+        }
+        player.setTrackSelectionParameters(builderBuildUpon.build());
     }
 
     /* JADX INFO: Access modifiers changed from: private */

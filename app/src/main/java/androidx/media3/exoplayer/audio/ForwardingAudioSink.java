@@ -23,7 +23,7 @@ public class ForwardingAudioSink implements AudioSink {
 
     @Override // androidx.media3.exoplayer.audio.AudioSink
     public void configure(Format format, int i, @Nullable int[] iArr) {
-        try { this.sink.configure(format, i, iArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.configure(format, i, iArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.audio.AudioSink
@@ -79,7 +79,7 @@ public class ForwardingAudioSink implements AudioSink {
 
     @Override // androidx.media3.exoplayer.audio.AudioSink
     public boolean handleBuffer(ByteBuffer byteBuffer, long j, int i) {
-        try { return this.sink.handleBuffer(byteBuffer, j, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.sink.handleBuffer(byteBuffer, j, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.audio.AudioSink

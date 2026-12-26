@@ -193,7 +193,7 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
             }
             try {
                 int version = 0;
-                try { version = VersionTable.getVersion(this.databaseProvider.getReadableDatabase(), 0, this.name); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { version = VersionTable.getVersion(this.databaseProvider.getReadableDatabase(), 0, this.name); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 if (version != 3) {
                     SQLiteDatabase writableDatabase = this.databaseProvider.getWritableDatabase();
                     writableDatabase.beginTransactionNonExclusive();
@@ -210,12 +210,12 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
                         writableDatabase.endTransaction();
                     } catch (Throwable th) {
                         writableDatabase.endTransaction();
-                        try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 }
                 this.initialized = true;
             } catch (SQLException e) {
-                try { throw new DatabaseIOException(e); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw new DatabaseIOException(e); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }

@@ -151,7 +151,7 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
     @Override // androidx.media3.exoplayer.source.MediaPeriod
     public void maybeThrowPrepareError() {
         for (MediaPeriod mediaPeriod : this.periods) {
-            try { mediaPeriod.maybeThrowPrepareError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { mediaPeriod.maybeThrowPrepareError(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

@@ -55,7 +55,7 @@ public final class O_0005 implements O_0007, com.bumptech.glide.load.data.O_0006
                     O_0012 o_0012 = this.f221O_0002;
                     this.f227O_0010 = o_0021.O_0002(file, o_0012.f239O_0005, o_0012.f240O_0009, o_0012.f243O_0007);
                     if (this.f227O_0010 != null && this.f221O_0002.O_0003(this.f227O_0010.f514O_0003.O_0001()) != null) {
-                        try { this.f227O_0010.f514O_0003.O_0006(this.f221O_0002.f249O_0015, this); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                        try { this.f227O_0010.f514O_0003.O_0006(this.f221O_0002.f249O_0015, this); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                         z = true;
                     }
                 }

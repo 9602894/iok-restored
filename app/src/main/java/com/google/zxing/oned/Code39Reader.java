@@ -232,7 +232,7 @@ public final class Code39Reader extends OneDReader {
                 }
                 float f = i;
                 Result result = null;
-                try { result = new Result(this.extendedMode ? decodeExtended(sb) : sb.toString(), null, new ResultPoint[]{new ResultPoint((iArrFindAsteriskPattern[1] + iArrFindAsteriskPattern[0]) / 2.0f, f), new ResultPoint((i4 / 2.0f) + nextSet, f)}, BarcodeFormat.CODE_39); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { result = new Result(this.extendedMode ? decodeExtended(sb) : sb.toString(), null, new ResultPoint[]{new ResultPoint((iArrFindAsteriskPattern[1] + iArrFindAsteriskPattern[0]) / 2.0f, f), new ResultPoint((i4 / 2.0f) + nextSet, f)}, BarcodeFormat.CODE_39); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 result.putMetadata(ResultMetadataType.SYMBOLOGY_IDENTIFIER, "]A0");
                 return result;
             }

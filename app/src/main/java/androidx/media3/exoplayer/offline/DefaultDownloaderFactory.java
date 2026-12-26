@@ -56,7 +56,7 @@ public class DefaultDownloaderFactory implements DownloaderFactory {
         if (i == 0) {
             segmentDownloaderFactoryCreateSegmentDownloaderFactory = createSegmentDownloaderFactory(DashDownloader.Factory.class.asSubclass(SegmentDownloaderFactory.class), factory);
         } else if (i == 1) {
-            try { segmentDownloaderFactoryCreateSegmentDownloaderFactory = createSegmentDownloaderFactory(Class.forName("androidx.media3.exoplayer.smoothstreaming.offline.SsDownloader$Factory").asSubclass(SegmentDownloaderFactory.class), factory); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { segmentDownloaderFactoryCreateSegmentDownloaderFactory = createSegmentDownloaderFactory(Class.forName("androidx.media3.exoplayer.smoothstreaming.offline.SsDownloader$Factory").asSubclass(SegmentDownloaderFactory.class), factory); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
             if (i != 2) {
                 throw new IllegalArgumentException(p_0008.O_0001.O_0005(i, "Unsupported type: "));

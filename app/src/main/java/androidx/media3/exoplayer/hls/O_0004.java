@@ -13,7 +13,7 @@ import java.util.Map;
 public final /* synthetic */ class O_0004 implements HlsExtractorFactory {
     @Override // androidx.media3.exoplayer.hls.HlsExtractorFactory
     public final HlsMediaChunkExtractor createExtractor(Uri uri, Format format, List list, TimestampAdjuster timestampAdjuster, Map map, ExtractorInput extractorInput, PlayerId playerId) {
-        try { return MediaParserHlsMediaChunkExtractor.lambda$static$0(uri, format, list, timestampAdjuster, map, extractorInput, playerId); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return MediaParserHlsMediaChunkExtractor.lambda$static$0(uri, format, list, timestampAdjuster, map, extractorInput, playerId); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.hls.HlsExtractorFactory

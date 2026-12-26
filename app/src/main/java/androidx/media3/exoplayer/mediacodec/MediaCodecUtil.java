@@ -328,7 +328,7 @@ public final class MediaCodecUtil {
             map.put(codecKey, o_0027CopyOf);
             return o_0027CopyOf;
         } catch (Throwable th) {
-            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

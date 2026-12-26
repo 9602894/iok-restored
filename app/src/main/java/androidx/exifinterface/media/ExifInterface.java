@@ -552,7 +552,7 @@ public class ExifInterface {
 
         @Override // java.io.InputStream
         public int available() {
-            try { return this.mDataInputStream.available(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.mDataInputStream.available(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // java.io.InputStream
@@ -567,13 +567,13 @@ public class ExifInterface {
         @Override // java.io.InputStream
         public int read() {
             this.mPosition++;
-            try { return this.mDataInputStream.read(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.mDataInputStream.read(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // java.io.DataInput
         public boolean readBoolean() {
             this.mPosition++;
-            try { return this.mDataInputStream.readBoolean(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.mDataInputStream.readBoolean(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // java.io.DataInput
@@ -589,17 +589,17 @@ public class ExifInterface {
         @Override // java.io.DataInput
         public char readChar() {
             this.mPosition += 2;
-            try { return this.mDataInputStream.readChar(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.mDataInputStream.readChar(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // java.io.DataInput
         public double readDouble() {
-            try { return Double.longBitsToDouble(readLong()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return Double.longBitsToDouble(readLong()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // java.io.DataInput
         public float readFloat() {
-            try { return Float.intBitsToFloat(readInt()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return Float.intBitsToFloat(readInt()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // java.io.DataInput
@@ -679,17 +679,17 @@ public class ExifInterface {
         @Override // java.io.DataInput
         public String readUTF() {
             this.mPosition += 2;
-            try { return this.mDataInputStream.readUTF(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.mDataInputStream.readUTF(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // java.io.DataInput
         public int readUnsignedByte() {
             this.mPosition++;
-            try { return this.mDataInputStream.readUnsignedByte(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return this.mDataInputStream.readUnsignedByte(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         public long readUnsignedInt() {
-            try { return ((long) readInt()) & 4294967295L; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return ((long) readInt()) & 4294967295L; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // java.io.DataInput
@@ -2015,8 +2015,8 @@ public class ExifInterface {
         if (exifAttribute == null || exifAttribute2 == null) {
             return;
         }
-        try { long[] jArrConvertToLongArray = ExifInterfaceUtils.convertToLongArray(exifAttribute.getValue(this.mExifByteOrder)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
-        try { long[] jArrConvertToLongArray2 = ExifInterfaceUtils.convertToLongArray(exifAttribute2.getValue(this.mExifByteOrder)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { long[] jArrConvertToLongArray = ExifInterfaceUtils.convertToLongArray(exifAttribute.getValue(this.mExifByteOrder)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+        try { long[] jArrConvertToLongArray2 = ExifInterfaceUtils.convertToLongArray(exifAttribute2.getValue(this.mExifByteOrder)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         if (jArrConvertToLongArray == null || jArrConvertToLongArray.length == 0) {
             Log.w(TAG, "stripOffsets should not be null or have zero length.");
             return;
@@ -2319,7 +2319,7 @@ public class ExifInterface {
         int intValue;
         ExifAttribute exifAttribute2 = (ExifAttribute) map.get(TAG_BITS_PER_SAMPLE);
         if (exifAttribute2 != null) {
-            try { int[] iArr = (int[]) exifAttribute2.getValue(this.mExifByteOrder); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { int[] iArr = (int[]) exifAttribute2.getValue(this.mExifByteOrder); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             int[] iArr2 = BITS_PER_SAMPLE_RGB;
             if (Arrays.equals(iArr2, iArr)) {
                 return true;
@@ -2373,7 +2373,7 @@ public class ExifInterface {
         if (exifAttribute == null || exifAttribute2 == null) {
             return false;
         }
-        try { return exifAttribute.getIntValue(this.mExifByteOrder) <= 512 && exifAttribute2.getIntValue(this.mExifByteOrder) <= 512; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return exifAttribute.getIntValue(this.mExifByteOrder) <= 512 && exifAttribute2.getIntValue(this.mExifByteOrder) <= 512; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private boolean isWebpFormat(byte[] bArr) {
@@ -2417,11 +2417,6 @@ public class ExifInterface {
                     if (z) {
                         Log.w(TAG, "Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.", e);
                     }
-                    addDefaultValuesForCompatibility();
-                    if (!z) {
-                        return;
-                    }
-                }
                     addDefaultValuesForCompatibility();
                     if (!z) {
                         return;
@@ -2536,7 +2531,7 @@ public class ExifInterface {
             Log.d(TAG, sbO_0017.toString());
             for (Map.Entry<String, ExifAttribute> entry : this.mAttributes[i].entrySet()) {
                 ExifAttribute value = entry.getValue();
-                try { Log.d(TAG, "tagName: " + entry.getKey() + ", tagType: " + value.toString() + ", tagValue: '" + value.getStringValue(this.mExifByteOrder) + "'"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { Log.d(TAG, "tagName: " + entry.getKey() + ", tagType: " + value.toString() + ", tagValue: '" + value.getStringValue(this.mExifByteOrder) + "'"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }
@@ -3601,7 +3596,7 @@ public class ExifInterface {
             }
         }
         if (this.mHasThumbnail) {
-            try { byteOrderedDataOutputStream.write(getThumbnailBytes()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { byteOrderedDataOutputStream.write(getThumbnailBytes()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         if (this.mMimeType == 14 && size2 % 2 == 1) {
             byteOrderedDataOutputStream.writeByte(0);
@@ -3693,7 +3688,7 @@ public class ExifInterface {
         ExifAttribute exifAttribute = getExifAttribute(str);
         if (exifAttribute != null) {
             if (!sTagSetForCompatibility.contains(str)) {
-                try { return exifAttribute.getStringValue(this.mExifByteOrder); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return exifAttribute.getStringValue(this.mExifByteOrder); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
             if (str.equals(TAG_GPS_TIMESTAMP)) {
                 int i = exifAttribute.format;
@@ -3702,7 +3697,7 @@ public class ExifInterface {
                     return null;
                 }
                 Rational[] rationalArr = null;
-                try { rationalArr = (Rational[]) exifAttribute.getValue(this.mExifByteOrder); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { rationalArr = (Rational[]) exifAttribute.getValue(this.mExifByteOrder); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 if (rationalArr == null || rationalArr.length != 3) {
                     Log.w(TAG, "Invalid GPS Timestamp array. array=" + Arrays.toString(rationalArr));
                     return null;
@@ -3715,7 +3710,7 @@ public class ExifInterface {
                 return String.format("%02d:%02d:%02d", numValueOf, numValueOf2, Integer.valueOf((int) (rational3.numerator / rational3.denominator)));
             }
             try {
-                try { return Double.toString(exifAttribute.getDoubleValue(this.mExifByteOrder)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { return Double.toString(exifAttribute.getDoubleValue(this.mExifByteOrder)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             } catch (NumberFormatException unused) {
             }
         }
@@ -3743,7 +3738,7 @@ public class ExifInterface {
             return d;
         }
         try {
-            try { return exifAttribute.getDoubleValue(this.mExifByteOrder); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return exifAttribute.getDoubleValue(this.mExifByteOrder); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (NumberFormatException unused) {
             return d;
         }
@@ -3851,7 +3846,7 @@ public class ExifInterface {
     public byte[] getThumbnail() {
         int i = this.mThumbnailCompression;
         if (i == 6 || i == 7) {
-            try { return getThumbnailBytes(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return getThumbnailBytes(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return null;
     }
@@ -4658,7 +4653,7 @@ public class ExifInterface {
                 FileInputStream fileInputStream = (FileInputStream) inputStream;
                 if (isSeekableFD(fileInputStream.getFD())) {
                     this.mAssetInputStream = null;
-                    try { this.mSeekableFileDescriptor = fileInputStream.getFD(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { this.mSeekableFileDescriptor = fileInputStream.getFD(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 } else {
                     this.mAssetInputStream = null;
                     this.mSeekableFileDescriptor = null;

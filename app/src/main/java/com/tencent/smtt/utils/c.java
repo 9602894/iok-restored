@@ -15,11 +15,11 @@ public class c implements Closeable {
     public c(File file) {
         this.c = new byte[8];
         this.b = file;
-        try { this.a = new RandomAccessFile(file, "r"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.a = new RandomAccessFile(file, "r"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public final int a(byte[] bArr) {
-        try { return this.a.read(bArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.a.read(bArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public final int b() throws IOException {

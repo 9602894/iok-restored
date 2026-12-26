@@ -140,11 +140,11 @@ public class AppCompatViewInflater {
             } else {
                 str3 = str;
             }
-            try { constructor = Class.forName(str3, false, context.getClassLoader()).asSubclass(View.class).getConstructor(sConstructorSignature); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { constructor = Class.forName(str3, false, context.getClassLoader()).asSubclass(View.class).getConstructor(sConstructorSignature); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             simpleArrayMap.put(str, constructor);
         }
         constructor.setAccessible(true);
-        try { return constructor.newInstance(this.mConstructorArgs); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return constructor.newInstance(this.mConstructorArgs); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private View createViewFromTag(Context context, String str, AttributeSet attributeSet) {

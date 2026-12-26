@@ -321,7 +321,7 @@ public abstract class O_0001 {
 
     public static String O_0011(String str) {
         HttpURLConnection httpURLConnection = null;
-        try { httpURLConnection = (HttpURLConnection) new URL(str).openConnection(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { httpURLConnection = (HttpURLConnection) new URL(str).openConnection(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         httpURLConnection.setInstanceFollowRedirects(false);
         httpURLConnection.setConnectTimeout(5000);
         return httpURLConnection.getHeaderField("location");

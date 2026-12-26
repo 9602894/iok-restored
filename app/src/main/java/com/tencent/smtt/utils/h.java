@@ -38,7 +38,7 @@ public class h {
         c = sbO_00202.toString().getBytes();
         this.d = Cipher.getInstance("RSA/ECB/NoPadding");
         this.d.init(1, KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(android.util.Base64.decode((d() + e()).getBytes(), 0))));
-        try { b = b(this.d.doFinal(c)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { b = b(this.d.doFinal(c)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         SecretKey secretKeyGenerateSecret = SecretKeyFactory.getInstance("DESede").generateSecret(new DESedeKeySpec(g.getBytes()));
         Cipher cipher = Cipher.getInstance("DESede/ECB/PKCS5Padding");
         this.e = cipher;
@@ -87,7 +87,7 @@ public class h {
     }
 
     public byte[] a(byte[] bArr) {
-        try { return this.e.doFinal(bArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return this.e.doFinal(bArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public byte[] c(byte[] bArr) {
@@ -131,7 +131,7 @@ public class h {
         SecretKey secretKeyGenerateSecret = SecretKeyFactory.getInstance("DESede").generateSecret(new DESedeKeySpec(str.getBytes()));
         Cipher cipher = Cipher.getInstance("DESede/ECB/PKCS5Padding");
         cipher.init(1, secretKeyGenerateSecret);
-        try { return cipher.doFinal(bArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return cipher.doFinal(bArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static byte[] b(byte[] bArr, String str) {

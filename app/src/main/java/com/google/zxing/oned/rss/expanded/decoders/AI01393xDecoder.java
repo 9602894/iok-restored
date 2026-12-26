@@ -32,7 +32,7 @@ final class AI01393xDecoder extends AI01decoder {
             sb.append('0');
         }
         sb.append(iExtractNumericValueFromBitArray2);
-        try { sb.append(getGeneralDecoder().decodeGeneralPurposeField(60, null).getNewString()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { sb.append(getGeneralDecoder().decodeGeneralPurposeField(60, null).getNewString()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         return sb.toString();
     }
 }

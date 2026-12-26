@@ -92,7 +92,7 @@ final class PsBinarySearchSeeker extends BinarySearchSeeker {
             long position = extractorInput.getPosition();
             int iMin = (int) Math.min(20000L, extractorInput.getLength() - position);
             this.packetBuffer.reset(iMin);
-            try { extractorInput.peekFully(this.packetBuffer.getData(), 0, iMin); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { extractorInput.peekFully(this.packetBuffer.getData(), 0, iMin); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             return searchForScrValueInBuffer(this.packetBuffer, j, position);
         }
 

@@ -17,14 +17,14 @@ public final class EAN8Reader extends UPCEANReader {
         int size = bitArray.getSize();
         int i = iArr[1];
         for (int i2 = 0; i2 < 4 && i < size; i2++) {
-            try { sb.append((char) (UPCEANReader.decodeDigit(bitArray, iArr2, i, UPCEANReader.L_PATTERNS) + 48)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { sb.append((char) (UPCEANReader.decodeDigit(bitArray, iArr2, i, UPCEANReader.L_PATTERNS) + 48)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             for (int i3 : iArr2) {
                 i += i3;
             }
         }
         int i4 = UPCEANReader.findGuardPattern(bitArray, i, true, UPCEANReader.MIDDLE_PATTERN)[1];
         for (int i5 = 0; i5 < 4 && i4 < size; i5++) {
-            try { sb.append((char) (UPCEANReader.decodeDigit(bitArray, iArr2, i4, UPCEANReader.L_PATTERNS) + 48)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { sb.append((char) (UPCEANReader.decodeDigit(bitArray, iArr2, i4, UPCEANReader.L_PATTERNS) + 48)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             for (int i6 : iArr2) {
                 i4 += i6;
             }

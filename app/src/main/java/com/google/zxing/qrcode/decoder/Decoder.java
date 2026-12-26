@@ -36,11 +36,11 @@ public final class Decoder {
     }
 
     public DecoderResult decode(boolean[][] zArr, Map<DecodeHintType, ?> map) {
-        try { return decode(BitMatrix.parse(zArr), map); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return decode(BitMatrix.parse(zArr), map); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public DecoderResult decode(BitMatrix bitMatrix) {
-        try { return decode(bitMatrix, (Map<DecodeHintType, ?>) null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { return decode(bitMatrix, (Map<DecodeHintType, ?>) null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public DecoderResult decode(BitMatrix bitMatrix, Map<DecodeHintType, ?> map) throws ChecksumException, FormatException {
@@ -49,7 +49,7 @@ public final class Decoder {
         FormatException formatException = null;
         try {
             return decode(bitMatrixParser, map);
-        } catch (Exception e2) {
+        } catch (ChecksumException | FormatException e2) {
             
             try {
                 bitMatrixParser.remask();
@@ -60,18 +60,35 @@ public final class Decoder {
                 DecoderResult decoderResultDecode = decode(bitMatrixParser, map);
                 decoderResultDecode.setOther(new QRCodeDecoderMetaData(true));
                 return decoderResultDecode;
-            } catch (Exception unused) {
+            } catch (ChecksumException | FormatException unused) {
                 if (formatException != null) {
                     throw formatException;
                 }
                 throw e2;
             }
         }
-            int i2 = 0;
-            while (i2 < numDataCodewords2) {
-                bArr[i] = codewords[i2];
+    }
+
+    private DecoderResult decode(BitMatrixParser bitMatrixParser, Map<DecodeHintType, ?> map) throws ChecksumException, FormatException {
+        Version version = bitMatrixParser.readVersion();
+        ErrorCorrectionLevel errorCorrectionLevel = bitMatrixParser.readFormatInformation().getErrorCorrectionLevel();
+        DataBlock[] dataBlocks = DataBlock.getDataBlocks(bitMatrixParser.readCodewords(), version, errorCorrectionLevel);
+        int i = 0;
+        for (DataBlock dataBlock : dataBlocks) {
+            i += dataBlock.getNumDataCodewords();
+        }
+        byte[] bArr = new byte[i];
+        int i2 = 0;
+        int iCorrectErrors = 0;
+        for (DataBlock dataBlock2 : dataBlocks) {
+            byte[] codewords = dataBlock2.getCodewords();
+            int numDataCodewords2 = dataBlock2.getNumDataCodewords();
+            iCorrectErrors += correctErrors(codewords, numDataCodewords2);
+            int i3 = 0;
+            while (i3 < numDataCodewords2) {
+                bArr[i2] = codewords[i3];
+                i3++;
                 i2++;
-                i++;
             }
         }
         DecoderResult decoderResultDecode = DecodedBitStreamParser.decode(bArr, version, errorCorrectionLevel, map);

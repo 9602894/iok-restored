@@ -611,13 +611,13 @@ class HlsChunkSource {
     public void maybeThrowError() {
         IOException iOException = this.fatalError;
         if (iOException != null) {
-            try { throw iOException; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { throw iOException; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         Uri uri = this.lastPlaylistErrorUrl;
         if (uri == null || !uri.equals(this.nextChunkStuckOnPlaylistUrl)) {
             return;
         }
-        try { this.playlistTracker.maybeThrowPlaylistRefreshError(this.lastPlaylistErrorUrl); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.playlistTracker.maybeThrowPlaylistRefreshError(this.lastPlaylistErrorUrl); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public boolean obtainsChunksForPlaylist(Uri uri) {
