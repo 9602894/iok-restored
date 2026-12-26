@@ -1,0 +1,14 @@
+-encoding
+UTF-8
+-source
+17
+-target
+17
+-nowarn
+-Xmaxerrs
+100000
+-cp
+/home/hatch/workspace/iok-restore/toolchain/android-sdk/platforms/android-35/android.jar:/home/hatch/workspace/iok-restore/toolchain/jars/jsr305-3.0.2.jar:/home/hatch/workspace/iok-restore/toolchain/jars/error_prone_annotations-2.36.0.jar:/home/hatch/workspace/iok-restore/toolchain/jars/checker-qual-3.49.0.jar:/home/hatch/workspace/iok-restore/toolchain/jars/javax.inject-1.jar:/home/hatch/workspace/iok-restore/toolchain/jars/cdi-api-2.0.SP1.jar:/home/hatch/workspace/iok-restore/toolchain/jars/javax.el-api-3.0.0.jar:/home/hatch/workspace/iok-restore/toolchain/jars/javax.interceptor-api-1.2.jar:/home/hatch/workspace/iok-restore/toolchain/jars/javax.annotation-api-1.3.2.jar:/home/hatch/workspace/iok-restore/toolchain/jars/animal-sniffer-annotations-1.24.jar:/home/hatch/workspace/iok-restore/toolchain/jars/annotations-24.1.0.jar:/home/hatch/workspace/iok-restore/toolchain/jars/j2objc-annotations-3.0.0.jar:/home/hatch/workspace/iok-restore/toolchain/jars/kotlin-stdlib-1.9.24.jar:/home/hatch/workspace/iok-restore/toolchain/jars/kotlin-annotations-jvm-2.0.21.jar:/home/hatch/workspace/iok-restore/toolchain/jars/compile-stubs.jar
+-d
+/tmp/classes
+@/tmp/sources.txt

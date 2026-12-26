@@ -1,0 +1,94 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    // NOTE: namespace is intentionally NOT com.player.ku9pz. The decompiled
+    // com.player.ku9pz.R class (with final resource ids pinned by
+    // res/values/public.xml) is kept as a regular source file because the
+    // code uses R.id values in switch-case labels, which requires compile-time
+    // constants. AGP generates its own R under this namespace; it is unused.
+    namespace 'com.player.ku9pz.generated'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.player.ku9pz'
+        minSdk 21
+        //noinspection ExpiringTargetSdkVersion,ExpiredTargetSdkVersion
+        targetSdk 29
+        versionCode 17
+        versionName 'py_m_2.0.3.2_20260612_1725'
+        multiDexEnabled true
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    buildFeatures {
+        buildConfig false
+    }
+
+    packaging {
+        resources {
+            excludes += [
+                'META-INF/*.SF',
+                'META-INF/*.DSA',
+                'META-INF/*.RSA',
+                'META-INF/INDEX.LIST',
+                'META-INF/DEPENDENCIES'
+            ]
+            pickFirsts += [
+                'META-INF/AL2.0',
+                'META-INF/LGPL2.1'
+            ]
+        }
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+
+    aaptOptions {
+        noCompress 'imy'
+    }
+}
+
+dependencies {
+    // All library code from the unpack is present as decompiled source under
+    // app/src/main/java, so no library dependencies are declared. Only the
+    // JDK desugaring runtime (for java.time etc. on minSdk 21) is external.
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+    // Annotation-only libraries referenced by the decompiled sources.
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+    compileOnly 'com.google.errorprone:error_prone_annotations:2.36.0'
+    compileOnly 'org.checkerframework:checker-qual:3.49.0'
+    compileOnly 'javax.inject:javax.inject:1'
+    compileOnly 'javax.enterprise:cdi-api:2.0.SP1'
+    compileOnly 'org.codehaus.mojo:animal-sniffer-annotations:1.24'
+    compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+    compileOnly 'org.jetbrains:annotations:24.1.0'
+    compileOnly 'com.google.j2objc:j2objc-annotations:3.0.0'
+    compileOnly 'org.jetbrains.kotlin:kotlin-annotations-jvm:2.0.21'
+    // Compile-time stubs for hidden Android runtime classes (sun.net.*).
+    compileOnly files('libs/compile-stubs.jar')
+}

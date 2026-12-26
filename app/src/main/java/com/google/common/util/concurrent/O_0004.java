@@ -1,0 +1,20 @@
+package com.google.common.util.concurrent;
+
+import java.lang.reflect.Field;
+import java.security.PrivilegedExceptionAction;
+import sun.misc.Unsafe;
+
+/* JADX INFO: loaded from: classes2.dex */
+public final class O_0004 implements PrivilegedExceptionAction {
+    public static Unsafe O_0001() throws IllegalAccessException {
+        for (Field field : Unsafe.class.getDeclaredFields()) {
+            field.setAccessible(true);
+            Object obj = field.get(null);
+            if (Unsafe.class.isInstance(obj)) {
+                return (Unsafe) Unsafe.class.cast(obj);
+            }
+        }
+        throw new NoSuchFieldError("the Unsafe");
+    }
+
+}

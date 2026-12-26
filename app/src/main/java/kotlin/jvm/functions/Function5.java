@@ -1,0 +1,8 @@
+package kotlin.jvm.functions;
+
+import p_0048.O_0001;
+
+/* JADX INFO: loaded from: classes2.dex */
+public interface Function5<P1, P2, P3, P4, P5, R> extends O_0001 {
+    R invoke(P1 p1, P2 p2, P3 p3, P4 p4, P5 p5);
+}

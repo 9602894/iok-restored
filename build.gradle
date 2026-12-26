@@ -1,0 +1,22 @@
+// Top-level build file. The unpack contained no Gradle wrapper; one is
+// provided in gradle/wrapper so `./gradlew assembleDebug` works anywhere.
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.10.1'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}
