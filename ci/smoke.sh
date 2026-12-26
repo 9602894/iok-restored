@@ -48,6 +48,9 @@ grep -E 'mCurrentFocus|mFocusedApp' focus.txt || true
 adb shell dumpsys activity activities >> focus.txt 2>/dev/null || true
 grep -E 'ResumedActivity|topResumedActivity' focus.txt | head -5 || true
 if [ -n "${PID:-}" ]; then adb shell kill -3 "$PID" 2>/dev/null || true; sleep 3; fi
+adb root >/dev/null 2>&1 || true
+adb pull /data/anr/traces.txt traces.txt >/dev/null 2>&1 || true
+if [ -s traces.txt ]; then echo "=== traces.txt (main thread) ==="; grep -A 30 'Cmd line: '"$PKG" traces.txt | head -40; fi
 
 adb logcat -d > logcat.txt 2>/dev/null || true
 adb shell screencap -p /sdcard/smoke.png >/dev/null 2>&1 || true
@@ -80,6 +83,10 @@ if grep -q "FATAL EXCEPTION" logcat.txt && grep -A2 "FATAL EXCEPTION" logcat.txt
   CRASHED=1
 fi
 
+if grep -q "Application Not Responding: $PKG" focus.txt 2>/dev/null; then
+  echo "SMOKE FAIL: ANR dialog for $PKG (main thread stuck)"
+  CRASHED=1
+fi
 if [ -s focus.txt ] && ! grep -q "$PKG" focus.txt; then
   echo "SMOKE FAIL: $PKG not in window/activity focus dump (UI never came up?)"
   CRASHED=1
