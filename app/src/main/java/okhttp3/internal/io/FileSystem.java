@@ -81,13 +81,13 @@ public interface FileSystem {
 
     Sink appendingSink(File file);
 
-    void delete(File file);
+    void delete(File file) throws IOException;
 
-    void deleteContents(File file);
+    void deleteContents(File file) throws IOException;
 
     boolean exists(File file);
 
-    void rename(File file, File file2);
+    void rename(File file, File file2) throws IOException;
 
     Sink sink(File file);
 

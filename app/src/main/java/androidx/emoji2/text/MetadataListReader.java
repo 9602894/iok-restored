@@ -151,13 +151,13 @@ class MetadataListReader {
 
         long getPosition();
 
-        int readTag();
+        int readTag() throws IOException;
 
-        long readUnsignedInt();
+        long readUnsignedInt() throws IOException;
 
-        int readUnsignedShort();
+        int readUnsignedShort() throws IOException;
 
-        void skip(int i);
+        void skip(int i) throws IOException;
     }
 
     private MetadataListReader() {

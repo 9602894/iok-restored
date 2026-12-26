@@ -243,7 +243,7 @@ public class b {
     /* JADX WARN: Type inference failed for: r2v6 */
     /* JADX WARN: Type inference failed for: r2v7 */
     /* JADX WARN: Type inference failed for: r2v8 */
-    public static String a(Context context, boolean z, File file) throws Throwable {
+    public static String a(Context context, boolean z, File file) throws Throwable, Exception {
         if (file == null || !file.exists()) {
             return "";
         }
@@ -371,7 +371,7 @@ public class b {
         return matcher == null || !matcher.find();
     }
 
-    private static Certificate[] a(JarFile jarFile, JarEntry jarEntry, byte[] bArr) throws IOException {
+    private static Certificate[] a(JarFile jarFile, JarEntry jarEntry, byte[] bArr) throws IOException, Exception {
         InputStream inputStream = jarFile.getInputStream(jarEntry);
         while (inputStream.read(bArr, 0, bArr.length) != -1) {
         }

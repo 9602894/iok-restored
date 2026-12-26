@@ -72,7 +72,7 @@ public abstract class O_0003 extends O_0001 implements O_0005 {
     }
 
     @Override // org.eclipse.jetty.util.component.O_0001
-    public void doStart() {
+    public void doStart() throws Throwable {
         for (O_0002 o_0002 : (O_0002) this.f4504O_0001) {
             if (o_0002.f4503O_0002) {
                 Object obj = o_0002.f4502O_0001;

@@ -121,7 +121,7 @@ public interface VideoSink {
 
     void release();
 
-    void render(long j, long j2);
+    void render(long j, long j2) throws VideoSinkException;
 
     void setBufferTimestampAdjustmentUs(long j);
 

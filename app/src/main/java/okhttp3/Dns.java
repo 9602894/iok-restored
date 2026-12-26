@@ -23,5 +23,5 @@ public interface Dns {
         }
     };
 
-    List<InetAddress> lookup(String str);
+    List<InetAddress> lookup(String str) throws UnknownHostException;
 }

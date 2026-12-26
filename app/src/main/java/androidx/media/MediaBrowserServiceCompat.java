@@ -788,7 +788,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
 
         void onConnectFailed() throws RemoteException;
 
-        void onLoadChildren(String str, List<MediaBrowserCompat.MediaItem> list, Bundle bundle, Bundle bundle2);
+        void onLoadChildren(String str, List<MediaBrowserCompat.MediaItem> list, Bundle bundle, Bundle bundle2) throws RemoteException;
     }
 
     public static class ServiceCallbacksCompat implements ServiceCallbacks {

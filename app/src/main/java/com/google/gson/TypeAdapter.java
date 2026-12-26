@@ -47,7 +47,7 @@ public abstract class TypeAdapter<T> {
         };
     }
 
-    public abstract T read(JsonReader jsonReader) throws IOException;
+    public abstract T read(JsonReader jsonReader) throws IOException, IllegalAccessException;
 
     public final void toJson(Writer writer, T t) throws IOException {
         write(new JsonWriter(writer), t);
@@ -63,7 +63,7 @@ public abstract class TypeAdapter<T> {
         }
     }
 
-    public abstract void write(JsonWriter jsonWriter, T t) throws IOException;
+    public abstract void write(JsonWriter jsonWriter, T t) throws IOException, IllegalAccessException;
 
     public final T fromJson(String str) {
         return fromJson(new StringReader(str));

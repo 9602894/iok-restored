@@ -69,7 +69,7 @@ public abstract class AbstractActionExecutor implements ActionExecutor {
         }
     }
 
-    public abstract void execute(ActionInvocation<LocalService> actionInvocation, Object obj);
+    public abstract void execute(ActionInvocation<LocalService> actionInvocation, Object obj) throws Exception, ActionException;
 
     public Map<ActionArgument<LocalService>, StateVariableAccessor> getOutputArgumentAccessors() {
         return this.outputArgumentAccessors;

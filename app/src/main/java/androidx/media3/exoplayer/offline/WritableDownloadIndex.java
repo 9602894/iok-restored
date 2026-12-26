@@ -17,5 +17,5 @@ public interface WritableDownloadIndex extends DownloadIndex {
 
     void setStopReason(int i) throws DatabaseIOException;
 
-    void setStopReason(String str, int i);
+    void setStopReason(String str, int i) throws DatabaseIOException;
 }

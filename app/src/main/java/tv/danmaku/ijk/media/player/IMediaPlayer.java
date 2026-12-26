@@ -117,9 +117,9 @@ public interface IMediaPlayer {
     void setDataSource(Context context, Uri uri) throws IOException;
 
     @TargetApi(14)
-    void setDataSource(Context context, Uri uri, Map<String, String> map);
+    void setDataSource(Context context, Uri uri, Map<String, String> map) throws IOException;
 
-    void setDataSource(FileDescriptor fileDescriptor);
+    void setDataSource(FileDescriptor fileDescriptor) throws IOException;
 
     void setDataSource(String str);
 

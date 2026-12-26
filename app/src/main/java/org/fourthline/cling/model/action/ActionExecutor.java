@@ -4,5 +4,5 @@ import org.fourthline.cling.model.meta.LocalService;
 
 /* JADX INFO: loaded from: classes2.dex */
 public interface ActionExecutor {
-    void execute(ActionInvocation<LocalService> actionInvocation) throws ActionException;
+    void execute(ActionInvocation<LocalService> actionInvocation) throws ActionException, Exception;
 }

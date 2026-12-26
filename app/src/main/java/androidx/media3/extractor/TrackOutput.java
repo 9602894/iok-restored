@@ -60,7 +60,7 @@ public interface TrackOutput {
 
     int sampleData(DataReader dataReader, int i, boolean z) throws EOFException;
 
-    int sampleData(DataReader dataReader, int i, boolean z, int i2);
+    int sampleData(DataReader dataReader, int i, boolean z, int i2) throws EOFException;
 
     void sampleData(ParsableByteArray parsableByteArray, int i);
 

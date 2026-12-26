@@ -511,21 +511,21 @@ class CachedContentIndex {
     }
 
     public interface Storage {
-        void delete();
+        void delete() throws DatabaseIOException;
 
-        boolean exists();
+        boolean exists() throws DatabaseIOException;
 
         void initialize(long j);
 
-        void load(HashMap<String, CachedContent> map, SparseArray<String> sparseArray);
+        void load(HashMap<String, CachedContent> map, SparseArray<String> sparseArray) throws DatabaseIOException;
 
         void onRemove(CachedContent cachedContent, boolean z);
 
         void onUpdate(CachedContent cachedContent);
 
-        void storeFully(HashMap<String, CachedContent> map);
+        void storeFully(HashMap<String, CachedContent> map) throws Throwable;
 
-        void storeIncremental(HashMap<String, CachedContent> map);
+        void storeIncremental(HashMap<String, CachedContent> map) throws Throwable;
     }
 
     public CachedContentIndex(DatabaseProvider databaseProvider) {

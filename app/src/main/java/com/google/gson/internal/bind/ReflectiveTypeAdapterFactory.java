@@ -97,9 +97,9 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
             this.deserialized = z2;
         }
 
-        public abstract void read(JsonReader jsonReader, Object obj);
+        public abstract void read(JsonReader jsonReader, Object obj) throws IllegalAccessException;
 
-        public abstract void write(JsonWriter jsonWriter, Object obj);
+        public abstract void write(JsonWriter jsonWriter, Object obj) throws IllegalAccessException;
 
         public abstract boolean writeField(Object obj);
     }

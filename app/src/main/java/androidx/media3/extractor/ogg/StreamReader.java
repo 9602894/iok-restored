@@ -180,7 +180,7 @@ abstract class StreamReader {
     }
 
     @EnsuresNonNullIf(expression = {"#3.format"}, result = false)
-    public abstract boolean readHeaders(ParsableByteArray parsableByteArray, long j, SetupData setupData);
+    public abstract boolean readHeaders(ParsableByteArray parsableByteArray, long j, SetupData setupData) throws ParserException;
 
     public void reset(boolean z) {
         if (z) {

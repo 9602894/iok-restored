@@ -31,7 +31,7 @@ public abstract class O_0001 extends org.eclipse.jetty.util.component.O_0003 imp
     }
 
     @Override // org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
-    public void doStart() {
+    public void doStart() throws Throwable {
         ((p_0034.O_0005) f1961O_0006).O_0006("starting {}", this);
         super.doStart();
     }

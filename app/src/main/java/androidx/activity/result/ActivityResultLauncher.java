@@ -16,7 +16,7 @@ public abstract class ActivityResultLauncher<I> {
         launch(i, null);
     }
 
-    public abstract void launch(@SuppressLint({"UnknownNullness"}) I i, @Nullable ActivityOptionsCompat activityOptionsCompat);
+    public abstract void launch(@SuppressLint({"UnknownNullness"}) I i, @Nullable ActivityOptionsCompat activityOptionsCompat) throws Exception;
 
     @MainThread
     public abstract void unregister();

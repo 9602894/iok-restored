@@ -82,7 +82,7 @@ public abstract class O_0001 extends org.eclipse.jetty.util.component.O_0003 imp
     /* JADX WARN: Type inference failed for: r2v8, types: [p_0102.O_0005, org.eclipse.jetty.util.component.O_0001] */
     /* JADX WARN: Type inference failed for: r3v4, types: [p_0102.O_0005, org.eclipse.jetty.util.component.O_0001] */
     @Override // org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
-    public void doStart() {
+    public void doStart() throws Exception {
         int i = 1;
         if (this.f1838O_0003 == null) {
             throw new IllegalStateException("No server");
