@@ -386,7 +386,6 @@ public final class MediaCodecUtil {
                                                     try {
                                                         arrayList.add(MediaCodecInfo.newInstance(name, str2, codecMimeType, capabilitiesForType, zIsHardwareAccelerated, zIsSoftwareOnly, zIsVendor, false, false));
                                                     } catch (Exception e) {
-                                                        e = e;
                                                         str = name;
                                                         if (Build.VERSION.SDK_INT <= 23) {
                                                         }
@@ -395,16 +394,15 @@ public final class MediaCodecUtil {
                                                     }
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
                                                 i = i3;
                                                 z = zSecureDecodersExplicit;
                                                 i2 = codecCount;
                                                 str = name;
                                                 if (Build.VERSION.SDK_INT <= 23 || arrayList.isEmpty()) {
-                                                    Log.e(TAG, "Failed to query codec " + str + " (" + codecMimeType + ")");
-                                                    throw e;
+                                                    Log.e2(TAG, "Failed to query codec " + str + " (" + codecMimeType + ")");
+                                                    throw e2;
                                                 }
-                                                Log.e(TAG, "Skipping codec " + str + " (failed to query capabilities)");
+                                                Log.e2(TAG, "Skipping codec " + str + " (failed to query capabilities)");
                                                 i3 = i + 1;
                                                 codecKey2 = codecKey;
                                                 codecCount = i2;
@@ -425,14 +423,12 @@ public final class MediaCodecUtil {
                                                     arrayList.add(MediaCodecInfo.newInstance(sb.toString(), str2, codecMimeType, capabilitiesForType, zIsHardwareAccelerated, zIsSoftwareOnly, zIsVendor, false, true));
                                                     return arrayList;
                                                 } catch (Exception e3) {
-                                                    e = e3;
                                                     if (Build.VERSION.SDK_INT <= 23) {
                                                     }
-                                                    Log.e(TAG, "Failed to query codec " + str + " (" + codecMimeType + ")");
-                                                    throw e;
+                                                    Log.e3(TAG, "Failed to query codec " + str + " (" + codecMimeType + ")");
+                                                    throw e3;
                                                 }
                                             } catch (Exception e4) {
-                                                e = e4;
                                                 str = name;
                                             }
                                         }
@@ -448,7 +444,6 @@ public final class MediaCodecUtil {
                                 i2 = codecCount;
                             }
                         } catch (Exception e5) {
-                            e = e5;
                             codecMimeType = codecMimeType;
                             str = name;
                             i = i3;

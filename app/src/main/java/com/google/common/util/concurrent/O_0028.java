@@ -93,8 +93,7 @@ public final class O_0028 implements Runnable {
                                     o_0013.O_0006(o_0005, true);
                                     return;
                                 } catch (IOException e2) {
-                                    e = e2;
-                                    ((p_0034.O_0005) org.eclipse.jetty.client.O_0019.f4267O_0002).O_0005(e);
+                                    ((p_0034.O_0005) org.eclipse.jetty.client.O_0019.f4267O_0002).O_0005(e2);
                                     return;
                                 }
                             }
@@ -122,8 +121,7 @@ public final class O_0028 implements Runnable {
                                 o_0013.O_0006(o_0005, true);
                                 return;
                             } catch (IOException e4) {
-                                e = e4;
-                                ((p_0034.O_0005) org.eclipse.jetty.client.O_0019.f4267O_0002).O_0005(e);
+                                ((p_0034.O_0005) org.eclipse.jetty.client.O_0019.f4267O_0002).O_0005(e4);
                                 return;
                             }
                         }

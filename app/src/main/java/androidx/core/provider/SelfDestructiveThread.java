@@ -33,7 +33,7 @@ public class SelfDestructiveThread {
         @Override // android.os.Handler.Callback
         public boolean handleMessage(Message message) {
             int i = message.what;
-            if (i == 0) {
+            if (i == null) {
                 SelfDestructiveThread.this.onDestruction();
                 return true;
             }

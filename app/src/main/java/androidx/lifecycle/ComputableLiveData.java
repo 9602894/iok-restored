@@ -113,7 +113,7 @@ public abstract class ComputableLiveData<T> {
         this.invalid = new AtomicBoolean(true);
         final int i = 0;
         this.computing = new AtomicBoolean(false);
-        this.refreshRunnable = new Runnable(this) { // from class: androidx.lifecycle.O_0001
+        this.refreshRunnable = new Runnable() { // from class: androidx.lifecycle.O_0001
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ ComputableLiveData f2246O_0002;
@@ -135,7 +135,7 @@ public abstract class ComputableLiveData<T> {
             }
         };
         final int i2 = 1;
-        this.invalidationRunnable = new Runnable(this) { // from class: androidx.lifecycle.O_0001
+        this.invalidationRunnable = new Runnable() { // from class: androidx.lifecycle.O_0001
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ ComputableLiveData f2246O_0002;

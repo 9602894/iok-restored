@@ -80,7 +80,7 @@ public final class Http2 {
     }
 
     public static String formatFlags(byte b, byte b2) {
-        if (b2 == 0) {
+        if (b2 == null) {
             return "";
         }
         if (b != 2 && b != 3) {

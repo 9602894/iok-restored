@@ -217,40 +217,40 @@ public final class O_0012 extends p_0095.O_0008 {
                                 ((p_0034.O_0005) o_00062).O_0016(e5);
                                 Throwable rootCause = ((p_0065.O_0007) e5).getRootCause();
                                 if (rootCause != null) {
-                                    th = rootCause;
+                                    e5 = rootCause;
                                 }
                             }
-                            if (!(th instanceof org.eclipse.jetty.http.O_0005)) {
-                                throw ((org.eclipse.jetty.http.O_0005) th);
+                            if (!(e5 instanceof org.eclipse.jetty.http.O_0005)) {
+                                throw ((org.eclipse.jetty.http.O_0005) e5);
                             }
-                            if (!(th instanceof O_0018)) {
-                                throw ((O_0018) th);
+                            if (!(e5 instanceof O_0018)) {
+                                throw ((O_0018) e5);
                             }
-                            if (!(th instanceof p_0024.O_0017)) {
-                                throw ((p_0024.O_0017) th);
+                            if (!(e5 instanceof p_0024.O_0017)) {
+                                throw ((p_0024.O_0017) e5);
                             }
                             if (((p_0034.O_0005) o_00062).O_0004()) {
                                 O_0017 o_00174 = (O_0017) o_0002;
-                                ((p_0034.O_0005) o_00062).O_0011(o_00174.O_0008(), th);
+                                ((p_0034.O_0005) o_00062).O_0011(o_00174.O_0008(), e5);
                                 ((p_0034.O_0005) o_00062).O_0006(o_00174.toString(), new Object[0]);
-                            } else if (!(th instanceof IOException) || (th instanceof O_0015)) {
-                                ((p_0034.O_0005) o_00062).O_0003(((O_0017) o_0002).O_0008(), th);
+                            } else if (!(e5 instanceof IOException) || (e5 instanceof O_0015)) {
+                                ((p_0034.O_0005) o_00062).O_0003(((O_0017) o_0002).O_0008(), e5);
                             } else {
                                 O_0017 o_00175 = (O_0017) o_0002;
-                                ((p_0034.O_0005) o_00062).O_0015("Error Processing URI: {} - ({}) {}", o_00175.O_0008(), th.getClass().getName(), th.getMessage());
+                                ((p_0034.O_0005) o_00062).O_0015("Error Processing URI: {} - ({}) {}", o_00175.O_0008(), e5.getClass().getName(), e5.getMessage());
                                 p_0034.O_0006 o_00063 = f4423O_0031;
                                 if (((p_0034.O_0005) o_00063).O_0004()) {
-                                    ((p_0034.O_0005) o_00063).O_0003(o_00175.O_0008(), th);
+                                    ((p_0034.O_0005) o_00063).O_0003(o_00175.O_0008(), e5);
                                 }
                             }
                             o_00172 = (O_0017) o_0002;
-                            o_00172.O_0014(th.getClass(), "javax.servlet.error.exception_type");
-                            o_00172.O_0014(th, "javax.servlet.error.exception");
+                            o_00172.O_0014(e5.getClass(), "javax.servlet.error.exception_type");
+                            o_00172.O_0014(e5, "javax.servlet.error.exception");
                             if (!o_0003.O_0012()) {
-                                ((p_0034.O_0005) o_00062).O_0006("Response already committed for handling " + th, new Object[0]);
-                            } else if (th instanceof O_0015) {
+                                ((p_0034.O_0005) o_00062).O_0006("Response already committed for handling " + e5, new Object[0]);
+                            } else if (e5 instanceof O_0015) {
                                 o_0003.O_0009(TbsListener.ErrorCode.INFO_CODE_MINIQB);
-                            } else if (((O_0015) th).isPermanent()) {
+                            } else if (((O_0015) e5).isPermanent()) {
                                 o_0003.O_0009(TbsListener.ErrorCode.INFO_CORE_NOT_EXIST);
                             } else {
                                 o_0003.O_0009(503);
@@ -264,33 +264,33 @@ public final class O_0012 extends p_0095.O_0008 {
                             o_00172.O_0001().O_0009();
                         }
                         ((p_0034.O_0005) o_00062).O_0005(e5);
-                        th = e5;
-                        if (!(th instanceof org.eclipse.jetty.http.O_0005)) {
-                            throw ((org.eclipse.jetty.http.O_0005) th);
+                        
+                        if (!(e5 instanceof org.eclipse.jetty.http.O_0005)) {
+                            throw ((org.eclipse.jetty.http.O_0005) e5);
                         }
-                        if (!(th instanceof O_0018)) {
-                            throw ((O_0018) th);
+                        if (!(e5 instanceof O_0018)) {
+                            throw ((O_0018) e5);
                         }
-                        if (!(th instanceof p_0024.O_0017)) {
-                            throw ((p_0024.O_0017) th);
+                        if (!(e5 instanceof p_0024.O_0017)) {
+                            throw ((p_0024.O_0017) e5);
                         }
                         if (((p_0034.O_0005) o_00062).O_0004()) {
                             O_0017 o_00176 = (O_0017) o_0002;
-                            ((p_0034.O_0005) o_00062).O_0011(o_00176.O_0008(), th);
+                            ((p_0034.O_0005) o_00062).O_0011(o_00176.O_0008(), e5);
                             ((p_0034.O_0005) o_00062).O_0006(o_00176.toString(), new Object[0]);
-                        } else if (th instanceof IOException) {
-                            ((p_0034.O_0005) o_00062).O_0003(((O_0017) o_0002).O_0008(), th);
+                        } else if (e5 instanceof IOException) {
+                            ((p_0034.O_0005) o_00062).O_0003(((O_0017) o_0002).O_0008(), e5);
                         } else {
-                            ((p_0034.O_0005) o_00062).O_0003(((O_0017) o_0002).O_0008(), th);
+                            ((p_0034.O_0005) o_00062).O_0003(((O_0017) o_0002).O_0008(), e5);
                         }
                         o_00172 = (O_0017) o_0002;
-                        o_00172.O_0014(th.getClass(), "javax.servlet.error.exception_type");
-                        o_00172.O_0014(th, "javax.servlet.error.exception");
+                        o_00172.O_0014(e5.getClass(), "javax.servlet.error.exception_type");
+                        o_00172.O_0014(e5, "javax.servlet.error.exception");
                         if (!o_0003.O_0012()) {
-                            ((p_0034.O_0005) o_00062).O_0006("Response already committed for handling " + th, new Object[0]);
-                        } else if (th instanceof O_0015) {
+                            ((p_0034.O_0005) o_00062).O_0006("Response already committed for handling " + e5, new Object[0]);
+                        } else if (e5 instanceof O_0015) {
                             o_0003.O_0009(TbsListener.ErrorCode.INFO_CODE_MINIQB);
-                        } else if (((O_0015) th).isPermanent()) {
+                        } else if (((O_0015) e5).isPermanent()) {
                             o_0003.O_0009(TbsListener.ErrorCode.INFO_CORE_NOT_EXIST);
                         } else {
                             o_0003.O_0009(503);
@@ -303,7 +303,7 @@ public final class O_0012 extends p_0095.O_0008 {
                         }
                         o_00172.O_0001().O_0009();
                     } catch (Throwable th2) {
-                        th = th2;
+                        e5 = th2;
                         exc = e5;
                         if (o_0004 != null) {
                             o_0017.f1916O_0012 = true;
@@ -314,11 +314,11 @@ public final class O_0012 extends p_0095.O_0008 {
                                 o_00173.O_0001().O_0009();
                             }
                         }
-                        throw th;
+                        throw e5;
                     }
                 }
             } catch (Throwable th3) {
-                th = th3;
+                
                 if (o_0004 != null) {
                     o_0017.f1916O_0012 = true;
                 }
@@ -328,10 +328,10 @@ public final class O_0012 extends p_0095.O_0008 {
                         o_00173.O_0001().O_0009();
                     }
                 }
-                throw th;
+                throw th3;
             }
         } catch (Throwable th4) {
-            th = th4;
+            
             exc = null;
             if (o_0004 != null) {
                 o_0017.f1916O_0012 = true;
@@ -342,7 +342,7 @@ public final class O_0012 extends p_0095.O_0008 {
                     o_00173.O_0001().O_0009();
                 }
             }
-            throw th;
+            throw th4;
         }
     }
 

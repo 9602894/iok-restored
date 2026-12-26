@@ -97,14 +97,14 @@ public final class O_0001 extends org.eclipse.jetty.util.component.O_0001 {
     /* JADX WARN: Type inference failed for: r3v2, types: [java.security.KeyStore] */
     public static KeyStore O_0014(ByteArrayInputStream byteArrayInputStream, String str) throws IOException {
         byteArrayInputStream = byteArrayInputStream;
-        if (byteArrayInputStream == 0) {
+        if (byteArrayInputStream == null) {
             return null;
         }
-        if (byteArrayInputStream == 0) {
+        if (byteArrayInputStream == null) {
             try {
                 byteArrayInputStream = O_0009.O_0003(null).O_0001();
             } finally {
-                if (byteArrayInputStream != 0) {
+                if (byteArrayInputStream != null) {
                     byteArrayInputStream.close();
                 }
             }

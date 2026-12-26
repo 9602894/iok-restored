@@ -11,7 +11,14 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'STRONG' use
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX INFO: loaded from: classes2.dex */
-public abstract class O_0090 {
+public final class O_0090 implements Comparable<O_0090>, java.io.Serializable {
+    private final String name;
+    private final int ordinal;
+    private O_0090(String str, int i) { this.name = str; this.ordinal = i; }
+    public final String name() { return this.name; }
+    public final int ordinal() { return this.ordinal; }
+    public int compareTo(O_0090 other) { return Integer.compare(this.ordinal, other.ordinal); }
+    public String toString() { return this.name; }
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public static final /* synthetic */ O_0090[] f3609O_0001;
@@ -41,11 +48,11 @@ public abstract class O_0090 {
     }
 
     public O_0090(String str, int i, O_0279 o_0279) {
-        super(str, i);
+        this(str, i);
     }
 
     public static O_0090 valueOf(String str) {
-        return (O_0090) Enum.valueOf(O_0090.class, str);
+        for (O_0090 v : values()) { if (v.name().equals(str)) return v; } throw new IllegalArgumentException(str);
     }
 
     public static O_0090[] values() {

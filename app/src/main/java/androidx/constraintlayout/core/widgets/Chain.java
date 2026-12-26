@@ -438,7 +438,7 @@ public class Chain {
         if (constraintWidget3 == constraintWidget4) {
             constraintAnchor28 = constraintAnchorArr6[i22];
         }
-        if (solverVariable20 == null || r5 == 0) {
+        if (solverVariable20 == null || r5 == null) {
             return;
         }
         linearSystem.addCentering(constraintAnchor27.mSolverVariable, solverVariable20, constraintAnchor27.getMargin(), 0.5f, r5, constraintAnchor28.mSolverVariable, constraintWidget4.mListAnchors[i22].getMargin(), 5);

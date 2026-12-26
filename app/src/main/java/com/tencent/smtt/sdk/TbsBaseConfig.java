@@ -93,7 +93,7 @@ public abstract class TbsBaseConfig {
                         TbsLog.i(str, str2);
                     }
                 } catch (Throwable th) {
-                    th = th;
+                    
                     bufferedInputStream = bufferedInputStream2;
                     TbsLog.i(TAG, "refreshSyncMap stack is " + Log.getStackTraceString(th));
                     if (bufferedInputStream != null) {
@@ -121,7 +121,6 @@ public abstract class TbsBaseConfig {
                 throw th2;
             }
         } catch (Throwable th3) {
-            th = th3;
         }
     }
 
@@ -179,7 +178,7 @@ public abstract class TbsBaseConfig {
                             TbsLog.i(str, str2);
                         }
                     } catch (Throwable th) {
-                        th = th;
+                        
                         bufferedInputStream = bufferedInputStream2;
                         TbsLog.i(TAG, "writeTbsDownloadInfo stack is " + Log.getStackTraceString(th));
                         if (bufferedInputStream != null) {
@@ -202,7 +201,6 @@ public abstract class TbsBaseConfig {
                         }
                     }
                 } catch (Throwable th2) {
-                    th = th2;
                     bufferedOutputStream = null;
                 }
                 TbsLog.i(TAG, "writeTbsDownloadInfo stack is " + Log.getStackTraceString(th));
@@ -239,7 +237,6 @@ public abstract class TbsBaseConfig {
                 }
             }
         } catch (Throwable th4) {
-            th = th4;
             bufferedOutputStream = null;
         }
     }

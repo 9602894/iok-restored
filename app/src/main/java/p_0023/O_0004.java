@@ -136,51 +136,46 @@ public final /* synthetic */ class O_0004 implements com.quickjs.O_0019, Interpo
                         }
                         string = jSONObject2.toString();
                     } catch (IOException e2) {
-                        e = e2;
-                        e.printStackTrace();
+                        e2.printStackTrace();
                         if (httpURLConnection != null) {
                         }
                         return string;
                     }
                 } catch (JSONException e3) {
-                    e = e3;
-                    e.printStackTrace();
+                    e3.printStackTrace();
                     if (httpURLConnection != null) {
                     }
                     return string;
                 }
             } catch (IOException e4) {
-                e = e4;
                 httpURLConnection = null;
-                e.printStackTrace();
+                e4.printStackTrace();
                 if (httpURLConnection != null) {
                     httpURLConnection.disconnect();
                 }
                 return string;
             } catch (JSONException e5) {
-                e = e5;
+                
                 httpURLConnection = null;
-                e.printStackTrace();
+                e5.printStackTrace();
                 if (httpURLConnection != null) {
                     httpURLConnection.disconnect();
                 }
                 return string;
             } catch (Throwable th3) {
-                th = th3;
-                if (r2 != 0) {
+                if (r2 != null) {
                     r2.disconnect();
                 }
-                throw th;
+                throw th3;
             }
             httpURLConnection.disconnect();
             return string;
         } catch (Throwable th4) {
-            th = th4;
             r2 = strO_0004;
-            if (r2 != 0) {
+            if (r2 != null) {
                 r2.disconnect();
             }
-            throw th;
+            throw th4;
         }
     }
 

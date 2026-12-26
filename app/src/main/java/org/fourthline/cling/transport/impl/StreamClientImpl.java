@@ -165,29 +165,28 @@ public class StreamClientImpl implements StreamClient {
                     httpURLConnection.disconnect();
                     return streamResponseMessageCreateResponse;
                 } catch (ProtocolException e2) {
-                    e = e2;
-                    log.log(Level.WARNING, "HTTP request failed: " + streamRequestMessage, com.bumptech.glide.O_0003.O_0018(e));
+                    log.log(Level.WARNING, "HTTP request failed: " + streamRequestMessage, com.bumptech.glide.O_0003.O_0018(e2));
                     if (httpURLConnection != null) {
                         httpURLConnection.disconnect();
                     }
                     return null;
                 } catch (IOException e3) {
-                    e = e3;
+                    
                     if (httpURLConnection == null) {
-                        log.log(Level.WARNING, "HTTP request failed: " + streamRequestMessage, com.bumptech.glide.O_0003.O_0018(e));
+                        log.log(Level.WARNING, "HTTP request failed: " + streamRequestMessage, com.bumptech.glide.O_0003.O_0018(e3));
                         if (httpURLConnection != null) {
                             httpURLConnection.disconnect();
                         }
                         return null;
                     }
-                    if (e instanceof SocketTimeoutException) {
+                    if (e3 instanceof SocketTimeoutException) {
                         log.info("Timeout of " + getConfiguration().getTimeoutSeconds() + " seconds while waiting for HTTP request to complete, aborting: " + streamRequestMessage);
                         httpURLConnection.disconnect();
                         return null;
                     }
                     Logger logger2 = log;
                     if (logger2.isLoggable(Level.FINE)) {
-                        logger2.fine("Exception occurred, trying to read the error stream: " + com.bumptech.glide.O_0003.O_0018(e));
+                        logger2.fine("Exception occurred, trying to read the error stream: " + com.bumptech.glide.O_0003.O_0018(e3));
                     }
                     try {
                         StreamResponseMessage streamResponseMessageCreateResponse2 = createResponse(httpURLConnection, httpURLConnection.getErrorStream());
@@ -202,15 +201,13 @@ public class StreamClientImpl implements StreamClient {
                         return null;
                     }
                 } catch (Exception e5) {
-                    e = e5;
-                    log.log(Level.WARNING, "HTTP request failed: " + streamRequestMessage, com.bumptech.glide.O_0003.O_0018(e));
+                    log.log(Level.WARNING, "HTTP request failed: " + streamRequestMessage, com.bumptech.glide.O_0003.O_0018(e5));
                     if (httpURLConnection != null) {
                         httpURLConnection.disconnect();
                     }
                     return null;
                 }
             } catch (Throwable th) {
-                th = th;
                 httpURLConnection2 = httpURLConnection;
                 if (httpURLConnection2 != null) {
                     httpURLConnection2.disconnect();
@@ -218,20 +215,18 @@ public class StreamClientImpl implements StreamClient {
                 throw th;
             }
         } catch (ProtocolException e6) {
-            e = e6;
             httpURLConnection = null;
         } catch (IOException e7) {
-            e = e7;
+            
             httpURLConnection = null;
         } catch (Exception e8) {
-            e = e8;
             httpURLConnection = null;
         } catch (Throwable th2) {
-            th = th2;
+            
             if (httpURLConnection2 != null) {
                 httpURLConnection2.disconnect();
             }
-            throw th;
+            throw th2;
         }
     }
 

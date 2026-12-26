@@ -77,7 +77,6 @@ public final class Streams {
                 try {
                     return TypeAdapters.JSON_ELEMENT.read(jsonReader);
                 } catch (EOFException e) {
-                    e = e;
                     if (z) {
                         return JsonNull.INSTANCE;
                     }
@@ -91,7 +90,6 @@ public final class Streams {
                 throw new JsonSyntaxException(e4);
             }
         } catch (EOFException e5) {
-            e = e5;
             z = true;
         }
     }

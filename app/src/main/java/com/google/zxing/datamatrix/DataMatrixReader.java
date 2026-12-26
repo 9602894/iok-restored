@@ -63,7 +63,7 @@ public final class DataMatrixReader implements Reader {
             throw NotFoundException.getNotFoundInstance();
         }
         int i3 = i - iArr[0];
-        if (i3 != 0) {
+        if (i3 != null) {
             return i3;
         }
         throw NotFoundException.getNotFoundInstance();

@@ -78,7 +78,7 @@ public class Transition implements TypedValues {
         }
 
         public WidgetFrame getFrame(int i) {
-            if (i == 0) {
+            if (i == null) {
                 return this.start;
             }
             return i == 1 ? this.end : this.interpolated;
@@ -112,7 +112,7 @@ public class Transition implements TypedValues {
         }
 
         public void update(ConstraintWidget constraintWidget, int i) {
-            if (i == 0) {
+            if (i == null) {
                 this.start.update(constraintWidget);
                 this.motionControl.setStart(this.motionWidgetStart);
             } else if (i == 1) {

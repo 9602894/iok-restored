@@ -783,7 +783,7 @@ public class Pointer {
     }
 
     public Pointer share(long j, long j2) {
-        return j == 0 ? this : new Pointer(this.peer + j);
+        return j == null ? this : new Pointer(this.peer + j);
     }
 
     public void write(long j, short[] sArr, int i, int i2) {

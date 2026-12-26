@@ -92,7 +92,6 @@ public class CustomSupport {
                                                 cls.getMethod(str3, Integer.TYPE).invoke(view, Integer.valueOf((clamp((int) (((float) Math.pow(fArr[0], 0.45454545454545453d)) * 255.0f)) << 16) | (clamp((int) (fArr[3] * 255.0f)) << 24) | (clamp((int) (((float) Math.pow(fArr[1], 0.45454545454545453d)) * 255.0f)) << 8) | clamp((int) (((float) Math.pow(fArr[2], 0.45454545454545453d)) * 255.0f))));
                                                 return;
                                             } catch (IllegalAccessException e) {
-                                                e = e;
                                                 StringBuilder sbO_0031 = O_0001.O_0031("cannot access method ", str3, " on View \"");
                                                 sbO_0031.append(Debug.getName(view));
                                                 sbO_0031.append(str);
@@ -100,35 +99,33 @@ public class CustomSupport {
                                                 e.printStackTrace();
                                                 return;
                                             } catch (NoSuchMethodException e2) {
-                                                e = e2;
+                                                
                                                 str2 = str;
                                                 StringBuilder sbO_00312 = O_0001.O_0031("no method ", str3, " on View \"");
                                                 sbO_00312.append(Debug.getName(view));
                                                 sbO_00312.append(str2);
                                                 Log.e(TAG, sbO_00312.toString());
-                                                e.printStackTrace();
+                                                e2.printStackTrace();
                                                 return;
                                             }
                                         } catch (IllegalAccessException e3) {
-                                            e = e3;
                                             str = "\"";
                                             StringBuilder sbO_00313 = O_0001.O_0031("cannot access method ", str3, " on View \"");
                                             sbO_00313.append(Debug.getName(view));
                                             sbO_00313.append(str);
-                                            Log.e(TAG, sbO_00313.toString());
-                                            e.printStackTrace();
+                                            Log.e3(TAG, sbO_00313.toString());
+                                            e3.printStackTrace();
                                             return;
                                         } catch (NoSuchMethodException e4) {
-                                            e = e4;
+                                            
                                             StringBuilder sbO_00314 = O_0001.O_0031("no method ", str3, " on View \"");
                                             sbO_00314.append(Debug.getName(view));
                                             sbO_00314.append(str2);
                                             Log.e(TAG, sbO_00314.toString());
-                                            e.printStackTrace();
+                                            e4.printStackTrace();
                                             return;
                                         }
                                     } catch (NoSuchMethodException e5) {
-                                        e = e5;
                                         str = "\"";
                                     }
                                     break;
@@ -144,18 +141,14 @@ public class CustomSupport {
                                     return;
                             }
                         } catch (IllegalAccessException e6) {
-                            e = e6;
                         } catch (NoSuchMethodException e7) {
-                            e = e7;
+                            
                         }
                     } catch (NoSuchMethodException e8) {
-                        e = e8;
                     }
                 } catch (IllegalAccessException e9) {
-                    e = e9;
                 }
             } catch (NoSuchMethodException e10) {
-                e = e10;
             }
         } catch (InvocationTargetException e11) {
             e11.printStackTrace();

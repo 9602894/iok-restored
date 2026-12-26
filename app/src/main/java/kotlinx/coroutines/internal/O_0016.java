@@ -18,6 +18,6 @@ public final class O_0016 extends kotlin.jvm.internal.O_0012 implements Function
         }
         Integer num = obj instanceof Integer ? (Integer) obj : null;
         int iIntValue = num != null ? num.intValue() : 1;
-        return iIntValue == 0 ? o_0012 : Integer.valueOf(iIntValue + 1);
+        return iIntValue == null ? o_0012 : Integer.valueOf(iIntValue + 1);
     }
 }

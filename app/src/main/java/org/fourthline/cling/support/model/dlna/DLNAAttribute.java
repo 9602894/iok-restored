@@ -65,15 +65,14 @@ public abstract class DLNAAttribute<T> {
                         try {
                             dLNAAttributeNewInstance.setString(str, str2);
                         } catch (Exception e2) {
-                            e = e2;
                             Logger logger = log;
                             logger.severe("Error instantiating DLNA attribute of type '" + type + "' with value: " + str);
-                            logger.log(Level.SEVERE, "Exception root cause: ", O_0003.O_0018(e));
+                            logger.log(Level.SEVERE, "Exception root cause: ", O_0003.O_0018(e2));
                         }
                     }
                 } catch (Exception e3) {
                     dLNAAttributeNewInstance = dLNAAttribute;
-                    e = e3;
+                    
                 }
                 dLNAAttribute = dLNAAttributeNewInstance;
             } catch (InvalidDLNAProtocolAttributeException e4) {

@@ -220,8 +220,8 @@ public class b {
                             byteArrayOutputStream2 = bArr2;
                         } catch (Exception e3) {
                             byteArrayOutputStream2 = byteArrayOutputStream;
-                            e = e3;
-                            TbsLog.i(e);
+                            
+                            TbsLog.i(e3);
                             if (byteArrayOutputStream2 != null) {
                                 byteArrayOutputStream2.close();
                             }
@@ -233,7 +233,7 @@ public class b {
                             return str2;
                         } catch (Throwable th) {
                             byteArrayOutputStream2 = byteArrayOutputStream;
-                            th = th;
+                            
                             if (byteArrayOutputStream2 != null) {
                                 try {
                                     byteArrayOutputStream2.close();
@@ -254,20 +254,17 @@ public class b {
                         }
                         byteArrayOutputStream = new ByteArrayOutputStream();
                     } catch (Exception e6) {
-                        e = e6;
                     }
                     inputStream = inflaterInputStream;
                 } catch (Exception e7) {
-                    e = e7;
                     inputStream = null;
                 } catch (Throwable th2) {
-                    th = th2;
+                    
                     inputStream = null;
                 }
                 TbsLog.i("HttpUtils", "getResponseFromConnection,response=" + str2 + ";isUseRSA=" + z);
                 return str2;
             } catch (Throwable th3) {
-                th = th3;
             }
         } catch (IOException e8) {
             TbsLog.i(e8);
@@ -415,24 +412,22 @@ public class b {
                 }
                 string = "post -- jsonData is null!";
             } catch (IOException e2) {
-                e = e2;
                 sb = new StringBuilder("Post failed -- IOException:");
-                sb.append(e);
+                sb.append(e2);
                 string = sb.toString();
             } catch (AssertionError e3) {
-                e = e3;
+                
                 sb = new StringBuilder("Post failed -- AssertionError:");
-                sb.append(e);
+                sb.append(e3);
                 string = sb.toString();
             } catch (Exception e4) {
-                e = e4;
                 sb = new StringBuilder("Post failed -- Exception:");
-                sb.append(e);
+                sb.append(e4);
                 string = sb.toString();
             } catch (NoClassDefFoundError e5) {
-                e = e5;
+                
                 sb = new StringBuilder("Post failed -- NoClassDefFoundError:");
-                sb.append(e);
+                sb.append(e5);
                 string = sb.toString();
             }
         }
@@ -500,14 +495,12 @@ public class b {
                         str4 = str4 + "." + QbSdk.getQQBuildNumber();
                     }
                 } catch (Exception e) {
-                    e = e;
                     TbsLog.i(e);
                 }
             } else {
                 str4 = "";
             }
         } catch (Exception e2) {
-            e = e2;
             str4 = "";
         }
         try {

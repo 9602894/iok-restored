@@ -125,10 +125,10 @@ class u {
                         this.c = true;
                         sb.append("NoSuchMethodException");
                     } catch (Throwable th2) {
-                        th = th2;
+                        
                         this.c = false;
                         sb.append("can not use x5 by x5corewizard throwable ");
-                        sb.append(Log.getStackTraceString(th));
+                        sb.append(Log.getStackTraceString(th2));
                         sb.append("mCanUseX5 is ");
                         sb.append(this.c);
                         if (this.c) {

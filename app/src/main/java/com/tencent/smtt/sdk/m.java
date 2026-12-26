@@ -325,7 +325,7 @@ class m {
             } catch (Exception unused3) {
                 bufferedInputStream = bufferedInputStream2;
             } catch (Throwable th) {
-                th = th;
+                
                 bufferedInputStream = bufferedInputStream2;
                 if (bufferedInputStream != null) {
                     try {
@@ -337,7 +337,7 @@ class m {
             }
         } catch (Exception unused5) {
         } catch (Throwable th2) {
-            th = th2;
+            
         }
         if (bufferedInputStream != null) {
             try {
@@ -401,7 +401,7 @@ class m {
             } catch (Exception unused3) {
                 bufferedInputStream = bufferedInputStream2;
             } catch (Throwable th) {
-                th = th;
+                
                 bufferedInputStream = bufferedInputStream2;
                 if (bufferedInputStream != null) {
                     try {
@@ -413,7 +413,7 @@ class m {
             }
         } catch (Exception unused5) {
         } catch (Throwable th2) {
-            th = th2;
+            
         }
         if (bufferedInputStream != null) {
             try {
@@ -458,10 +458,9 @@ class m {
                     }
                     return i2;
                 } catch (Exception e3) {
-                    e = e3;
                     bufferedInputStream = bufferedInputStream2;
                 } catch (Throwable th) {
-                    th = th;
+                    
                     bufferedInputStream = bufferedInputStream2;
                     if (bufferedInputStream != null) {
                         try {
@@ -473,10 +472,8 @@ class m {
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (Exception e5) {
-            e = e5;
         }
         TbsLog.i("TbsInstaller", "TbsInstaller--getTbsCoreInstalledVerInNolock Exception=" + e.toString());
         if (bufferedInputStream != null) {
@@ -573,9 +570,9 @@ class m {
                     c();
                     return iIntValue;
                 } catch (Exception e3) {
-                    e = e3;
+                    
                     bufferedInputStream = bufferedInputStream2;
-                    TbsLog.i("TbsInstaller", "TbsInstaller--getTbsCoreInstalledVerWithLock Exception=" + e.toString());
+                    TbsLog.i("TbsInstaller", "TbsInstaller--getTbsCoreInstalledVerWithLock Exception=" + e3.toString());
                     if (bufferedInputStream != null) {
                         try {
                             bufferedInputStream.close();
@@ -594,14 +591,11 @@ class m {
                     c();
                     return 0;
                 } catch (Throwable th5) {
-                    th = th5;
                     bufferedInputStream = bufferedInputStream2;
                 }
             } catch (Exception e5) {
-                e = e5;
             }
         } catch (Throwable th6) {
-            th = th6;
         }
         if (bufferedInputStream != null) {
             try {
@@ -925,7 +919,7 @@ class m {
                         if (iA == 0) {
                             TbsLog.i("TbsInstaller", "TbsInstaller-enableTbsCoreFromUnzip tbsCoreInstalledVer = 0", false);
                         } else if (z) {
-                            TbsLog.i("TbsInstaller", "TbsInstaller-enableTbsCoreFromUnzip tbsCoreInstalledVer != 0", false);
+                            TbsLog.i("TbsInstaller", "TbsInstaller-enableTbsCoreFromUnzip tbsCoreInstalledVer != null", false);
                         }
                         t(context);
                         z2 = true;
@@ -1065,7 +1059,6 @@ class m {
                                                     TbsLogReport.getInstance(context).setInstallErrorCode(TbsListener.ErrorCode.INCR_ERROR_DETAIL, "result null : " + bundle.getInt("new_core_ver"));
                                                     i3 = 1;
                                                 } catch (Exception e) {
-                                                    e = e;
                                                     TbsLog.i("TbsInstaller", "installLocalTbsCoreExInThread exception:" + Log.getStackTraceString(e));
                                                     e.printStackTrace();
                                                     TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-543);
@@ -1095,9 +1088,8 @@ class m {
                                     return;
                                 }
                             } catch (Exception e2) {
-                                e = e2;
                             } catch (Throwable th) {
-                                th = th;
+                                
                                 i.unlock();
                                 c();
                                 if (i2 == 5) {
@@ -1128,14 +1120,11 @@ class m {
                     }
                     QbSdk.setTBSInstallingStatus(false);
                 } catch (Exception e3) {
-                    e = e3;
                 }
             } catch (Throwable th2) {
-                th = th2;
                 i3 = 1;
             }
         } catch (Throwable th3) {
-            th = th3;
         }
     }
 
@@ -1158,7 +1147,7 @@ class m {
                             z = true;
                         }
                     } catch (Throwable th) {
-                        th = th;
+                        
                         z = zBooleanValue;
                         bufferedInputStream = bufferedInputStream2;
                         try {
@@ -1185,10 +1174,8 @@ class m {
                     return z2;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (Throwable th3) {
-            th = th3;
         }
     }
 
@@ -1249,7 +1236,7 @@ class m {
                             }
                             bufferedInputStream.close();
                         } catch (Throwable th) {
-                            th = th;
+                            
                             bufferedOutputStream = bufferedOutputStream2;
                             try {
                                 th.printStackTrace();
@@ -1280,10 +1267,8 @@ class m {
                             }
                         }
                     } catch (Throwable th2) {
-                        th = th2;
                     }
                 } catch (Throwable th3) {
-                    th = th3;
                     bufferedInputStream = null;
                 }
             } catch (IOException e5) {
@@ -1311,7 +1296,7 @@ class m {
                         if (iA == 0) {
                             TbsLog.i("TbsInstaller", "TbsInstaller-enableTbsCoreFromTpatch tbsCoreInstalledVer = 0", true);
                         } else if (z) {
-                            TbsLog.i("TbsInstaller", "TbsInstaller-enableTbsCoreFromTpatch tbsCoreInstalledVer != 0", true);
+                            TbsLog.i("TbsInstaller", "TbsInstaller-enableTbsCoreFromTpatch tbsCoreInstalledVer != null", true);
                         }
                         u(context);
                         z2 = true;
@@ -1519,7 +1504,7 @@ class m {
                                                     bufferedInputStream2 = bufferedInputStream3;
                                                     z = true;
                                                 } catch (Exception e) {
-                                                    e = e;
+                                                    
                                                     bufferedInputStream = bufferedInputStream3;
                                                     try {
                                                         e.printStackTrace();
@@ -1532,26 +1517,24 @@ class m {
                                                         }
                                                         z = true;
                                                     } catch (Throwable th2) {
-                                                        th = th2;
                                                         if (bufferedInputStream != null) {
-                                                            throw th;
+                                                            throw th2;
                                                         }
                                                         try {
                                                             bufferedInputStream.close();
-                                                            throw th;
+                                                            throw th2;
                                                         } catch (IOException e3) {
                                                             e3.printStackTrace();
-                                                            throw th;
+                                                            throw th2;
                                                         }
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     bufferedInputStream = bufferedInputStream3;
                                                     if (bufferedInputStream != null) {
-                                                        throw th;
+                                                        throw th3;
                                                     }
                                                     bufferedInputStream.close();
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } else {
                                                 z = false;
@@ -1565,9 +1548,9 @@ class m {
                                                 }
                                             }
                                         } catch (Exception e5) {
-                                            e = e5;
+                                            
                                             bufferedInputStream = null;
-                                            e.printStackTrace();
+                                            e5.printStackTrace();
                                             if (bufferedInputStream != null) {
                                                 bufferedInputStream.close();
                                             }
@@ -1598,7 +1581,7 @@ class m {
                                             }
                                             TbsLog.i("TbsInstaller", "TbsInstaller-copyTbsCoreInThread success!");
                                             TbsLog.i("TbsInstaller", "setTmpFolderCoreToRead call #04");
-                                            e(context2, true);
+                                            e5(context2, true);
                                             l.a(context2).a(i2, 1);
                                             if (this.j) {
                                                 tbsLogReport = TbsLogReport.getInstance(context2);
@@ -1626,10 +1609,10 @@ class m {
                                             c();
                                         }
                                     } catch (Exception e6) {
-                                        e = e6;
+                                        
                                         properties = null;
                                         bufferedInputStream = null;
-                                        e.printStackTrace();
+                                        e6.printStackTrace();
                                         if (bufferedInputStream != null) {
                                             bufferedInputStream.close();
                                         }
@@ -1660,7 +1643,7 @@ class m {
                                         }
                                         TbsLog.i("TbsInstaller", "TbsInstaller-copyTbsCoreInThread success!");
                                         TbsLog.i("TbsInstaller", "setTmpFolderCoreToRead call #04");
-                                        e(context2, true);
+                                        e6(context2, true);
                                         l.a(context2).a(i2, 1);
                                         if (this.j) {
                                             tbsLogReport = TbsLogReport.getInstance(context2);
@@ -1684,11 +1667,9 @@ class m {
                                         c();
                                     }
                                 } catch (Throwable th5) {
-                                    th = th5;
                                     bufferedInputStream = null;
                                 }
                             } catch (Exception e7) {
-                                e = e7;
                                 str = IcyHeaders.REQUEST_HEADER_ENABLE_METADATA_VALUE;
                             }
                             if (z) {
@@ -1761,22 +1742,20 @@ class m {
                         }
                     }
                 } catch (Exception e8) {
-                    e = e8;
                     file = fileE;
-                    TbsLogReport.getInstance(context2).setInstallErrorCode(TbsListener.ErrorCode.COPY_EXCEPTION, e.toString());
+                    TbsLogReport.getInstance(context2).setInstallErrorCode(TbsListener.ErrorCode.COPY_EXCEPTION, e8.toString());
                     TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-537);
                     try {
                         FileUtil.a(file, false);
                         l.a(context2).a(0, -1);
                     } catch (Exception e9) {
-                        TbsLog.e("TbsInstaller", "[TbsInstaller-copyTbsCoreInThread] delete dstTmpDir throws exception:" + e9.getMessage() + "," + e9.getCause());
+                        TbsLog.e8("TbsInstaller", "[TbsInstaller-copyTbsCoreInThread] delete dstTmpDir throws exception:" + e9.getMessage() + "," + e9.getCause());
                     }
                 }
                 h.unlock();
                 i.unlock();
                 c();
             } catch (Exception e10) {
-                e = e10;
                 file = null;
             }
         } catch (Throwable th6) {
@@ -2054,8 +2033,6 @@ class m {
                         TbsLog.i("TbsInstaller", "unlzma finished");
                         l.a(context).c(iB, 1);
                     } catch (Throwable th) {
-                        th = th;
-                        Throwable th2 = th;
                         try {
                             h.unlock();
                             i.unlock();
@@ -2064,10 +2041,10 @@ class m {
                         }
                         try {
                             c();
-                            throw th2;
+                            throw th;
                         } catch (Exception e14) {
                             e14.printStackTrace();
-                            throw th2;
+                            throw th;
                         }
                     }
                 } else {
@@ -2163,10 +2140,8 @@ class m {
                     e20.printStackTrace();
                 }
             } catch (Throwable th4) {
-                th = th4;
             }
         } catch (Throwable th5) {
-            th = th5;
         }
     }
 
@@ -2428,8 +2403,8 @@ class m {
                                 bufferedInputStream3 = bufferedInputStream;
                                 z = true;
                             } catch (Exception e2) {
-                                e = e2;
-                                e.printStackTrace();
+                                
+                                e2.printStackTrace();
                                 if (bufferedInputStream != null) {
                                     try {
                                         bufferedInputStream.close();
@@ -2451,10 +2426,10 @@ class m {
                         }
                     } catch (Exception e5) {
                         bufferedInputStream = null;
-                        e = e5;
+                        
                     }
                 } catch (Throwable th) {
-                    th = th;
+                    
                     if (bufferedInputStream3 != null) {
                         try {
                             bufferedInputStream3.close();
@@ -2466,7 +2441,7 @@ class m {
                 }
             } catch (Exception e7) {
                 properties = null;
-                e = e7;
+                
                 bufferedInputStream = null;
             }
             TbsLog.i("TbsInstaller", "finalCheckForTbsCoreValidity - need_check:" + z);
@@ -2502,12 +2477,11 @@ class m {
             TbsLog.e("TbsInstaller", "finalCheckForTbsCoreValidity - Verify failed after unzipping!");
             return false;
         } catch (Throwable th2) {
-            th = th2;
             bufferedInputStream3 = bufferedInputStream2;
             if (bufferedInputStream3 != null) {
                 bufferedInputStream3.close();
             }
-            throw th;
+            throw th2;
         }
     }
 }

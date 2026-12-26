@@ -382,7 +382,7 @@ public class ViewDragHelper {
         if (checkNewEdgeDrag(f2, f, i, 8)) {
             i2 = (r1 == true ? 1 : 0) | 8;
         }
-        if (r2 == 0) {
+        if (r2 == null) {
             r2 = i2;
             return;
         }

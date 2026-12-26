@@ -3576,7 +3576,7 @@ public class MatroskaExtractor implements Extractor {
                                 break;
                             }
                             int unsignedIntToInt = this.scratch.readUnsignedIntToInt();
-                            if (i5 % 2 == 0) {
+                            if (i5 % 2 == null) {
                                 this.encryptionSubsampleDataBuffer.putShort((short) (unsignedIntToInt - i6));
                             } else {
                                 this.encryptionSubsampleDataBuffer.putInt(unsignedIntToInt - i6);
@@ -3772,7 +3772,7 @@ public class MatroskaExtractor implements Extractor {
         if (this.blockState == 1) {
             readScratch(extractorInput, 3);
             int i9 = (this.scratch.getData()[2] & 6) >> 1;
-            byte b = 255;
+            byte b = (byte) 255;
             if (i9 == 0) {
                 this.blockSampleCount = 1;
                 int[] iArrEnsureArrayCapacity = ensureArrayCapacity(this.blockSampleSizes, 1);
@@ -3853,7 +3853,7 @@ public class MatroskaExtractor implements Extractor {
                                     while (i23 < i20) {
                                         j = (j << 8) | ((long) (this.scratch.getData()[i23] & b));
                                         i23++;
-                                        b = 255;
+                                        b = (byte) 255;
                                     }
                                     if (i17 <= 0) {
                                         break;
@@ -3863,7 +3863,7 @@ public class MatroskaExtractor implements Extractor {
                                 }
                                 i21++;
                                 i8 = 1;
-                                b = 255;
+                                b = (byte) 255;
                             }
                             i10 = i20;
                             if (j < -2147483648L || j > 2147483647L) {
@@ -3880,7 +3880,7 @@ public class MatroskaExtractor implements Extractor {
                             track4 = track3;
                             i7 = 0;
                             i8 = 1;
-                            b = 255;
+                            b = (byte) 255;
                         }
                     }
                     this.blockTimeUs = this.clusterTimecodeUs + scaleTimecodeToUs((this.scratch.getData()[0] << 8) | (this.scratch.getData()[1] & 255));

@@ -199,7 +199,7 @@ public final class O_0006 implements Serializable {
             }
         }
         int i3 = o_0003Builder.f3725O_0002;
-        return i3 == 0 ? f3726O_0002 : new O_0006(o_0003Builder.f3724O_0001, 0, i3);
+        return i3 == null ? f3726O_0002 : new O_0006(o_0003Builder.f3724O_0001, 0, i3);
     }
 
     public static O_0006 of(int i, int i2) {

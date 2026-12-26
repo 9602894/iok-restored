@@ -344,23 +344,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -372,23 +369,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -608,15 +602,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields2 = httpURLConnection.getHeaderFields();
@@ -644,66 +637,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -715,7 +702,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -751,77 +738,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -829,66 +816,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -897,10 +883,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -909,47 +895,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -1278,23 +1259,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -1306,23 +1284,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -1542,15 +1517,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields3 = httpURLConnection.getHeaderFields();
@@ -1578,66 +1552,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -1649,7 +1617,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -1685,77 +1653,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -1763,66 +1731,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -1831,10 +1798,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -1843,47 +1810,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -2212,23 +2174,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -2240,23 +2199,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -2476,15 +2432,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields4 = httpURLConnection.getHeaderFields();
@@ -2512,66 +2467,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -2583,7 +2532,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -2619,77 +2568,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -2697,66 +2646,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -2765,10 +2713,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -2777,47 +2725,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -3146,23 +3089,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -3174,23 +3114,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -3410,15 +3347,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields5 = httpURLConnection.getHeaderFields();
@@ -3446,66 +3382,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -3517,7 +3447,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -3553,77 +3483,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -3631,66 +3561,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -3699,10 +3628,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -3711,47 +3640,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -4080,23 +4004,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -4108,23 +4029,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -4344,15 +4262,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields6 = httpURLConnection.getHeaderFields();
@@ -4380,66 +4297,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -4451,7 +4362,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -4487,77 +4398,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -4565,66 +4476,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -4633,10 +4543,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -4645,47 +4555,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -5014,23 +4919,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -5042,23 +4944,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -5278,15 +5177,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields7 = httpURLConnection.getHeaderFields();
@@ -5314,66 +5212,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -5385,7 +5277,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -5421,77 +5313,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -5499,66 +5391,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -5567,10 +5458,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -5579,47 +5470,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -5948,23 +5834,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -5976,23 +5859,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -6212,15 +6092,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields8 = httpURLConnection.getHeaderFields();
@@ -6248,66 +6127,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -6319,7 +6192,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -6355,77 +6228,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -6433,66 +6306,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -6501,10 +6373,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -6513,47 +6385,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -6882,23 +6749,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -6910,23 +6774,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -7146,15 +7007,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields9 = httpURLConnection.getHeaderFields();
@@ -7182,66 +7042,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -7253,7 +7107,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -7289,77 +7143,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -7367,66 +7221,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -7435,10 +7288,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -7447,47 +7300,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -7816,23 +7664,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -7844,23 +7689,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -8080,15 +7922,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields10 = httpURLConnection.getHeaderFields();
@@ -8116,66 +7957,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -8187,7 +8022,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -8223,77 +8058,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -8301,66 +8136,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -8369,10 +8203,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -8381,47 +8215,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -8750,23 +8579,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -8778,23 +8604,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -9014,15 +8837,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields11 = httpURLConnection.getHeaderFields();
@@ -9050,66 +8872,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -9121,7 +8937,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -9157,77 +8973,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -9235,66 +9051,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -9303,10 +9118,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -9315,47 +9130,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -9684,23 +9494,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -9712,23 +9519,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -9948,15 +9752,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields12 = httpURLConnection.getHeaderFields();
@@ -9984,66 +9787,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -10055,7 +9852,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -10091,77 +9888,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -10169,66 +9966,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -10237,10 +10033,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -10249,47 +10045,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -10618,23 +10409,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -10646,23 +10434,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -10882,15 +10667,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields13 = httpURLConnection.getHeaderFields();
@@ -10918,66 +10702,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -10989,7 +10767,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -11025,77 +10803,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -11103,66 +10881,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -11171,10 +10948,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -11183,47 +10960,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -11552,23 +11324,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -11580,23 +11349,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -11816,15 +11582,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields14 = httpURLConnection.getHeaderFields();
@@ -11852,66 +11617,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -11923,7 +11682,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -11959,77 +11718,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -12037,66 +11796,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -12105,10 +11863,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -12117,47 +11875,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -12486,23 +12239,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -12514,23 +12264,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -12750,15 +12497,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields15 = httpURLConnection.getHeaderFields();
@@ -12786,66 +12532,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -12857,7 +12597,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -12893,77 +12633,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -12971,66 +12711,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -13039,10 +12778,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -13051,47 +12790,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -13420,23 +13154,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -13448,23 +13179,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -13684,15 +13412,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields16 = httpURLConnection.getHeaderFields();
@@ -13720,66 +13447,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -13791,7 +13512,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -13827,77 +13548,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -13905,66 +13626,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -13973,10 +13693,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -13985,47 +13705,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -14354,23 +14069,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -14382,23 +14094,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -14618,15 +14327,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields17 = httpURLConnection.getHeaderFields();
@@ -14654,66 +14362,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -14725,7 +14427,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -14761,77 +14463,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -14839,66 +14541,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -14907,10 +14608,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -14919,47 +14620,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -15288,23 +14984,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -15316,23 +15009,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -15552,15 +15242,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields18 = httpURLConnection.getHeaderFields();
@@ -15588,66 +15277,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -15659,7 +15342,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -15695,77 +15378,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -15773,66 +15456,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -15841,10 +15523,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -15853,47 +15535,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -16222,23 +15899,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -16250,23 +15924,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -16486,15 +16157,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields19 = httpURLConnection.getHeaderFields();
@@ -16522,66 +16192,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -16593,7 +16257,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -16629,77 +16293,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -16707,66 +16371,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -16775,10 +16438,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -16787,47 +16450,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -17156,23 +16814,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -17184,23 +16839,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -17420,15 +17072,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields110 = httpURLConnection.getHeaderFields();
@@ -17456,66 +17107,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -17527,7 +17172,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -17563,77 +17208,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -17641,66 +17286,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -17709,10 +17353,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -17721,47 +17365,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -18090,23 +17729,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -18118,23 +17754,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -18354,15 +17987,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields111 = httpURLConnection.getHeaderFields();
@@ -18390,66 +18022,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -18461,7 +18087,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -18497,77 +18123,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -18575,66 +18201,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -18643,10 +18268,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -18655,47 +18280,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -19024,23 +18644,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -19052,23 +18669,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -19288,15 +18902,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields112 = httpURLConnection.getHeaderFields();
@@ -19324,66 +18937,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -19395,7 +19002,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -19431,77 +19038,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -19509,66 +19116,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -19577,10 +19183,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -19589,47 +19195,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -19958,23 +19559,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -19986,23 +19584,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -20222,15 +19817,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields113 = httpURLConnection.getHeaderFields();
@@ -20258,66 +19852,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -20329,7 +19917,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -20365,77 +19953,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -20443,66 +20031,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -20511,10 +20098,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -20523,47 +20110,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -20892,23 +20474,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -20920,23 +20499,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -21156,15 +20732,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields114 = httpURLConnection.getHeaderFields();
@@ -21192,66 +20767,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -21263,7 +20832,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -21299,77 +20868,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -21377,66 +20946,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -21445,10 +21013,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -21457,47 +21025,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -21826,23 +21389,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -21854,23 +21414,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -22090,15 +21647,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields115 = httpURLConnection.getHeaderFields();
@@ -22126,66 +21682,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -22197,7 +21747,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -22233,77 +21783,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -22311,66 +21861,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -22379,10 +21928,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -22391,47 +21940,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -22760,23 +22304,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -22788,23 +22329,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -23024,15 +22562,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields116 = httpURLConnection.getHeaderFields();
@@ -23060,66 +22597,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -23131,7 +22662,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -23167,77 +22698,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -23245,66 +22776,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -23313,10 +22843,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -23325,47 +22855,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -23694,23 +23219,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -23722,23 +23244,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -23958,15 +23477,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields117 = httpURLConnection.getHeaderFields();
@@ -23994,66 +23512,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -24065,7 +23577,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -24101,77 +23613,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -24179,66 +23691,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -24247,10 +23758,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -24259,47 +23770,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -24628,23 +24134,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -24656,23 +24159,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -24892,15 +24392,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields118 = httpURLConnection.getHeaderFields();
@@ -24928,66 +24427,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -24999,7 +24492,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -25035,77 +24528,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -25113,66 +24606,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -25181,10 +24673,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -25193,47 +24685,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -25562,23 +25049,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -25590,23 +25074,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -25826,15 +25307,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields119 = httpURLConnection.getHeaderFields();
@@ -25862,66 +25342,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -25933,7 +25407,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -25969,77 +25443,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -26047,66 +25521,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -26115,10 +25588,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -26127,47 +25600,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -26496,23 +25964,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -26524,23 +25989,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -26760,15 +26222,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields1110 = httpURLConnection.getHeaderFields();
@@ -26796,66 +26257,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -26867,7 +26322,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -26903,77 +26358,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -26981,66 +26436,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -27049,10 +26503,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -27061,47 +26515,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -27430,23 +26879,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0002(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslEncrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    return "opensslEncrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslEncrypt Error：" + e.getMessage();
+                    
+                    return "opensslEncrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -27458,23 +26904,20 @@ public abstract class O_0011 {
                 try {
                     return O_0011.O_0001(jSArray.O_0004(0), jSArray.O_0011() > 4 ? jSArray.O_0004(4) : null, jSArray.O_0004(2), jSArray.O_0004(1), jSArray.O_0011() > 3 ? jSArray.O_0014(3) : 0);
                 } catch (InvalidAlgorithmParameterException e) {
-                    e = e;
                     return "opensslDecrypt Error：" + e.getMessage();
                 } catch (InvalidKeyException e2) {
-                    e = e2;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e2.getMessage();
                 } catch (NoSuchAlgorithmException e3) {
-                    e = e3;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e3.getMessage();
                 } catch (BadPaddingException e4) {
-                    e = e4;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e4.getMessage();
                 } catch (IllegalBlockSizeException e5) {
-                    e = e5;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    return "opensslDecrypt Error：" + e5.getMessage();
                 } catch (NoSuchPaddingException e6) {
-                    e = e6;
-                    return "opensslDecrypt Error：" + e.getMessage();
+                    
+                    return "opensslDecrypt Error：" + e6.getMessage();
                 }
             }
 
@@ -27694,15 +27137,14 @@ public abstract class O_0011 {
                                                         return new JSObject(context, jSONObject2);
                                                     }
                                                 } catch (Throwable th3) {
-                                                    th = th3;
                                                     if (inputStream != null) {
                                                         inputStream.close();
                                                     }
-                                                    throw th;
+                                                    throw th3;
                                                 }
                                             } catch (Exception e2) {
-                                                e = e2;
-                                                e.printStackTrace();
+                                                
+                                                e2.printStackTrace();
                                                 if (inputStream != null) {
                                                 }
                                                 Map<String, List<String>> headerFields1111 = httpURLConnection.getHeaderFields();
@@ -27730,66 +27172,60 @@ public abstract class O_0011 {
                                                 return new JSObject(context, jSONObject2);
                                             }
                                         } catch (Exception e3) {
-                                            e = e3;
                                             inputStream = null;
                                         } catch (Throwable th4) {
-                                            th = th4;
+                                            
                                             inputStream = null;
                                             if (inputStream != null) {
                                                 inputStream.close();
                                             }
-                                            throw th;
+                                            throw th4;
                                         }
                                     } catch (IOException e4) {
-                                        e = e4;
-                                        e.printStackTrace();
+                                        e4.printStackTrace();
                                         if (httpURLConnection != null) {
                                             httpURLConnection.disconnect();
                                         }
                                     }
                                 } catch (JSONException e5) {
-                                    e = e5;
-                                    e.printStackTrace();
+                                    e5.printStackTrace();
                                     if (httpURLConnection != null) {
                                         httpURLConnection.disconnect();
                                     }
                                 }
                             } catch (IOException e6) {
-                                e = e6;
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e6.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (JSONException e7) {
-                                e = e7;
+                                
                                 httpURLConnection = null;
-                                e.printStackTrace();
+                                e7.printStackTrace();
                                 if (httpURLConnection != null) {
                                     httpURLConnection.disconnect();
                                 }
                                 return new JSObject(context, jSONObject2);
                             } catch (Throwable th5) {
-                                th = th5;
-                                if (r6 != 0) {
+                                if (r6 != null) {
                                     r6.disconnect();
                                 }
-                                throw th;
+                                throw th5;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             r6 = strO_0004;
-                            if (r6 != 0) {
+                            if (r6 != null) {
                                 r6.disconnect();
                             }
-                            throw th;
+                            throw th6;
                         }
                         break;
                     case 2:
                         var O_00042 = jSArray.O_0004(0);
                         HttpURLConnection httpURLConnection2 = null;
-                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : 0;
+                        var string = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
                         String strO_00044 = jSArray.O_0004(2);
                         String string2 = "";
                         try {
@@ -27801,7 +27237,7 @@ public abstract class O_0011 {
                                         httpURLConnection3.setRequestMethod(HlsMediaPlaylist.Interstitial.CUE_TRIGGER_POST);
                                         httpURLConnection3.setDoInput(true);
                                         httpURLConnection3.setDoOutput(true);
-                                        if (string != 0) {
+                                        if (string != null) {
                                             JSONObject jSONObject4 = new JSONObject((String) string);
                                             Iterator<String> itKeys2 = jSONObject4.keys();
                                             while (itKeys2.hasNext()) {
@@ -27837,77 +27273,77 @@ public abstract class O_0011 {
                                                     } catch (IOException e8) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e8;
+                                                        
                                                         string = string;
-                                                        e.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                                        e8.printStackTrace();
+                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        e = e9;
+                                                        
                                                         string = string;
-                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                                        e.printStackTrace();
+                                                        O_0011.O_0016(1, "pot网络请求header提取错误" + e9.getMessage());
+                                                        e9.printStackTrace();
                                                         if (httpURLConnection2 != null) {
                                                             httpURLConnection2.disconnect();
                                                         }
                                                         if (bufferedReader != null) {
                                                             bufferedReader.close();
                                                         }
-                                                        if (O_00042 != 0) {
+                                                        if (O_00042 != null) {
                                                             O_00042.close();
                                                         }
-                                                        if (string != 0) {
+                                                        if (string != null) {
                                                             string.close();
                                                         }
                                                         break;
                                                     } catch (Throwable th7) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         O_00042 = inputStream2;
-                                                        th = th7;
+                                                        
                                                         if (httpURLConnection2 == null) {
                                                             try {
                                                                 httpURLConnection2.disconnect();
                                                                 if (bufferedReader != null) {
                                                                     bufferedReader.close();
                                                                 }
-                                                                if (O_00042 != 0) {
+                                                                if (O_00042 != null) {
                                                                     O_00042.close();
                                                                 }
-                                                                if (string != 0) {
+                                                                if (string != null) {
                                                                     string.close();
                                                                 }
                                                             } catch (Exception e10) {
                                                                 e10.printStackTrace();
-                                                                throw th;
+                                                                throw th7;
                                                             }
                                                             break;
                                                         } else {
                                                             if (bufferedReader != null) {
                                                                 bufferedReader.close();
                                                             }
-                                                            if (O_00042 != 0) {
+                                                            if (O_00042 != null) {
                                                                 O_00042.close();
                                                             }
-                                                            if (string != 0) {
+                                                            if (string != null) {
                                                                 string.close();
                                                             }
                                                             break;
                                                         }
-                                                        throw th;
+                                                        throw th7;
                                                     }
                                                     return string2;
                                                 }
@@ -27915,66 +27351,65 @@ public abstract class O_0011 {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e11;
+                                                
                                                 string = string;
                                             } catch (JSONException e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                e = e12;
+                                                
                                                 string = string;
                                             } catch (Throwable th8) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 O_00042 = inputStream2;
-                                                th = th8;
+                                                
                                             }
                                         } catch (IOException e13) {
-                                            e = e13;
                                             bufferedReader = null;
                                             r1 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r1;
-                                            e.printStackTrace();
-                                            O_0011.O_0016(1, "post网络请求失败" + e.getMessage());
+                                            e13.printStackTrace();
+                                            O_0011.O_0016(1, "post网络请求失败" + e13.getMessage());
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (JSONException e14) {
-                                            e = e14;
+                                            
                                             bufferedReader = null;
                                             r0 = string;
                                             httpURLConnection2 = httpURLConnection3;
                                             O_00042 = bufferedReader;
                                             string = r0;
-                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e.getMessage());
-                                            e.printStackTrace();
+                                            O_0011.O_0016(1, "pot网络请求header提取错误" + e14.getMessage());
+                                            e14.printStackTrace();
                                             if (httpURLConnection2 != null) {
                                                 httpURLConnection2.disconnect();
                                             }
                                             if (bufferedReader != null) {
                                                 bufferedReader.close();
                                             }
-                                            if (O_00042 != 0) {
+                                            if (O_00042 != null) {
                                                 O_00042.close();
                                             }
-                                            if (string != 0) {
+                                            if (string != null) {
                                                 string.close();
                                             }
                                             return string2;
                                         } catch (Throwable th9) {
-                                            th = th9;
+                                            
                                             bufferedReader = null;
                                             string = string;
                                             httpURLConnection2 = httpURLConnection3;
@@ -27983,10 +27418,10 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
@@ -27995,47 +27430,42 @@ public abstract class O_0011 {
                                                 if (bufferedReader != null) {
                                                     bufferedReader.close();
                                                 }
-                                                if (O_00042 != 0) {
+                                                if (O_00042 != null) {
                                                     O_00042.close();
                                                 }
-                                                if (string != 0) {
+                                                if (string != null) {
                                                     string.close();
                                                 }
                                                 break;
                                             }
-                                            throw th;
+                                            throw th9;
                                         }
                                     } catch (IOException e15) {
-                                        e = e15;
                                         r1 = 0;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
-                                        e = e16;
+                                        
                                         r0 = 0;
                                         bufferedReader = null;
                                     } catch (Throwable th10) {
-                                        th = th10;
                                         string = 0;
                                         bufferedReader = null;
                                     }
                                 } catch (IOException e17) {
-                                    e = e17;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (JSONException e18) {
-                                    e = e18;
+                                    
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 } catch (Throwable th11) {
-                                    th = th11;
                                     O_00042 = 0;
                                     string = 0;
                                     bufferedReader = null;
                                 }
                             } catch (Throwable th12) {
-                                th = th12;
                             }
                         } catch (Exception e19) {
                             e19.printStackTrace();
@@ -28394,7 +27824,7 @@ public abstract class O_0011 {
             for (int i3 = 0; i3 < bArrO_0014.length; i3++) {
                 bArr[i3] = (byte) (bArrO_0014[i3] ^ bArrO_0012[i3]);
             }
-            if (i2 == 0) {
+            if (i2 == null) {
                 return new String(bArr, str3);
             }
             if (i2 == 1) {

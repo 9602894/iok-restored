@@ -283,7 +283,7 @@ public final class O_0013 {
                 this.f4252O_0013++;
             }
             var r0 = this.f4245O_0005.f4232O_0012;
-            if (r0 != 0) {
+            if (r0 != null) {
                 r0.O_0002(this);
             }
         } catch (Exception e) {

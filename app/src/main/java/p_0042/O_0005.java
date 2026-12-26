@@ -388,23 +388,20 @@ public final class O_0005 extends O_0004 {
                                                         fileInputStream2.close();
                                                         fileOutputStream2.close();
                                                     } catch (Throwable th4) {
-                                                        th = th4;
                                                         fileInputStream = fileInputStream2;
                                                         fileOutputStream = fileOutputStream2;
                                                         fileInputStream.close();
                                                         fileOutputStream.close();
-                                                        throw th;
+                                                        throw th4;
                                                     }
                                                 } catch (Throwable th5) {
-                                                    th = th5;
                                                     fileInputStream = fileInputStream2;
                                                     fileOutputStream = null;
                                                     fileInputStream.close();
                                                     fileOutputStream.close();
-                                                    throw th;
+                                                    throw th5;
                                                 }
                                             } catch (Throwable th6) {
-                                                th = th6;
                                                 fileInputStream = null;
                                             }
                                         }

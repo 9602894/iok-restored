@@ -960,7 +960,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
             } else if (XmlPullParserUtil.isStartTag(xmlPullParser, "ms:laurl")) {
                 BuildPsshAtom = BuildPsshAtom;
                 text = xmlPullParser.getAttributeValue(null, "licenseUrl");
-            } else if (BuildPsshAtom == 0 && XmlPullParserUtil.isStartTagIgnorePrefix(xmlPullParser, "pssh") && xmlPullParser.next() == 4) {
+            } else if (BuildPsshAtom == null && XmlPullParserUtil.isStartTagIgnorePrefix(xmlPullParser, "pssh") && xmlPullParser.next() == 4) {
                 byte[] bArrDecode = Base64.decode(xmlPullParser.getText(), 0);
                 UUID uuid2 = PsshAtomUtil.parseUuid(bArrDecode);
                 if (uuid2 == null) {
@@ -973,7 +973,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
                     uuid = uuid2;
                     text = text;
                 }
-            } else if (BuildPsshAtom == 0) {
+            } else if (BuildPsshAtom == null) {
                 UUID uuid3 = C.PLAYREADY_UUID;
                 if (uuid3.equals(uuid) && XmlPullParserUtil.isStartTag(xmlPullParser, "mspr:pro") && xmlPullParser.next() == 4) {
                     BuildPsshAtom = PsshAtomUtil.buildPsshAtom(uuid3, Base64.decode(xmlPullParser.getText(), 0));

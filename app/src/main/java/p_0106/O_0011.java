@@ -23,7 +23,7 @@ public final class O_0011 implements p_0024.O_0005 {
         int iO_0020 = o_0001.O_0020();
         this.f1818O_0001.O_0009(o_0001, null);
         int iO_00202 = o_0001.O_0020() - iO_0020;
-        if (iO_00202 == 0 && O_0012()) {
+        if (iO_00202 == null && O_0012()) {
             return -1;
         }
         return iO_00202;

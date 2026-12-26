@@ -1133,7 +1133,7 @@ public class LegacyPlayerControlView extends FrameLayout {
         ComponentListener componentListener = new ComponentListener();
         this.componentListener = componentListener;
         final int i2 = 0;
-        this.updateProgressAction = new Runnable(this) { // from class: androidx.media3.ui.O_0002
+        this.updateProgressAction = new Runnable() { // from class: androidx.media3.ui.O_0002
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ LegacyPlayerControlView f2765O_0002;
@@ -1155,7 +1155,7 @@ public class LegacyPlayerControlView extends FrameLayout {
             }
         };
         final int i3 = 1;
-        this.hideAction = new Runnable(this) { // from class: androidx.media3.ui.O_0002
+        this.hideAction = new Runnable() { // from class: androidx.media3.ui.O_0002
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ LegacyPlayerControlView f2765O_0002;

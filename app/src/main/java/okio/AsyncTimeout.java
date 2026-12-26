@@ -41,7 +41,7 @@ public class AsyncTimeout extends Timeout {
                 java.lang.Class<okio.AsyncTimeout> r0 = okio.AsyncTimeout.class
                 monitor-enter(r0)     // Catch: java.lang.InterruptedException -> L0
                 okio.AsyncTimeout r1 = okio.AsyncTimeout.awaitTimeout()     // Catch: java.lang.Throwable -> Lb
-                if (r1 != 0) goto Ld
+                if (r1 != null) goto Ld
                 monitor-exit(r0)     // Catch: java.lang.Throwable -> Lb
                 goto L0
             Lb:

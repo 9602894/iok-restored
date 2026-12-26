@@ -810,7 +810,6 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
                             disableAndResetPrewarmingRenderers();
                         }
                     } catch (Throwable th) {
-                        th = th;
                         j2 = j3;
                         seekPosition = null;
                         PlaybackInfo playbackInfo = this.playbackInfo;
@@ -850,10 +849,8 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
                 handleLoadingMediaPeriodChanged(z2);
                 this.handler.sendEmptyMessage(2);
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (Throwable th3) {
-            th = th3;
             j2 = j3;
             seekPosition = null;
         }
@@ -1902,7 +1899,6 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
                             updatePlaybackSpeedSettingsForNewPeriod(timeline, mediaPeriodId, timeline, playbackInfo2.periodId, j2, true);
                             j4 = jSeekToPeriodPosition;
                         } catch (Throwable th) {
-                            th = th;
                             j3 = jSeekToPeriodPosition;
                             this.playbackInfo = handlePositionDiscontinuity(mediaPeriodId, j3, j2, j3, z2, 2);
                             throw th;
@@ -1969,7 +1965,6 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
             this.playbackInfo = handlePositionDiscontinuity(mediaPeriodId, j4, j2, j4, z2, 2);
             return;
         } catch (Throwable th2) {
-            th = th2;
             j3 = adResumePositionUs;
         }
         adResumePositionUs = jLongValue;
@@ -2606,11 +2601,10 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
         } catch (DataSourceException e2) {
             handleIoException(e2, e2.reason);
         } catch (ExoPlaybackException e3) {
-            ExoPlaybackException exoPlaybackExceptionCopyWithMediaPeriodId = e3;
-            if (exoPlaybackExceptionCopyWithMediaPeriodId.type == 1 && (readingPeriod = this.queue.getReadingPeriod()) != null && exoPlaybackExceptionCopyWithMediaPeriodId.mediaPeriodId == null) {
-                exoPlaybackExceptionCopyWithMediaPeriodId = exoPlaybackExceptionCopyWithMediaPeriodId.copyWithMediaPeriodId(readingPeriod.info.id);
+            if (e3.type == 1 && (readingPeriod = this.queue.getReadingPeriod()) != null && e3.mediaPeriodId == null) {
+                e3 = e3.copyWithMediaPeriodId(readingPeriod.info.id);
             }
-            if (exoPlaybackExceptionCopyWithMediaPeriodId.type == 1 && (mediaPeriodId = exoPlaybackExceptionCopyWithMediaPeriodId.mediaPeriodId) != null && isRendererPrewarmingMediaPeriod(exoPlaybackExceptionCopyWithMediaPeriodId.rendererIndex, mediaPeriodId)) {
+            if (e3.type == 1 && (mediaPeriodId = e3.mediaPeriodId) != null && isRendererPrewarmingMediaPeriod(e3.rendererIndex, mediaPeriodId)) {
                 this.isPrewarmingDisabledUntilNextTransition = true;
                 disableAndResetPrewarmingRenderers();
                 MediaPeriodHolder prewarmingPeriod = this.queue.getPrewarmingPeriod();
@@ -2628,10 +2622,10 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
             } else {
                 ExoPlaybackException exoPlaybackException = this.pendingRecoverableRendererError;
                 if (exoPlaybackException != null) {
-                    exoPlaybackException.addSuppressed(exoPlaybackExceptionCopyWithMediaPeriodId);
-                    exoPlaybackExceptionCopyWithMediaPeriodId = this.pendingRecoverableRendererError;
+                    exoPlaybackException.addSuppressed(e3);
+                    e3 = this.pendingRecoverableRendererError;
                 }
-                ExoPlaybackException exoPlaybackException2 = exoPlaybackExceptionCopyWithMediaPeriodId;
+                ExoPlaybackException exoPlaybackException2 = e3;
                 if (exoPlaybackException2.type == 1 && this.queue.getPlayingPeriod() != this.queue.getReadingPeriod()) {
                     while (this.queue.getPlayingPeriod() != this.queue.getReadingPeriod()) {
                         this.queue.advancePlayingPeriod();

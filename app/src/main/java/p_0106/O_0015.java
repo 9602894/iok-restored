@@ -272,7 +272,6 @@ public final class O_0015 extends p_0024.O_0006 implements O_0001 {
                                         z5 |= z2;
                                         z4 = z2;
                                     } catch (Throwable th) {
-                                        th = th;
                                         z3 = z5;
                                         O_0008();
                                         if (z3) {
@@ -281,23 +280,20 @@ public final class O_0015 extends p_0024.O_0006 implements O_0001 {
                                         throw th;
                                     }
                                 } catch (IOException e2) {
-                                    e = e2;
                                     this.f1726O_0002.close();
-                                    throw e;
+                                    throw e2;
                                 }
                             } catch (Throwable th2) {
-                                th = th2;
                                 ((p_0034.O_0005) this.f1821O_0006).O_0006("{} {} {} filled={}/{} flushed={}/{}", this.f1823O_0009, this, this.f1822O_0005.getHandshakeStatus(), Integer.valueOf(i), Integer.valueOf(this.f1828O_0014.O_0020()), 0, Integer.valueOf(this.f1830O_0004.O_0020()));
-                                throw th;
+                                throw th2;
                             }
                         } catch (IOException e3) {
-                            e = e3;
                             i = 0;
                         } catch (Throwable th3) {
-                            th = th3;
+                            
                             i = 0;
                             ((p_0034.O_0005) this.f1821O_0006).O_0006("{} {} {} filled={}/{} flushed={}/{}", this.f1823O_0009, this, this.f1822O_0005.getHandshakeStatus(), Integer.valueOf(i), Integer.valueOf(this.f1828O_0014.O_0020()), 0, Integer.valueOf(this.f1830O_0004.O_0020()));
-                            throw th;
+                            throw th3;
                         }
                     }
                     O_0006 o_00065 = this.f1829O_0013;
@@ -311,7 +307,6 @@ public final class O_0015 extends p_0024.O_0006 implements O_0001 {
                     }
                     return z5;
                 } catch (Throwable th4) {
-                    th = th4;
                 }
             } catch (Throwable th5) {
                 throw th5;

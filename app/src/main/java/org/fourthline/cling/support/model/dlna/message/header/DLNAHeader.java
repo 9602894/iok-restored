@@ -94,15 +94,14 @@ public abstract class DLNAHeader<T> extends UpnpHeader<T> {
                         try {
                             dLNAHeaderNewInstance.setString(str);
                         } catch (Exception e2) {
-                            e = e2;
                             Logger logger = log;
                             logger.severe("Error instantiating header of type '" + type + "' with value: " + str);
-                            logger.log(Level.SEVERE, "Exception root cause: ", O_0003.O_0018(e));
+                            logger.log(Level.SEVERE, "Exception root cause: ", O_0003.O_0018(e2));
                         }
                     }
                 } catch (Exception e3) {
                     dLNAHeaderNewInstance = dLNAHeader;
-                    e = e3;
+                    
                 }
                 dLNAHeader = dLNAHeaderNewInstance;
             } catch (InvalidHeaderException e4) {

@@ -431,7 +431,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
                         mediaCrypto.release();
                     }
                 } catch (Throwable th) {
-                    th = th;
+                    
                     mediaCrypto = mediaCrypto2;
                     if (mediaCrypto != null) {
                         mediaCrypto.release();
@@ -442,7 +442,6 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
             }
             return zRequiresSecureDecoderComponent;
         } catch (Throwable th2) {
-            th = th2;
         }
     }
 

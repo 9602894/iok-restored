@@ -228,7 +228,7 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
     private void init() {
         getSavedStateRegistry().registerSavedStateProvider(LIFECYCLE_TAG, new O_0001(this, 0));
         final int i = 0;
-        addOnConfigurationChangedListener(new Consumer(this) { // from class: androidx.fragment.app.O_0002
+        addOnConfigurationChangedListener(new Consumer() { // from class: androidx.fragment.app.O_0002
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ FragmentActivity f2239O_0002;
@@ -250,7 +250,7 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
             }
         });
         final int i2 = 1;
-        addOnNewIntentListener(new Consumer(this) { // from class: androidx.fragment.app.O_0002
+        addOnNewIntentListener(new Consumer() { // from class: androidx.fragment.app.O_0002
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ FragmentActivity f2239O_0002;

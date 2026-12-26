@@ -109,7 +109,6 @@ public final class O_0045 implements O_0007, O_0010 {
                 this.f400O_0002.O_0003(this.f404O_0009.f512O_0001, o_0008O_0010.O_0006(), this.f404O_0009.f514O_0003, this.f404O_0009.f514O_0003.getDataSource(), this.f404O_0009.f512O_0001);
                 return false;
             } catch (Throwable th) {
-                th = th;
                 z = true;
                 if (!z) {
                     this.f404O_0009.f514O_0003.O_0002();
@@ -117,7 +116,6 @@ public final class O_0045 implements O_0007, O_0010 {
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
         }
     }
 

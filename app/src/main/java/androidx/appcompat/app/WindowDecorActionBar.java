@@ -486,7 +486,7 @@ public class WindowDecorActionBar extends ActionBar implements ActionBarOverlayL
         if (view instanceof Toolbar) {
             return ((Toolbar) view).getWrapper();
         }
-        throw new IllegalStateException("Can't make a decor toolbar out of ".concat(view != 0 ? view.getClass().getSimpleName() : "null"));
+        throw new IllegalStateException("Can't make a decor toolbar out of ".concat(view != null ? view.getClass().getSimpleName() : "null"));
     }
 
     private void hideForActionMode() {

@@ -70,11 +70,10 @@ public class o {
                 try {
                     bufferedInputStream2.close();
                 } catch (IOException e) {
-                    e = e;
                     e.printStackTrace();
                 }
             } catch (Throwable th) {
-                th = th;
+                
                 bufferedInputStream = bufferedInputStream2;
                 try {
                     StringWriter stringWriter = new StringWriter();
@@ -84,8 +83,7 @@ public class o {
                         try {
                             bufferedInputStream.close();
                         } catch (IOException e2) {
-                            e = e2;
-                            e.printStackTrace();
+                            e2.printStackTrace();
                         }
                     }
                 } catch (Throwable th2) {
@@ -100,7 +98,6 @@ public class o {
                 }
             }
         } catch (Throwable th3) {
-            th = th3;
         }
     }
 
@@ -126,11 +123,9 @@ public class o {
                 TbsLog.w("TbsCommonConfig", "pathc:" + file3.getCanonicalPath());
                 return file3;
             } catch (Throwable th) {
-                th = th;
                 file = file3;
             }
         } catch (Throwable th2) {
-            th = th2;
         }
         StringWriter stringWriter = new StringWriter();
         th.printStackTrace(new PrintWriter(stringWriter));

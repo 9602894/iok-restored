@@ -1087,11 +1087,10 @@ public class PlayerControlView extends FrameLayout {
             }
             return true;
         } catch (IllegalAccessException e) {
-            e = e;
             throw new RuntimeException(e);
         } catch (InvocationTargetException e2) {
-            e = e2;
-            throw new RuntimeException(e);
+            
+            throw new RuntimeException(e2);
         }
     }
 
@@ -2038,12 +2037,10 @@ public class PlayerControlView extends FrameLayout {
                     i13 = resourceId14;
                     i17 = resourceId17;
                 } catch (Throwable th) {
-                    th = th;
                     typedArrayObtainStyledAttributes.recycle();
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         } else {
             playerControlView = this;

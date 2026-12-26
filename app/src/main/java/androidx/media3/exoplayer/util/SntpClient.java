@@ -243,14 +243,14 @@ public final class SntpClient {
                     datagramSocket.close();
                     return j2;
                 } catch (SocketTimeoutException e) {
-                    if (socketTimeoutException == null) {
-                        socketTimeoutException = e;
+                    if (e == null) {
+                        
                     } else {
-                        socketTimeoutException.addSuppressed(e);
+                        e.addSuppressed(e);
                     }
                     int i4 = i2 + 1;
                     if (i2 >= 10) {
-                        throw ((SocketTimeoutException) Assertions.checkNotNull(socketTimeoutException));
+                        throw ((SocketTimeoutException) Assertions.checkNotNull(e));
                     }
                     i++;
                     i2 = i4;

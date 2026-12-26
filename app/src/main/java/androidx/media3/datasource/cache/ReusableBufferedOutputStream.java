@@ -22,7 +22,7 @@ final class ReusableBufferedOutputStream extends BufferedOutputStream {
             ((BufferedOutputStream) this).out.close();
         } catch (Throwable th) {
             if (th == null) {
-                th = th;
+                
             }
         }
         if (th != null) {

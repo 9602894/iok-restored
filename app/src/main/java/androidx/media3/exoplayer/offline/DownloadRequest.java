@@ -157,7 +157,7 @@ public final class DownloadRequest implements Parcelable {
     /* JADX WARN: Type inference failed for: r0v9, types: [java.util.ArrayList] */
     /* JADX WARN: Type inference failed for: r5v0, types: [java.util.List] */
     public DownloadRequest copyWithMergedRequest(DownloadRequest downloadRequest) {
-        Object EmptyList = null;
+        ArrayList EmptyList = null;
         Assertions.checkArgument(this.id.equals(downloadRequest.id));
         if (this.streamKeys.isEmpty() || downloadRequest.streamKeys.isEmpty()) {
             EmptyList = Collections.emptyList();

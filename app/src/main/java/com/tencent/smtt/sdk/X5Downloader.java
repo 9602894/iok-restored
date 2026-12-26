@@ -365,7 +365,7 @@ public abstract class X5Downloader implements ProgressListener {
                                         a((Closeable) null);
                                         a((Closeable) null);
                                     } catch (IOException e) {
-                                        e = e;
+                                        
                                         closeable = null;
                                         try {
                                             if (e instanceof SocketTimeoutException) {
@@ -382,19 +382,17 @@ public abstract class X5Downloader implements ProgressListener {
                                             a(inputStream);
                                             r2 = 1;
                                         } catch (Throwable th) {
-                                            th = th;
                                             a(closeable2);
                                             a(closeable);
                                             a(inputStream);
                                             throw th;
                                         }
                                     } catch (Throwable th2) {
-                                        th = th2;
                                         closeable = null;
                                         a(closeable2);
                                         a(closeable);
                                         a(inputStream);
-                                        throw th;
+                                        throw th2;
                                     }
                                     a(inputStream);
                                     break;
@@ -421,10 +419,9 @@ public abstract class X5Downloader implements ProgressListener {
                                                                 b(i2, "user cancel download");
                                                                 break;
                                                             } catch (IOException e2) {
-                                                                e = e2;
                                                                 closeable = inflaterInputStream;
                                                                 closeable2 = fileOutputStream2;
-                                                                if (e instanceof SocketTimeoutException) {
+                                                                if (e2 instanceof SocketTimeoutException) {
                                                                     this.r = AacUtil.AAC_LC_MAX_RATE_BYTES_PER_SECOND;
                                                                     a(0L);
                                                                     a(closeable2);
@@ -437,13 +434,12 @@ public abstract class X5Downloader implements ProgressListener {
                                                                 }
                                                             }
                                                         } catch (Throwable th3) {
-                                                            th = th3;
                                                             closeable = inflaterInputStream;
                                                             closeable2 = fileOutputStream2;
                                                             a(closeable2);
                                                             a(closeable);
                                                             a(inputStream);
-                                                            throw th;
+                                                            throw th3;
                                                         }
                                                     } else {
                                                         int i5 = inflaterInputStream.read(bArr, i3, i4);
@@ -470,16 +466,15 @@ public abstract class X5Downloader implements ProgressListener {
                                                             i2 = -6;
                                                             i3 = 0;
                                                         } catch (IOException e3) {
-                                                            e = e3;
                                                         } catch (Throwable th4) {
-                                                            th = th4;
+                                                            
                                                             Closeable closeable3 = inflaterInputStream;
                                                             closeable2 = fileOutputStream;
                                                             closeable = closeable3;
                                                             a(closeable2);
                                                             a(closeable);
                                                             a(inputStream);
-                                                            throw th;
+                                                            throw th4;
                                                         }
                                                         Closeable closeable4 = inflaterInputStream;
                                                         closeable2 = fileOutputStream;
@@ -508,42 +503,37 @@ public abstract class X5Downloader implements ProgressListener {
                                                 a(fileOutputStream2);
                                                 a(inflaterInputStream);
                                             } catch (Throwable th5) {
-                                                th = th5;
                                                 fileOutputStream = fileOutputStream2;
                                             }
                                         } catch (IOException e4) {
-                                            e = e4;
                                             fileOutputStream = fileOutputStream2;
                                         }
                                     } catch (IOException e5) {
-                                        e = e5;
                                         closeable = inflaterInputStream;
                                         closeable2 = null;
                                     } catch (Throwable th6) {
-                                        th = th6;
+                                        
                                         closeable = inflaterInputStream;
                                         closeable2 = null;
                                         a(closeable2);
                                         a(closeable);
                                         a(inputStream);
-                                        throw th;
+                                        throw th6;
                                     }
                                 } catch (IOException e6) {
-                                    e = e6;
                                     closeable = null;
                                 } catch (Throwable th7) {
-                                    th = th7;
+                                    
                                     closeable = null;
                                 }
                                 a(inputStream);
                                 r2 = 1;
                             } catch (IOException e7) {
-                                e = e7;
                                 closeable = null;
                                 closeable2 = null;
                                 inputStream = null;
                             } catch (Throwable th8) {
-                                th = th8;
+                                
                                 closeable = null;
                                 closeable2 = null;
                                 inputStream = null;
@@ -665,7 +655,6 @@ public abstract class X5Downloader implements ProgressListener {
                 zRenameTo = this.e.renameTo(this.f);
                 exc = null;
             } catch (Exception e) {
-                exc = e;
                 zRenameTo = false;
             }
             if (!zRenameTo) {

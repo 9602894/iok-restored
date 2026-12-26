@@ -129,7 +129,7 @@ public class GuidedActionAdapterGroup {
             androidx.leanback.widget.VerticalGridView r10 = r10.getActionsGridView()
             androidx.recyclerview.widget.RecyclerView$ViewHolder r9 = r10.findViewHolderForPosition(r9)
             androidx.leanback.widget.GuidedActionsStylist$ViewHolder r9 = (androidx.leanback.widget.GuidedActionsStylist.ViewHolder) r9
-            if (r9 == 0) goto L63
+            if (r9 == null) goto L63
             androidx.leanback.widget.GuidedAction r10 = r9.getAction()
             boolean r10 = r10.hasTextEditable()
             if (r10 == 0) goto L58
@@ -146,7 +146,7 @@ public class GuidedActionAdapterGroup {
             return r3
         L64:
             androidx.leanback.widget.GuidedActionAdapter r8 = r7.getNextAdapter(r8)
-            if (r8 != 0) goto L11
+            if (r8 != null) goto L11
             return r3
         */
         throw new UnsupportedOperationException("Method not decompiled: androidx.leanback.widget.GuidedActionAdapterGroup.focusToNextAction(androidx.leanback.widget.GuidedActionAdapter, androidx.leanback.widget.GuidedAction, long):boolean");

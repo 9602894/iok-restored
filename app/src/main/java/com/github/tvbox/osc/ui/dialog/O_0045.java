@@ -68,7 +68,7 @@ public final class O_0045 extends O_0003 {
         o_0042.setOnSelectListener(new p_0023.O_0019(this, 15));
         textView2.setOnClickListener(new O_0032(this, livePlayActivity, 1));
         final int i = 0;
-        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: com.github.tvbox.osc.ui.dialog.O_0083
+        imageView2.setOnClickListener(new View.OnClickListener() { // from class: com.github.tvbox.osc.ui.dialog.O_0083
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ O_0045 f3196O_0002;
@@ -98,7 +98,7 @@ public final class O_0045 extends O_0003 {
         textView.setText("扫码输入(点击二维码查看说明)\n" + LivePlayActivity.f2963O_0101);
         imageView.setImageBitmap(LivePlayActivity.f2962O_0100);
         final int i2 = 1;
-        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: com.github.tvbox.osc.ui.dialog.O_0083
+        imageView.setOnClickListener(new View.OnClickListener() { // from class: com.github.tvbox.osc.ui.dialog.O_0083
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ O_0045 f3196O_0002;

@@ -94,7 +94,7 @@ public final class O_0022 {
         /*
             java.lang.String r0 = "Downsampler"
             boolean r1 = r10.inJustDecodeBounds
-            if (r1 != 0) goto L22
+            if (r1 != null) goto L22
             r11.O_0008()
             int r1 = r9.f231O_0001
             switch(r1) {
@@ -148,12 +148,12 @@ public final class O_0022 {
             r5.<init>(r1, r4)     // Catch: java.lang.Throwable -> L35
             r1 = 3
             boolean r1 = android.util.Log.isLoggable(r0, r1)     // Catch: java.lang.Throwable -> L35
-            if (r1 == 0) goto L68
+            if (r1 == null) goto L68
             java.lang.String r1 = "Failed to decode with inBitmap, trying again without Bitmap re-use"
             android.util.Log.d(r0, r1, r5)     // Catch: java.lang.Throwable -> L35
         L68:
             android.graphics.Bitmap r0 = r10.inBitmap     // Catch: java.lang.Throwable -> L35
-            if (r0 == 0) goto L7d
+            if (r0 == null) goto L7d
             r12.O_0006(r0)     // Catch: java.lang.Throwable -> L35 java.io.IOException -> L7c
             r0 = 0
             r10.inBitmap = r0     // Catch: java.lang.Throwable -> L35 java.io.IOException -> L7c
@@ -408,16 +408,14 @@ public final class O_0022 {
                                     z7 = z3;
                                 }
                             } catch (Throwable th2) {
-                                th = th2;
                                 o_0026 = o_00263;
                                 if (o_0026 != null) {
                                     o_0026.O_0002();
                                 }
                                 o_0010.O_0005();
-                                throw th;
+                                throw th2;
                             }
                         } catch (Throwable th3) {
-                            th = th3;
                             o_0026 = null;
                         }
                     }

@@ -744,14 +744,12 @@ public abstract class O_0016 {
                         throw new AssertionError(i2 + " => " + i);
                 }
             } catch (IOException e) {
-                e = e;
                 c = 3;
                 ((p_0034.O_0005) LOG).O_0016(e);
                 return c;
             }
         } catch (IOException e2) {
-            e = e2;
-            ((p_0034.O_0005) LOG).O_0016(e);
+            ((p_0034.O_0005) LOG).O_0016(e2);
             return c;
         }
     }

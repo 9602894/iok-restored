@@ -2451,7 +2451,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
                 float f2 = this.mTransitionLastPosition;
                 if ((f2 <= 0.0f && progressDirection < 0.0f) || (f2 >= 1.0f && progressDirection > 0.0f)) {
                     view.setNestedScrollingEnabled(false);
-                    view.post(new Runnable(this) { // from class: androidx.constraintlayout.motion.widget.MotionLayout.3
+                    view.post(new Runnable() { // from class: androidx.constraintlayout.motion.widget.MotionLayout.3
                         @Override // java.lang.Runnable
                         public void run() {
                             view.setNestedScrollingEnabled(true);

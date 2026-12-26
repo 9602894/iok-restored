@@ -217,12 +217,10 @@ final class RtspClient implements Closeable {
                     }
                     RtspClient.this.messageSender.sendDescribeRequest(RtspClient.this.uri, RtspClient.this.sessionId);
                 } catch (ParserException e) {
-                    e = e;
                     RtspClient.this.dispatchRtspError(new RtspMediaSource.RtspPlaybackException(e));
                 }
             } catch (IllegalArgumentException e2) {
-                e = e2;
-                RtspClient.this.dispatchRtspError(new RtspMediaSource.RtspPlaybackException(e));
+                RtspClient.this.dispatchRtspError(new RtspMediaSource.RtspPlaybackException(e2));
             }
         }
 

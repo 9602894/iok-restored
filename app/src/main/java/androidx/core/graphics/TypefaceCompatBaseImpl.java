@@ -103,7 +103,7 @@ class TypefaceCompatBaseImpl {
                 TypefaceCompatUtil.closeQuietly(inputStreamOpenInputStream);
                 return null;
             } catch (Throwable th) {
-                th = th;
+                
                 inputStream = inputStreamOpenInputStream;
                 TypefaceCompatUtil.closeQuietly(inputStream);
                 throw th;
@@ -111,7 +111,7 @@ class TypefaceCompatBaseImpl {
         } catch (IOException unused2) {
             inputStreamOpenInputStream = null;
         } catch (Throwable th2) {
-            th = th2;
+            
         }
     }
 

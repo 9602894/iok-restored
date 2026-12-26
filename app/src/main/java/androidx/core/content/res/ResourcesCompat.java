@@ -274,19 +274,19 @@ public final class ResourcesCompat {
             java.util.WeakHashMap<androidx.core.content.res.ResourcesCompat$ColorStateListCacheKey, android.util.SparseArray<androidx.core.content.res.ResourcesCompat$ColorStateListCacheEntry>> r1 = androidx.core.content.res.ResourcesCompat.sColorStateCaches     // Catch: java.lang.Throwable -> L32
             java.lang.Object r1 = r1.get(r5)     // Catch: java.lang.Throwable -> L32
             android.util.SparseArray r1 = (android.util.SparseArray) r1     // Catch: java.lang.Throwable -> L32
-            if (r1 == 0) goto L45
+            if (r1 == null) goto L45
             int r2 = r1.size()     // Catch: java.lang.Throwable -> L32
             if (r2 <= 0) goto L45
             java.lang.Object r2 = r1.get(r6)     // Catch: java.lang.Throwable -> L32
             androidx.core.content.res.ResourcesCompat$ColorStateListCacheEntry r2 = (androidx.core.content.res.ResourcesCompat.ColorStateListCacheEntry) r2     // Catch: java.lang.Throwable -> L32
-            if (r2 == 0) goto L45
+            if (r2 == null) goto L45
             android.content.res.Configuration r3 = r2.mConfiguration     // Catch: java.lang.Throwable -> L32
             android.content.res.Resources r4 = r5.mResources     // Catch: java.lang.Throwable -> L32
             android.content.res.Configuration r4 = r4.getConfiguration()     // Catch: java.lang.Throwable -> L32
             boolean r3 = r3.equals(r4)     // Catch: java.lang.Throwable -> L32
             if (r3 == 0) goto L42
             android.content.res.Resources$Theme r5 = r5.mTheme     // Catch: java.lang.Throwable -> L32
-            if (r5 != 0) goto L34
+            if (r5 != null) goto L34
             int r3 = r2.mThemeHash     // Catch: java.lang.Throwable -> L32
             if (r3 == 0) goto L3e
             goto L34
@@ -294,7 +294,7 @@ public final class ResourcesCompat {
             r5 = move-exception
             goto L48
         L34:
-            if (r5 == 0) goto L42
+            if (r5 == null) goto L42
             int r3 = r2.mThemeHash     // Catch: java.lang.Throwable -> L32
             int r5 = r5.hashCode()     // Catch: java.lang.Throwable -> L32
             if (r3 != r5) goto L42
@@ -470,7 +470,6 @@ public final class ResourcesCompat {
                     }
                     return typefaceCreateFromResourcesFontFile;
                 } catch (IOException e) {
-                    e = e;
                     Log.e(TAG, "Failed to read xml resource ".concat(string), e);
                     if (fontCallback != null) {
                         return null;
@@ -478,8 +477,8 @@ public final class ResourcesCompat {
                     fontCallback.callbackFailAsync(i3, handler);
                     return null;
                 } catch (XmlPullParserException e2) {
-                    e = e2;
-                    Log.e(TAG, "Failed to parse xml resource ".concat(string), e);
+                    
+                    Log.e(TAG, "Failed to parse xml resource ".concat(string), e2);
                     if (fontCallback != null) {
                         return null;
                     }
@@ -487,10 +486,9 @@ public final class ResourcesCompat {
                     return null;
                 }
             } catch (IOException e3) {
-                e = e3;
                 i3 = -3;
             } catch (XmlPullParserException e4) {
-                e = e4;
+                
                 i3 = -3;
             }
         } else {

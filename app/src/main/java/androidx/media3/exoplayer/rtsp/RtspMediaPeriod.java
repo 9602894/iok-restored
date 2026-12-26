@@ -684,7 +684,7 @@ final class RtspMediaPeriod implements MediaPeriod {
             }
         }
         this.trackSelected = true;
-        if (j != 0) {
+        if (j != null) {
             this.requestedSeekPositionUs = j;
             this.pendingSeekPositionUs = j;
             this.pendingSeekPositionUsForTcpRetry = j;

@@ -56,14 +56,14 @@ public final class DeflaterSink implements Sink {
             this.deflater.end();
         } catch (Throwable th) {
             if (th == null) {
-                th = th;
+                
             }
         }
         try {
             this.sink.close();
         } catch (Throwable th2) {
-            if (th == null) {
-                th = th2;
+            if (th2 == null) {
+                
             }
         }
         this.closed = true;

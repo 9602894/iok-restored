@@ -57,8 +57,8 @@ class l {
     private Properties e() throws Throwable {
         FileInputStream fileInputStream;
         Throwable th;
-        Object bufferedInputStream = null;
-        Object properties = null;
+        BufferedInputStream bufferedInputStream = null;
+        Properties properties = null;
         Exception e;
         var r0 = 0;
         try {
@@ -75,8 +75,8 @@ class l {
                                     properties.load(bufferedInputStream);
                                     r0 = bufferedInputStream;
                                 } catch (Throwable th2) {
-                                    th = th2;
-                                    if (bufferedInputStream != 0) {
+                                    
+                                    if (bufferedInputStream != null) {
                                         try {
                                             bufferedInputStream.close();
                                         } catch (IOException e2) {
@@ -84,20 +84,20 @@ class l {
                                         }
                                     }
                                     if (fileInputStream != null) {
-                                        throw th;
+                                        throw th2;
                                     }
                                     try {
                                         fileInputStream.close();
-                                        throw th;
+                                        throw th2;
                                     } catch (IOException e3) {
                                         e3.printStackTrace();
-                                        throw th;
+                                        throw th2;
                                     }
                                 }
                             } catch (Exception e4) {
-                                e = e4;
-                                e.printStackTrace();
-                                if (bufferedInputStream != 0) {
+                                
+                                e4.printStackTrace();
+                                if (bufferedInputStream != null) {
                                     try {
                                         bufferedInputStream.close();
                                     } catch (IOException e5) {
@@ -115,27 +115,26 @@ class l {
                             }
                         } catch (Exception e7) {
                             bufferedInputStream = 0;
-                            e = e7;
+                            
                         } catch (Throwable th3) {
                             bufferedInputStream = 0;
-                            th = th3;
-                            if (bufferedInputStream != 0) {
+                            
+                            if (bufferedInputStream != null) {
                                 bufferedInputStream.close();
                             }
                             if (fileInputStream != null) {
-                                throw th;
+                                throw th3;
                             }
                             fileInputStream.close();
-                            throw th;
+                            throw th3;
                         }
                     } catch (Exception e8) {
-                        e = e8;
                         fileInputStream = null;
                         properties = properties;
-                        e = e;
+                        
                         bufferedInputStream = fileInputStream;
-                        e.printStackTrace();
-                        if (bufferedInputStream != 0) {
+                        e8.printStackTrace();
+                        if (bufferedInputStream != null) {
                             bufferedInputStream.close();
                         }
                         if (fileInputStream != null) {
@@ -146,7 +145,7 @@ class l {
                 } else {
                     fileInputStream = null;
                 }
-                if (r0 != 0) {
+                if (r0 != null) {
                     try {
                         r0.close();
                     } catch (IOException e9) {
@@ -163,11 +162,10 @@ class l {
                 return properties;
             } catch (Throwable th4) {
                 fileInputStream = null;
-                th = th4;
+                
                 bufferedInputStream = 0;
             }
         } catch (Exception e11) {
-            e = e11;
             properties = 0;
             fileInputStream = null;
         }
@@ -282,7 +280,6 @@ class l {
                                 propertiesE.store(fileOutputStream2, "update " + str + " and status!");
                                 fileOutputStream = fileOutputStream2;
                             } catch (Exception e) {
-                                e = e;
                                 fileOutputStream = fileOutputStream2;
                                 e.printStackTrace();
                                 if (fileOutputStream == null) {
@@ -291,7 +288,7 @@ class l {
                                     fileOutputStream.close();
                                 }
                             } catch (Throwable th) {
-                                th = th;
+                                
                                 fileOutputStream = fileOutputStream2;
                                 if (fileOutputStream != null) {
                                     try {
@@ -308,10 +305,8 @@ class l {
                         fileOutputStream.close();
                     }
                 } catch (Exception e3) {
-                    e = e3;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (IOException e4) {
             e4.printStackTrace();

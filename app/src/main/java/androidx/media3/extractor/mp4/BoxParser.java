@@ -262,7 +262,7 @@ public final class BoxParser {
             }
             int i2 = this.sampleIndex;
             this.sampleIndex = i2 + 1;
-            if (i2 % 2 != 0) {
+            if (i2 % 2 != null) {
                 return this.currentByte & 15;
             }
             int unsignedByte = this.data.readUnsignedByte();

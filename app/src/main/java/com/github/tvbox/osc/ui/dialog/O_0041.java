@@ -95,7 +95,7 @@ public final class O_0041 extends O_0003 {
         o_0043.setOnSelectListener(new p_0023.O_0019(this, 13));
         textView2.setOnClickListener(new O_0030(this));
         final int i = 0;
-        linearLayout.setOnClickListener(new View.OnClickListener(this) { // from class: com.github.tvbox.osc.ui.dialog.O_0028
+        linearLayout.setOnClickListener(new View.OnClickListener() { // from class: com.github.tvbox.osc.ui.dialog.O_0028
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ O_0041 f3152O_0002;
@@ -210,7 +210,7 @@ public final class O_0041 extends O_0003 {
             }
         });
         final int i2 = 1;
-        linearLayout2.setOnClickListener(new View.OnClickListener(this) { // from class: com.github.tvbox.osc.ui.dialog.O_0028
+        linearLayout2.setOnClickListener(new View.OnClickListener() { // from class: com.github.tvbox.osc.ui.dialog.O_0028
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ O_0041 f3152O_0002;
@@ -325,7 +325,7 @@ public final class O_0041 extends O_0003 {
             }
         });
         final int i3 = 2;
-        textView3.setOnClickListener(new View.OnClickListener(this) { // from class: com.github.tvbox.osc.ui.dialog.O_0028
+        textView3.setOnClickListener(new View.OnClickListener() { // from class: com.github.tvbox.osc.ui.dialog.O_0028
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ O_0041 f3152O_0002;
@@ -440,7 +440,7 @@ public final class O_0041 extends O_0003 {
             }
         });
         final int i4 = 3;
-        imageView3.setOnClickListener(new View.OnClickListener(this) { // from class: com.github.tvbox.osc.ui.dialog.O_0028
+        imageView3.setOnClickListener(new View.OnClickListener() { // from class: com.github.tvbox.osc.ui.dialog.O_0028
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ O_0041 f3152O_0002;
@@ -558,7 +558,7 @@ public final class O_0041 extends O_0003 {
         textView.setText("扫码输入(点击二维码查看说明)\n" + LivePlayActivity.f2963O_0101);
         imageView.setImageBitmap(LivePlayActivity.f2962O_0100);
         final int i5 = 4;
-        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: com.github.tvbox.osc.ui.dialog.O_0028
+        imageView.setOnClickListener(new View.OnClickListener() { // from class: com.github.tvbox.osc.ui.dialog.O_0028
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ O_0041 f3152O_0002;

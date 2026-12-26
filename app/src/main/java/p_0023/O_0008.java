@@ -171,7 +171,6 @@ public final class O_0008 extends SQLiteOpenHelper {
                 reentrantLock.unlock();
                 return i;
             } catch (Throwable th) {
-                th = th;
                 if (writableDatabase != null && writableDatabase.inTransaction()) {
                     writableDatabase.endTransaction();
                 }
@@ -179,7 +178,6 @@ public final class O_0008 extends SQLiteOpenHelper {
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
             writableDatabase = null;
         }
     }

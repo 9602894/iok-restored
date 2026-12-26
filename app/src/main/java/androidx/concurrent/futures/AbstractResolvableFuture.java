@@ -279,7 +279,6 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
             synchronizedHelper = new SafeAtomicHelper(AtomicReferenceFieldUpdater.newUpdater(Waiter.class, Thread.class, "thread"), AtomicReferenceFieldUpdater.newUpdater(Waiter.class, Waiter.class, "next"), AtomicReferenceFieldUpdater.newUpdater(AbstractResolvableFuture.class, Waiter.class, "waiters"), AtomicReferenceFieldUpdater.newUpdater(AbstractResolvableFuture.class, Listener.class, "listeners"), AtomicReferenceFieldUpdater.newUpdater(AbstractResolvableFuture.class, Object.class, "value"));
             th = null;
         } catch (Throwable th) {
-            th = th;
             synchronizedHelper = new SynchronizedHelper();
         }
         ATOMIC_HELPER = synchronizedHelper;

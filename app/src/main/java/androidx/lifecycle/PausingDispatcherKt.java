@@ -55,7 +55,6 @@ public final class PausingDispatcherKt {
                     lifecycleController.finish();
                     return obj;
                 } catch (Throwable th) {
-                    th = th;
                     lifecycleController.finish();
                     throw th;
                 }
@@ -79,10 +78,9 @@ public final class PausingDispatcherKt {
                 lifecycleController.finish();
                 return obj;
             } catch (Throwable th2) {
-                th = th2;
                 lifecycleController = lifecycleController2;
                 lifecycleController.finish();
-                throw th;
+                throw th2;
             }
         }
 

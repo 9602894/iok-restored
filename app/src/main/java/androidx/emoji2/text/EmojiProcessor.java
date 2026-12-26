@@ -503,7 +503,7 @@ final class EmojiProcessor {
             return 2;
         }
         if (!processorSm.isInFlushableState() || processorSm.getCurrentMetadata().getCompatAdded() > i) {
-            return i3 == 0 ? 0 : 2;
+            return i3 == null ? 0 : 2;
         }
         return 1;
     }

@@ -67,7 +67,7 @@ public final class O_0006 extends FilterInputStream {
             return 0;
         }
         int iO_0001 = 0;
-        while (iO_0001 == 0) {
+        while (iO_0001 == null) {
             int i3 = this.f866O_0003;
             if (i2 >= i3) {
                 int i4 = ((FilterInputStream) this).in.read(bArr, this.f866O_0003 + i, i2 - i3);

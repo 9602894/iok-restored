@@ -878,7 +878,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
                             r11 = typedArrayObtainStyledAttributes;
                         }
                     } catch (Exception e) {
-                        e = e;
+                        
                         Log.i(TAG, "Could not read android:spinnerMode", e);
                         r11 = typedArrayObtainStyledAttributes;
                         if (typedArrayObtainStyledAttributes != null) {
@@ -927,11 +927,10 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
                         this.mBackgroundTintHelper.loadFromAttributes(attributeSet, i);
                     }
                 } catch (Exception e2) {
-                    e = e2;
                     typedArrayObtainStyledAttributes = null;
                 } catch (Throwable th) {
-                    th = th;
-                    if (r2 != 0) {
+                    
+                    if (r2 != null) {
                         r2.recycle();
                     }
                     throw th;
@@ -981,7 +980,6 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
             }
             this.mBackgroundTintHelper.loadFromAttributes(attributeSet, i);
         } catch (Throwable th2) {
-            th = th2;
             r2 = r11;
         }
     }

@@ -275,13 +275,11 @@ public class AccessibilityNodeInfoCompat {
                         commandArgumentsNewInstance.setBundle(bundle);
                         commandArguments = commandArgumentsNewInstance;
                     } catch (Exception e) {
-                        e = e;
                         commandArguments = commandArgumentsNewInstance;
                         Class<? extends AccessibilityViewCommand.CommandArguments> cls2 = this.mViewCommandArgumentClass;
                         Log.e(TAG, "Failed to execute command with argument class ViewCommandArgument: ".concat(cls2 == null ? "null" : cls2.getName()), e);
                     }
                 } catch (Exception e2) {
-                    e = e2;
                 }
             }
             return this.mCommand.perform(view, commandArguments);

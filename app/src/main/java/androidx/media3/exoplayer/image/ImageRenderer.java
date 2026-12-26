@@ -323,7 +323,7 @@ public class ImageRenderer extends BaseRenderer {
     private boolean shouldForceRender() {
         boolean z = getState() == 2;
         int i = this.firstFrameState;
-        if (i == 0) {
+        if (i == null) {
             return z;
         }
         if (i == 1) {
@@ -357,7 +357,7 @@ public class ImageRenderer extends BaseRenderer {
     @Override // androidx.media3.exoplayer.Renderer
     public boolean isReady() {
         int i = this.firstFrameState;
-        return i == 3 || (i == 0 && this.readyToOutputTiles);
+        return i == 3 || (i == null && this.readyToOutputTiles);
     }
 
     public boolean maybeInitializeProcessingPipeline() {
@@ -426,7 +426,7 @@ public class ImageRenderer extends BaseRenderer {
             if (r7 == 0) goto L36
             java.util.ArrayDeque<androidx.media3.exoplayer.image.ImageRenderer$OutputStreamInfo> r5 = r4.pendingOutputStreamChanges
             boolean r5 = r5.isEmpty()
-            if (r5 == 0) goto L29
+            if (r5 == null) goto L29
             long r5 = r4.largestQueuedPresentationTimeUs
             int r7 = (r5 > r0 ? 1 : (r5 == r0 ? 0 : -1))
             if (r7 == 0) goto L36

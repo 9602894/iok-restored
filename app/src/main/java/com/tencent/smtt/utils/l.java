@@ -93,12 +93,10 @@ public class l {
                     str7 = packageInfo.versionName;
                 }
             } catch (PackageManager.NameNotFoundException e2) {
-                e = e2;
-                e.printStackTrace();
+                e2.printStackTrace();
                 str7 = "";
             }
         } catch (PackageManager.NameNotFoundException e3) {
-            e = e3;
             str8 = "";
         }
         String strA = a(str8);

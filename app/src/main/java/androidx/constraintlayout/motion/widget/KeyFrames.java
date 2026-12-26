@@ -108,8 +108,7 @@ public class KeyFrames {
                                     keyNewInstance.load(context, Xml.asAttributeSet(xmlPullParser));
                                     addKey(keyNewInstance);
                                 } catch (Exception e2) {
-                                    e = e2;
-                                    Log.e(TAG, "unable to create ", e);
+                                    Log.e2(TAG, "unable to create ", e2);
                                 }
                                 key = keyNewInstance;
                             } else {
@@ -117,7 +116,7 @@ public class KeyFrames {
                             }
                         } catch (Exception e3) {
                             Key key2 = key;
-                            e = e3;
+                            
                             keyNewInstance = key2;
                         }
                         Log.e(TAG, "unable to create ", e);

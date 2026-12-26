@@ -6611,12 +6611,12 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     } catch (Exception e2) {
                         if (C0013.m114() <= 0) {
                             C0017.f10 = 40;
-                            exc2 = e2;
+                            
                             iM152 = C0015.m552("ۣۨۤ");
                         } else {
                             str15 = "ۡۧۧ";
                             exc = e2;
-                            exc2 = exc;
+                            e2 = exc;
                             iM152 = C0013.m152(str15);
                         }
                     } catch (OutOfMemoryError e3) {
@@ -7200,10 +7200,10 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     } catch (Throwable th2) {
                         if (C0014.f3 + (C0017.f10 ^ 3251) <= 0) {
                             C0016.f9 = 73;
-                            th = th2;
+                            
                             iM643 = C0014.m221("۟ۥۡ");
                         } else {
-                            th = th2;
+                            th2 = th2;
                             iM643 = (C0014.f3 ^ C0013.f2) + 1749750;
                         }
                     }
@@ -7371,10 +7371,10 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     } catch (Exception e) {
                         if (C0014.m223() <= 0) {
                             C0015.m553();
-                            exc = e;
+                            
                             iM643 = C0014.m221("ۥۦۨ");
                         } else {
-                            exc = e;
+                            e = e;
                             iM643 = C0013.f2 + C0014.f3 + 1746797;
                         }
                     }
@@ -7636,7 +7636,6 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                         file5 = new File(m521(), C0017.m697(m501(), 190, 8, 1331));
                         iM643 = (C0016.f9 | C0014.f3) + 1749671;
                     } catch (IOException e2) {
-                        iOException = e2;
                         iM643 = (C0014.f3 / C0016.f9) + 1747711;
                     }
                     break;

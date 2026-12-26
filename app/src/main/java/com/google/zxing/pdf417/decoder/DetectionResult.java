@@ -46,7 +46,7 @@ final class DetectionResult {
 
     private int adjustRowNumbers() {
         int iAdjustRowNumbersByRow = adjustRowNumbersByRow();
-        if (iAdjustRowNumbersByRow == 0) {
+        if (iAdjustRowNumbersByRow == null) {
             return 0;
         }
         for (int i = 1; i < this.barcodeColumnCount + 1; i++) {

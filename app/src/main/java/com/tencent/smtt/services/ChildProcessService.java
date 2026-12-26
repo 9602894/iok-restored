@@ -105,26 +105,23 @@ public class ChildProcessService extends Service {
                     binder.transact(1, parcelObtain, null, 0);
                     parcelObtain.recycle();
                 } catch (RemoteException e) {
-                    e = e;
                     parcel = parcelObtain;
                     e.printStackTrace();
                     if (parcel != null) {
                         parcel.recycle();
                     }
                 } catch (Throwable th2) {
-                    th = th2;
+                    
                     parcel = parcelObtain;
                     if (parcel != null) {
                         parcel.recycle();
                     }
-                    throw th;
+                    throw th2;
                 }
             } catch (RemoteException e2) {
-                e = e2;
             }
             throw new RuntimeException(th);
         } catch (Throwable th3) {
-            th = th3;
         }
     }
 

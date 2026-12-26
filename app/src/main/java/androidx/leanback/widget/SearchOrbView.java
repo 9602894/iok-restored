@@ -230,7 +230,7 @@ public class SearchOrbView extends FrameLayout implements View.OnClickListener {
         super(context, attributeSet, i);
         this.mColorEvaluator = new ArgbEvaluator();
         final int i2 = 0;
-        this.mUpdateListener = new ValueAnimator.AnimatorUpdateListener(this) { // from class: androidx.leanback.widget.O_0001
+        this.mUpdateListener = new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.leanback.widget.O_0001
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ SearchOrbView f2244O_0002;
@@ -252,7 +252,7 @@ public class SearchOrbView extends FrameLayout implements View.OnClickListener {
             }
         };
         final int i3 = 1;
-        this.mFocusUpdateListener = new ValueAnimator.AnimatorUpdateListener(this) { // from class: androidx.leanback.widget.O_0001
+        this.mFocusUpdateListener = new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.leanback.widget.O_0001
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ SearchOrbView f2244O_0002;

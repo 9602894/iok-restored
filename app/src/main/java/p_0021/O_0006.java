@@ -97,7 +97,6 @@ public final class O_0006 implements com.bumptech.glide.load.data.O_0005 {
                             o_0018O_0002 = this.f553O_0002.O_0002(file, i2, i, o_0013);
                         }
                     } catch (Throwable th) {
-                        th = th;
                         cursor = cursorQuery;
                         if (cursor != null) {
                             cursor.close();
@@ -107,7 +106,6 @@ public final class O_0006 implements com.bumptech.glide.load.data.O_0005 {
                 }
                 throw new FileNotFoundException("Failed to media store entry for: " + uri);
             } catch (Throwable th2) {
-                th = th2;
             }
         } else {
             Uri requireOriginal = this.f555O_0006;

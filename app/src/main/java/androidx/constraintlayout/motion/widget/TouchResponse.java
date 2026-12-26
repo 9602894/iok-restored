@@ -685,13 +685,13 @@ class TouchResponse {
         }
         if (viewFindViewById instanceof NestedScrollView) {
             NestedScrollView nestedScrollView = (NestedScrollView) viewFindViewById;
-            nestedScrollView.setOnTouchListener(new View.OnTouchListener(this) { // from class: androidx.constraintlayout.motion.widget.TouchResponse.1
+            nestedScrollView.setOnTouchListener(new View.OnTouchListener() { // from class: androidx.constraintlayout.motion.widget.TouchResponse.1
                 @Override // android.view.View.OnTouchListener
                 public boolean onTouch(View view, MotionEvent motionEvent) {
                     return false;
                 }
             });
-            nestedScrollView.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener(this) { // from class: androidx.constraintlayout.motion.widget.TouchResponse.2
+            nestedScrollView.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() { // from class: androidx.constraintlayout.motion.widget.TouchResponse.2
                 @Override // androidx.core.widget.NestedScrollView.OnScrollChangeListener
                 public void onScrollChange(NestedScrollView nestedScrollView2, int i2, int i3, int i4, int i5) {
                 }

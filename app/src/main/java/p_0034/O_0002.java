@@ -33,7 +33,7 @@ public final class O_0002 implements PrivilegedAction {
             contextClassLoader = systemResource == null ? contextClassLoader.getParent() : null;
         }
         var classLoader = O_0003.class.getClassLoader();
-        while (systemResource == null && classLoader != 0) {
+        while (systemResource == null && classLoader != null) {
             systemResource = classLoader.getResource("jetty-logging.properties");
             classLoader = systemResource == null ? classLoader.getParent() : 0;
         }
@@ -48,17 +48,15 @@ public final class O_0002 implements PrivilegedAction {
                         O_0003.f1983O_0001.load(inputStreamOpenStream);
                         classLoader = inputStreamOpenStream;
                     } catch (IOException e) {
-                        e = e;
                         PrintStream printStream = System.err;
                         printStream.println("Unable to load " + systemResource);
                         e.printStackTrace(printStream);
                         classLoader = inputStreamOpenStream;
                     }
                 } catch (IOException e2) {
-                    e = e2;
                     inputStreamOpenStream = null;
                 } catch (Throwable th) {
-                    th = th;
+                    
                     classLoader = 0;
                     O_0008.O_0001(classLoader);
                     throw th;
@@ -78,7 +76,6 @@ public final class O_0002 implements PrivilegedAction {
             O_0003.f1985O_0003 = Boolean.parseBoolean(properties.getProperty("org.eclipse.jetty.util.log.IGNORED", "false"));
             return null;
         } catch (Throwable th2) {
-            th = th2;
         }
     }
 }

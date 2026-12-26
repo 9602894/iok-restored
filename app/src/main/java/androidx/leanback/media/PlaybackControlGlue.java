@@ -134,7 +134,7 @@ public abstract class PlaybackControlGlue extends PlaybackGlue implements OnActi
             boolean z = keyEvent == null || keyEvent.getKeyCode() == 85 || keyEvent.getKeyCode() == 126;
             if (keyEvent == null || keyEvent.getKeyCode() == 85 || keyEvent.getKeyCode() == 127) {
                 int i = this.mPlaybackSpeed;
-                if (!z ? i == 0 : i != 1) {
+                if (!z ? i == null : i != 1) {
                     this.mPlaybackSpeed = 0;
                     pause();
                 } else if (z && this.mPlaybackSpeed != 1) {
@@ -518,7 +518,7 @@ public abstract class PlaybackControlGlue extends PlaybackGlue implements OnActi
                 notifyItemChanged(sparseArrayObjectAdapter, this.mRewindAction);
             }
         }
-        if (i == 0) {
+        if (i == null) {
             updateProgress();
             enableProgressUpdating(false);
         } else {
@@ -529,7 +529,7 @@ public abstract class PlaybackControlGlue extends PlaybackGlue implements OnActi
         }
         PlaybackControlsRow.PlayPauseAction playPauseAction = this.mPlayPauseAction;
         if (playPauseAction != null) {
-            int i4 = i == 0 ? 0 : 1;
+            int i4 = i == null ? 0 : 1;
             if (playPauseAction.getIndex() != i4) {
                 this.mPlayPauseAction.setIndex(i4);
                 notifyItemChanged(sparseArrayObjectAdapter, this.mPlayPauseAction);

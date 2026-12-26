@@ -50,7 +50,7 @@ public final class O_0002 implements O_0005, O_0003 {
                 if (o_0003.equals(this.f741O_0006)) {
                     this.f743O_0009 = O_0006.FAILED;
                     var r3 = this.f739O_0002;
-                    if (r3 != 0) {
+                    if (r3 != null) {
                         r3.O_0002(this);
                     }
                     return;
@@ -86,7 +86,7 @@ public final class O_0002 implements O_0005, O_0003 {
         synchronized (this.f738O_0001) {
             var r1 = this.f739O_0002;
             z = false;
-            if (r1 == 0 || r1.O_0006(this)) {
+            if (r1 == null || r1.O_0006(this)) {
                 O_0006 o_00062 = this.f742O_0005;
                 O_0006 o_00063 = O_0006.FAILED;
                 if (o_00062 != o_00063) {
@@ -108,7 +108,7 @@ public final class O_0002 implements O_0005, O_0003 {
         boolean z;
         synchronized (this.f738O_0001) {
             var r1 = this.f739O_0002;
-            z = (r1 == 0 || r1.O_0005(this)) && o_0003.equals(this.f740O_0003);
+            z = (r1 == null || r1.O_0005(this)) && o_0003.equals(this.f740O_0003);
         }
         return z;
     }
@@ -139,7 +139,7 @@ public final class O_0002 implements O_0005, O_0003 {
                     this.f743O_0009 = O_0006.SUCCESS;
                 }
                 var r3 = this.f739O_0002;
-                if (r3 != 0) {
+                if (r3 != null) {
                     r3.O_0008(this);
                 }
             } catch (Throwable th) {
@@ -154,7 +154,7 @@ public final class O_0002 implements O_0005, O_0003 {
         boolean z;
         synchronized (this.f738O_0001) {
             var r0 = this.f739O_0002;
-            z = r0 == 0 || r0.O_0010(this);
+            z = r0 == null || r0.O_0010(this);
         }
         return z;
     }
@@ -214,7 +214,7 @@ public final class O_0002 implements O_0005, O_0003 {
         synchronized (this.f738O_0001) {
             try {
                 var r1 = this.f739O_0002;
-                root = r1 != 0 ? r1.getRoot() : this;
+                root = r1 != null ? r1.getRoot() : this;
             } catch (Throwable th) {
                 throw th;
             }

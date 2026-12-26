@@ -400,7 +400,6 @@ public abstract class O_0001 {
                             cursorRawQuery.close();
                         }
                     } catch (Throwable th) {
-                        th = th;
                         cursor = cursorRawQuery;
                         if (cursor != null) {
                             cursor.close();
@@ -408,7 +407,6 @@ public abstract class O_0001 {
                         throw th;
                     }
                 } catch (Exception e) {
-                    e = e;
                     e.printStackTrace();
                     if (cursorRawQuery != null) {
                         cursorRawQuery.close();
@@ -416,14 +414,13 @@ public abstract class O_0001 {
                     i = 0;
                 }
             } catch (Exception e2) {
-                e = e2;
                 cursorRawQuery = null;
             } catch (Throwable th2) {
-                th = th2;
+                
                 if (cursor != null) {
                     cursor.close();
                 }
-                throw th;
+                throw th2;
             }
         }
         if (!z) {

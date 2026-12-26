@@ -50,7 +50,7 @@ public class Md5Utils {
                     }
                     return null;
                 } catch (Throwable th) {
-                    th = th;
+                    
                     if (fileInputStream2 != null) {
                         try {
                             fileInputStream2.close();
@@ -83,12 +83,11 @@ public class Md5Utils {
             }
             return null;
         } catch (Throwable th2) {
-            th = th2;
             fileInputStream2 = fileInputStream;
             if (fileInputStream2 != null) {
                 fileInputStream2.close();
             }
-            throw th;
+            throw th2;
         }
         fileInputStream = new FileInputStream(file);
     }

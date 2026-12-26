@@ -124,7 +124,6 @@ final class AsynchronousMediaCodecAdapter implements MediaCodecAdapter {
                         asynchronousMediaCodecAdapter2.initialize(configuration.mediaFormat, surface, configuration.crypto, i);
                         return asynchronousMediaCodecAdapter2;
                     } catch (Exception e) {
-                        e = e;
                         asynchronousMediaCodecAdapter = asynchronousMediaCodecAdapter2;
                         if (asynchronousMediaCodecAdapter != null) {
                             asynchronousMediaCodecAdapter.release();
@@ -134,10 +133,8 @@ final class AsynchronousMediaCodecAdapter implements MediaCodecAdapter {
                         throw e;
                     }
                 } catch (Exception e2) {
-                    e = e2;
                 }
             } catch (Exception e3) {
-                e = e3;
                 mediaCodecCreateByCodecName = null;
             }
         }

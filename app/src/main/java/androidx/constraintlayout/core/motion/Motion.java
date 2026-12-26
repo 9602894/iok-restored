@@ -622,7 +622,7 @@ public class Motion implements TypedValues {
             return 0.0f;
         }
         float f13 = (f12 * f8) + (f11 * f5);
-        if (i == 0) {
+        if (i == null) {
             return f13 / fHypot;
         }
         if (i == 1) {

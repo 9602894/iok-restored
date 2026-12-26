@@ -55,11 +55,10 @@ class f {
             try {
                 properties.store(fileOutputStream, (String) null);
             } catch (FileNotFoundException e3) {
-                e2 = e3;
-                e2.printStackTrace();
+                e3.printStackTrace();
             } catch (IOException e4) {
-                e2 = e4;
-                e2.printStackTrace();
+                
+                e4.printStackTrace();
             }
         } catch (FileNotFoundException | IOException e5) {
             fileOutputStream = null;
@@ -101,7 +100,7 @@ class f {
                     }
                     return iIntValue;
                 } catch (Throwable th) {
-                    th = th;
+                    
                     bufferedInputStream2 = bufferedInputStream;
                     if (bufferedInputStream2 != null) {
                         try {
@@ -113,8 +112,8 @@ class f {
                     throw th;
                 }
             } catch (Exception e5) {
-                e2 = e5;
-                e2.printStackTrace();
+                
+                e5.printStackTrace();
                 if (bufferedInputStream != null) {
                     try {
                         bufferedInputStream.close();
@@ -126,13 +125,13 @@ class f {
             }
         } catch (Exception e7) {
             bufferedInputStream = null;
-            e2 = e7;
+            
         } catch (Throwable th2) {
-            th = th2;
+            
             if (bufferedInputStream2 != null) {
                 bufferedInputStream2.close();
             }
-            throw th;
+            throw th2;
         }
         e2.printStackTrace();
         if (bufferedInputStream != null) {

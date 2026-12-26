@@ -39,7 +39,7 @@ final class RealBufferedSink implements BufferedSink {
             this.sink.close();
         } catch (Throwable th) {
             if (th == null) {
-                th = th;
+                
             }
         }
         this.closed = true;

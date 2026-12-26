@@ -48,24 +48,22 @@ public final class SynchronousMediaCodecAdapter implements MediaCodecAdapter {
                     TraceUtil.endSection();
                     return new SynchronousMediaCodecAdapter(mediaCodecCreateCodec, configuration.loudnessCodecController);
                 } catch (IOException e) {
-                    e = e;
                     mediaCodec = mediaCodecCreateCodec;
-                    if (mediaCodec != 0) {
+                    if (mediaCodec != null) {
                         mediaCodec.release();
                     }
                     throw e;
                 } catch (RuntimeException e2) {
-                    e = e2;
+                    
                     mediaCodec = mediaCodecCreateCodec;
-                    if (mediaCodec != 0) {
+                    if (mediaCodec != null) {
                         mediaCodec.release();
                     }
-                    throw e;
+                    throw e2;
                 }
             } catch (IOException e3) {
-                e = e3;
             } catch (RuntimeException e4) {
-                e = e4;
+                
             }
         }
 

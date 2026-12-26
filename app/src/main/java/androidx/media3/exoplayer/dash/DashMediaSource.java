@@ -1257,7 +1257,7 @@ public final class DashMediaSource extends BaseMediaSource {
         this.manifestCallback = new ManifestCallback();
         this.manifestLoadErrorThrower = new ManifestLoadErrorThrower();
         final int i = 0;
-        this.refreshManifestRunnable = new Runnable(this) { // from class: androidx.media3.exoplayer.dash.O_0006
+        this.refreshManifestRunnable = new Runnable() { // from class: androidx.media3.exoplayer.dash.O_0006
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ DashMediaSource f2547O_0002;
@@ -1279,7 +1279,7 @@ public final class DashMediaSource extends BaseMediaSource {
             }
         };
         final int i2 = 1;
-        this.simulateManifestRefreshRunnable = new Runnable(this) { // from class: androidx.media3.exoplayer.dash.O_0006
+        this.simulateManifestRefreshRunnable = new Runnable() { // from class: androidx.media3.exoplayer.dash.O_0006
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ DashMediaSource f2547O_0002;

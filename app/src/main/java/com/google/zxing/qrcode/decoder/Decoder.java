@@ -50,7 +50,7 @@ public final class Decoder {
         try {
             return decode(bitMatrixParser, map);
         } catch (ChecksumException e2) {
-            e = e2;
+            
             try {
                 bitMatrixParser.remask();
                 bitMatrixParser.setMirror(true);
@@ -64,11 +64,11 @@ public final class Decoder {
                 if (formatException != null) {
                     throw formatException;
                 }
-                throw e;
+                throw e2;
             }
         } catch (FormatException e3) {
             e = null;
-            formatException = e3;
+            
             bitMatrixParser.remask();
             bitMatrixParser.setMirror(true);
             bitMatrixParser.readVersion();

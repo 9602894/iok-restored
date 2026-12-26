@@ -92,7 +92,7 @@ public abstract class O_0001 implements O_0008 {
         if (i == -1) {
             return FAILED;
         }
-        if (i == 0) {
+        if (i == null) {
             return STOPPED;
         }
         if (i == 1) {

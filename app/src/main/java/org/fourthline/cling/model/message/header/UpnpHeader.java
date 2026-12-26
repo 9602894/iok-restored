@@ -93,15 +93,14 @@ public abstract class UpnpHeader<T> {
                         try {
                             upnpHeaderNewInstance.setString(str);
                         } catch (Exception e2) {
-                            e = e2;
                             Logger logger = log;
                             logger.severe("Error instantiating header of type '" + type + "' with value: " + str);
-                            logger.log(Level.SEVERE, "Exception root cause: ", O_0003.O_0018(e));
+                            logger.log(Level.SEVERE, "Exception root cause: ", O_0003.O_0018(e2));
                         }
                     }
                 } catch (Exception e3) {
                     upnpHeaderNewInstance = upnpHeader;
-                    e = e3;
+                    
                 }
                 upnpHeader = upnpHeaderNewInstance;
             } catch (InvalidHeaderException e4) {

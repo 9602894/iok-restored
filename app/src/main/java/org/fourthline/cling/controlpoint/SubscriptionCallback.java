@@ -98,7 +98,6 @@ public abstract class SubscriptionCallback implements Runnable {
                 log.fine("Starting to monitor state changes of local service");
                 localGENASubscription.registerOnService();
             } catch (Exception e) {
-                e = e;
                 log.fine("Local callback creation failed: " + e.toString());
                 log.log(Level.FINE, "Exception root cause: ", com.bumptech.glide.O_0003.O_0018(e));
                 if (localGENASubscription != null) {
@@ -107,7 +106,6 @@ public abstract class SubscriptionCallback implements Runnable {
                 failed(localGENASubscription, null, e);
             }
         } catch (Exception e2) {
-            e = e2;
             localGENASubscription = null;
         }
     }

@@ -137,7 +137,7 @@ public class DexLoader {
                         }
                         mVar = mVar2;
                     } catch (Exception e) {
-                        e = e;
+                        
                         mVar = mVar2;
                         try {
                             e.printStackTrace();
@@ -164,29 +164,26 @@ public class DexLoader {
                             Log.d("dexloader", "createDexClassLoader result: " + dexClassLoaderCreateDexClassLoader);
                             return dexClassLoaderCreateDexClassLoader;
                         } catch (Throwable th) {
-                            th = th;
                             if (mVar != null) {
                                 mVar.e();
                             }
                             throw th;
                         }
                     } catch (Throwable th2) {
-                        th = th2;
                         mVar = mVar2;
                         if (mVar != null) {
                             mVar.e();
                         }
-                        throw th;
+                        throw th2;
                     }
                 }
                 if (mVar != null) {
                     mVar.e();
                 }
             } catch (Exception e2) {
-                e = e2;
                 mVar = null;
             } catch (Throwable th3) {
-                th = th3;
+                
                 mVar = null;
             }
         }
@@ -261,7 +258,6 @@ public class DexLoader {
                     do {
                         try {
                         } catch (Throwable th) {
-                            th = th;
                             closeable = inputStreamReader;
                             try {
                                 Log.w("[TBS]", "create PrivateDex failed : " + th);
@@ -279,11 +275,9 @@ public class DexLoader {
                         return str;
                     }
                 } catch (Throwable th2) {
-                    th = th2;
                     bufferedReader = null;
                 }
             } catch (Throwable th3) {
-                th = th3;
                 bufferedReader = null;
             }
         }

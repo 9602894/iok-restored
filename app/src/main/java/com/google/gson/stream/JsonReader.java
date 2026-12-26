@@ -241,11 +241,11 @@ public class JsonReader implements Closeable {
                     checkLenient();
                 }
                 int iPeekKeyword = peekKeyword();
-                if (iPeekKeyword != 0) {
+                if (iPeekKeyword != null) {
                     return iPeekKeyword;
                 }
                 int iPeekNumber = peekNumber();
-                if (iPeekNumber != 0) {
+                if (iPeekNumber != null) {
                     return iPeekNumber;
                 }
                 if (!isLiteral(this.buffer[this.pos])) {
@@ -600,7 +600,7 @@ public class JsonReader implements Closeable {
                             c2 = 2;
                         } else {
                             if (c2 == 2) {
-                                if (j == 0) {
+                                if (j == null) {
                                     return 0;
                                 }
                                 long j2 = (10 * j) - ((long) (c - '0'));

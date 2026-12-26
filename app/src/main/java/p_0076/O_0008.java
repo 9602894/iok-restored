@@ -126,7 +126,6 @@ public final class O_0008 extends AbstractPlayer implements MPVLib.EventObserver
                                 o_0011.f976O_0005 += " [" + strOptString2 + "]";
                             }
                         } catch (Exception e) {
-                            e = e;
                             Log.e("MPVPlayer", "解析 track-list 失败: " + e.getMessage());
                             return;
                         }
@@ -186,7 +185,6 @@ public final class O_0008 extends AbstractPlayer implements MPVLib.EventObserver
             }
             o_0008.f994O_0002.post(new p_0005.O_0001(o_0008, arrayList, 4));
         } catch (Exception e2) {
-            e = e2;
         }
     }
 

@@ -1218,8 +1218,8 @@ public class ExifInterface {
                                 return null;
                         }
                     } catch (IOException e13) {
-                        e = e13;
-                        Log.w(ExifInterface.TAG, "IOException occurred during reading a value", e);
+                        
+                        Log.w(ExifInterface.TAG, "IOException occurred during reading a value", e13);
                         if (byteOrderedDataInputStream != null) {
                             try {
                                 byteOrderedDataInputStream.close();
@@ -1230,10 +1230,9 @@ public class ExifInterface {
                         return null;
                     }
                 } catch (IOException e15) {
-                    e = e15;
                     byteOrderedDataInputStream = null;
                 } catch (Throwable th) {
-                    th = th;
+                    
                     if (inputStream2 != null) {
                         try {
                             inputStream2.close();
@@ -1244,12 +1243,11 @@ public class ExifInterface {
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
                 inputStream2 = inputStream;
                 if (inputStream2 != null) {
                     inputStream2.close();
                 }
-                throw th;
+                throw th2;
             }
         }
 
@@ -2096,13 +2094,11 @@ public class ExifInterface {
                 loadAttributes(fileInputStream2);
                 ExifInterfaceUtils.closeQuietly(fileInputStream2);
             } catch (Throwable th) {
-                th = th;
                 fileInputStream = fileInputStream2;
                 ExifInterfaceUtils.closeQuietly(fileInputStream);
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
         }
     }
 
@@ -2179,7 +2175,6 @@ public class ExifInterface {
                     }
                     byteOrderedDataInputStream2.close();
                 } catch (Exception e) {
-                    e = e;
                     byteOrderedDataInputStream = byteOrderedDataInputStream2;
                     if (DEBUG) {
                         Log.d(TAG, "Exception parsing HEIF file type box.", e);
@@ -2188,7 +2183,7 @@ public class ExifInterface {
                         byteOrderedDataInputStream.close();
                     }
                 } catch (Throwable th) {
-                    th = th;
+                    
                     byteOrderedDataInputStream = byteOrderedDataInputStream2;
                     if (byteOrderedDataInputStream != null) {
                         byteOrderedDataInputStream.close();
@@ -2196,10 +2191,8 @@ public class ExifInterface {
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (Exception e2) {
-            e = e2;
         }
         return false;
     }
@@ -2237,7 +2230,7 @@ public class ExifInterface {
                 }
                 return false;
             } catch (Throwable th) {
-                th = th;
+                
                 byteOrderedDataInputStream = byteOrderedDataInputStream2;
                 if (byteOrderedDataInputStream != null) {
                     byteOrderedDataInputStream.close();
@@ -2246,7 +2239,7 @@ public class ExifInterface {
             }
         } catch (Exception unused2) {
         } catch (Throwable th2) {
-            th = th2;
+            
         }
     }
 
@@ -2292,7 +2285,7 @@ public class ExifInterface {
                 }
                 return false;
             } catch (Throwable th) {
-                th = th;
+                
                 byteOrderedDataInputStream = byteOrderedDataInputStream2;
                 if (byteOrderedDataInputStream != null) {
                     byteOrderedDataInputStream.close();
@@ -2301,7 +2294,7 @@ public class ExifInterface {
             }
         } catch (Exception unused2) {
         } catch (Throwable th2) {
-            th = th2;
+            
         }
     }
 
@@ -2417,7 +2410,6 @@ public class ExifInterface {
                 try {
                     this.mAttributes[i] = new HashMap<>();
                 } catch (IOException e) {
-                    e = e;
                     z = DEBUG;
                     if (z) {
                         Log.w(TAG, "Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.", e);
@@ -2427,10 +2419,10 @@ public class ExifInterface {
                         return;
                     }
                 } catch (UnsupportedOperationException e2) {
-                    e = e2;
+                    
                     z = DEBUG;
                     if (z) {
-                        Log.w(TAG, "Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.", e);
+                        Log.w(TAG, "Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.", e2);
                     }
                     addDefaultValuesForCompatibility();
                     if (!z) {
@@ -3171,13 +3163,11 @@ public class ExifInterface {
                 ExifInterfaceUtils.closeQuietly(byteArrayOutputStream2);
                 ExifInterfaceUtils.copy(byteOrderedDataInputStream, byteOrderedDataOutputStream);
             } catch (Throwable th) {
-                th = th;
                 byteArrayOutputStream = byteArrayOutputStream2;
                 ExifInterfaceUtils.closeQuietly(byteArrayOutputStream);
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
         }
     }
 
@@ -3317,20 +3307,17 @@ public class ExifInterface {
                     byteArrayOutputStream2.writeTo(byteOrderedDataOutputStream);
                     ExifInterfaceUtils.closeQuietly(byteArrayOutputStream2);
                 } catch (Exception e) {
-                    e = e;
                     byteArrayOutputStream = byteArrayOutputStream2;
                     throw new IOException("Failed to save WebP file", e);
                 } catch (Throwable th) {
-                    th = th;
+                    
                     byteArrayOutputStream = byteArrayOutputStream2;
                     ExifInterfaceUtils.closeQuietly(byteArrayOutputStream);
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (Exception e2) {
-            e = e2;
         }
     }
 
@@ -3923,7 +3910,7 @@ public class ExifInterface {
         FileDescriptor fileDescriptor;
         Exception e;
         FileDescriptor fileDescriptor2;
-        Object fileInputStream = null;
+        FileInputStream fileInputStream = null;
         var r2 = 0;
         r2 = 0;
         if (!this.mHasThumbnail) {
@@ -3931,12 +3918,12 @@ public class ExifInterface {
         }
         var fileInputStream2 = this.mThumbnailBytes;
         try {
-            if (fileInputStream2 != 0) {
+            if (fileInputStream2 != null) {
                 return fileInputStream2;
             }
             try {
                 fileInputStream2 = this.mAssetInputStream;
-                if (fileInputStream2 != 0) {
+                if (fileInputStream2 != null) {
                     try {
                         if (!fileInputStream2.markSupported()) {
                             Log.d(TAG, "Cannot read thumbnail from inputstream without mark/reset support");
@@ -3948,16 +3935,15 @@ public class ExifInterface {
                         fileDescriptor2 = null;
                         fileInputStream2 = fileInputStream;
                     } catch (Exception e2) {
-                        e = e2;
                         fileDescriptor2 = null;
-                        Log.d(TAG, "Encountered exception while getting thumbnail", e);
+                        Log.d(TAG, "Encountered exception while getting thumbnail", e2);
                         ExifInterfaceUtils.closeQuietly(fileInputStream2);
                         if (fileDescriptor2 != null) {
                             ExifInterfaceUtils.closeFileDescriptor(fileDescriptor2);
                         }
                         return null;
                     } catch (Throwable th) {
-                        th = th;
+                        
                         fileDescriptor = null;
                         r2 = fileInputStream2;
                         ExifInterfaceUtils.closeQuietly(r2);
@@ -3977,23 +3963,22 @@ public class ExifInterface {
                         fileDescriptor2 = fileDescriptorDup;
                         fileInputStream2 = new FileInputStream(fileDescriptorDup);
                     } catch (Exception e3) {
-                        e = e3;
                         fileDescriptor2 = fileDescriptorDup;
                         fileInputStream2 = 0;
-                        Log.d(TAG, "Encountered exception while getting thumbnail", e);
+                        Log.d(TAG, "Encountered exception while getting thumbnail", e3);
                         ExifInterfaceUtils.closeQuietly(fileInputStream2);
                         if (fileDescriptor2 != null) {
                             ExifInterfaceUtils.closeFileDescriptor(fileDescriptor2);
                         }
                         return null;
                     } catch (Throwable th2) {
-                        th = th2;
+                        
                         fileDescriptor = fileDescriptorDup;
                         ExifInterfaceUtils.closeQuietly(r2);
                         if (fileDescriptor != null) {
                             ExifInterfaceUtils.closeFileDescriptor(fileDescriptor);
                         }
-                        throw th;
+                        throw th2;
                     }
                 }
                 try {
@@ -4011,8 +3996,7 @@ public class ExifInterface {
                     }
                     return bArr;
                 } catch (Exception e4) {
-                    e = e4;
-                    Log.d(TAG, "Encountered exception while getting thumbnail", e);
+                    Log.d(TAG, "Encountered exception while getting thumbnail", e4);
                     ExifInterfaceUtils.closeQuietly(fileInputStream2);
                     if (fileDescriptor2 != null) {
                         ExifInterfaceUtils.closeFileDescriptor(fileDescriptor2);
@@ -4021,14 +4005,13 @@ public class ExifInterface {
                 }
             } catch (Exception e5) {
                 fileInputStream2 = 0;
-                e = e5;
+                
                 fileDescriptor2 = null;
             } catch (Throwable th3) {
-                th = th3;
+                
                 fileDescriptor = null;
             }
         } catch (Throwable th4) {
-            th = th4;
         }
     }
 
@@ -4072,7 +4055,7 @@ public class ExifInterface {
     }
 
     public void rotate(int i) {
-        if (i % 90 != 0) {
+        if (i % 90 != null) {
             throw new IllegalArgumentException("degree should be a multiple of 90");
         }
         int attributeInt = getAttributeInt(TAG_ORIENTATION, 1);
@@ -4161,7 +4144,7 @@ public class ExifInterface {
                                                 fileCreateTempFile.delete();
                                                 this.mThumbnailBytes = null;
                                             } catch (Exception e2) {
-                                                exc = e2;
+                                                
                                                 inputStream = fileInputStream3;
                                                 try {
                                                     fileInputStream2 = new FileInputStream(fileCreateTempFile);
@@ -4176,7 +4159,7 @@ public class ExifInterface {
                                                         ExifInterfaceUtils.copy(fileInputStream2, fileOutputStream2);
                                                         ExifInterfaceUtils.closeQuietly(fileInputStream2);
                                                         ExifInterfaceUtils.closeQuietly(fileOutputStream2);
-                                                        throw new IOException("Failed to save new file", exc);
+                                                        throw new IOException("Failed to save new file", e2);
                                                     } catch (Exception e3) {
                                                         e = e3;
                                                         try {
@@ -4189,7 +4172,6 @@ public class ExifInterface {
                                                                 ExifInterfaceUtils.closeQuietly(fileOutputStream2);
                                                                 throw th;
                                                             } catch (Throwable th2) {
-                                                                th = th2;
                                                                 z2 = z;
                                                                 inputStream = bufferedInputStream;
                                                                 ExifInterfaceUtils.closeQuietly(inputStream);
@@ -4197,16 +4179,15 @@ public class ExifInterface {
                                                                 if (!z2) {
                                                                     fileCreateTempFile.delete();
                                                                 }
-                                                                throw th;
+                                                                throw th2;
                                                             }
                                                         }
                                                     } catch (Throwable th3) {
-                                                        th = th3;
                                                         inputStream = fileInputStream2;
                                                         z = false;
                                                         ExifInterfaceUtils.closeQuietly(inputStream);
                                                         ExifInterfaceUtils.closeQuietly(fileOutputStream2);
-                                                        throw th;
+                                                        throw th3;
                                                     }
                                                 } catch (Exception e4) {
                                                     fileInputStream2 = inputStream;
@@ -4218,9 +4199,9 @@ public class ExifInterface {
                                         } catch (Exception e5) {
                                             bufferedOutputStream = null;
                                             inputStream = fileInputStream3;
-                                            exc = e5;
+                                            
                                         } catch (Throwable th5) {
-                                            th = th5;
+                                            
                                             bufferedOutputStream = null;
                                             inputStream = bufferedInputStream;
                                             ExifInterfaceUtils.closeQuietly(inputStream);
@@ -4228,20 +4209,19 @@ public class ExifInterface {
                                             if (!z2) {
                                                 fileCreateTempFile.delete();
                                             }
-                                            throw th;
+                                            throw th5;
                                         }
                                     } catch (Exception e6) {
                                         bufferedOutputStream = null;
                                         inputStream = fileInputStream3;
-                                        exc = e6;
+                                        
                                         bufferedInputStream = null;
                                     }
                                 } catch (Exception e7) {
-                                    e = e7;
                                     bufferedInputStream = null;
                                     bufferedOutputStream = null;
                                     inputStream = fileInputStream3;
-                                    exc = e;
+                                    
                                     fileOutputStream2 = bufferedOutputStream;
                                     fileInputStream2 = new FileInputStream(fileCreateTempFile);
                                     if (this.mFilename == null) {
@@ -4254,56 +4234,50 @@ public class ExifInterface {
                                     ExifInterfaceUtils.copy(fileInputStream2, fileOutputStream2);
                                     ExifInterfaceUtils.closeQuietly(fileInputStream2);
                                     ExifInterfaceUtils.closeQuietly(fileOutputStream2);
-                                    throw new IOException("Failed to save new file", exc);
+                                    throw new IOException("Failed to save new file", e7);
                                 }
                             } catch (Exception e8) {
-                                e = e8;
                                 bufferedInputStream = null;
                                 bufferedOutputStream = null;
                             }
                         } catch (Throwable th6) {
-                            th = th6;
                             bufferedOutputStream = null;
                             ExifInterfaceUtils.closeQuietly(inputStream);
                             ExifInterfaceUtils.closeQuietly(bufferedOutputStream);
                             if (!z2) {
                                 fileCreateTempFile.delete();
                             }
-                            throw th;
+                            throw th6;
                         }
                     } catch (Throwable th7) {
-                        th = th7;
                     }
                 } catch (Exception e9) {
-                    e = e9;
                     inputStream = fileInputStream;
                     try {
-                        throw new IOException("Failed to copy original file to temp file", e);
+                        throw new IOException("Failed to copy original file to temp file", e9);
                     } catch (Throwable th8) {
-                        th = th8;
+                        
                         ExifInterfaceUtils.closeQuietly(inputStream);
                         ExifInterfaceUtils.closeQuietly(fileOutputStream);
-                        throw th;
+                        throw th8;
                     }
                 } catch (Throwable th9) {
-                    th = th9;
+                    
                     inputStream = fileInputStream;
                     ExifInterfaceUtils.closeQuietly(inputStream);
                     ExifInterfaceUtils.closeQuietly(fileOutputStream);
-                    throw th;
+                    throw th9;
                 }
             } catch (Exception e10) {
-                e = e10;
                 fileOutputStream = null;
             } catch (Throwable th10) {
-                th = th10;
+                
                 fileOutputStream = null;
             }
         } catch (Exception e11) {
-            e = e11;
             fileOutputStream = null;
         } catch (Throwable th11) {
-            th = th11;
+            
             fileOutputStream = null;
         }
     }
@@ -4641,16 +4615,15 @@ public class ExifInterface {
                         ExifInterfaceUtils.closeFileDescriptor(fileDescriptor);
                     }
                 } catch (Throwable th2) {
-                    th = th2;
                     ExifInterfaceUtils.closeQuietly(fileInputStream);
                     if (z) {
                         ExifInterfaceUtils.closeFileDescriptor(fileDescriptor);
                     }
-                    throw th;
+                    throw th2;
                 }
             } catch (Throwable th3) {
                 fileInputStream = null;
-                th = th3;
+                
             }
         } else {
             throw new NullPointerException("fileDescriptor cannot be null");

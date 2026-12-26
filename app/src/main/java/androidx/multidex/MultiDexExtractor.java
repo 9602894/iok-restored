@@ -69,30 +69,26 @@ final class MultiDexExtractor implements Closeable {
                 this.cacheLock = channel.lock();
                 Log.i(TAG, file3.getPath() + " locked");
             } catch (IOException e) {
-                e = e;
                 closeQuietly(this.lockChannel);
                 throw e;
             } catch (Error e2) {
-                e = e2;
+                
                 closeQuietly(this.lockChannel);
-                throw e;
+                throw e2;
             } catch (RuntimeException e3) {
-                e = e3;
                 closeQuietly(this.lockChannel);
-                throw e;
+                throw e3;
             }
         } catch (IOException e4) {
-            e = e4;
             closeQuietly(this.lockRaf);
-            throw e;
+            throw e4;
         } catch (Error e5) {
-            e = e5;
+            
             closeQuietly(this.lockRaf);
-            throw e;
+            throw e5;
         } catch (RuntimeException e6) {
-            e = e6;
             closeQuietly(this.lockRaf);
-            throw e;
+            throw e6;
         }
     }
 

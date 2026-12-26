@@ -58,7 +58,7 @@ public class RemoteDevice extends Device<RemoteDeviceIdentity, RemoteDevice, Rem
     @Override // org.fourthline.cling.model.meta.Device
     public RemoteDevice[] getEmbeddedDevices() {
         D[] dArr = this.embeddedDevices;
-        return dArr != 0 ? (RemoteDevice[]) dArr : new RemoteDevice[0];
+        return dArr != null ? (RemoteDevice[]) dArr : new RemoteDevice[0];
     }
 
     @Override // org.fourthline.cling.model.meta.Device
@@ -76,7 +76,7 @@ public class RemoteDevice extends Device<RemoteDeviceIdentity, RemoteDevice, Rem
     @Override // org.fourthline.cling.model.meta.Device
     public RemoteService[] getServices() {
         S[] sArr = this.services;
-        return sArr != 0 ? (RemoteService[]) sArr : new RemoteService[0];
+        return sArr != null ? (RemoteService[]) sArr : new RemoteService[0];
     }
 
 

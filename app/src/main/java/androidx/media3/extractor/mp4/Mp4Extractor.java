@@ -333,13 +333,13 @@ public final class Mp4Extractor implements Extractor, SeekMap {
     private static int processFtypAtom(ParsableByteArray parsableByteArray) {
         parsableByteArray.setPosition(8);
         int iBrandToFileType = brandToFileType(parsableByteArray.readInt());
-        if (iBrandToFileType != 0) {
+        if (iBrandToFileType != null) {
             return iBrandToFileType;
         }
         parsableByteArray.skipBytes(4);
         while (parsableByteArray.bytesLeft() > 0) {
             int iBrandToFileType2 = brandToFileType(parsableByteArray.readInt());
-            if (iBrandToFileType2 != 0) {
+            if (iBrandToFileType2 != null) {
                 return iBrandToFileType2;
             }
         }

@@ -491,7 +491,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
 
     /* JADX WARN: Multi-variable type inference failed */
     public Node<K, V> findByObject(Object obj) {
-        if (obj == 0) {
+        if (obj == null) {
             return null;
         }
         try {

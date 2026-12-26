@@ -120,11 +120,10 @@ class JdkWithJettyBootPlatform extends Platform {
             }
             return jettyNegoProvider.selected;
         } catch (IllegalAccessException e) {
-            e = e;
             throw Util.assertionError("unable to get selected protocol", e);
         } catch (InvocationTargetException e2) {
-            e = e2;
-            throw Util.assertionError("unable to get selected protocol", e);
+            
+            throw Util.assertionError("unable to get selected protocol", e2);
         }
     }
 }

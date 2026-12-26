@@ -471,7 +471,7 @@ public final class LocationManagerCompat {
             }
             if (i == 1) {
                 final int i2 = 0;
-                executor.execute(new Runnable(this) { // from class: androidx.core.location.O_0012
+                executor.execute(new Runnable() { // from class: androidx.core.location.O_0012
 
                     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
                     public final /* synthetic */ LocationManagerCompat.GpsStatusTransport f2186O_0002;
@@ -496,7 +496,7 @@ public final class LocationManagerCompat {
             }
             if (i == 2) {
                 final int i3 = 1;
-                executor.execute(new Runnable(this) { // from class: androidx.core.location.O_0012
+                executor.execute(new Runnable() { // from class: androidx.core.location.O_0012
 
                     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
                     public final /* synthetic */ LocationManagerCompat.GpsStatusTransport f2186O_0002;
@@ -1121,7 +1121,7 @@ public final class LocationManagerCompat {
                                     nanos = jNanoTime - System.nanoTime();
                                     z2 = true;
                                 } catch (ExecutionException e) {
-                                    e = e;
+                                    
                                     if (!(e.getCause() instanceof RuntimeException)) {
                                         if (e.getCause() instanceof Error) {
                                             throw ((Error) e.getCause());
@@ -1130,10 +1130,9 @@ public final class LocationManagerCompat {
                                     }
                                     throw ((RuntimeException) e.getCause());
                                 } catch (TimeoutException e2) {
-                                    e = e2;
-                                    throw new IllegalStateException(handler + " appears to be blocked, please run registerGnssStatusCallback() directly on a Looper thread or ensure the main Looper is not blocked by this thread", e);
+                                    throw new IllegalStateException(handler + " appears to be blocked, please run registerGnssStatusCallback() directly on a Looper thread or ensure the main Looper is not blocked by this thread", e2);
                                 } catch (Throwable th) {
-                                    th = th;
+                                    
                                     z = z2;
                                     if (z) {
                                         Thread.currentThread().interrupt();
@@ -1141,24 +1140,23 @@ public final class LocationManagerCompat {
                                     throw th;
                                 }
                             } catch (ExecutionException e3) {
-                                e = e3;
-                                if (!(e.getCause() instanceof RuntimeException)) {
-                                    if (e.getCause() instanceof Error) {
-                                        throw ((Error) e.getCause());
+                                
+                                if (!(e3.getCause() instanceof RuntimeException)) {
+                                    if (e3.getCause() instanceof Error) {
+                                        throw ((Error) e3.getCause());
                                     }
-                                    throw new IllegalStateException(e);
+                                    throw new IllegalStateException(e3);
                                 }
-                                throw ((RuntimeException) e.getCause());
+                                throw ((RuntimeException) e3.getCause());
                             } catch (TimeoutException e4) {
-                                e = e4;
-                                throw new IllegalStateException(handler + " appears to be blocked, please run registerGnssStatusCallback() directly on a Looper thread or ensure the main Looper is not blocked by this thread", e);
+                                throw new IllegalStateException(handler + " appears to be blocked, please run registerGnssStatusCallback() directly on a Looper thread or ensure the main Looper is not blocked by this thread", e4);
                             } catch (Throwable th2) {
-                                th = th2;
+                                
                                 z = true;
                                 if (z) {
                                     Thread.currentThread().interrupt();
                                 }
-                                throw th;
+                                throw th2;
                             }
                         }
                         if (z2) {
@@ -1166,12 +1164,10 @@ public final class LocationManagerCompat {
                         }
                         return false;
                     } catch (ExecutionException e5) {
-                        e = e5;
                     } catch (TimeoutException e6) {
-                        e = e6;
+                        
                     }
                 } catch (Throwable th3) {
-                    th = th3;
                 }
             } catch (Throwable th4) {
                 throw th4;

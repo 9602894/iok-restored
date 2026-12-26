@@ -76,7 +76,7 @@ public final class Platform {
         int i = osType;
         boolean z3 = (i == 6 || i == 8 || i == 7) ? false : true;
         HAS_AWT = z3;
-        HAS_JAWT = z3 && i != 0;
+        HAS_JAWT = z3 && i != null;
         HAS_BUFFERS = z;
         RO_FIELDS = i != 6;
         String str2 = "coredll";
@@ -180,7 +180,7 @@ public final class Platform {
     }
 
     public static final boolean isMac() {
-        return osType == 0;
+        return osType == null;
     }
 
     public static final boolean isNetBSD() {

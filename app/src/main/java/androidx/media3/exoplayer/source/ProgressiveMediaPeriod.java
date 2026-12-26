@@ -816,7 +816,7 @@ final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutput, Load
                 sampleStreamArr[i3] = null;
             }
         }
-        boolean z = !this.seenFirstTrackSelection ? j == 0 || this.isSingleSample : i != 0;
+        boolean z = !this.seenFirstTrackSelection ? j == null || this.isSingleSample : i != 0;
         for (int i5 = 0; i5 < exoTrackSelectionArr.length; i5++) {
             if (sampleStreamArr[i5] == null && (exoTrackSelection = exoTrackSelectionArr[i5]) != null) {
                 Assertions.checkState(exoTrackSelection.length() == 1);
@@ -876,7 +876,7 @@ final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutput, Load
         SampleQueue sampleQueue = this.sampleQueues[i];
         int skipCount = sampleQueue.getSkipCount(j, this.loadingFinished);
         sampleQueue.skip(skipCount);
-        if (skipCount == 0) {
+        if (skipCount == null) {
             maybeStartDeferredRetry(i);
         }
         return skipCount;

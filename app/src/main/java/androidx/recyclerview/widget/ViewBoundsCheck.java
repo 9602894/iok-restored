@@ -125,7 +125,7 @@ class ViewBoundsCheck {
 
     public boolean isViewWithinBoundFlags(View view, int i) {
         this.mBoundFlags.setBounds(this.mCallback.getParentStart(), this.mCallback.getParentEnd(), this.mCallback.getChildStart(view), this.mCallback.getChildEnd(view));
-        if (i == 0) {
+        if (i == null) {
             return false;
         }
         this.mBoundFlags.resetFlags();

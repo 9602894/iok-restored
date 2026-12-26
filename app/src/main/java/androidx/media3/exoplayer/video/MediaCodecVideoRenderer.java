@@ -1325,84 +1325,84 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
                             if (!str3.equals("santoni")) {
                                 b = -1;
                             } else {
-                                b = 128;
+                                b = (byte) 128;
                             }
                             break;
                         case 1906253259:
                             if (!str3.equals("PB2-670M")) {
                                 b = -1;
                             } else {
-                                b = 129;
+                                b = (byte) 129;
                             }
                             break;
                         case 1977196784:
                             if (!str3.equals("Infinix-X572")) {
                                 b = -1;
                             } else {
-                                b = 130;
+                                b = (byte) 130;
                             }
                             break;
                         case 2006372676:
                             if (!str3.equals("BRAVIA_ATV3_4K")) {
                                 b = -1;
                             } else {
-                                b = 131;
+                                b = (byte) 131;
                             }
                             break;
                         case 2019281702:
                             if (!str3.equals("DM-01K")) {
                                 b = -1;
                             } else {
-                                b = 132;
+                                b = (byte) 132;
                             }
                             break;
                         case 2029784656:
                             if (!str3.equals("HWBLN-H")) {
                                 b = -1;
                             } else {
-                                b = 133;
+                                b = (byte) 133;
                             }
                             break;
                         case 2030379515:
                             if (!str3.equals("HWCAM-H")) {
                                 b = -1;
                             } else {
-                                b = 134;
+                                b = (byte) 134;
                             }
                             break;
                         case 2033393791:
                             if (!str3.equals("ASUS_X00AD_2")) {
                                 b = -1;
                             } else {
-                                b = 135;
+                                b = (byte) 135;
                             }
                             break;
                         case 2047190025:
                             if (!str3.equals("ELUGA_Note")) {
                                 b = -1;
                             } else {
-                                b = 136;
+                                b = (byte) 136;
                             }
                             break;
                         case 2047252157:
                             if (!str3.equals("ELUGA_Prim")) {
                                 b = -1;
                             } else {
-                                b = 137;
+                                b = (byte) 137;
                             }
                             break;
                         case 2048319463:
                             if (!str3.equals("HWVNS-H")) {
                                 b = -1;
                             } else {
-                                b = 138;
+                                b = (byte) 138;
                             }
                             break;
                         case 2048855701:
                             if (!str3.equals("HWWAS-H")) {
                                 b = -1;
                             } else {
-                                b = 139;
+                                b = (byte) 139;
                             }
                             break;
                         default:

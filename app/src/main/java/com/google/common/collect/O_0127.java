@@ -14,7 +14,14 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'ANY_PRESENT
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX INFO: loaded from: classes2.dex */
-public abstract class O_0127 {
+public final class O_0127 implements Comparable<O_0127>, java.io.Serializable {
+    private final String name;
+    private final int ordinal;
+    private O_0127(String str, int i) { this.name = str; this.ordinal = i; }
+    public final String name() { return this.name; }
+    public final int ordinal() { return this.ordinal; }
+    public int compareTo(O_0127 other) { return Integer.compare(this.ordinal, other.ordinal); }
+    public String toString() { return this.name; }
     public static final O_0127 ANY_PRESENT;
     public static final O_0127 FIRST_AFTER;
     public static final O_0127 FIRST_PRESENT;
@@ -94,11 +101,11 @@ public abstract class O_0127 {
     }
 
     public O_0127(String str, int i, O_0340 o_0340) {
-        super(str, i);
+        this(str, i);
     }
 
     public static O_0127 valueOf(String str) {
-        return (O_0127) Enum.valueOf(O_0127.class, str);
+        for (O_0127 v : values()) { if (v.name().equals(str)) return v; } throw new IllegalArgumentException(str);
     }
 
     public static O_0127[] values() {

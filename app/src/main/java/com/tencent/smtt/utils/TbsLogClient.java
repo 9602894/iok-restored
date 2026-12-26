@@ -60,11 +60,10 @@ public class TbsLogClient {
                 }
             }
         } catch (NullPointerException e2) {
-            e = e2;
-            e.printStackTrace();
+            e2.printStackTrace();
         } catch (SecurityException e3) {
-            e = e3;
-            e.printStackTrace();
+            
+            e3.printStackTrace();
         }
     }
 

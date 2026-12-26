@@ -51,7 +51,6 @@ final class RealCall implements Call {
                     try {
                         this.responseCallback.onResponse(RealCall.this, RealCall.this.getResponseWithInterceptorChain());
                     } catch (IOException e) {
-                        e = e;
                         z = true;
                         IOException iOExceptionTimeoutExit = RealCall.this.timeoutExit(e);
                         if (z) {
@@ -61,7 +60,7 @@ final class RealCall implements Call {
                             this.responseCallback.onFailure(RealCall.this, iOExceptionTimeoutExit);
                         }
                     } catch (Throwable th) {
-                        th = th;
+                        
                         z = true;
                         RealCall.this.cancel();
                         if (!z) {
@@ -70,9 +69,8 @@ final class RealCall implements Call {
                         throw th;
                     }
                 } catch (IOException e2) {
-                    e = e2;
                 } catch (Throwable th2) {
-                    th = th2;
+                    
                 }
                 RealCall.this.client.dispatcher().finished(this);
             } catch (Throwable th3) {

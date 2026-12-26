@@ -210,9 +210,8 @@ class k {
                             }
                             i++;
                         } catch (Throwable th2) {
-                            th = th2;
                             try {
-                                th.printStackTrace();
+                                th2.printStackTrace();
                             } finally {
                                 a(inputStream);
                                 a(inputStreamReader);
@@ -222,17 +221,17 @@ class k {
                     } while (i < 5);
                 } catch (Throwable th3) {
                     bufferedReader = null;
-                    th = th3;
+                    
                 }
             } catch (Throwable th4) {
                 bufferedReader = null;
-                th = th4;
+                
                 inputStreamReader = null;
             }
         } catch (Throwable th5) {
             inputStreamReader = null;
             bufferedReader = null;
-            th = th5;
+            
             inputStream = null;
         }
         return z;
@@ -271,7 +270,7 @@ class k {
                     } catch (Exception unused) {
                     }
                 } catch (Throwable th) {
-                    th = th;
+                    
                     try {
                         th.printStackTrace();
                         if (httpURLConnection != null) {
@@ -292,7 +291,6 @@ class k {
                     }
                 }
             } catch (Throwable th3) {
-                th = th3;
                 httpURLConnection = null;
             }
         } else {

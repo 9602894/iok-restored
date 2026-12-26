@@ -305,7 +305,7 @@ public final class DefaultPlaybackSessionManager implements PlaybackSessionManag
     public synchronized void updateSessionsWithDiscontinuity(AnalyticsListener.EventTime eventTime, int i) {
         try {
             Assertions.checkNotNull(this.listener);
-            boolean z = i == 0;
+            boolean z = i == null;
             Iterator<SessionDescriptor> it = this.sessions.values().iterator();
             while (it.hasNext()) {
                 SessionDescriptor next = it.next();

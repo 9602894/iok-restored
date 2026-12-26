@@ -136,7 +136,7 @@ public class TbsDownloadConfig {
     public synchronized int getDownloadFailedMaxRetrytimes() {
         int i;
         i = this.mPreferences.getInt(TbsConfigKey.KEY_DOWNLOAD_FAILED_MAX_RETRYTIMES, 0);
-        if (i == 0) {
+        if (i == null) {
             i = 100;
         }
         return i;
@@ -173,7 +173,7 @@ public class TbsDownloadConfig {
     public synchronized long getDownloadMaxflow() {
         int i;
         i = this.mPreferences.getInt(TbsConfigKey.KEY_DOWNLOAD_MAXFLOW, 0);
-        if (i == 0) {
+        if (i == null) {
             i = 20;
         }
         return ((long) (i * 1024)) * 1024;
@@ -182,13 +182,13 @@ public class TbsDownloadConfig {
     public synchronized long getDownloadMinFreeSpace() {
         int i;
         i = this.mPreferences.getInt(TbsConfigKey.KEY_DOWNLOAD_MIN_FREE_SPACE, 0);
-        return ((long) ((i != 0 ? i : 0) * 1024)) * 1024;
+        return ((long) ((i != null ? i : 0) * 1024)) * 1024;
     }
 
     public synchronized long getDownloadSingleTimeout() {
         long j;
         j = this.mPreferences.getLong(TbsConfigKey.KEY_DOWNLOAD_SINGLE_TIMEOUT, 0L);
-        if (j == 0) {
+        if (j == null) {
             j = 1200000;
         }
         return j;
@@ -197,7 +197,7 @@ public class TbsDownloadConfig {
     public synchronized int getDownloadSuccessMaxRetrytimes() {
         int i;
         i = this.mPreferences.getInt(TbsConfigKey.KEY_DOWNLOAD_SUCCESS_MAX_RETRYTIMES, 0);
-        if (i == 0) {
+        if (i == null) {
             i = 3;
         }
         return i;

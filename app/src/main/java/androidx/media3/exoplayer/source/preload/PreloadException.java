@@ -33,8 +33,8 @@ public final class PreloadException extends Exception {
             if (r7 == 0) goto L51
             java.lang.Throwable r2 = r6.getCause()
             java.lang.Throwable r3 = r7.getCause()
-            if (r2 == 0) goto L31
-            if (r3 == 0) goto L31
+            if (r2 == null) goto L31
+            if (r3 == null) goto L31
             java.lang.String r4 = r2.getMessage()
             java.lang.String r5 = r3.getMessage()
             boolean r4 = java.util.Objects.equals(r4, r5)
@@ -44,17 +44,17 @@ public final class PreloadException extends Exception {
             java.lang.Class r2 = r2.getClass()
             java.lang.Class r3 = r3.getClass()
             boolean r2 = r2.equals(r3)
-            if (r2 != 0) goto L36
+            if (r2 != null) goto L36
             return r1
         L31:
-            if (r2 != 0) goto L51
-            if (r3 == 0) goto L36
+            if (r2 != null) goto L51
+            if (r3 == null) goto L36
             goto L51
         L36:
             androidx.media3.common.MediaItem r2 = r6.mediaItem
             androidx.media3.common.MediaItem r3 = r7.mediaItem
             boolean r2 = java.util.Objects.equals(r2, r3)
-            if (r2 == 0) goto L4f
+            if (r2 == null) goto L4f
             java.lang.String r2 = r6.getMessage()
             java.lang.String r7 = r7.getMessage()
             boolean r7 = java.util.Objects.equals(r2, r7)

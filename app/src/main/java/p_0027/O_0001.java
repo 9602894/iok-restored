@@ -73,7 +73,7 @@ public final class O_0001 extends p_0066.O_0001 implements Runnable, O_0011 {
                             if (this.f1954O_0012.O_0002()) {
                                 O_0002 o_0002 = this.f1956O_0013;
                                 var r1 = o_0002.f1839O_0006;
-                                if (r1 != 0 ? r1.isLowOnThreads() : o_0002.f1838O_0003.f1942O_0008.isLowOnThreads()) {
+                                if (r1 != null ? r1.isLowOnThreads() : o_0002.f1838O_0003.f1942O_0008.isLowOnThreads()) {
                                     O_0001(this.f1956O_0013.f1845O_0012);
                                 }
                             }
@@ -97,7 +97,6 @@ public final class O_0001 extends p_0066.O_0001 implements Runnable, O_0011 {
                             }
                             this.f1955O_0014.close();
                         } catch (IOException e) {
-                            e = e;
                             ((O_0005) O_0002.f1957O_0020).O_0014(e);
                         }
                     } catch (O_0017 e2) {
@@ -124,8 +123,7 @@ public final class O_0001 extends p_0066.O_0001 implements Runnable, O_0011 {
                                 }
                                 this.f1955O_0014.close();
                             } catch (IOException e4) {
-                                e = e4;
-                                ((O_0005) O_0002.f1957O_0020).O_0014(e);
+                                ((O_0005) O_0002.f1957O_0020).O_0014(e4);
                             }
                         }
                     } catch (org.eclipse.jetty.http.O_0005 e5) {
@@ -152,8 +150,7 @@ public final class O_0001 extends p_0066.O_0001 implements Runnable, O_0011 {
                                 }
                                 this.f1955O_0014.close();
                             } catch (IOException e7) {
-                                e = e7;
-                                ((O_0005) O_0002.f1957O_0020).O_0014(e);
+                                ((O_0005) O_0002.f1957O_0020).O_0014(e7);
                             }
                         }
                     }
@@ -181,8 +178,7 @@ public final class O_0001 extends p_0066.O_0001 implements Runnable, O_0011 {
                             }
                             this.f1955O_0014.close();
                         } catch (IOException e10) {
-                            e = e10;
-                            ((O_0005) O_0002.f1957O_0020).O_0014(e);
+                            ((O_0005) O_0002.f1957O_0020).O_0014(e10);
                         }
                     }
                 }
@@ -210,8 +206,7 @@ public final class O_0001 extends p_0066.O_0001 implements Runnable, O_0011 {
                         }
                         this.f1955O_0014.close();
                     } catch (IOException e13) {
-                        e = e13;
-                        ((O_0005) O_0002.f1957O_0020).O_0014(e);
+                        ((O_0005) O_0002.f1957O_0020).O_0014(e13);
                     }
                 }
             }

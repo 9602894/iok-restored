@@ -189,7 +189,7 @@ public final class O_0015 extends p_0038.O_0001 {
             o_00102 = o_0007;
         }
         p_0038.O_0002 o_00022 = o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1;
-        if (o_00022 == 0) {
+        if (o_00022 == null) {
             return o_00102;
         }
         O_0015 o00000OO000O000Oo0000oOOo0OO0oOoo0o0oo04 = this.O_0029;

@@ -326,7 +326,7 @@ public class FileUtil {
                     } catch (Throwable th) {
                         FileChannel fileChannel2 = channel;
                         channel = channel2;
-                        th = th;
+                        
                         fileChannel = fileChannel2;
                     }
                     if (channel != null) {
@@ -339,7 +339,6 @@ public class FileUtil {
                 }
                 return false;
             } catch (Throwable th2) {
-                th = th2;
                 fileChannel = null;
             }
         } else {
@@ -394,12 +393,11 @@ public class FileUtil {
                     TbsLog.e("FileHelper", "Couldn't set time for dst file " + file);
                     return true;
                 } catch (IOException e2) {
-                    e = e2;
                     fileOutputStream = fileOutputStream2;
                     b(file);
-                    throw new IOException("Couldn't write dst file " + file, e);
+                    throw new IOException("Couldn't write dst file " + file, e2);
                 } catch (Throwable th) {
-                    th = th;
+                    
                     fileOutputStream = fileOutputStream2;
                     if (fileOutputStream != null) {
                         fileOutputStream.close();
@@ -407,10 +405,8 @@ public class FileUtil {
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (IOException e3) {
-            e = e3;
         }
     }
 
@@ -585,7 +581,6 @@ public class FileUtil {
                 fileInputStream2.close();
                 return value != j3;
             } catch (Throwable th) {
-                th = th;
                 fileInputStream = fileInputStream2;
                 if (fileInputStream != null) {
                     fileInputStream.close();
@@ -593,7 +588,6 @@ public class FileUtil {
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
         }
     }
 
@@ -649,15 +643,13 @@ public class FileUtil {
                 zipFile2.close();
                 return true;
             } catch (Throwable th2) {
-                th = th2;
                 zipFile = zipFile2;
                 if (zipFile != null) {
                     zipFile.close();
                 }
-                throw th;
+                throw th2;
             }
         } catch (Throwable th3) {
-            th = th3;
         }
     }
 

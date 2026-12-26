@@ -18809,7 +18809,6 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                     C0013.m164(cursorM133);
                                     C0017.m668(reentrantLockM466);
                                 } catch (Throwable th) {
-                                    th = th;
                                     cursor = cursorM133;
                                     if (cursor != null) {
                                         C0013.m164(cursor);
@@ -18818,7 +18817,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                     throw th;
                                 }
                             } catch (Exception e) {
-                                e = e;
+                                
                                 C0016.m597(e);
                                 if (cursorM133 != null) {
                                     C0013.m164(cursorM133);
@@ -18896,16 +18895,15 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                             }
                         }
                     } catch (Exception e2) {
-                        e = e2;
                         cursorM133 = null;
                     } catch (Throwable th2) {
-                        th = th2;
+                        
                         cursor = null;
                         if (cursor != null) {
                             C0013.m164(cursor);
                         }
                         C0017.m668(reentrantLockM466);
-                        throw th;
+                        throw th2;
                     }
                 } else if (C0014.m216(strM239, strM604)) {
                     strM604 = null;
@@ -22462,11 +22460,11 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     } catch (JSONException e) {
                         if ((C0013.f2 | (C0016.f9 + 3204)) >= 0) {
                             C0016.f9 = 49;
-                            jSONException = e;
+                            
                             map6 = map4;
                             iM221 = C0014.m221("ۣۦۨ");
                         } else {
-                            jSONException = e;
+                            e = e;
                             map6 = map4;
                             iM221 = C0015.m552("ۢۧ۠");
                         }
@@ -22704,10 +22702,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                         }
                     } catch (JSONException e2) {
                         if (C0015.m553() >= 0) {
-                            jSONException2 = e2;
+                            
                             iM221 = C0014.m221("ۧۤۤ");
                         } else {
-                            jSONException2 = e2;
+                            e2 = e2;
                             iM221 = (C0013.f2 / C0016.f9) + 1753543;
                         }
                     }
@@ -22750,11 +22748,11 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     } catch (JSONException e3) {
                         if (C0014.f3 - (C0013.f2 % (-7071)) <= 0) {
                             C0013.f2 = 47;
-                            jSONException = e3;
+                            
                             map6 = map5;
                             iM221 = C0014.m221("ۡۧۨ");
                         } else {
-                            jSONException = e3;
+                            e3 = e3;
                             map6 = map5;
                             iM221 = (C0013.f2 | C0013.f2) + 1754002;
                         }
@@ -23136,10 +23134,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                         map6 = null;
                         if (C0014.f3 / (C0017.f10 + 2919) != 0) {
                             C0013.m114();
-                            jSONException = e4;
+                            
                             iM221 = C0013.m152("ۣۡۨ");
                         } else {
-                            jSONException = e4;
+                            e4 = e4;
                             iM221 = (C0016.f9 * C0015.f6) + 2097085;
                         }
                     }
@@ -26118,9 +26116,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                         str46 = "ۧۡ۟";
                         iM552 = C0013.m152(str46);
                     } catch (Exception e4) {
-                        e = e4;
                         str20 = "ۥۥۤ";
-                        exc = e;
+                        
                         iM552 = C0016.m643(str20);
                     }
                     break;

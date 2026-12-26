@@ -172,7 +172,6 @@ public abstract class O_0016 extends p_0069.O_0001 implements O_0032 {
             }
             return new O_0001(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + o_0032));
         } catch (Error e) {
-            e = e;
             return new O_0003(e);
         } catch (CancellationException e2) {
             if (zIsCancelled) {
@@ -185,8 +184,8 @@ public abstract class O_0016 extends p_0069.O_0001 implements O_0032 {
             }
             return new O_0001(false, new IllegalArgumentException("get() did not throw CancellationException, despite reporting isCancelled() == true: " + o_0032, e3));
         } catch (Exception e4) {
-            e = e4;
-            return new O_0003(e);
+            
+            return new O_0003(e4);
         }
     }
 
@@ -444,13 +443,12 @@ public abstract class O_0016 extends p_0069.O_0001 implements O_0032 {
                         sb.append(o_0032);
                     }
                 } catch (Exception e) {
-                    e = e;
                     sb.append("Exception thrown from implementation: ");
                     sb.append(e.getClass());
                 } catch (StackOverflowError e2) {
-                    e = e2;
+                    
                     sb.append("Exception thrown from implementation: ");
-                    sb.append(e.getClass());
+                    sb.append(e2.getClass());
                 }
                 sb.append("]");
             } else {

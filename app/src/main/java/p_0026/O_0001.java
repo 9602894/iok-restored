@@ -111,7 +111,6 @@ public final class O_0001 implements O_0011 {
                     try {
                         config = Bitmap.Config.RGB_565;
                     } catch (Throwable th) {
-                        th = th;
                     }
                 } else {
                     config = Bitmap.Config.ARGB_8888;
@@ -145,7 +144,6 @@ public final class O_0001 implements O_0011 {
             }
             return null;
         } catch (Throwable th2) {
-            th = th2;
             i4 = 2;
         }
     }

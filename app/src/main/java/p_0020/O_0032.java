@@ -94,7 +94,6 @@ public final class O_0032 implements p_0004.O_0011 {
                 }
                 return O_0006.O_0002(this.f645O_0002, bitmapO_0003);
             } catch (Throwable th) {
-                th = th;
                 if (Build.VERSION.SDK_INT >= i3) {
                     mediaMetadataRetriever.release();
                 } else {
@@ -103,7 +102,6 @@ public final class O_0032 implements p_0004.O_0011 {
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
             mediaMetadataRetriever = mediaMetadataRetriever2;
             i3 = 29;
         }
@@ -153,7 +151,7 @@ public final class O_0032 implements p_0004.O_0011 {
                             }
                         }
                     } catch (Throwable th) {
-                        th = th;
+                        
                         try {
                             if (Log.isLoggable("VideoDecoder", 3)) {
                                 Log.d("VideoDecoder", "Exception trying to extract track info for a webm video on CrOS.", th);
@@ -250,7 +248,6 @@ public final class O_0032 implements p_0004.O_0011 {
                     mediaExtractor.release();
                 }
             } catch (Throwable th4) {
-                th = th4;
                 mediaExtractor = null;
             }
         }

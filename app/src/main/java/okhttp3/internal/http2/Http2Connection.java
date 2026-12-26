@@ -237,7 +237,7 @@ public final class Http2Connection implements Closeable {
                         }
                     } catch (IOException unused2) {
                     } catch (Throwable th) {
-                        th = th;
+                        
                         errorCode = errorCode2;
                         try {
                             Http2Connection.this.close(errorCode, errorCode2);
@@ -248,10 +248,9 @@ public final class Http2Connection implements Closeable {
                     }
                     Util.closeQuietly(this.reader);
                 } catch (Throwable th2) {
-                    th = th2;
                     Http2Connection.this.close(errorCode, errorCode2);
                     Util.closeQuietly(this.reader);
-                    throw th;
+                    throw th2;
                 }
             } catch (IOException unused4) {
             }
@@ -841,7 +840,6 @@ public final class Http2Connection implements Closeable {
             shutdown(errorCode);
             e = null;
         } catch (IOException e) {
-            e = e;
         }
         synchronized (this) {
             try {
@@ -858,8 +856,8 @@ public final class Http2Connection implements Closeable {
                 try {
                     http2Stream.close(errorCode2);
                 } catch (IOException e2) {
-                    if (e != null) {
-                        e = e2;
+                    if (e2 != null) {
+                        
                     }
                 }
             }
@@ -867,14 +865,13 @@ public final class Http2Connection implements Closeable {
         try {
             this.writer.close();
         } catch (IOException e3) {
-            if (e == null) {
-                e = e3;
+            if (e3 == null) {
+                
             }
         }
         try {
             this.socket.close();
         } catch (IOException e4) {
-            e = e4;
         }
         this.writerExecutor.shutdown();
         this.pushExecutor.shutdown();

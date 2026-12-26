@@ -256,7 +256,7 @@ public final class BundledChunkExtractor implements ExtractorOutput, ChunkExtrac
     public boolean read(ExtractorInput extractorInput) {
         int i = this.extractor.read(extractorInput, POSITION_HOLDER);
         Assertions.checkState(i != 1);
-        return i == 0;
+        return i == null;
     }
 
     @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor

@@ -141,7 +141,7 @@ public class AppCompatImageHelper {
     }
 
     public void setImageResource(int i) {
-        if (i != 0) {
+        if (i != null) {
             Drawable drawable = AppCompatResources.getDrawable(this.mView.getContext(), i);
             if (drawable != null) {
                 DrawableUtils.fixDrawable(drawable);

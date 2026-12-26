@@ -59,7 +59,7 @@ public class a {
                                             return i;
                                         }
                                     } catch (Throwable th2) {
-                                        th = th2;
+                                        
                                         if (bufferedReader != null) {
                                             try {
                                                 bufferedReader.close();
@@ -67,16 +67,15 @@ public class a {
                                                     jarFile.close();
                                                 }
                                             } catch (Exception unused2) {
-                                                throw th;
+                                                throw th2;
                                             }
                                         } else if (jarFile != null) {
                                             jarFile.close();
                                         }
-                                        throw th;
+                                        throw th2;
                                     }
                                 } catch (Exception e2) {
-                                    e = e2;
-                                    TbsLog.i(e);
+                                    TbsLog.i(e2);
                                     if (bufferedReader != null) {
                                         bufferedReader.close();
                                     }
@@ -87,10 +86,9 @@ public class a {
                                 }
                             }
                         } catch (Exception e3) {
-                            e = e3;
                             bufferedReader = null;
                         } catch (Throwable th3) {
-                            th = th3;
+                            
                             bufferedReader = null;
                             if (bufferedReader != null) {
                                 bufferedReader.close();
@@ -100,15 +98,15 @@ public class a {
                             } else if (jarFile != null) {
                                 jarFile.close();
                             }
-                            throw th;
+                            throw th3;
                         }
                     } catch (Exception e4) {
                         jarFile = null;
-                        e = e4;
+                        
                         bufferedReader = null;
                     } catch (Throwable th4) {
                         jarFile = null;
-                        th = th4;
+                        
                         bufferedReader = null;
                     }
                     jarFile.close();
@@ -244,12 +242,11 @@ public class a {
                     }
                     return str;
                 } catch (Throwable th) {
-                    th = th;
                     fileInputStream2 = fileInputStream;
                 }
             } catch (Exception e3) {
-                e = e3;
-                e.printStackTrace();
+                
+                e3.printStackTrace();
                 if (fileInputStream != null) {
                     try {
                         fileInputStream.close();
@@ -260,10 +257,9 @@ public class a {
                 return null;
             }
         } catch (Exception e5) {
-            e = e5;
             fileInputStream = null;
         } catch (Throwable th2) {
-            th = th2;
+            
         }
     }
 

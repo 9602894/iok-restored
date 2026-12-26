@@ -352,7 +352,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
     }
 
     private void g() {
-        if (!this.j && this.a != 0) {
+        if (!this.j && this.a != null) {
             j();
         }
         if (this.c) {
@@ -504,11 +504,11 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
             public void run() {
                 boolean zIsX5CoreSandboxMode;
                 Bundle sdkQBStatisticsInfo;
-                if (WebView.this.j || WebView.this.a == 0) {
+                if (WebView.this.j || WebView.this.a == null) {
                     return;
                 }
                 synchronized (WebView.this) {
-                    if (!WebView.this.j && WebView.this.a != 0) {
+                    if (!WebView.this.j && WebView.this.a != null) {
                         WebView.this.j = true;
                         String string = "";
                         String string2 = "";
@@ -1267,7 +1267,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
     @Override // android.view.ViewGroup, android.view.View
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        if (this.j || this.a == 0) {
+        if (this.j || this.a == null) {
             return;
         }
         j();
@@ -1323,7 +1323,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
             super.onVisibilityChanged(view, i2);
             return;
         }
-        if (i2 != 0 && !this.j && this.a != 0) {
+        if (i2 != 0 && !this.j && this.a != null) {
             j();
         }
         super.onVisibilityChanged(view, i2);
@@ -2268,7 +2268,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void a(boolean z) {
-        if (!this.j && this.a != 0) {
+        if (!this.j && this.a != null) {
             j();
         }
         if (!this.c) {

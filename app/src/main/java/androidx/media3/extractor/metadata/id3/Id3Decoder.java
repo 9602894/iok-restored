@@ -338,9 +338,8 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
             id3Frame = id3FrameDecodeBinaryFrame;
             e = null;
         } catch (Exception e) {
-            e = e;
         } catch (OutOfMemoryError e2) {
-            e = e2;
+            
         } finally {
             parsableByteArray.setPosition(i3);
         }
@@ -506,7 +505,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
     }
 
     private static int delimiterLength(int i) {
-        return (i == 0 || i == 3) ? 1 : 2;
+        return (i == null || i == 3) ? 1 : 2;
     }
 
     private static Charset getCharset(int i) {

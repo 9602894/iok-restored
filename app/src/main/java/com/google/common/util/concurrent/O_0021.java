@@ -27,7 +27,6 @@ public abstract class O_0021 extends O_0007 {
             o_0018 = new O_0022(AtomicReferenceFieldUpdater.newUpdater(O_0021.class, Set.class, "O_0010"), AtomicIntegerFieldUpdater.newUpdater(O_0021.class, "O_0007"));
             th = null;
         } catch (Throwable th2) {
-            th = th2;
             o_0018 = new O_0018();
         }
         f3764O_0012 = o_0018;

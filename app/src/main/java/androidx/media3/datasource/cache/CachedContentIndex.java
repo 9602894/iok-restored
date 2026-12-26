@@ -350,11 +350,10 @@ class CachedContentIndex {
                                 this.cipher.init(2, (Key) Util.castNonNull(this.secretKeySpec), new IvParameterSpec(bArr));
                                 dataInputStream2 = new DataInputStream(new CipherInputStream(bufferedInputStream, this.cipher));
                             } catch (InvalidAlgorithmParameterException e) {
-                                e = e;
                                 throw new IllegalStateException(e);
                             } catch (InvalidKeyException e2) {
-                                e = e2;
-                                throw new IllegalStateException(e);
+                                
+                                throw new IllegalStateException(e2);
                             }
                         } else if (this.encrypt) {
                             this.changed = true;
@@ -385,7 +384,7 @@ class CachedContentIndex {
                     }
                     return false;
                 } catch (Throwable th) {
-                    th = th;
+                    
                     dataInputStream = dataInputStream2;
                     if (dataInputStream != null) {
                         Util.closeQuietly(dataInputStream);
@@ -394,7 +393,7 @@ class CachedContentIndex {
                 }
             } catch (IOException unused2) {
             } catch (Throwable th2) {
-                th = th2;
+                
             }
         }
 
@@ -439,11 +438,10 @@ class CachedContentIndex {
                             dataOutputStream2.flush();
                             dataOutputStream2 = new DataOutputStream(new CipherOutputStream(reusableBufferedOutputStream2, this.cipher));
                         } catch (InvalidAlgorithmParameterException e) {
-                            e = e;
                             throw new IllegalStateException(e);
                         } catch (InvalidKeyException e2) {
-                            e = e2;
-                            throw new IllegalStateException(e);
+                            
+                            throw new IllegalStateException(e2);
                         }
                     }
                     dataOutputStream2.writeInt(map.size());
@@ -455,13 +453,11 @@ class CachedContentIndex {
                     this.atomicFile.endWrite(dataOutputStream2);
                     Util.closeQuietly(null);
                 } catch (Throwable th) {
-                    th = th;
                     dataOutputStream = dataOutputStream2;
                     Util.closeQuietly(dataOutputStream);
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         }
 

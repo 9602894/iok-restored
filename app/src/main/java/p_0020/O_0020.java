@@ -27,7 +27,7 @@ public final class O_0020 implements p_0004.O_0008 {
     @Override // p_0004.O_0008
     public final int O_0006(InputStream inputStream, p_0016.O_0008 o_0008) {
         int attributeInt = new ExifInterface(inputStream).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
-        if (attributeInt == 0) {
+        if (attributeInt == null) {
             return -1;
         }
         return attributeInt;

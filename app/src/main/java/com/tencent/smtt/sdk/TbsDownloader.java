@@ -562,7 +562,7 @@ public class TbsDownloader {
             QbSdk.n.onDownloadFinish(TbsListener.ErrorCode.NEEDDOWNLOAD_STATIC_INSTALLING);
             return;
         }
-        m.a().b(context, f.a == 0);
+        m.a().b(context, f.a == null);
         int iB = m.a().b(context);
         TbsLog.i(LOGTAG, "[TbsDownloader.needDownload],renameRet=" + iB);
         if (iB < 0) {
@@ -822,13 +822,10 @@ public class TbsDownloader {
                         }
                         return a(strA2, iOptInt, z, z2, z4);
                     } catch (Throwable th) {
-                        th = th;
                     }
                 } catch (Throwable th2) {
-                    th = th2;
                 }
             } catch (Throwable th3) {
-                th = th3;
                 str = str2;
             }
             TbsLog.i(str, "sendrequest return false " + Log.getStackTraceString(th));
@@ -849,7 +846,7 @@ public class TbsDownloader {
         tbsDownloadConfig.setDownloadInterruptCode(-100);
         TbsLog.initIfNeed(context);
         TbsLog.i(LOGTAG, "needDownload,process=" + QbSdk.getCurrentProcessName(context) + "stack=" + Log.getStackTraceString(new Throwable()));
-        m.a().b(context, f.a == 0);
+        m.a().b(context, f.a == null);
         int iB = m.a().b(context);
         TbsLog.i(LOGTAG, "[TbsDownloader.needDownload],renameRet=" + iB);
         if (iB != 0) {
@@ -976,7 +973,6 @@ public class TbsDownloader {
                                     fileLockLock = channel.lock();
                                     TbsLog.i(TbsDownloader.LOGTAG, "wait lock success");
                                 } catch (Throwable th) {
-                                    th = th;
                                     FileUtil.a(fileLockLock, fileOutputStreamB);
                                     TbsLog.i(TbsDownloader.LOGTAG, "release wait download lock");
                                     FileUtil.a(channel);
@@ -984,28 +980,25 @@ public class TbsDownloader {
                                     throw th;
                                 }
                             } catch (Exception e2) {
-                                e = e2;
-                                TbsLog.w(TbsDownloader.LOGTAG, "MultiProcessSyncInit exception: " + Log.getStackTraceString(e));
+                                TbsLog.w(TbsDownloader.LOGTAG, "MultiProcessSyncInit exception: " + Log.getStackTraceString(e2));
                             }
                         } catch (Exception e3) {
-                            e = e3;
                             channel = null;
                         } catch (Throwable th2) {
-                            th = th2;
+                            
                             channel = null;
                             FileUtil.a(fileLockLock, fileOutputStreamB);
                             TbsLog.i(TbsDownloader.LOGTAG, "release wait download lock");
                             FileUtil.a(channel);
                             FileUtil.a(fileOutputStreamB);
-                            throw th;
+                            throw th2;
                         }
                     }
                 } catch (Exception e4) {
-                    e = e4;
                     fileOutputStreamB = null;
                     channel = null;
                 } catch (Throwable th3) {
-                    th = th3;
+                    
                     fileOutputStreamB = null;
                     channel = null;
                 }
@@ -1337,7 +1330,7 @@ public class TbsDownloader {
                 tbsDownloadConfig.mSyncMap.put(TbsDownloadConfig.TbsConfigKey.KEY_DOWNLOAD_SINGLE_TIMEOUT, Long.valueOf(j2));
                 tbsDownloadConfig.mSyncMap.put(TbsDownloadConfig.TbsConfigKey.KEY_TBSAPKFILESIZE, Long.valueOf(j3));
                 tbsDownloadConfig.commit();
-                if (strOptString2 != 0) {
+                if (strOptString2 != null) {
                     tbsDownloadConfig.mSyncMap.put(TbsDownloadConfig.TbsConfigKey.KEY_TBSAPK_MD5, strOptString2);
                 }
                 if (z2 || !z3 || !m.a().b(c, i5)) {

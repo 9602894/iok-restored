@@ -369,16 +369,15 @@ public class e implements Closeable {
             Log.e("ELF", "checkElfFile IOException: " + e);
             return false;
         } catch (UnknownFormatConversionException e2) {
-            e = e2;
+            
             sb = new StringBuilder("checkElfFile UnknownFormatConversionException: ");
-            sb.append(e);
+            sb.append(e2);
             Log.e("ELF", sb.toString());
             return true;
         } catch (Throwable th) {
-            e = th;
             sb = new StringBuilder("checkElfFile Throwable: ");
-            sb.append(e);
-            Log.e("ELF", sb.toString());
+            sb.append(th);
+            Log.th("ELF", sb.toString());
             return true;
         }
     }

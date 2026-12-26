@@ -32,7 +32,7 @@ public final class tq {
     public static void show(Context context) {
         initWeatherColorConfig(context);
         AlertDialog alertDialogCreate = new AlertDialog.Builder(context).setMessage("正在获取天气...").setCancelable(false).create();
-        alertDialogCreate.setOnShowListener(new DialogInterface.OnShowListener(alertDialogCreate) { // from class: tq.100000000
+        alertDialogCreate.setOnShowListener(new DialogInterface.OnShowListener() { // from class: tq.100000000
             private final AlertDialog val$loadingDialog;
 
             {
@@ -49,7 +49,7 @@ public final class tq {
             }
         });
         alertDialogCreate.show();
-        new Thread(new Runnable(context, alertDialogCreate) { // from class: tq.100000002
+        new Thread(new Runnable() { // from class: tq.100000002
             private final Context val$c;
             private final AlertDialog val$loadingDialog;
 
@@ -67,7 +67,7 @@ public final class tq {
                 } else {
                     fullWeather = tq.getFullWeather(tq.getCityByIP(), weatherApiUrl);
                 }
-                new Handler(Looper.getMainLooper()).post(new Runnable(this, this.val$loadingDialog, this.val$c, fullWeather) { // from class: tq.100000002.100000001
+                new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: tq.100000002.100000001
                     private final AnonymousClass100000002 this$0;
                     private final Context val$c;
                     private final AlertDialog val$loadingDialog;
@@ -497,7 +497,7 @@ public final class tq {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setTitle("今日天气").setView(textView).setPositiveButton("关闭", (DialogInterface.OnClickListener) null).setCancelable(true);
         AlertDialog alertDialogCreate = builder.create();
-        alertDialogCreate.setOnShowListener(new DialogInterface.OnShowListener(alertDialogCreate) { // from class: tq.100000003
+        alertDialogCreate.setOnShowListener(new DialogInterface.OnShowListener() { // from class: tq.100000003
             private final AlertDialog val$dialog;
 
             {

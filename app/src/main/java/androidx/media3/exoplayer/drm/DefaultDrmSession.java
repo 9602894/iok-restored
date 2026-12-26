@@ -148,13 +148,13 @@ class DefaultDrmSession implements DrmSession {
                 }
             } catch (MediaDrmCallbackException e) {
                 boolean zMaybeRetryRequest = maybeRetryRequest(message, e);
-                objExecuteProvisionRequest = e;
+                
                 if (zMaybeRetryRequest) {
                     return;
                 }
             } catch (Exception e2) {
                 Log.w(DefaultDrmSession.TAG, "Key/provisioning request produced an unexpected exception. Not retrying.", e2);
-                objExecuteProvisionRequest = e2;
+                
             }
             DefaultDrmSession.this.loadErrorHandlingPolicy.onLoadTaskConcluded(requestTask.taskId);
             synchronized (this) {
@@ -364,11 +364,10 @@ class DefaultDrmSession implements DrmSession {
                 this.state = 4;
                 dispatchEvent(new O_0001(2));
             } catch (Exception e) {
-                e = e;
                 onKeysError(e, true);
             } catch (NoSuchMethodError e2) {
-                e = e2;
-                onKeysError(e, true);
+                
+                onKeysError(e2, true);
             }
         }
     }
@@ -427,7 +426,7 @@ class DefaultDrmSession implements DrmSession {
             this.provisioningManager.provisionRequired(this);
             return false;
         } catch (Exception e) {
-            e = e;
+            
             if (DrmUtil.isFailureToConstructNotProvisionedException(e)) {
                 this.provisioningManager.provisionRequired(this);
                 return false;
@@ -435,12 +434,11 @@ class DefaultDrmSession implements DrmSession {
             onError(e, 1);
             return false;
         } catch (NoSuchMethodError e2) {
-            e = e2;
-            if (DrmUtil.isFailureToConstructNotProvisionedException(e)) {
+            if (DrmUtil.isFailureToConstructNotProvisionedException(e2)) {
                 this.provisioningManager.provisionRequired(this);
                 return false;
             }
-            onError(e, 1);
+            onError(e2, 1);
             return false;
         }
     }

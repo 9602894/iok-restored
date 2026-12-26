@@ -127,11 +127,10 @@ public class g {
                     } catch (Throwable th) {
                         inputStream = inputStream2;
                         byteArrayOutputStream = byteArrayOutputStream2;
-                        th = th;
+                        
                     }
                     byteArrayOutputStream2 = new ByteArrayOutputStream();
                 } catch (Throwable th2) {
-                    th = th2;
                     inputStream = inputStream2;
                     byteArrayOutputStream = null;
                 }
@@ -144,7 +143,6 @@ public class g {
             a(byteArrayOutputStream2);
             return str;
         } catch (Throwable th3) {
-            th = th3;
             byteArrayOutputStream = null;
         }
     }
@@ -165,13 +163,11 @@ public class g {
                 }
                 return httpURLConnection2;
             } catch (Exception e) {
-                e = e;
                 httpURLConnection = httpURLConnection2;
                 TbsLog.e("HttpUtil", "initHttpPostURLConnection exception: " + e);
                 return httpURLConnection;
             }
         } catch (Exception e2) {
-            e = e2;
         }
     }
 

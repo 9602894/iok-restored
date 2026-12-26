@@ -64,7 +64,7 @@ public final class Download {
         boolean z = false;
         Assertions.checkArgument((i3 == 0) == (i != 4));
         if (i2 != 0) {
-            if (i != 2 && i != 0) {
+            if (i != 2 && i != null) {
                 z = true;
             }
             Assertions.checkArgument(z);

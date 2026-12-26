@@ -208,7 +208,7 @@ public final class O_0026 extends FilterInputStream {
             O_0003();
             throw null;
         }
-        if (i2 == 0) {
+        if (i2 == null) {
             return 0;
         }
         InputStream inputStream = ((FilterInputStream) this).in;

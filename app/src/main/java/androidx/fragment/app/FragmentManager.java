@@ -325,7 +325,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
 
     public FragmentManager() {
         final byte b = 0 == true ? 1 : 0;
-        this.mOnConfigurationChangedListener = new Consumer(this) { // from class: androidx.fragment.app.O_0006
+        this.mOnConfigurationChangedListener = new Consumer() { // from class: androidx.fragment.app.O_0006
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ FragmentManager f2242O_0002;
@@ -353,7 +353,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             }
         };
         final int i = 1;
-        this.mOnTrimMemoryListener = new Consumer(this) { // from class: androidx.fragment.app.O_0006
+        this.mOnTrimMemoryListener = new Consumer() { // from class: androidx.fragment.app.O_0006
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ FragmentManager f2242O_0002;
@@ -381,7 +381,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             }
         };
         final int i2 = 2;
-        this.mOnMultiWindowModeChangedListener = new Consumer(this) { // from class: androidx.fragment.app.O_0006
+        this.mOnMultiWindowModeChangedListener = new Consumer() { // from class: androidx.fragment.app.O_0006
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ FragmentManager f2242O_0002;
@@ -409,7 +409,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
             }
         };
         final int i3 = 3;
-        this.mOnPictureInPictureModeChangedListener = new Consumer(this) { // from class: androidx.fragment.app.O_0006
+        this.mOnPictureInPictureModeChangedListener = new Consumer() { // from class: androidx.fragment.app.O_0006
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ FragmentManager f2242O_0002;

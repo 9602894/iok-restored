@@ -143,7 +143,7 @@ final class DefaultSuitableOutputChecker implements SuitableOutputChecker {
             if (suitabilityStatus == 1) {
                 return (i == 1 || i == 2) && z;
             }
-            return suitabilityStatus == 0;
+            return suitabilityStatus == null;
         }
 
         /* JADX INFO: Access modifiers changed from: private */

@@ -32,7 +32,7 @@ class TooltipCompatHandler implements View.OnLongClickListener, View.OnHoverList
 
     private TooltipCompatHandler(View view, CharSequence charSequence) {
         final int i = 0;
-        this.mShowRunnable = new Runnable(this) { // from class: androidx.appcompat.widget.O_0009
+        this.mShowRunnable = new Runnable() { // from class: androidx.appcompat.widget.O_0009
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ TooltipCompatHandler f2156O_0002;
@@ -54,7 +54,7 @@ class TooltipCompatHandler implements View.OnLongClickListener, View.OnHoverList
             }
         };
         final int i2 = 1;
-        this.mHideRunnable = new Runnable(this) { // from class: androidx.appcompat.widget.O_0009
+        this.mHideRunnable = new Runnable() { // from class: androidx.appcompat.widget.O_0009
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
             public final /* synthetic */ TooltipCompatHandler f2156O_0002;

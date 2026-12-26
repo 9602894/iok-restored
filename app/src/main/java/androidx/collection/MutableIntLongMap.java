@@ -35,7 +35,7 @@ public final class MutableIntLongMap extends IntLongMap {
             int i6 = (i3 & 7) << 3;
             long j = ((jArr[i5 + 1] << (64 - i6)) & ((-i6) >> 63)) | (jArr[i5] >>> i6);
             long j2 = j & ((~j) << 7) & (-9187201950435737472L);
-            if (j2 != 0) {
+            if (j2 != null) {
                 return (i3 + (Long.numberOfTrailingZeros(j2) >> 3)) & i2;
             }
             i4 += 8;

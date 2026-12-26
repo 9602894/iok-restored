@@ -14,7 +14,14 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'KEY' uses e
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX INFO: loaded from: classes2.dex */
-public abstract class O_0167 implements com.google.common.base.O_0004 {
+public final class O_0167 implements Comparable<O_0167>, java.io.Serializable, com.google.common.base.O_0004 {
+    private final String name;
+    private final int ordinal;
+    private O_0167(String str, int i) { this.name = str; this.ordinal = i; }
+    public final String name() { return this.name; }
+    public final int ordinal() { return this.ordinal; }
+    public int compareTo(O_0167 other) { return Integer.compare(this.ordinal, other.ordinal); }
+    public String toString() { return this.name; }
     public static final O_0167 KEY;
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
@@ -46,11 +53,11 @@ public abstract class O_0167 implements com.google.common.base.O_0004 {
     }
 
     public O_0167(String str, int i, O_0247 o_0247) {
-        super(str, i);
+        this(str, i);
     }
 
     public static O_0167 valueOf(String str) {
-        return (O_0167) Enum.valueOf(O_0167.class, str);
+        for (O_0167 v : values()) { if (v.name().equals(str)) return v; } throw new IllegalArgumentException(str);
     }
 
     public static O_0167[] values() {

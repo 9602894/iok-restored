@@ -82,7 +82,7 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         this.periodsWithTimeOffsets = new boolean[mediaPeriodArr.length];
         for (int i = 0; i < mediaPeriodArr.length; i++) {
             long j = jArr[i];
-            if (j != 0) {
+            if (j != null) {
                 this.periodsWithTimeOffsets[i] = true;
                 this.periods[i] = new TimeOffsetMediaPeriod(mediaPeriodArr[i], j);
             }

@@ -513,11 +513,9 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
                 try {
                     return ((VideoGraph.Factory) Class.forName("androidx.media3.effect.SingleInputVideoGraph$Factory").getConstructor(VideoFrameProcessor.Factory.class).newInstance(this.videoFrameProcessorFactory)).create(context, colorInfo, debugViewProvider, listener, executor, j, z);
                 } catch (Exception e) {
-                    e = e;
                     throw new IllegalStateException(e);
                 }
             } catch (Exception e2) {
-                e = e2;
             }
         }
 

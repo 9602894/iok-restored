@@ -132,34 +132,30 @@ public abstract class O_0006 {
                         O_0006(byteArrayOutputStream);
                         return byteArray;
                     } catch (Throwable th) {
-                        th = th;
                         objectOutputStream2 = objectOutputStream;
                         O_0006(objectOutputStream2);
                         O_0006(byteArrayOutputStream);
                         throw th;
                     }
                 } catch (IOException e) {
-                    e = e;
                     e.printStackTrace();
                     O_0006(objectOutputStream);
                     O_0006(byteArrayOutputStream);
                     return null;
                 }
             } catch (IOException e2) {
-                e = e2;
                 objectOutputStream = null;
             } catch (Throwable th2) {
-                th = th2;
+                
                 O_0006(objectOutputStream2);
                 O_0006(byteArrayOutputStream);
-                throw th;
+                throw th2;
             }
         } catch (IOException e3) {
-            e = e3;
             byteArrayOutputStream = null;
             objectOutputStream = null;
         } catch (Throwable th3) {
-            th = th3;
+            
             byteArrayOutputStream = null;
         }
     }
@@ -182,35 +178,31 @@ public abstract class O_0006 {
                         O_0006(byteArrayInputStream);
                         return object;
                     } catch (Throwable th2) {
-                        th = th2;
                         O_0006(objectInputStream);
                         O_0006(byteArrayInputStream);
-                        throw th;
+                        throw th2;
                     }
                 } catch (Exception e) {
-                    e = e;
                     e.printStackTrace();
                     O_0006(objectInputStream);
                     O_0006(byteArrayInputStream);
                     return null;
                 }
             } catch (Exception e2) {
-                e = e2;
                 objectInputStream = null;
             } catch (Throwable th3) {
-                th = th3;
+                
                 objectInputStream = null;
                 O_0006(objectInputStream);
                 O_0006(byteArrayInputStream);
-                throw th;
+                throw th3;
             }
         } catch (Exception e3) {
-            e = e3;
             objectInputStream = null;
             byteArrayInputStream = null;
         } catch (Throwable th4) {
             byteArrayInputStream = null;
-            th = th4;
+            
             objectInputStream = null;
         }
     }

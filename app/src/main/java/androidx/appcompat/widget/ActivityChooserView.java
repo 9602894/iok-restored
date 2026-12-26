@@ -455,7 +455,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
             throw new IllegalStateException("No data model. Did you call #setDataModel?");
         }
         getViewTreeObserver().addOnGlobalLayoutListener(this.mOnGlobalLayoutListener);
-        var r0 = this.mDefaultActivityButton.getVisibility() == 0 ? 1 : 0;
+        var r0 = this.mDefaultActivityButton.getVisibility() == 0 ? 1 : null;
         int activityCount = this.mAdapter.getActivityCount();
         if (i == Integer.MAX_VALUE || activityCount <= i + r0) {
             this.mAdapter.setShowFooterView(false);
@@ -468,7 +468,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
         if (listPopupWindow.isShowing()) {
             return;
         }
-        if (this.mIsSelectingDefaultActivity || r0 == 0) {
+        if (this.mIsSelectingDefaultActivity || r0 == null) {
             this.mAdapter.setShowDefaultActivity(true, r0);
         } else {
             this.mAdapter.setShowDefaultActivity(false, false);

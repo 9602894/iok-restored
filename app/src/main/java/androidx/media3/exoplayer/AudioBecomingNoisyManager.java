@@ -67,7 +67,7 @@ final class AudioBecomingNoisyManager {
         }
         if (z) {
             final int i = 0;
-            this.backgroundHandler.post(new Runnable(this) { // from class: androidx.media3.exoplayer.O_0001
+            this.backgroundHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.O_0001
 
                 /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
                 public final /* synthetic */ AudioBecomingNoisyManager f2331O_0002;
@@ -91,7 +91,7 @@ final class AudioBecomingNoisyManager {
             this.isEnabled = true;
         } else {
             final int i2 = 1;
-            this.backgroundHandler.post(new Runnable(this) { // from class: androidx.media3.exoplayer.O_0001
+            this.backgroundHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.O_0001
 
                 /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
                 public final /* synthetic */ AudioBecomingNoisyManager f2331O_0002;

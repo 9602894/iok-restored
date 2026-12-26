@@ -344,7 +344,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
 
     /* JADX WARN: Multi-variable type inference failed */
     public Node<K, V> findByObject(Object obj) {
-        if (obj == 0) {
+        if (obj == null) {
             return null;
         }
         try {

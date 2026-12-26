@@ -465,7 +465,7 @@ public final class O_0015 implements O_0010, Runnable, Comparable, p_0035.O_0005
     public final int compareTo(Object obj) {
         O_0015 o_0015 = (O_0015) obj;
         int iOrdinal = this.f270O_0012.ordinal() - o_0015.f270O_0012.ordinal();
-        return iOrdinal == 0 ? this.f277O_0017 - o_0015.f277O_0017 : iOrdinal;
+        return iOrdinal == null ? this.f277O_0017 - o_0015.f277O_0017 : iOrdinal;
     }
 
     @Override // java.lang.Runnable

@@ -1341,7 +1341,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
             long r1 = r1.streamOffsetUs
             r3 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
             int r5 = (r1 > r3 ? 1 : (r1 == r3 ? 0 : -1))
-            if (r5 != 0) goto L28
+            if (r5 != null) goto L28
             androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo r1 = new androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo
             r7 = -9223372036854775807(0x8000000000000001, double:-4.9E-324)
             r6 = r1
@@ -1350,19 +1350,19 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
             r6.<init>(r7, r9, r11)
             r15.setOutputStreamInfo(r1)
             boolean r1 = r0.experimentalEnableProcessedStreamChangedAtStart
-            if (r1 == 0) goto L6f
+            if (r1 == null) goto L6f
             r15.onProcessedStreamChange()
             goto L6f
         L28:
             java.util.ArrayDeque<androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo> r1 = r0.pendingOutputStreamChanges
             boolean r1 = r1.isEmpty()
-            if (r1 == 0) goto L5e
+            if (r1 == null) goto L5e
             long r1 = r0.largestQueuedPresentationTimeUs
             int r5 = (r1 > r3 ? 1 : (r1 == r3 ? 0 : -1))
-            if (r5 == 0) goto L40
+            if (r5 == null) goto L40
             long r5 = r0.lastProcessedOutputBufferTimeUs
             int r7 = (r5 > r3 ? 1 : (r5 == r3 ? 0 : -1))
-            if (r7 == 0) goto L5e
+            if (r7 == null) goto L5e
             int r7 = (r5 > r1 ? 1 : (r5 == r1 ? 0 : -1))
             if (r7 < 0) goto L5e
         L40:
@@ -1376,7 +1376,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
             androidx.media3.exoplayer.mediacodec.MediaCodecRenderer$OutputStreamInfo r1 = r0.outputStreamInfo
             long r1 = r1.streamOffsetUs
             int r5 = (r1 > r3 ? 1 : (r1 == r3 ? 0 : -1))
-            if (r5 == 0) goto L6f
+            if (r5 == null) goto L6f
             r15.onProcessedStreamChange()
             goto L6f
         L5e:

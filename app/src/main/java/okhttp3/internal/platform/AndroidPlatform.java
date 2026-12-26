@@ -334,14 +334,12 @@ class AndroidPlatform extends Platform {
         } catch (ClassNotFoundException | NoSuchMethodException unused) {
             return super.isCleartextTrafficPermitted(str);
         } catch (IllegalAccessException e) {
-            e = e;
             throw Util.assertionError("unable to determine cleartext support", e);
         } catch (IllegalArgumentException e2) {
-            e = e2;
-            throw Util.assertionError("unable to determine cleartext support", e);
+            
+            throw Util.assertionError("unable to determine cleartext support", e2);
         } catch (InvocationTargetException e3) {
-            e = e3;
-            throw Util.assertionError("unable to determine cleartext support", e);
+            throw Util.assertionError("unable to determine cleartext support", e3);
         }
     }
 

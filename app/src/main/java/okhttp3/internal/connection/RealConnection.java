@@ -133,13 +133,12 @@ public final class RealConnection extends Http2Connection.Listener implements Co
                     X509Certificate x509Certificate = (X509Certificate) listPeerCertificates.get(0);
                     throw new SSLPeerUnverifiedException("Hostname " + address.url().host() + " not verified:\n    certificate: " + CertificatePinner.pin(x509Certificate) + "\n    DN: " + x509Certificate.getSubjectDN().getName() + "\n    subjectAltNames: " + OkHostnameVerifier.allSubjectAltNames(x509Certificate));
                 } catch (AssertionError e) {
-                    e = e;
                     if (!Util.isAndroidGetsocknameError(e)) {
                         throw e;
                     }
                     throw new IOException(e);
                 } catch (Throwable th) {
-                    th = th;
+                    
                     sSLSocket = sSLSocket2;
                     if (sSLSocket != null) {
                         Platform.get().afterHandshake(sSLSocket);
@@ -148,10 +147,8 @@ public final class RealConnection extends Http2Connection.Listener implements Co
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (AssertionError e2) {
-            e = e2;
         }
     }
 
@@ -292,7 +289,6 @@ public final class RealConnection extends Http2Connection.Listener implements Co
                     try {
                         connectSocket(i, i2, call, eventListener);
                     } catch (IOException e) {
-                        e = e;
                         Util.closeQuietly(this.socket);
                         Util.closeQuietly(this.rawSocket);
                         this.socket = null;
@@ -321,7 +317,6 @@ public final class RealConnection extends Http2Connection.Listener implements Co
                     eventListener.connectEnd(call, this.route.socketAddress(), this.route.proxy(), this.protocol);
                     break;
                 } catch (IOException e2) {
-                    e = e2;
                     Util.closeQuietly(this.socket);
                     Util.closeQuietly(this.rawSocket);
                     this.socket = null;
@@ -331,21 +326,20 @@ public final class RealConnection extends Http2Connection.Listener implements Co
                     this.handshake = null;
                     this.protocol = null;
                     this.http2Connection = null;
-                    eventListener.connectFailed(call, this.route.socketAddress(), this.route.proxy(), null, e);
+                    eventListener.connectFailed(call, this.route.socketAddress(), this.route.proxy(), null, e2);
                     if (routeException == null) {
-                        routeException = new RouteException(e);
+                        routeException = new RouteException(e2);
                     } else {
-                        routeException.addConnectException(e);
+                        routeException.addConnectException(e2);
                     }
                     if (z) {
                         throw routeException;
                     }
-                    if (connectionSpecSelector.connectionFailed(e)) {
+                    if (connectionSpecSelector.connectionFailed(e2)) {
                         throw routeException;
                     }
                 }
             } catch (IOException e3) {
-                e = e3;
             }
         }
         if (this.route.requiresTunnel() && this.rawSocket == null) {

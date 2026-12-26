@@ -86,7 +86,7 @@ public class DesignTool implements ProxyInterface {
     private static void SetBias(ConstraintSet constraintSet, View view, HashMap<String, String> map, int i) {
         String str = map.get(i == 1 ? "layout_constraintVertical_bias" : "layout_constraintHorizontal_bias");
         if (str != null) {
-            if (i == 0) {
+            if (i == null) {
                 constraintSet.setHorizontalBias(view.getId(), Float.parseFloat(str));
             } else if (i == 1) {
                 constraintSet.setVerticalBias(view.getId(), Float.parseFloat(str));
@@ -110,7 +110,7 @@ public class DesignTool implements ProxyInterface {
     public int designAccess(int i, String str, Object obj, float[] fArr, int i2, float[] fArr2, int i3) {
         MotionController motionController;
         View view = (View) obj;
-        if (i != 0) {
+        if (i != null) {
             MotionLayout motionLayout = this.mMotionLayout;
             if (motionLayout.mScene == null || view == null || (motionController = motionLayout.mFrameArrayList.get(view)) == null) {
                 return -1;
@@ -118,7 +118,7 @@ public class DesignTool implements ProxyInterface {
         } else {
             motionController = null;
         }
-        if (i == 0) {
+        if (i == null) {
             return 1;
         }
         if (i == 1) {

@@ -59,7 +59,7 @@ public final class MutableScatterSet$MutableSetWrapper$iterator$1$iterator$1<E> 
             int r2 = r0.label
             r3 = 1
             r5 = 8
-            if (r2 == 0) goto L34
+            if (r2 == null) goto L34
             if (r2 != r3) goto L2c
             int r2 = r0.I$3
             int r6 = r0.I$2
@@ -101,7 +101,7 @@ public final class MutableScatterSet$MutableSetWrapper$iterator$1$iterator$1<E> 
             r15 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
             long r13 = r13 & r15
             int r17 = (r13 > r15 ? 1 : (r13 == r15 ? 0 : -1))
-            if (r17 == 0) goto Lab
+            if (r17 == null) goto Lab
             int r13 = r10 - r9
             int r13 = ~r13
             int r13 = r13 >>> 31

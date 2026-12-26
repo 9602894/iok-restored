@@ -95,7 +95,7 @@ public final class O_0002 extends InputStream {
             j2 += j3;
             j -= j3;
         }
-        if (j2 == 0) {
+        if (j2 == null) {
             return -1L;
         }
         return j2;

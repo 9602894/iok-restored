@@ -3,7 +3,14 @@ package p_0015;
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
 /* JADX INFO: loaded from: classes.dex */
-public final class O_0011 {
+public final class O_0011 implements Comparable<O_0011>, java.io.Serializable {
+    private final String name;
+    private final int ordinal;
+    private O_0011(String str, int i) { this.name = str; this.ordinal = i; }
+    public final String name() { return this.name; }
+    public final int ordinal() { return this.ordinal; }
+    public int compareTo(O_0011 other) { return Integer.compare(this.ordinal, other.ordinal); }
+    public String toString() { return this.name; }
     public static final O_0011 DATA_CACHE;
     public static final O_0011 ENCODE;
     public static final O_0011 FINISHED;
@@ -31,7 +38,7 @@ public final class O_0011 {
     }
 
     public static O_0011 valueOf(String str) {
-        return (O_0011) Enum.valueOf(O_0011.class, str);
+        for (O_0011 v : values()) { if (v.name().equals(str)) return v; } throw new IllegalArgumentException(str);
     }
 
     public static O_0011[] values() {

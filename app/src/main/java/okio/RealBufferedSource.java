@@ -78,7 +78,7 @@ final class RealBufferedSource implements BufferedSource {
                     throw new IOException("closed");
                 }
                 Buffer buffer = realBufferedSource.buffer;
-                if (buffer.size == 0 && realBufferedSource.source.read(buffer, 8192L) == -1) {
+                if (buffer.size == null && realBufferedSource.source.read(buffer, 8192L) == -1) {
                     return -1;
                 }
                 return RealBufferedSource.this.buffer.readByte() & 255;
@@ -94,7 +94,7 @@ final class RealBufferedSource implements BufferedSource {
                     Util.checkOffsetAndCount(bArr.length, i, i2);
                     RealBufferedSource realBufferedSource = RealBufferedSource.this;
                     Buffer buffer = realBufferedSource.buffer;
-                    if (buffer.size == 0 && realBufferedSource.source.read(buffer, 8192L) == -1) {
+                    if (buffer.size == null && realBufferedSource.source.read(buffer, 8192L) == -1) {
                         return -1;
                     }
                     return RealBufferedSource.this.buffer.read(bArr, i, i2);
@@ -126,7 +126,7 @@ final class RealBufferedSource implements BufferedSource {
             throw new IllegalStateException("closed");
         }
         Buffer buffer2 = this.buffer;
-        if (buffer2.size == 0 && this.source.read(buffer2, 8192L) == -1) {
+        if (buffer2.size == null && this.source.read(buffer2, 8192L) == -1) {
             return -1L;
         }
         return this.buffer.read(buffer, Math.min(j, this.buffer.size));
@@ -370,7 +370,7 @@ final class RealBufferedSource implements BufferedSource {
         }
         while (j > 0) {
             Buffer buffer = this.buffer;
-            if (buffer.size == 0 && this.source.read(buffer, 8192L) == -1) {
+            if (buffer.size == null && this.source.read(buffer, 8192L) == -1) {
                 throw new EOFException();
             }
             long jMin = Math.min(j, this.buffer.size());
@@ -521,7 +521,7 @@ final class RealBufferedSource implements BufferedSource {
         long j = i2;
         Util.checkOffsetAndCount(bArr.length, i, j);
         Buffer buffer = this.buffer;
-        if (buffer.size == 0 && this.source.read(buffer, 8192L) == -1) {
+        if (buffer.size == null && this.source.read(buffer, 8192L) == -1) {
             return -1;
         }
         return this.buffer.read(bArr, i, (int) Math.min(j, this.buffer.size));
@@ -554,7 +554,7 @@ final class RealBufferedSource implements BufferedSource {
     @Override // java.nio.channels.ReadableByteChannel
     public int read(ByteBuffer byteBuffer) {
         Buffer buffer = this.buffer;
-        if (buffer.size == 0 && this.source.read(buffer, 8192L) == -1) {
+        if (buffer.size == null && this.source.read(buffer, 8192L) == -1) {
             return -1;
         }
         return this.buffer.read(byteBuffer);

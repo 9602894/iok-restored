@@ -52,7 +52,7 @@ public class b {
                             } catch (IOException unused) {
                             }
                         } catch (Throwable th) {
-                            th = th;
+                            
                             try {
                                 strB2 = b(System.getProperty(strB));
                                 th.printStackTrace();
@@ -91,14 +91,12 @@ public class b {
                             }
                         }
                     } catch (Throwable th3) {
-                        th = th3;
                         bufferedReader = null;
                     }
                     inputStreamReader.close();
                 } catch (IOException unused5) {
                 }
             } catch (Throwable th4) {
-                th = th4;
                 bufferedReader = null;
                 inputStreamReader = null;
             }
@@ -271,13 +269,12 @@ public class b {
                         randomAccessFile2.close();
                         r2 = str;
                     } catch (Exception e3) {
-                        e = e3;
                         randomAccessFile = randomAccessFile2;
-                        e.printStackTrace();
+                        e3.printStackTrace();
                         randomAccessFile.close();
                         r2 = randomAccessFile;
                     } catch (Throwable th) {
-                        th = th;
+                        
                         r2 = randomAccessFile2;
                         try {
                             r2.close();
@@ -287,7 +284,6 @@ public class b {
                         throw th;
                     }
                 } catch (Exception e5) {
-                    e = e5;
                 }
             } catch (IOException e6) {
                 e6.printStackTrace();

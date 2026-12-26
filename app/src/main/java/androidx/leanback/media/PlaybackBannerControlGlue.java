@@ -148,7 +148,7 @@ public class PlaybackBannerControlGlue<T extends PlayerAdapter> extends Playback
             boolean z = keyEvent == null || keyEvent.getKeyCode() == 85 || keyEvent.getKeyCode() == 126;
             if (keyEvent == null || keyEvent.getKeyCode() == 85 || keyEvent.getKeyCode() == 127) {
                 int i = this.mPlaybackSpeed;
-                if (!z ? i == 0 : i != 1) {
+                if (!z ? i == null : i != 1) {
                     pause();
                 } else if (z && this.mPlaybackSpeed != 1) {
                     play();

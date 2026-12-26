@@ -295,13 +295,13 @@ public final class O_0005 {
             } catch (O_0014 e) {
                 throw e;
             } catch (Exception e2) {
-                e = e2;
-                throw new O_0014(O_0007.INTERNAL_ERROR, e.toString());
+                
+                throw new O_0014(O_0007.INTERNAL_ERROR, e2.toString());
             }
         } catch (O_0014 e3) {
             throw e3;
         } catch (Exception e4) {
-            e = e4;
+            
         }
     }
 
@@ -541,20 +541,17 @@ public final class O_0005 {
                     O_0004.O_0006(fileOutputStream2);
                     return absolutePath;
                 } catch (Exception e) {
-                    e = e;
                     fileOutputStream = fileOutputStream2;
                     throw new Error(e);
                 } catch (Throwable th) {
-                    th = th;
+                    
                     fileOutputStream = fileOutputStream2;
                     O_0004.O_0006(fileOutputStream);
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (Exception e2) {
-            e = e2;
         }
     }
 }

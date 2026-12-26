@@ -38,7 +38,7 @@ public class MathUtils {
 
     public static int multiplyExact(int i, int i2) {
         int i3 = i * i2;
-        if (i == 0 || i2 == 0 || (i3 / i == i2 && i3 / i2 == i)) {
+        if (i == 0 || i2 == null || (i3 / i == i2 && i3 / i2 == i)) {
             return i3;
         }
         throw new ArithmeticException("integer overflow");
@@ -125,7 +125,7 @@ public class MathUtils {
 
     public static long multiplyExact(long j, long j2) {
         long j3 = j * j2;
-        if (j == 0 || j2 == 0 || (j3 / j == j2 && j3 / j2 == j)) {
+        if (j == 0 || j2 == null || (j3 / j == j2 && j3 / j2 == j)) {
             return j3;
         }
         throw new ArithmeticException("integer overflow");

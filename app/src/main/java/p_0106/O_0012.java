@@ -163,7 +163,7 @@ public final class O_0012 {
                                 try {
                                     o_0009.O_0020();
                                 } catch (Throwable th) {
-                                    th = th;
+                                    
                                     if (this.f1803O_0014.isRunning()) {
                                         ((p_0034.O_0005) O_0014.f1804O_0005).O_0016(th);
                                     } else {
@@ -204,7 +204,6 @@ public final class O_0012 {
                                 this.f1803O_0014.dispatch((Runnable) objPoll);
                             }
                         } catch (Throwable th2) {
-                            th = th2;
                             socketChannel2 = null;
                         }
                     } catch (CancelledKeyException e2) {
@@ -267,11 +266,11 @@ public final class O_0012 {
                                                         selectionKey.attach(o_0009O_00023);
                                                         o_0009O_00023.O_0031();
                                                     } catch (Exception e4) {
-                                                        e = e4;
+                                                        
                                                         if (this.f1803O_0014.isRunning()) {
-                                                            ((p_0034.O_0005) O_0014.f1804O_0005).O_0016(e);
+                                                            ((p_0034.O_0005) O_0014.f1804O_0005).O_0016(e4);
                                                         } else {
-                                                            ((p_0034.O_0005) O_0014.f1804O_0005).O_0014(e);
+                                                            ((p_0034.O_0005) O_0014.f1804O_0005).O_0014(e4);
                                                         }
                                                         if (socketChannel != null) {
                                                             try {
@@ -315,7 +314,6 @@ public final class O_0012 {
                                 ((p_0034.O_0005) O_0014.f1804O_0005).O_0014(e7);
                             }
                         } catch (Exception e8) {
-                            e = e8;
                             socketChannel = null;
                         }
                     }

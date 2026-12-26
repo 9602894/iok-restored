@@ -264,7 +264,7 @@ public abstract class O_0003 extends O_0008 implements O_0018 {
                                     o_0017.f1919O_0004 = str2;
                                 }
                             } catch (Throwable th) {
-                                th = th;
+                                
                                 str4 = str5;
                                 if (o_0008 != this.f1965O_0007) {
                                     if (o_0017.f1911O_0005 != o_0008) {
@@ -296,7 +296,7 @@ public abstract class O_0003 extends O_0008 implements O_0018 {
                                         objArr[3] = this;
                                         ((p_0034.O_0005) o_0006).O_0006("context={}|{}|{} @ {}", objArr);
                                     } catch (Throwable th2) {
-                                        th = th2;
+                                        
                                         str4 = str5;
                                         if (o_0008 != this.f1965O_0007) {
                                             if (o_0017.f1911O_0005 != o_0008) {
@@ -311,10 +311,10 @@ public abstract class O_0003 extends O_0008 implements O_0018 {
                                             o_0017.f1928O_0020 = strO_0007;
                                             o_0017.f1919O_0004 = str3;
                                         }
-                                        throw th;
+                                        throw th2;
                                     }
                                 } catch (Throwable th3) {
-                                    th = th3;
+                                    
                                     str4 = str5;
                                     if (o_0008 != this.f1965O_0007) {
                                         if (o_0017.f1911O_0005 != o_0008) {
@@ -329,10 +329,9 @@ public abstract class O_0003 extends O_0008 implements O_0018 {
                                         o_0017.f1928O_0020 = strO_0007;
                                         o_0017.f1919O_0004 = str3;
                                     }
-                                    throw th;
+                                    throw th3;
                                 }
                             } catch (Throwable th4) {
-                                th = th4;
                             }
                         }
                         O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo002 = this.f1982O_0008;
@@ -355,19 +354,15 @@ public abstract class O_0003 extends O_0008 implements O_0018 {
                             o_0017.f1919O_0004 = str3;
                         }
                     } catch (Throwable th5) {
-                        th = th5;
                     }
                 } catch (Throwable th6) {
-                    th = th6;
                     str3 = null;
                 }
             } catch (Throwable th7) {
-                th = th7;
                 str3 = null;
                 strO_0007 = null;
             }
         } catch (Throwable th8) {
-            th = th8;
             str3 = null;
             strO_0007 = null;
             str4 = null;
@@ -451,13 +446,11 @@ public abstract class O_0003 extends O_0008 implements O_0018 {
                 }
                 threadLocal.set(o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001);
             } catch (Throwable th) {
-                th = th;
                 o_0008 = o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001;
                 f1964O_0031.set(o_0008);
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
         }
     }
 

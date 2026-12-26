@@ -62,7 +62,7 @@ public final class ContentDataSource extends BaseDataSource {
             r1 = 2000(0x7d0, float:2.803E-42)
             r2 = 0
             java.io.FileInputStream r3 = r5.inputStream     // Catch: java.lang.Throwable -> Le java.io.IOException -> L10
-            if (r3 == 0) goto L12
+            if (r3 == null) goto L12
             r3.close()     // Catch: java.lang.Throwable -> Le java.io.IOException -> L10
             goto L12
         Le:
@@ -74,7 +74,7 @@ public final class ContentDataSource extends BaseDataSource {
         L12:
             r5.inputStream = r0
             android.content.res.AssetFileDescriptor r3 = r5.assetFileDescriptor     // Catch: java.lang.Throwable -> L1c java.io.IOException -> L1e
-            if (r3 == 0) goto L20
+            if (r3 == null) goto L20
             r3.close()     // Catch: java.lang.Throwable -> L1c java.io.IOException -> L1e
             goto L20
         L1c:
@@ -110,7 +110,7 @@ public final class ContentDataSource extends BaseDataSource {
         L44:
             r5.inputStream = r0
             android.content.res.AssetFileDescriptor r4 = r5.assetFileDescriptor     // Catch: java.lang.Throwable -> L4e java.io.IOException -> L50
-            if (r4 == 0) goto L52
+            if (r4 == null) goto L52
             r4.close()     // Catch: java.lang.Throwable -> L4e java.io.IOException -> L50
             goto L52
         L4e:

@@ -77,14 +77,12 @@ public class SendingAction extends SendingSync<OutgoingActionRequestMessage, Inc
                 logger.fine("Response was a non-recoverable failure: " + incomingActionResponseMessage2);
                 throw new ActionException(ErrorCode.ACTION_FAILED, "Non-recoverable remote execution failure: " + incomingActionResponseMessage2.getOperation().getResponseDetails());
             } catch (ActionException e) {
-                e = e;
                 incomingActionResponseMessage = incomingActionResponseMessage2;
                 log.fine("Remote action invocation failed, returning Internal Server Error message: " + e.getMessage());
                 this.actionInvocation.setFailure(e);
                 return (incomingActionResponseMessage == null || !incomingActionResponseMessage.getOperation().isFailed()) ? new IncomingActionResponseMessage(new UpnpResponse(UpnpResponse.Status.INTERNAL_SERVER_ERROR)) : incomingActionResponseMessage;
             }
         } catch (ActionException e2) {
-            e = e2;
         }
     }
 

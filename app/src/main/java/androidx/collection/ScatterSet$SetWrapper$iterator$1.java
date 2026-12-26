@@ -57,7 +57,7 @@ public final class ScatterSet$SetWrapper$iterator$1<E> extends O_0010 implements
             r3 = 1
             r4 = 0
             r5 = 8
-            if (r2 == 0) goto L30
+            if (r2 == null) goto L30
             if (r2 != r3) goto L28
             int r2 = r0.I$3
             int r6 = r0.I$2
@@ -97,7 +97,7 @@ public final class ScatterSet$SetWrapper$iterator$1<E> extends O_0010 implements
             r14 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
             long r12 = r12 & r14
             int r16 = (r12 > r14 ? 1 : (r12 == r14 ? 0 : -1))
-            if (r16 == 0) goto L96
+            if (r16 == null) goto L96
             int r12 = r9 - r8
             int r12 = ~r12
             int r12 = r12 >>> 31

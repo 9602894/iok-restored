@@ -77,24 +77,21 @@ public class TypefaceCompatUtil {
                         fileOutputStream2.write(bArr, 0, i);
                     }
                 } catch (IOException e) {
-                    e = e;
                     fileOutputStream = fileOutputStream2;
                     Log.e(TAG, "Error copying resource contents to temp file: " + e.getMessage());
                     closeQuietly(fileOutputStream);
                     StrictMode.setThreadPolicy(threadPolicyAllowThreadDiskWrites);
                     return false;
                 } catch (Throwable th) {
-                    th = th;
+                    
                     fileOutputStream = fileOutputStream2;
                     closeQuietly(fileOutputStream);
                     StrictMode.setThreadPolicy(threadPolicyAllowThreadDiskWrites);
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (IOException e2) {
-            e = e2;
         }
     }
 
@@ -202,12 +199,10 @@ public class TypefaceCompatUtil {
                 closeQuietly(inputStreamOpenRawResource);
                 return zCopyToFile;
             } catch (Throwable th) {
-                th = th;
                 closeQuietly(inputStreamOpenRawResource);
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
             inputStreamOpenRawResource = null;
         }
     }

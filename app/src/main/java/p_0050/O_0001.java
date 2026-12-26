@@ -101,7 +101,7 @@ public final class O_0001 implements O_0019, p_0004.O_0006, O_0043, O_0004, O_00
                         }
                         fileOutputStream2.write(bArr, 0, i);
                     } catch (IOException e) {
-                        e = e;
+                        
                         fileOutputStream = fileOutputStream2;
                         if (Log.isLoggable("StreamEncoder", 3)) {
                             Log.d("StreamEncoder", "Failed to encode data onto the OutputStream", e);
@@ -115,7 +115,7 @@ public final class O_0001 implements O_0019, p_0004.O_0006, O_0043, O_0004, O_00
                         o_0008.O_0010(bArr);
                         return false;
                     } catch (Throwable th) {
-                        th = th;
+                        
                         fileOutputStream = fileOutputStream2;
                         if (fileOutputStream != null) {
                             try {
@@ -135,10 +135,8 @@ public final class O_0001 implements O_0019, p_0004.O_0006, O_0043, O_0004, O_00
                 o_0008.O_0010(bArr);
                 return true;
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (IOException e2) {
-            e = e2;
         }
     }
 
@@ -162,7 +160,7 @@ public final class O_0001 implements O_0019, p_0004.O_0006, O_0043, O_0004, O_00
         while (i2 < i && (i3 = ((InputStream) this.f841O_0002).read(bArr, i2, i - i2)) != -1) {
             i2 += i3;
         }
-        if (i2 == 0 && i3 == -1) {
+        if (i2 == null && i3 == -1) {
             throw new O_0013();
         }
         return i2;

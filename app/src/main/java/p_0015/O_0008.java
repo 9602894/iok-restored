@@ -159,7 +159,6 @@ public class O_0008 implements p_0028.O_0002, org.eclipse.jetty.client.O_0004 {
                                 return imageHeaderParser$ImageTypeO_0002;
                             }
                         } catch (Throwable th) {
-                            th = th;
                             o_00262 = o_00263;
                             if (o_00262 != null) {
                                 o_00262.O_0002();
@@ -168,7 +167,6 @@ public class O_0008 implements p_0028.O_0002, org.eclipse.jetty.client.O_0004 {
                             throw th;
                         }
                     } catch (Throwable th2) {
-                        th = th2;
                     }
                 }
                 return ImageHeaderParser$ImageType.UNKNOWN;

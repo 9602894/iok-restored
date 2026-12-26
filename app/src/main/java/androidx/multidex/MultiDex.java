@@ -263,7 +263,6 @@ public final class MultiDex {
                         multiDexExtractor.close();
                         e = null;
                     } catch (IOException e2) {
-                        e = e2;
                     }
                     if (e != null) {
                         throw e;

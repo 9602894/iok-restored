@@ -6,7 +6,14 @@ import kotlin.jvm.functions.Function2;
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
 /* JADX INFO: loaded from: classes2.dex */
-public final class O_0031 {
+public final class O_0031 implements Comparable<O_0031>, java.io.Serializable {
+    private final String name;
+    private final int ordinal;
+    private O_0031(String str, int i) { this.name = str; this.ordinal = i; }
+    public final String name() { return this.name; }
+    public final int ordinal() { return this.ordinal; }
+    public int compareTo(O_0031 other) { return Integer.compare(this.ordinal, other.ordinal); }
+    public String toString() { return this.name; }
     public static final O_0031 ATOMIC;
     public static final O_0031 DEFAULT;
     public static final O_0031 LAZY;
@@ -31,7 +38,7 @@ public final class O_0031 {
     }
 
     public static O_0031 valueOf(String str) {
-        return (O_0031) Enum.valueOf(O_0031.class, str);
+        for (O_0031 v : values()) { if (v.name().equals(str)) return v; } throw new IllegalArgumentException(str);
     }
 
     public static O_0031[] values() {

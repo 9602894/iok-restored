@@ -258,7 +258,7 @@ public final class O_0004 extends O_0009 implements O_0031, Comparable {
         if (str2 != null && (str = o_0004.f4413O_0006) != null) {
             iCompareTo = str2.compareTo(str);
         }
-        return iCompareTo == 0 ? this.f4416O_0008.compareTo(o_0004.f4416O_0008) : iCompareTo;
+        return iCompareTo == null ? this.f4416O_0008.compareTo(o_0004.f4416O_0008) : iCompareTo;
     }
 
     @Override // org.eclipse.jetty.servlet.O_0009, org.eclipse.jetty.util.component.O_0001

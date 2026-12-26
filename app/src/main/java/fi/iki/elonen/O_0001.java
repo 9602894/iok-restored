@@ -45,17 +45,15 @@ public final class O_0001 implements Runnable {
                     O_0004.O_0006(inputStream);
                     O_0004.O_0006(socket);
                 } catch (Throwable th2) {
-                    th = th2;
                     O_0004.O_0006(outputStream);
                     O_0004.O_0006(inputStream);
                     O_0004.O_0006(socket);
                     o_0005.f4001O_0006.f3962O_0002.remove(this);
-                    throw th;
+                    throw th2;
                 }
             } catch (Exception e2) {
-                e = e2;
-                if ((!(e instanceof SocketException) || !"NanoHttpd Shutdown".equals(e.getMessage())) && !(e instanceof SocketTimeoutException)) {
-                    O_0004.f3997O_0010.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e);
+                if ((!(e2 instanceof SocketException) || !"NanoHttpd Shutdown".equals(e2.getMessage())) && !(e2 instanceof SocketTimeoutException)) {
+                    O_0004.f3997O_0010.log(Level.SEVERE, "Communication with the client broken, or an bug in the handler code", (Throwable) e2);
                 }
                 O_0004.O_0006(outputStream);
                 O_0004.O_0006(inputStream);
@@ -63,15 +61,15 @@ public final class O_0001 implements Runnable {
             }
         } catch (Exception e3) {
             outputStream = null;
-            e = e3;
+            
         } catch (Throwable th3) {
             outputStream = null;
-            th = th3;
+            
             O_0004.O_0006(outputStream);
             O_0004.O_0006(inputStream);
             O_0004.O_0006(socket);
             o_0005.f4001O_0006.f3962O_0002.remove(this);
-            throw th;
+            throw th3;
         }
         o_0005.f4001O_0006.f3962O_0002.remove(this);
     }

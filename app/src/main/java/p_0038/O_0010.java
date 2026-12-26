@@ -436,11 +436,10 @@ public final class O_0010 implements O_0003, p_0041.O_0008 {
                         O_0025.O_0008(o_0030);
                     } catch (Throwable th) {
                         o_00302 = o_0030;
-                        th = th;
+                        
                         throw th;
                     }
                 } catch (Throwable th2) {
-                    th = th2;
                 }
             }
         } catch (Throwable th3) {
@@ -525,20 +524,16 @@ public final class O_0010 implements O_0003, p_0041.O_0008 {
                                     O_0008("finished onSizeReady in " + O_0012.O_0001(this.f765O_0018));
                                 }
                             } catch (Throwable th) {
-                                th = th;
                                 throw th;
                             }
                         } catch (Throwable th2) {
-                            th = th2;
                             obj = obj2;
                         }
                     }
                 } catch (Throwable th3) {
-                    th = th3;
                     obj = obj2;
                 }
             } catch (Throwable th4) {
-                th = th4;
             }
         }
     }

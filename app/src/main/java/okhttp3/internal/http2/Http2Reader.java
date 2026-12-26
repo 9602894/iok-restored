@@ -129,7 +129,7 @@ final class Http2Reader implements Closeable {
 
     private void readData(Handler handler, int i, byte b, int i2) throws IOException {
         if (i2 == 0) {
-            throw Http2.ioException("PROTOCOL_ERROR: TYPE_DATA streamId == 0", new Object[0]);
+            throw Http2.ioException("PROTOCOL_ERROR: TYPE_DATA streamId == null", new Object[0]);
         }
         boolean z = (b & 1) != 0;
         if ((b & 32) != 0) {
@@ -145,7 +145,7 @@ final class Http2Reader implements Closeable {
             throw Http2.ioException("TYPE_GOAWAY length < 8: %s", Integer.valueOf(i));
         }
         if (i2 != 0) {
-            throw Http2.ioException("TYPE_GOAWAY streamId != 0", new Object[0]);
+            throw Http2.ioException("TYPE_GOAWAY streamId != null", new Object[0]);
         }
         int i3 = this.source.readInt();
         int i4 = this.source.readInt();
@@ -174,7 +174,7 @@ final class Http2Reader implements Closeable {
 
     private void readHeaders(Handler handler, int i, byte b, int i2) throws IOException {
         if (i2 == 0) {
-            throw Http2.ioException("PROTOCOL_ERROR: TYPE_HEADERS streamId == 0", new Object[0]);
+            throw Http2.ioException("PROTOCOL_ERROR: TYPE_HEADERS streamId == null", new Object[0]);
         }
         boolean z = (b & 1) != 0;
         short s = (b & 8) != 0 ? (short) (this.source.readByte() & 255) : (short) 0;
@@ -194,7 +194,7 @@ final class Http2Reader implements Closeable {
             throw Http2.ioException("TYPE_PING length != 8: %s", Integer.valueOf(i));
         }
         if (i2 != 0) {
-            throw Http2.ioException("TYPE_PING streamId != 0", new Object[0]);
+            throw Http2.ioException("TYPE_PING streamId != null", new Object[0]);
         }
         handler.ping((b & 1) != 0, this.source.readInt(), this.source.readInt());
     }
@@ -204,14 +204,14 @@ final class Http2Reader implements Closeable {
             throw Http2.ioException("TYPE_PRIORITY length: %d != 5", Integer.valueOf(i));
         }
         if (i2 == 0) {
-            throw Http2.ioException("TYPE_PRIORITY streamId == 0", new Object[0]);
+            throw Http2.ioException("TYPE_PRIORITY streamId == null", new Object[0]);
         }
         readPriority(handler, i2);
     }
 
     private void readPushPromise(Handler handler, int i, byte b, int i2) throws IOException {
         if (i2 == 0) {
-            throw Http2.ioException("PROTOCOL_ERROR: TYPE_PUSH_PROMISE streamId == 0", new Object[0]);
+            throw Http2.ioException("PROTOCOL_ERROR: TYPE_PUSH_PROMISE streamId == null", new Object[0]);
         }
         short s = (b & 8) != 0 ? (short) (this.source.readByte() & 255) : (short) 0;
         handler.pushPromise(i2, this.source.readInt() & Integer.MAX_VALUE, readHeaderBlock(lengthWithoutPadding(i - 4, b, s), s, b, i2));
@@ -222,7 +222,7 @@ final class Http2Reader implements Closeable {
             throw Http2.ioException("TYPE_RST_STREAM length: %d != 4", Integer.valueOf(i));
         }
         if (i2 == 0) {
-            throw Http2.ioException("TYPE_RST_STREAM streamId == 0", new Object[0]);
+            throw Http2.ioException("TYPE_RST_STREAM streamId == null", new Object[0]);
         }
         int i3 = this.source.readInt();
         ErrorCode errorCodeFromHttp2 = ErrorCode.fromHttp2(i3);
@@ -234,7 +234,7 @@ final class Http2Reader implements Closeable {
 
     private void readSettings(Handler handler, int i, byte b, int i2) throws IOException {
         if (i2 != 0) {
-            throw Http2.ioException("TYPE_SETTINGS streamId != 0", new Object[0]);
+            throw Http2.ioException("TYPE_SETTINGS streamId != null", new Object[0]);
         }
         if ((b & 1) != 0) {
             if (i != 0) {

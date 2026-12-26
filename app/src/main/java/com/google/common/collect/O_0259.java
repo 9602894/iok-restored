@@ -42,7 +42,7 @@ public final class O_0259 extends O_0059 implements Serializable {
                 return 1;
             }
             int iCompare = this.elementOrder.compare(it.next(), it2.next());
-            if (iCompare != 0) {
+            if (iCompare != null) {
                 return iCompare;
             }
         }

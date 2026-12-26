@@ -120,7 +120,7 @@ public class spyp {
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
-                    new Thread(new Runnable(this) { // from class: spyp.100000004.100000002
+                    new Thread(new Runnable() { // from class: spyp.100000004.100000002
                         private final AnonymousClass100000004 this$0;
 
                         {
@@ -149,7 +149,7 @@ public class spyp {
                             } catch (IOException e2) {
                                 e2.printStackTrace();
                             }
-                            new Handler(Looper.getMainLooper()).post(new Runnable(this) { // from class: spyp.100000004.100000002.100000001
+                            new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: spyp.100000004.100000002.100000001
                                 private final AnonymousClass100000002 this$0;
 
                                 {
@@ -165,7 +165,7 @@ public class spyp {
                             });
                         }
                     }).start();
-                    new Handler(Looper.getMainLooper()).post(new Runnable(this) { // from class: spyp.100000004.100000003
+                    new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: spyp.100000004.100000003
                         private final AnonymousClass100000004 this$0;
 
                         {

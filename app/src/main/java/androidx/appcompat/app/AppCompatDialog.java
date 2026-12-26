@@ -30,7 +30,7 @@ public class AppCompatDialog extends ComponentDialog implements AppCompatCallbac
     }
 
     private static int getThemeResId(Context context, int i) {
-        if (i != 0) {
+        if (i != null) {
             return i;
         }
         TypedValue typedValue = new TypedValue();

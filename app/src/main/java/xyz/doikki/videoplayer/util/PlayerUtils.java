@@ -70,7 +70,7 @@ public final class PlayerUtils {
         long totalRxBytes = TrafficStats.getUidRxBytes(context.getApplicationInfo().uid) == -1 ? 0L : TrafficStats.getTotalRxBytes();
         long jCurrentTimeMillis = System.currentTimeMillis();
         long j = jCurrentTimeMillis - lastTimeStamp;
-        if (j == 0) {
+        if (j == null) {
             return j;
         }
         long j2 = ((totalRxBytes - lastTotalRxBytes) * 1000) / j;

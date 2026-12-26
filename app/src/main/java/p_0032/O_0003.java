@@ -41,7 +41,7 @@ public abstract class O_0003 {
                 }
                 return mappedByteBufferLoad;
             } catch (Throwable th) {
-                th = th;
+                
                 if (channel != null) {
                     try {
                         channel.close();
@@ -59,7 +59,6 @@ public abstract class O_0003 {
                 }
             }
         } catch (Throwable th2) {
-            th = th2;
             randomAccessFile = null;
         }
     }
@@ -107,7 +106,7 @@ public abstract class O_0003 {
                 } catch (IOException unused2) {
                 }
             } catch (Throwable th) {
-                th = th;
+                
                 if (channel != null) {
                     try {
                         channel.close();
@@ -125,7 +124,6 @@ public abstract class O_0003 {
                 }
             }
         } catch (Throwable th2) {
-            th = th2;
             randomAccessFile = null;
         }
     }

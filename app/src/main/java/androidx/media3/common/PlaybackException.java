@@ -309,7 +309,7 @@ public class PlaybackException extends Exception {
             java.lang.Throwable r2 = r6.getCause()
             java.lang.Throwable r3 = r7.getCause()
             if (r2 == 0) goto L3c
-            if (r3 == 0) goto L3c
+            if (r3 == null) goto L3c
             java.lang.String r4 = r2.getMessage()
             java.lang.String r5 = r3.getMessage()
             boolean r4 = java.util.Objects.equals(r4, r5)
@@ -323,7 +323,7 @@ public class PlaybackException extends Exception {
             return r1
         L3c:
             if (r2 != 0) goto L60
-            if (r3 == 0) goto L41
+            if (r3 == null) goto L41
             goto L60
         L41:
             int r2 = r6.errorCode

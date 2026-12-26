@@ -38,14 +38,13 @@ public class a {
                                 break;
                             }
                         } catch (IOException e) {
-                            e = e;
                             bufferedReader = bufferedReader2;
                             e.printStackTrace();
                             if (bufferedReader != null) {
                                 bufferedReader.close();
                             }
                         } catch (Throwable th) {
-                            th = th;
+                            
                             bufferedReader = bufferedReader2;
                             th.printStackTrace();
                             if (bufferedReader != null) {
@@ -55,9 +54,8 @@ public class a {
                     }
                     bufferedReader2.close();
                 } catch (IOException e2) {
-                    e = e2;
                 } catch (Throwable th2) {
-                    th = th2;
+                    
                 }
                 b = i2;
                 return i2;

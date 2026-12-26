@@ -140,7 +140,7 @@ public final class Transformations<Y> {
                     mediatorLiveData2.removeSource(obj);
                 }
                 this.liveData = liveData2;
-                if (liveData2 != 0) {
+                if (liveData2 != null) {
                     MediatorLiveData<Y> mediatorLiveData3 = mediatorLiveData;
                     O_0007.O_0002(liveData2);
                     mediatorLiveData3.addSource(liveData2, new Transformations$sam$androidx_lifecycle_Observer$0(new Transformations$switchMap$1$onChanged$1(mediatorLiveData)));

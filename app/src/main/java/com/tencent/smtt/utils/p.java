@@ -67,9 +67,9 @@ public class p {
                         }
                         bufferedOutputStream.close();
                     } catch (Throwable th2) {
-                        th = th2;
+                        
                         try {
-                            th.printStackTrace();
+                            th2.printStackTrace();
                             try {
                                 bufferedInputStream.close();
                             } catch (Exception e3) {
@@ -90,12 +90,11 @@ public class p {
                         }
                     }
                 } catch (Throwable th3) {
-                    th = th3;
                     bufferedOutputStream = null;
                 }
             } catch (Throwable th4) {
                 bufferedInputStream = null;
-                th = th4;
+                
                 bufferedOutputStream = null;
             }
         } catch (Exception e6) {

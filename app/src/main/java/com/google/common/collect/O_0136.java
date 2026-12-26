@@ -11,7 +11,14 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'NEXT_LOWER'
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX INFO: loaded from: classes2.dex */
-public abstract class O_0136 {
+public final class O_0136 implements Comparable<O_0136>, java.io.Serializable {
+    private final String name;
+    private final int ordinal;
+    private O_0136(String str, int i) { this.name = str; this.ordinal = i; }
+    public final String name() { return this.name; }
+    public final int ordinal() { return this.ordinal; }
+    public int compareTo(O_0136 other) { return Integer.compare(this.ordinal, other.ordinal); }
+    public String toString() { return this.name; }
     public static final O_0136 INVERTED_INSERTION_INDEX;
     public static final O_0136 NEXT_HIGHER;
     public static final O_0136 NEXT_LOWER;
@@ -51,11 +58,11 @@ public abstract class O_0136 {
     }
 
     public O_0136(String str, int i, O_0340 o_0340) {
-        super(str, i);
+        this(str, i);
     }
 
     public static O_0136 valueOf(String str) {
-        return (O_0136) Enum.valueOf(O_0136.class, str);
+        for (O_0136 v : values()) { if (v.name().equals(str)) return v; } throw new IllegalArgumentException(str);
     }
 
     public static O_0136[] values() {

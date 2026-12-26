@@ -124,14 +124,12 @@ public abstract class O_0005 {
             o_0022O_0005.getClass();
             ((O_0015) ((O_0015) ((O_0015) ((O_0015) ((O_0015) ((O_0015) ((O_0015) ((O_0015) new O_0015(o_0022O_0005.f2880O_0001, o_0022O_0005, Bitmap.class, o_0022O_0005.f2881O_0002).O_0017(O_0022.f2879O_0014).O_0031(p_0004.O_0002.PREFER_RGB_565)).O_0051(strO_0002).O_0038(z ? imageView.getDrawable() : drawable)).O_0025(drawable)).O_0021(O_0017.f295O_0002)).O_0035(false)).O_0029(Integer.MIN_VALUE, Integer.MIN_VALUE)).O_0032(new p_0043.O_0002(O_0006()))).O_0019()).O_0075(new O_0003(lowerCase)).O_0084(imageView);
         } catch (Resources.NotFoundException e) {
-            e = e;
             e.printStackTrace();
         } catch (IllegalArgumentException e2) {
-            e = e2;
-            e.printStackTrace();
+            
+            e2.printStackTrace();
         } catch (NullPointerException e3) {
-            e = e3;
-            e.printStackTrace();
+            e3.printStackTrace();
         } catch (OutOfMemoryError unused) {
             map4.clear();
             com.bumptech.glide.O_0002.O_0002(App.f2953O_0001).O_0001();

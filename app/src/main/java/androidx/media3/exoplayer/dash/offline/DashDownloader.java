@@ -112,13 +112,11 @@ public final class DashDownloader extends SegmentDownloader<DashManifest> {
                         arrayList.add(createSegment(representation, str, segmentIndex.getTimeUs(j6) + j, segmentIndex.getSegmentUrl(j6)));
                     }
                 } catch (IOException e) {
-                    e = e;
                     if (!z) {
                         throw e;
                     }
                 }
             } catch (IOException e2) {
-                e = e2;
             }
         }
     }

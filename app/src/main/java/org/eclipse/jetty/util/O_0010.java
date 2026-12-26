@@ -103,7 +103,7 @@ public abstract class O_0010 implements Cloneable, Serializable {
 
     /* JADX WARN: Multi-variable type inference failed */
     public static <E> E get(Object obj, int i) {
-        if (obj == 0) {
+        if (obj == null) {
             throw new IndexOutOfBoundsException();
         }
         if (obj instanceof List) {

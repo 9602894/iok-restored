@@ -157,14 +157,13 @@ public final class InputConnectionCompat {
                 if (uri != null && clipDescription != null) {
                     zOnCommitContent = onCommitContentListener.onCommitContent(new InputContentInfoCompat(uri, clipDescription, uri2), i, bundle2);
                 }
-                if (resultReceiver2 != 0) {
+                if (resultReceiver2 != null) {
                     r0 = zOnCommitContent;
                     resultReceiver2.send(r0, null);
                 }
                 r0 = zOnCommitContent;
                 return r0;
             } catch (Throwable th) {
-                th = th;
                 resultReceiver = resultReceiver2;
                 if (resultReceiver != null) {
                     resultReceiver.send(0, null);
@@ -172,7 +171,6 @@ public final class InputConnectionCompat {
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
             resultReceiver = null;
         }
     }

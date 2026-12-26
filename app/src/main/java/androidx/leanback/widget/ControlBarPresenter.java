@@ -145,14 +145,14 @@ class ControlBarPresenter extends Presenter {
     }
 
     public int getChildMarginDefault(Context context) {
-        if (sChildMarginDefault == 0) {
+        if (sChildMarginDefault == null) {
             sChildMarginDefault = context.getResources().getDimensionPixelSize(androidx.leanback.R.dimen.lb_playback_controls_child_margin_default);
         }
         return sChildMarginDefault;
     }
 
     public int getControlIconWidth(Context context) {
-        if (sControlIconWidth == 0) {
+        if (sControlIconWidth == null) {
             sControlIconWidth = context.getResources().getDimensionPixelSize(androidx.leanback.R.dimen.lb_control_icon_width);
         }
         return sControlIconWidth;

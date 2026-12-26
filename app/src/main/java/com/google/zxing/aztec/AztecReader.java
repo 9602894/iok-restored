@@ -58,24 +58,23 @@ public final class AztecReader implements Reader {
                     decoderResultDecode = new Decoder().decode(aztecDetectorResultDetect);
                     e = null;
                 } catch (FormatException e) {
-                    e = e;
                     errorsCorrected2 = errorsCorrected;
                     points2 = points;
-                    formatException = e;
+                    
                     e = null;
                 } catch (NotFoundException e2) {
-                    e = e2;
+                    
                     errorsCorrected2 = errorsCorrected;
                     points2 = points;
                     formatException = null;
                 }
             } catch (FormatException e3) {
-                e = e3;
+                
                 errorsCorrected = 0;
                 errorsCorrected2 = errorsCorrected;
                 points2 = points;
-                formatException = e;
-                e = null;
+                formatException = e3;
+                e3 = null;
                 if (decoderResultDecode == null) {
                     try {
                         AztecDetectorResult aztecDetectorResultDetect2 = detector.detect(true);
@@ -83,8 +82,8 @@ public final class AztecReader implements Reader {
                         errorsCorrected2 = aztecDetectorResultDetect2.getErrorsCorrected();
                         decoderResultDecode = new Decoder().decode(aztecDetectorResultDetect2);
                     } catch (FormatException | NotFoundException e4) {
-                        if (e != null) {
-                            throw e;
+                        if (e3 != null) {
+                            throw e3;
                         }
                         if (formatException != null) {
                             throw formatException;
@@ -112,7 +111,7 @@ public final class AztecReader implements Reader {
                 result.putMetadata(ResultMetadataType.SYMBOLOGY_IDENTIFIER, "]z" + decoderResultDecode.getSymbologyModifier());
                 return result;
             } catch (NotFoundException e5) {
-                e = e5;
+                
                 errorsCorrected = 0;
                 errorsCorrected2 = errorsCorrected;
                 points2 = points;
@@ -144,10 +143,9 @@ public final class AztecReader implements Reader {
                 return result;
             }
         } catch (FormatException e6) {
-            e = e6;
             points = null;
         } catch (NotFoundException e7) {
-            e = e7;
+            
             points = null;
         }
         if (decoderResultDecode == null) {

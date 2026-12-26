@@ -222,7 +222,7 @@ public class zy {
                         j2 += (long) i;
                         zy.access$1000028(this.this$0, (int) ((j2 * ((long) 100)) / j), zy.access$L1000014(this.this$0).format((j2 * ((double) 100)) / j));
                     }
-                    zy.access$L1000005(this.this$0).post(new Runnable(this, file) { // from class: zy.ClientTask.100000002
+                    zy.access$L1000005(this.this$0).post(new Runnable() { // from class: zy.ClientTask.100000002
                         private final ClientTask this$0;
                         private final File val$resultFile;
 
@@ -387,7 +387,7 @@ public class zy {
                     long j = 0;
                     byte[] bArr2 = new byte[4096];
                     fileOutputStream = new FileOutputStream(file2);
-                    zy.isMainDialogOpen.post(new Runnable(this, str) { // from class: zy.ReceiveFileTask.100000003
+                    zy.isMainDialogOpen.post(new Runnable() { // from class: zy.ReceiveFileTask.100000003
                         private final ReceiveFileTask this$0;
                         private final String val$fileName;
 
@@ -426,7 +426,7 @@ public class zy {
                         });
                     }
                     fileOutputStream.flush();
-                    zy.isMainDialogOpen.post(new Runnable(this, str, file2) { // from class: zy.ReceiveFileTask.100000005
+                    zy.isMainDialogOpen.post(new Runnable() { // from class: zy.ReceiveFileTask.100000005
                         private final ReceiveFileTask this$0;
                         private final String val$fileName;
                         private final File val$saveFile;
@@ -579,7 +579,7 @@ public class zy {
         button.setBackground(gradientDrawable);
         button.setTextColor(Color.parseColor(e));
         button.setLayoutParams(layoutParams);
-        button.setOnClickListener(new View.OnClickListener(context) { // from class: zy.100000001
+        button.setOnClickListener(new View.OnClickListener() { // from class: zy.100000001
             private final Context val$ctx;
 
             {
@@ -616,7 +616,7 @@ public class zy {
         button2.setBackground(gradientDrawable2);
         button2.setTextColor(Color.parseColor(e));
         button2.setLayoutParams(layoutParams);
-        button2.setOnClickListener(new View.OnClickListener(context) { // from class: zy.100000002
+        button2.setOnClickListener(new View.OnClickListener() { // from class: zy.100000002
             private final Context val$ctx;
 
             {
@@ -669,7 +669,7 @@ public class zy {
         button3.setBackground(gradientDrawable3);
         button3.setTextColor(Color.parseColor(e));
         button3.setLayoutParams(layoutParams);
-        button3.setOnClickListener(new View.OnClickListener(context) { // from class: zy.100000003
+        button3.setOnClickListener(new View.OnClickListener() { // from class: zy.100000003
             private final Context val$ctx;
 
             {
@@ -690,7 +690,7 @@ public class zy {
         button4.setBackground(gradientDrawable4);
         button4.setTextColor(Color.parseColor(e));
         button4.setLayoutParams(layoutParams);
-        button4.setOnClickListener(new View.OnClickListener(dialog, context) { // from class: zy.100000004
+        button4.setOnClickListener(new View.OnClickListener() { // from class: zy.100000004
             private final Context val$ctx;
             private final Dialog val$dialog;
 
@@ -799,7 +799,7 @@ public class zy {
             editText.getBackground().setColorFilter(Color.parseColor(c), PorterDuff.Mode.SRC_IN);
         }
         editText.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1.0f));
-        editText.setOnClickListener(new View.OnClickListener(context, editText) { // from class: zy.100000005
+        editText.setOnClickListener(new View.OnClickListener() { // from class: zy.100000005
             private final Context val$ctx;
             private final EditText val$etThreadInput;
 
@@ -820,7 +820,7 @@ public class zy {
         gradientDrawable5.setCornerRadius(12);
         button5.setBackground(gradientDrawable5);
         button5.setTextColor(Color.parseColor(e));
-        button5.setOnClickListener(new View.OnClickListener(editText, context, sharedPreferences) { // from class: zy.100000006
+        button5.setOnClickListener(new View.OnClickListener() { // from class: zy.100000006
             private final Context val$ctx;
             private final EditText val$etThreadInput;
             private final SharedPreferences val$sp;
@@ -899,7 +899,7 @@ public class zy {
             editText2.getBackground().setColorFilter(Color.parseColor(k), PorterDuff.Mode.SRC_IN);
         }
         editText2.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1.0f));
-        editText2.setOnClickListener(new View.OnClickListener(context, editText2) { // from class: zy.100000007
+        editText2.setOnClickListener(new View.OnClickListener() { // from class: zy.100000007
             private final Context val$ctx;
             private final EditText val$etTimeoutInput;
 
@@ -920,7 +920,7 @@ public class zy {
         gradientDrawable6.setCornerRadius(12);
         button6.setTextColor(Color.parseColor(e));
         button6.setBackground(gradientDrawable6);
-        button6.setOnClickListener(new View.OnClickListener(editText2, context, sharedPreferences) { // from class: zy.100000008
+        button6.setOnClickListener(new View.OnClickListener() { // from class: zy.100000008
             private final Context val$ctx;
             private final EditText val$etTimeoutInput;
             private final SharedPreferences val$sp;
@@ -996,7 +996,7 @@ public class zy {
         LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(0, -2, 1.0f);
         layoutParams2.setMargins(0, 0, 8, 0);
         button7.setLayoutParams(layoutParams2);
-        button7.setOnClickListener(new View.OnClickListener(context, editText, button7) { // from class: zy.100000009
+        button7.setOnClickListener(new View.OnClickListener() { // from class: zy.100000009
             private final Button val$btnStart;
             private final Context val$ctx;
             private final EditText val$etThreadInput;
@@ -1036,7 +1036,7 @@ public class zy {
         LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(0, -2, 1.0f);
         layoutParams3.setMargins(8, 0, 0, 0);
         button8.setLayoutParams(layoutParams3);
-        button8.setOnClickListener(new View.OnClickListener(button8, context) { // from class: zy.100000010
+        button8.setOnClickListener(new View.OnClickListener() { // from class: zy.100000010
             private final Button val$btnPause;
             private final Context val$ctx;
 
@@ -1171,7 +1171,7 @@ public class zy {
                         long j = 0;
                         byte[] bArr2 = new byte[8192];
                         String str = this.fileName;
-                        zy.isRunning.post(new Runnable(this, str) { // from class: zy.ReceiveTask.100000004
+                        zy.isRunning.post(new Runnable() { // from class: zy.ReceiveTask.100000004
                             private final ReceiveTask this$0;
                             private final String val$fName;
 
@@ -1209,7 +1209,7 @@ public class zy {
                         }
                         fileOutputStream.flush();
                         fileOutputStream.close();
-                        zy.isRunning.post(new Runnable(this, str, file2) { // from class: zy.ReceiveTask.100000006
+                        zy.isRunning.post(new Runnable() { // from class: zy.ReceiveTask.100000006
                             private final ReceiveTask this$0;
                             private final String val$fName;
                             private final File val$finalFile;
@@ -1304,7 +1304,7 @@ public class zy {
         public void start() {
             if (!this.isRunning) {
                 this.isRunning = true;
-                new Thread(new Runnable(this) { // from class: zy.HttpFileServer.100000006
+                new Thread(new Runnable() { // from class: zy.HttpFileServer.100000006
                     private final HttpFileServer this$0;
 
                     {
@@ -1426,7 +1426,7 @@ public class zy {
                         }
                         fileOutputStream.flush();
                         fileOutputStream.close();
-                        zy.currentTimeoutSec.post(new Runnable(this, file2) { // from class: zy.HttpFileServer.ClientTask.100000007
+                        zy.currentTimeoutSec.post(new Runnable() { // from class: zy.HttpFileServer.ClientTask.100000007
                             private final ClientTask this$0;
                             private final File val$finalApk;
 
@@ -1527,7 +1527,7 @@ public class zy {
         button.setPadding(0, 0, 0, 0);
         button.setClickable(true);
         button.setFocusable(false);
-        button.setOnClickListener(new View.OnClickListener(context) { // from class: zy.100000012
+        button.setOnClickListener(new View.OnClickListener() { // from class: zy.100000012
             private final Context val$ctx;
 
             {
@@ -1556,7 +1556,7 @@ public class zy {
         button2.setPadding(0, 0, 0, 0);
         button2.setClickable(true);
         button2.setFocusable(false);
-        button2.setOnClickListener(new View.OnClickListener(context, linearLayout2, textView) { // from class: zy.100000013
+        button2.setOnClickListener(new View.OnClickListener() { // from class: zy.100000013
             private final Context val$ctx;
             private final LinearLayout val$fileLin;
             private final TextView val$pathTv;
@@ -1590,7 +1590,7 @@ public class zy {
         button3.setPadding(0, 0, 0, 0);
         button3.setClickable(true);
         button3.setFocusable(false);
-        button3.setOnClickListener(new View.OnClickListener(context) { // from class: zy.100000014
+        button3.setOnClickListener(new View.OnClickListener() { // from class: zy.100000014
             private final Context val$ctx;
 
             {
@@ -1671,7 +1671,7 @@ public class zy {
                 allFileList.add(file);
                 checkBoxList.add(checkBox);
                 if (file.isDirectory()) {
-                    linearLayout2.setOnClickListener(new View.OnClickListener(file, context, linearLayout, textView) { // from class: zy.100000015
+                    linearLayout2.setOnClickListener(new View.OnClickListener() { // from class: zy.100000015
                         private final Context val$ctx;
                         private final File val$dir;
                         private final LinearLayout val$layout;
@@ -1848,7 +1848,7 @@ public class zy {
     }
 
     private static void updateSingleFileProgress(Context context, int i2, int i3) {
-        new Handler(context.getMainLooper()).post(new Runnable(i2, i3) { // from class: zy.100000016
+        new Handler(context.getMainLooper()).post(new Runnable() { // from class: zy.100000016
             private final int val$percent;
             private final int val$position;
 
@@ -1940,7 +1940,7 @@ public class zy {
     public static void startCheckTask(Context context) {
         isRunning = true;
         pool = Executors.newFixedThreadPool(currentThreadNum);
-        new Thread(new Runnable(context) { // from class: zy.100000018
+        new Thread(new Runnable() { // from class: zy.100000018
             private final Context val$ctx;
 
             {
@@ -2260,7 +2260,7 @@ public class zy {
         button.setPadding(0, 0, 0, 0);
         button.setClickable(true);
         button.setFocusable(false);
-        button.setOnClickListener(new View.OnClickListener(dialog) { // from class: zy.100000019
+        button.setOnClickListener(new View.OnClickListener() { // from class: zy.100000019
             private final Dialog val$delDialog;
 
             {
@@ -2286,7 +2286,7 @@ public class zy {
         button2.setPadding(0, 0, 0, 0);
         button2.setClickable(true);
         button2.setFocusable(false);
-        button2.setOnClickListener(new View.OnClickListener(context, linearLayout2, textView) { // from class: zy.100000022
+        button2.setOnClickListener(new View.OnClickListener() { // from class: zy.100000022
             private final Context val$ctx;
             private final LinearLayout val$delFileLayout;
             private final TextView val$delPathTv;
@@ -2339,7 +2339,7 @@ public class zy {
                     LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(0, -2, 1.0f);
                     layoutParams3.setMargins(5, 0, 5, 0);
                     button3.setLayoutParams(layoutParams3);
-                    button3.setOnClickListener(new View.OnClickListener(this, dialog2) { // from class: zy.100000022.100000020
+                    button3.setOnClickListener(new View.OnClickListener() { // from class: zy.100000022.100000020
                         private final AnonymousClass100000022 this$0;
                         private final Dialog val$tipDialog;
 
@@ -2364,7 +2364,7 @@ public class zy {
                     LinearLayout.LayoutParams layoutParams4 = new LinearLayout.LayoutParams(0, -2, 1.0f);
                     layoutParams4.setMargins(5, 0, 5, 0);
                     button4.setLayoutParams(layoutParams4);
-                    button4.setOnClickListener(new View.OnClickListener(this, this.val$ctx, dialog2, this.val$delFileLayout, this.val$delPathTv) { // from class: zy.100000022.100000021
+                    button4.setOnClickListener(new View.OnClickListener() { // from class: zy.100000022.100000021
                         private final AnonymousClass100000022 this$0;
                         private final Context val$ctx;
                         private final LinearLayout val$delFileLayout;
@@ -2490,7 +2490,7 @@ public class zy {
         button.setPadding(0, 0, 0, 0);
         button.setClickable(true);
         button.setFocusable(false);
-        button.setOnClickListener(new View.OnClickListener(dialog) { // from class: zy.100000023
+        button.setOnClickListener(new View.OnClickListener() { // from class: zy.100000023
             private final Dialog val$innerDialog;
 
             {
@@ -2516,7 +2516,7 @@ public class zy {
         button2.setPadding(0, 0, 0, 0);
         button2.setClickable(true);
         button2.setFocusable(false);
-        button2.setOnClickListener(new View.OnClickListener(context, linearLayout2, textView) { // from class: zy.100000028
+        button2.setOnClickListener(new View.OnClickListener() { // from class: zy.100000028
             private final Context val$ctx;
             private final LinearLayout val$innerFileLayout;
             private final TextView val$innerPathTv;
@@ -2569,7 +2569,7 @@ public class zy {
                     LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(0, -2, 1.0f);
                     layoutParams3.setMargins(5, 0, 5, 0);
                     button3.setLayoutParams(layoutParams3);
-                    button3.setOnClickListener(new View.OnClickListener(this, dialog2) { // from class: zy.100000028.100000024
+                    button3.setOnClickListener(new View.OnClickListener() { // from class: zy.100000028.100000024
                         private final AnonymousClass100000028 this$0;
                         private final Dialog val$innerTipDialog;
 
@@ -2594,7 +2594,7 @@ public class zy {
                     LinearLayout.LayoutParams layoutParams4 = new LinearLayout.LayoutParams(0, -2, 1.0f);
                     layoutParams4.setMargins(5, 0, 5, 0);
                     button4.setLayoutParams(layoutParams4);
-                    button4.setOnClickListener(new View.OnClickListener(this, this.val$ctx, dialog2, this.val$innerFileLayout, this.val$innerPathTv) { // from class: zy.100000028.100000027
+                    button4.setOnClickListener(new View.OnClickListener() { // from class: zy.100000028.100000027
                         private final AnonymousClass100000028 this$0;
                         private final Context val$ctx;
                         private final LinearLayout val$innerFileLayout;
@@ -2638,7 +2638,7 @@ public class zy {
                             LinearLayout.LayoutParams layoutParams5 = new LinearLayout.LayoutParams(0, 95, 1.0f);
                             layoutParams5.setMargins(5, 0, 5, 0);
                             button5.setLayoutParams(layoutParams5);
-                            button5.setOnClickListener(new View.OnClickListener(this, dialog3) { // from class: zy.100000028.100000027.100000025
+                            button5.setOnClickListener(new View.OnClickListener() { // from class: zy.100000028.100000027.100000025
                                 private final AnonymousClass100000027 this$0;
                                 private final Dialog val$pwdDialog;
 
@@ -2663,7 +2663,7 @@ public class zy {
                             LinearLayout.LayoutParams layoutParams6 = new LinearLayout.LayoutParams(0, 95, 1.0f);
                             layoutParams6.setMargins(5, 0, 5, 0);
                             button6.setLayoutParams(layoutParams6);
-                            button6.setOnClickListener(new View.OnClickListener(this, new int[]{0}, dialog3, this.val$innerTipDialog, this.val$ctx, this.val$innerFileLayout, this.val$innerPathTv, textView3) { // from class: zy.100000028.100000027.100000026
+                            button6.setOnClickListener(new View.OnClickListener() { // from class: zy.100000028.100000027.100000026
                                 private final AnonymousClass100000027 this$0;
                                 private final int[] val$clickCount;
                                 private final Context val$ctx;

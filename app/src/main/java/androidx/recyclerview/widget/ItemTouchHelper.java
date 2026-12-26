@@ -393,7 +393,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
 
         public int interpolateOutOfBoundsScroll(@NonNull RecyclerView recyclerView, int i, int i2, int i3, long j) {
             int interpolation = (int) (sDragScrollInterpolator.getInterpolation(j <= 2000 ? j / 2000.0f : 1.0f) * ((int) (sDragViewScrollCapInterpolator.getInterpolation(Math.min(1.0f, (Math.abs(i2) * 1.0f) / i)) * ((int) Math.signum(i2)) * getMaxDragScroll(recyclerView))));
-            if (interpolation == 0) {
+            if (interpolation == null) {
                 return i2 > 0 ? 1 : -1;
             }
             return interpolation;

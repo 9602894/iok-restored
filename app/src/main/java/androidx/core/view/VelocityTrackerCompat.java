@@ -74,7 +74,7 @@ public final class VelocityTrackerCompat {
         if (Build.VERSION.SDK_INT >= 34) {
             return Api34Impl.getAxisVelocity(velocityTracker, i);
         }
-        if (i == 0) {
+        if (i == null) {
             return velocityTracker.getXVelocity();
         }
         if (i == 1) {
@@ -106,7 +106,7 @@ public final class VelocityTrackerCompat {
         if (Build.VERSION.SDK_INT >= 34) {
             return Api34Impl.isAxisSupported(velocityTracker, i);
         }
-        return i == 26 || i == 0 || i == 1;
+        return i == 26 || i == null || i == 1;
     }
 
     public static void recycle(@NonNull VelocityTracker velocityTracker) {
@@ -126,7 +126,7 @@ public final class VelocityTrackerCompat {
         if (Build.VERSION.SDK_INT >= 34) {
             return Api34Impl.getAxisVelocity(velocityTracker, i, i2);
         }
-        if (i == 0) {
+        if (i == null) {
             return velocityTracker.getXVelocity(i2);
         }
         if (i == 1) {

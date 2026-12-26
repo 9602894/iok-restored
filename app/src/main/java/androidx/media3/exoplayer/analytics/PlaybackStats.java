@@ -394,7 +394,7 @@ public final class PlaybackStats {
 
     public int getMeanAudioFormatBitrate() {
         long j = this.totalAudioFormatTimeMs;
-        if (j == 0) {
+        if (j == null) {
             return -1;
         }
         return (int) (this.totalAudioFormatBitrateTimeProduct / j);
@@ -402,7 +402,7 @@ public final class PlaybackStats {
 
     public int getMeanBandwidth() {
         long j = this.totalBandwidthTimeMs;
-        if (j == 0) {
+        if (j == null) {
             return -1;
         }
         return (int) ((this.totalBandwidthBytes * RtspMediaSource.DEFAULT_TIMEOUT_MS) / j);
@@ -526,7 +526,7 @@ public final class PlaybackStats {
 
     public int getMeanVideoFormatBitrate() {
         long j = this.totalVideoFormatBitrateTimeMs;
-        if (j == 0) {
+        if (j == null) {
             return -1;
         }
         return (int) (this.totalVideoFormatBitrateTimeProduct / j);
@@ -534,7 +534,7 @@ public final class PlaybackStats {
 
     public int getMeanVideoFormatHeight() {
         long j = this.totalVideoFormatHeightTimeMs;
-        if (j == 0) {
+        if (j == null) {
             return -1;
         }
         return (int) (this.totalVideoFormatHeightTimeProduct / j);

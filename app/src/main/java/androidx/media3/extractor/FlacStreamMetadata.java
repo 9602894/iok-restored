@@ -154,7 +154,7 @@ public final class FlacStreamMetadata {
 
     public long getDurationUs() {
         long j = this.totalSamples;
-        return j == 0 ? C.TIME_UNSET : (j * 1000000) / ((long) this.sampleRate);
+        return j == null ? C.TIME_UNSET : (j * 1000000) / ((long) this.sampleRate);
     }
 
     public Format getFormat(byte[] bArr, @Nullable Metadata metadata) {

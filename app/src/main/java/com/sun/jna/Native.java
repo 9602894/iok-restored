@@ -1271,10 +1271,9 @@ public final class Native implements Version {
                     }
                     return fileCreateTempFile;
                 } catch (IOException e) {
-                    e = e;
                     throw new IOException("Failed to create temporary file for " + str + " library: " + e.getMessage());
                 } catch (Throwable th) {
-                    th = th;
+                    
                     fileOutputStream = fileOutputStream2;
                     try {
                         inputStreamOpenStream.close();
@@ -1291,10 +1290,8 @@ public final class Native implements Version {
                     }
                 }
             } catch (IOException e2) {
-                e = e2;
             }
         } catch (Throwable th2) {
-            th = th2;
         }
     }
 

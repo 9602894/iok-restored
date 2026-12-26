@@ -186,7 +186,7 @@ public final class O_0002 implements O_0005 {
                             cursorO_0001.close();
                         }
                     } catch (SecurityException e) {
-                        e = e;
+                        
                         if (Log.isLoggable("ThumbStreamOpener", 3)) {
                             Log.d("ThumbStreamOpener", "Failed to query for thumbnail for Uri: " + uri, e);
                         }
@@ -280,14 +280,13 @@ public final class O_0002 implements O_0005 {
                     cursorO_0001.close();
                 }
             } catch (SecurityException e4) {
-                e = e4;
                 cursorO_0001 = null;
             } catch (Throwable th2) {
-                th = th2;
-                if (r5 != 0) {
+                
+                if (r5 != null) {
                     r5.close();
                 }
-                throw th;
+                throw th2;
             }
             string = null;
             zIsEmpty = TextUtils.isEmpty(string);
@@ -316,12 +315,11 @@ public final class O_0002 implements O_0005 {
             }
             return inputStreamOpenInputStream;
         } catch (Throwable th3) {
-            th = th3;
             r5 = r6;
-            if (r5 != 0) {
+            if (r5 != null) {
                 r5.close();
             }
-            throw th;
+            throw th3;
         }
     }
 

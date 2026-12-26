@@ -180,7 +180,7 @@ public final class O_0005 extends O_0002 {
                                 }
                             }
                         } catch (Throwable th6) {
-                            th = th6;
+                            
                             z = true;
                             p_0034.O_0006 o_00065 = f4220O_0016;
                             ((p_0034.O_0005) o_00065).O_0006("{} {}", this.f4207O_0005, this.f4208O_0009);
@@ -223,11 +223,11 @@ public final class O_0005 extends O_0002 {
                                     }
                                 }
                             }
-                            throw th;
+                            throw th6;
                         }
                     } catch (Throwable th8) {
                         z = z2;
-                        th = th8;
+                        
                     }
                 }
             } catch (Throwable th9) {

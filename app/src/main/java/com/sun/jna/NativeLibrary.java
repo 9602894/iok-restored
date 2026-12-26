@@ -264,7 +264,7 @@ public class NativeLibrary {
                         }
                         return arrayList;
                     } catch (Throwable th) {
-                        th = th;
+                        
                         bufferedReader = bufferedReader2;
                         if (bufferedReader != null) {
                             try {
@@ -286,12 +286,12 @@ public class NativeLibrary {
                 bufferedReader2.close();
             } catch (Exception unused6) {
             } catch (Throwable th2) {
-                th = th2;
+                
             }
         } catch (Exception unused7) {
             processExec = null;
         } catch (Throwable th3) {
-            th = th3;
+            
             processExec = null;
         }
         try {

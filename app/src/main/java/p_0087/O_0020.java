@@ -76,23 +76,20 @@ public final class O_0020 extends Thread {
                             O_0025.O_0002(o_0025, socketAccept);
                         }
                     } catch (Throwable th) {
-                        th = th;
                         socket = socketAccept;
                         O_0025.O_0002(o_0025, socket);
                         throw th;
                     }
                 } catch (Exception e2) {
-                    e = e2;
                     if (o_0025.f1948O_0001) {
-                        e.printStackTrace(System.err);
+                        e2.printStackTrace(System.err);
                     }
-                    System.err.println(e.toString());
+                    System.err.println(e2.toString());
                 }
             } catch (Exception e3) {
-                e = e3;
                 socketAccept = null;
             } catch (Throwable th2) {
-                th = th2;
+                
             }
         }
     }

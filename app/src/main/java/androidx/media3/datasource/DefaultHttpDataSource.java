@@ -334,7 +334,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         long j = this.bytesToRead;
         if (j != -1) {
             long j2 = j - this.bytesRead;
-            if (j2 == 0) {
+            if (j2 == null) {
                 return -1;
             }
             i2 = (int) Math.min(i2, j2);

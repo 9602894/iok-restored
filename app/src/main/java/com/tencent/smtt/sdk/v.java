@@ -236,13 +236,11 @@ class v {
                             objInvokeStaticMethod = null;
                         }
                     } catch (Exception e) {
-                        e = e;
                         e.printStackTrace();
                     }
                 }
             }
         } catch (Exception e2) {
-            e = e2;
             iX5WebViewBase = null;
         }
         if (objInvokeStaticMethod == null) {

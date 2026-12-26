@@ -587,7 +587,7 @@ public class MotionScene {
         }
         if (i == -1) {
             final Easing interpolator = Easing.getInterpolator(this.mCurrentTransition.mDefaultInterpolatorString);
-            return new Interpolator(this) { // from class: androidx.constraintlayout.motion.widget.MotionScene.1
+            return new Interpolator() { // from class: androidx.constraintlayout.motion.widget.MotionScene.1
                 @Override // android.animation.TimeInterpolator
                 public float getInterpolation(float f) {
                     return (float) interpolator.get(f);

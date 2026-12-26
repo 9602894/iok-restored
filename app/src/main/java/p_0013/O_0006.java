@@ -348,9 +348,9 @@ public final class O_0006 {
                         if (i45 >= i32) {
                             bArr4[i42] = (byte) i41;
                             i42++;
-                            s = i35;
+                            s = (short) i35;
                         } else {
-                            s = i45;
+                            s = (short) i45;
                         }
                         while (s >= i25) {
                             bArr4[i42] = bArr3[s];

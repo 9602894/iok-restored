@@ -56,7 +56,7 @@ public final class MutableScatterMap$MutableMapWrapper$keys$1$iterator$1$iterato
             r3 = 1
             r4 = 0
             r5 = 8
-            if (r2 == 0) goto L2c
+            if (r2 == null) goto L2c
             if (r2 != r3) goto L24
             int r2 = r0.I$3
             int r6 = r0.I$2
@@ -93,7 +93,7 @@ public final class MutableScatterMap$MutableMapWrapper$keys$1$iterator$1$iterato
             r13 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
             long r11 = r11 & r13
             int r15 = (r11 > r13 ? 1 : (r11 == r13 ? 0 : -1))
-            if (r15 == 0) goto L94
+            if (r15 == null) goto L94
             int r11 = r8 - r7
             int r11 = ~r11
             int r11 = r11 >>> 31

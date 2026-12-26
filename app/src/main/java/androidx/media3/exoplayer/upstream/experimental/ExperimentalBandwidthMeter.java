@@ -979,777 +979,777 @@ public final class ExperimentalBandwidthMeter implements BandwidthMeter, Transfe
                 if (!str.equals("LY")) {
                     b = -1;
                 } else {
-                    b = 128;
+                    b = (byte) 128;
                 }
                 break;
             case 2452:
                 if (!str.equals("MA")) {
                     b = -1;
                 } else {
-                    b = 129;
+                    b = (byte) 129;
                 }
                 break;
             case 2454:
                 if (!str.equals("MC")) {
                     b = -1;
                 } else {
-                    b = 130;
+                    b = (byte) 130;
                 }
                 break;
             case 2455:
                 if (!str.equals("MD")) {
                     b = -1;
                 } else {
-                    b = 131;
+                    b = (byte) 131;
                 }
                 break;
             case 2456:
                 if (!str.equals("ME")) {
                     b = -1;
                 } else {
-                    b = 132;
+                    b = (byte) 132;
                 }
                 break;
             case 2457:
                 if (!str.equals("MF")) {
                     b = -1;
                 } else {
-                    b = 133;
+                    b = (byte) 133;
                 }
                 break;
             case 2458:
                 if (!str.equals("MG")) {
                     b = -1;
                 } else {
-                    b = 134;
+                    b = (byte) 134;
                 }
                 break;
             case 2459:
                 if (!str.equals("MH")) {
                     b = -1;
                 } else {
-                    b = 135;
+                    b = (byte) 135;
                 }
                 break;
             case 2462:
                 if (!str.equals("MK")) {
                     b = -1;
                 } else {
-                    b = 136;
+                    b = (byte) 136;
                 }
                 break;
             case 2463:
                 if (!str.equals("ML")) {
                     b = -1;
                 } else {
-                    b = 137;
+                    b = (byte) 137;
                 }
                 break;
             case 2464:
                 if (!str.equals("MM")) {
                     b = -1;
                 } else {
-                    b = 138;
+                    b = (byte) 138;
                 }
                 break;
             case 2465:
                 if (!str.equals("MN")) {
                     b = -1;
                 } else {
-                    b = 139;
+                    b = (byte) 139;
                 }
                 break;
             case 2466:
                 if (!str.equals("MO")) {
                     b = -1;
                 } else {
-                    b = 140;
+                    b = (byte) 140;
                 }
                 break;
             case 2467:
                 if (!str.equals("MP")) {
                     b = -1;
                 } else {
-                    b = 141;
+                    b = (byte) 141;
                 }
                 break;
             case 2468:
                 if (!str.equals("MQ")) {
                     b = -1;
                 } else {
-                    b = 142;
+                    b = (byte) 142;
                 }
                 break;
             case 2469:
                 if (!str.equals("MR")) {
                     b = -1;
                 } else {
-                    b = 143;
+                    b = (byte) 143;
                 }
                 break;
             case 2470:
                 if (!str.equals("MS")) {
                     b = -1;
                 } else {
-                    b = 144;
+                    b = (byte) 144;
                 }
                 break;
             case 2471:
                 if (!str.equals("MT")) {
                     b = -1;
                 } else {
-                    b = 145;
+                    b = (byte) 145;
                 }
                 break;
             case 2472:
                 if (!str.equals("MU")) {
                     b = -1;
                 } else {
-                    b = 146;
+                    b = (byte) 146;
                 }
                 break;
             case 2473:
                 if (!str.equals("MV")) {
                     b = -1;
                 } else {
-                    b = 147;
+                    b = (byte) 147;
                 }
                 break;
             case 2474:
                 if (!str.equals("MW")) {
                     b = -1;
                 } else {
-                    b = 148;
+                    b = (byte) 148;
                 }
                 break;
             case 2475:
                 if (!str.equals("MX")) {
                     b = -1;
                 } else {
-                    b = 149;
+                    b = (byte) 149;
                 }
                 break;
             case 2476:
                 if (!str.equals("MY")) {
                     b = -1;
                 } else {
-                    b = 150;
+                    b = (byte) 150;
                 }
                 break;
             case 2477:
                 if (!str.equals("MZ")) {
                     b = -1;
                 } else {
-                    b = 151;
+                    b = (byte) 151;
                 }
                 break;
             case 2483:
                 if (!str.equals("NA")) {
                     b = -1;
                 } else {
-                    b = 152;
+                    b = (byte) 152;
                 }
                 break;
             case 2485:
                 if (!str.equals("NC")) {
                     b = -1;
                 } else {
-                    b = 153;
+                    b = (byte) 153;
                 }
                 break;
             case 2487:
                 if (!str.equals("NE")) {
                     b = -1;
                 } else {
-                    b = 154;
+                    b = (byte) 154;
                 }
                 break;
             case 2488:
                 if (!str.equals("NF")) {
                     b = -1;
                 } else {
-                    b = 155;
+                    b = (byte) 155;
                 }
                 break;
             case 2489:
                 if (!str.equals("NG")) {
                     b = -1;
                 } else {
-                    b = 156;
+                    b = (byte) 156;
                 }
                 break;
             case 2491:
                 if (!str.equals("NI")) {
                     b = -1;
                 } else {
-                    b = 157;
+                    b = (byte) 157;
                 }
                 break;
             case 2494:
                 if (!str.equals("NL")) {
                     b = -1;
                 } else {
-                    b = 158;
+                    b = (byte) 158;
                 }
                 break;
             case 2497:
                 if (!str.equals("NO")) {
                     b = -1;
                 } else {
-                    b = 159;
+                    b = (byte) 159;
                 }
                 break;
             case 2498:
                 if (!str.equals("NP")) {
                     b = -1;
                 } else {
-                    b = 160;
+                    b = (byte) 160;
                 }
                 break;
             case 2500:
                 if (!str.equals("NR")) {
                     b = -1;
                 } else {
-                    b = 161;
+                    b = (byte) 161;
                 }
                 break;
             case 2503:
                 if (!str.equals("NU")) {
                     b = -1;
                 } else {
-                    b = 162;
+                    b = (byte) 162;
                 }
                 break;
             case 2508:
                 if (!str.equals("NZ")) {
                     b = -1;
                 } else {
-                    b = 163;
+                    b = (byte) 163;
                 }
                 break;
             case 2526:
                 if (!str.equals("OM")) {
                     b = -1;
                 } else {
-                    b = 164;
+                    b = (byte) 164;
                 }
                 break;
             case 2545:
                 if (!str.equals("PA")) {
                     b = -1;
                 } else {
-                    b = 165;
+                    b = (byte) 165;
                 }
                 break;
             case 2549:
                 if (!str.equals("PE")) {
                     b = -1;
                 } else {
-                    b = 166;
+                    b = (byte) 166;
                 }
                 break;
             case 2550:
                 if (!str.equals("PF")) {
                     b = -1;
                 } else {
-                    b = 167;
+                    b = (byte) 167;
                 }
                 break;
             case 2551:
                 if (!str.equals("PG")) {
                     b = -1;
                 } else {
-                    b = 168;
+                    b = (byte) 168;
                 }
                 break;
             case 2552:
                 if (!str.equals("PH")) {
                     b = -1;
                 } else {
-                    b = 169;
+                    b = (byte) 169;
                 }
                 break;
             case 2555:
                 if (!str.equals("PK")) {
                     b = -1;
                 } else {
-                    b = 170;
+                    b = (byte) 170;
                 }
                 break;
             case 2556:
                 if (!str.equals("PL")) {
                     b = -1;
                 } else {
-                    b = 171;
+                    b = (byte) 171;
                 }
                 break;
             case 2557:
                 if (!str.equals("PM")) {
                     b = -1;
                 } else {
-                    b = 172;
+                    b = (byte) 172;
                 }
                 break;
             case 2562:
                 if (!str.equals("PR")) {
                     b = -1;
                 } else {
-                    b = 173;
+                    b = (byte) 173;
                 }
                 break;
             case 2563:
                 if (!str.equals("PS")) {
                     b = -1;
                 } else {
-                    b = 174;
+                    b = (byte) 174;
                 }
                 break;
             case 2564:
                 if (!str.equals("PT")) {
                     b = -1;
                 } else {
-                    b = 175;
+                    b = (byte) 175;
                 }
                 break;
             case 2567:
                 if (!str.equals("PW")) {
                     b = -1;
                 } else {
-                    b = 176;
+                    b = (byte) 176;
                 }
                 break;
             case 2569:
                 if (!str.equals("PY")) {
                     b = -1;
                 } else {
-                    b = 177;
+                    b = (byte) 177;
                 }
                 break;
             case 2576:
                 if (!str.equals("QA")) {
                     b = -1;
                 } else {
-                    b = 178;
+                    b = (byte) 178;
                 }
                 break;
             case 2611:
                 if (!str.equals("RE")) {
                     b = -1;
                 } else {
-                    b = 179;
+                    b = (byte) 179;
                 }
                 break;
             case 2621:
                 if (!str.equals("RO")) {
                     b = -1;
                 } else {
-                    b = 180;
+                    b = (byte) 180;
                 }
                 break;
             case 2625:
                 if (!str.equals("RS")) {
                     b = -1;
                 } else {
-                    b = 181;
+                    b = (byte) 181;
                 }
                 break;
             case 2627:
                 if (!str.equals("RU")) {
                     b = -1;
                 } else {
-                    b = 182;
+                    b = (byte) 182;
                 }
                 break;
             case 2629:
                 if (!str.equals("RW")) {
                     b = -1;
                 } else {
-                    b = 183;
+                    b = (byte) 183;
                 }
                 break;
             case 2638:
                 if (!str.equals("SA")) {
                     b = -1;
                 } else {
-                    b = 184;
+                    b = (byte) 184;
                 }
                 break;
             case 2639:
                 if (!str.equals("SB")) {
                     b = -1;
                 } else {
-                    b = 185;
+                    b = (byte) 185;
                 }
                 break;
             case 2640:
                 if (!str.equals("SC")) {
                     b = -1;
                 } else {
-                    b = 186;
+                    b = (byte) 186;
                 }
                 break;
             case 2641:
                 if (!str.equals("SD")) {
                     b = -1;
                 } else {
-                    b = 187;
+                    b = (byte) 187;
                 }
                 break;
             case 2642:
                 if (!str.equals("SE")) {
                     b = -1;
                 } else {
-                    b = 188;
+                    b = (byte) 188;
                 }
                 break;
             case 2644:
                 if (!str.equals("SG")) {
                     b = -1;
                 } else {
-                    b = 189;
+                    b = (byte) 189;
                 }
                 break;
             case 2645:
                 if (!str.equals("SH")) {
                     b = -1;
                 } else {
-                    b = 190;
+                    b = (byte) 190;
                 }
                 break;
             case 2646:
                 if (!str.equals("SI")) {
                     b = -1;
                 } else {
-                    b = 191;
+                    b = (byte) 191;
                 }
                 break;
             case 2647:
                 if (!str.equals("SJ")) {
                     b = -1;
                 } else {
-                    b = 192;
+                    b = (byte) 192;
                 }
                 break;
             case 2648:
                 if (!str.equals("SK")) {
                     b = -1;
                 } else {
-                    b = 193;
+                    b = (byte) 193;
                 }
                 break;
             case 2649:
                 if (!str.equals("SL")) {
                     b = -1;
                 } else {
-                    b = 194;
+                    b = (byte) 194;
                 }
                 break;
             case 2650:
                 if (!str.equals("SM")) {
                     b = -1;
                 } else {
-                    b = 195;
+                    b = (byte) 195;
                 }
                 break;
             case 2651:
                 if (!str.equals("SN")) {
                     b = -1;
                 } else {
-                    b = 196;
+                    b = (byte) 196;
                 }
                 break;
             case 2652:
                 if (!str.equals("SO")) {
                     b = -1;
                 } else {
-                    b = 197;
+                    b = (byte) 197;
                 }
                 break;
             case 2655:
                 if (!str.equals("SR")) {
                     b = -1;
                 } else {
-                    b = 198;
+                    b = (byte) 198;
                 }
                 break;
             case 2656:
                 if (!str.equals("SS")) {
                     b = -1;
                 } else {
-                    b = 199;
+                    b = (byte) 199;
                 }
                 break;
             case 2657:
                 if (!str.equals("ST")) {
                     b = -1;
                 } else {
-                    b = 200;
+                    b = (byte) 200;
                 }
                 break;
             case 2659:
                 if (!str.equals("SV")) {
                     b = -1;
                 } else {
-                    b = 201;
+                    b = (byte) 201;
                 }
                 break;
             case 2661:
                 if (!str.equals("SX")) {
                     b = -1;
                 } else {
-                    b = 202;
+                    b = (byte) 202;
                 }
                 break;
             case 2662:
                 if (!str.equals("SY")) {
                     b = -1;
                 } else {
-                    b = 203;
+                    b = (byte) 203;
                 }
                 break;
             case 2663:
                 if (!str.equals("SZ")) {
                     b = -1;
                 } else {
-                    b = 204;
+                    b = (byte) 204;
                 }
                 break;
             case 2671:
                 if (!str.equals("TC")) {
                     b = -1;
                 } else {
-                    b = 205;
+                    b = (byte) 205;
                 }
                 break;
             case 2672:
                 if (!str.equals("TD")) {
                     b = -1;
                 } else {
-                    b = 206;
+                    b = (byte) 206;
                 }
                 break;
             case 2675:
                 if (!str.equals("TG")) {
                     b = -1;
                 } else {
-                    b = 207;
+                    b = (byte) 207;
                 }
                 break;
             case 2676:
                 if (!str.equals("TH")) {
                     b = -1;
                 } else {
-                    b = 208;
+                    b = (byte) 208;
                 }
                 break;
             case 2678:
                 if (!str.equals("TJ")) {
                     b = -1;
                 } else {
-                    b = 209;
+                    b = (byte) 209;
                 }
                 break;
             case 2680:
                 if (!str.equals("TL")) {
                     b = -1;
                 } else {
-                    b = 210;
+                    b = (byte) 210;
                 }
                 break;
             case 2681:
                 if (!str.equals("TM")) {
                     b = -1;
                 } else {
-                    b = 211;
+                    b = (byte) 211;
                 }
                 break;
             case 2682:
                 if (!str.equals("TN")) {
                     b = -1;
                 } else {
-                    b = 212;
+                    b = (byte) 212;
                 }
                 break;
             case 2683:
                 if (!str.equals("TO")) {
                     b = -1;
                 } else {
-                    b = 213;
+                    b = (byte) 213;
                 }
                 break;
             case 2686:
                 if (!str.equals("TR")) {
                     b = -1;
                 } else {
-                    b = 214;
+                    b = (byte) 214;
                 }
                 break;
             case 2688:
                 if (!str.equals("TT")) {
                     b = -1;
                 } else {
-                    b = 215;
+                    b = (byte) 215;
                 }
                 break;
             case 2690:
                 if (!str.equals("TV")) {
                     b = -1;
                 } else {
-                    b = 216;
+                    b = (byte) 216;
                 }
                 break;
             case 2691:
                 if (!str.equals("TW")) {
                     b = -1;
                 } else {
-                    b = 217;
+                    b = (byte) 217;
                 }
                 break;
             case 2694:
                 if (!str.equals("TZ")) {
                     b = -1;
                 } else {
-                    b = 218;
+                    b = (byte) 218;
                 }
                 break;
             case 2700:
                 if (!str.equals("UA")) {
                     b = -1;
                 } else {
-                    b = 219;
+                    b = (byte) 219;
                 }
                 break;
             case 2706:
                 if (!str.equals("UG")) {
                     b = -1;
                 } else {
-                    b = 220;
+                    b = (byte) 220;
                 }
                 break;
             case 2718:
                 if (!str.equals("US")) {
                     b = -1;
                 } else {
-                    b = 221;
+                    b = (byte) 221;
                 }
                 break;
             case 2724:
                 if (!str.equals("UY")) {
                     b = -1;
                 } else {
-                    b = 222;
+                    b = (byte) 222;
                 }
                 break;
             case 2725:
                 if (!str.equals("UZ")) {
                     b = -1;
                 } else {
-                    b = 223;
+                    b = (byte) 223;
                 }
                 break;
             case 2731:
                 if (!str.equals("VA")) {
                     b = -1;
                 } else {
-                    b = 224;
+                    b = (byte) 224;
                 }
                 break;
             case 2733:
                 if (!str.equals("VC")) {
                     b = -1;
                 } else {
-                    b = 225;
+                    b = (byte) 225;
                 }
                 break;
             case 2735:
                 if (!str.equals("VE")) {
                     b = -1;
                 } else {
-                    b = 226;
+                    b = (byte) 226;
                 }
                 break;
             case 2737:
                 if (!str.equals("VG")) {
                     b = -1;
                 } else {
-                    b = 227;
+                    b = (byte) 227;
                 }
                 break;
             case 2739:
                 if (!str.equals("VI")) {
                     b = -1;
                 } else {
-                    b = 228;
+                    b = (byte) 228;
                 }
                 break;
             case 2744:
                 if (!str.equals("VN")) {
                     b = -1;
                 } else {
-                    b = 229;
+                    b = (byte) 229;
                 }
                 break;
             case 2751:
                 if (!str.equals("VU")) {
                     b = -1;
                 } else {
-                    b = 230;
+                    b = (byte) 230;
                 }
                 break;
             case 2767:
                 if (!str.equals("WF")) {
                     b = -1;
                 } else {
-                    b = 231;
+                    b = (byte) 231;
                 }
                 break;
             case 2780:
                 if (!str.equals("WS")) {
                     b = -1;
                 } else {
-                    b = 232;
+                    b = (byte) 232;
                 }
                 break;
             case 2803:
                 if (!str.equals("XK")) {
                     b = -1;
                 } else {
-                    b = 233;
+                    b = (byte) 233;
                 }
                 break;
             case 2828:
                 if (!str.equals("YE")) {
                     b = -1;
                 } else {
-                    b = 234;
+                    b = (byte) 234;
                 }
                 break;
             case 2843:
                 if (!str.equals("YT")) {
                     b = -1;
                 } else {
-                    b = 235;
+                    b = (byte) 235;
                 }
                 break;
             case 2855:
                 if (!str.equals("ZA")) {
                     b = -1;
                 } else {
-                    b = 236;
+                    b = (byte) 236;
                 }
                 break;
             case 2867:
                 if (!str.equals("ZM")) {
                     b = -1;
                 } else {
-                    b = 237;
+                    b = (byte) 237;
                 }
                 break;
             case 2877:
                 if (!str.equals("ZW")) {
                     b = -1;
                 } else {
-                    b = 238;
+                    b = (byte) 238;
                 }
                 break;
             default:

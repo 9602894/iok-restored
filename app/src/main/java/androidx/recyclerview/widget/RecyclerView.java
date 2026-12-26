@@ -2187,12 +2187,12 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
 
         public boolean willBindInTime(int i, long j, long j2) {
             long j3 = getScrapDataForType(i).mBindRunningAverageNs;
-            return j3 == 0 || j + j3 < j2;
+            return j3 == null || j + j3 < j2;
         }
 
         public boolean willCreateInTime(int i, long j, long j2) {
             long j3 = getScrapDataForType(i).mCreateRunningAverageNs;
-            return j3 == 0 || j + j3 < j2;
+            return j3 == null || j + j3 < j2;
         }
     }
 

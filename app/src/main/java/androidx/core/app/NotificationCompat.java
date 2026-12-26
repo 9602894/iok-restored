@@ -3169,7 +3169,7 @@ public class NotificationCompat {
                 int i6 = R.id.icon;
                 remoteViews.setViewVisibility(i6, 0);
                 remoteViews.setImageViewBitmap(i6, createColoredBitmap(this.mBuilder.mLargeIcon, 0));
-                if (z && this.mBuilder.mNotification.icon != 0) {
+                if (z && this.mBuilder.mNotification.icon != null) {
                     int dimensionPixelSize = resources.getDimensionPixelSize(R.dimen.notification_right_icon_size);
                     int dimensionPixelSize2 = dimensionPixelSize - (resources.getDimensionPixelSize(R.dimen.notification_small_icon_background_padding) * 2);
                     Builder builder2 = this.mBuilder;
@@ -3178,7 +3178,7 @@ public class NotificationCompat {
                     remoteViews.setImageViewBitmap(i7, bitmapCreateIconWithBackground);
                     remoteViews.setViewVisibility(i7, 0);
                 }
-            } else if (z && builder.mNotification.icon != 0) {
+            } else if (z && builder.mNotification.icon != null) {
                 int i8 = R.id.icon;
                 remoteViews.setViewVisibility(i8, 0);
                 int dimensionPixelSize3 = resources.getDimensionPixelSize(R.dimen.notification_large_icon_width) - resources.getDimensionPixelSize(R.dimen.notification_big_circle_margin);

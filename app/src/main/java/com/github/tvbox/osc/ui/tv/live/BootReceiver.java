@@ -25,7 +25,7 @@ public class BootReceiver extends BroadcastReceiver {
         Handler handler = this.f3363O_0001;
         if (zO_0016 && (strO_0007 == null || strO_0007.equals("0.0.0.0"))) {
             final int i = 0;
-            handler.postDelayed(new Runnable(this) { // from class: O_0023.O_0003
+            handler.postDelayed(new Runnable() { // from class: O_0023.O_0003
 
                 /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
                 public final /* synthetic */ BootReceiver f1373O_0002;
@@ -56,7 +56,7 @@ public class BootReceiver extends BroadcastReceiver {
             }, 1000L);
         } else {
             final int i2 = 1;
-            handler.postDelayed(new Runnable(this) { // from class: O_0023.O_0003
+            handler.postDelayed(new Runnable() { // from class: O_0023.O_0003
 
                 /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
                 public final /* synthetic */ BootReceiver f1373O_0002;

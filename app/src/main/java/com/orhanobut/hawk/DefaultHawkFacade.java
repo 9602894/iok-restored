@@ -75,11 +75,9 @@ public class DefaultHawkFacade implements HawkFacade {
             try {
                 log("Hawk.get -> Decrypted to : " + strDecrypt);
             } catch (Exception e) {
-                e = e;
                 log("Hawk.get -> Decrypt failed: " + e.getMessage());
             }
         } catch (Exception e2) {
-            e = e2;
             strDecrypt = null;
         }
         if (strDecrypt == null) {

@@ -191,12 +191,12 @@ public class d {
                             }
                             fileOutputStreamD.close();
                         } catch (Exception e2) {
-                            e = e2;
+                            
                             fileOutputStream = fileOutputStreamD;
                             inputStream = inputStream2;
                             try {
-                                e.printStackTrace();
-                                aVar.a(e);
+                                e2.printStackTrace();
+                                aVar.a(e2);
                                 try {
                                     inputStream.close();
                                 } catch (Exception e3) {
@@ -204,7 +204,6 @@ public class d {
                                 }
                                 fileOutputStream.close();
                             } catch (Throwable th) {
-                                th = th;
                                 try {
                                     inputStream.close();
                                 } catch (Exception e4) {
@@ -219,18 +218,16 @@ public class d {
                                 }
                             }
                         } catch (Throwable th2) {
-                            th = th2;
                             fileOutputStream = fileOutputStreamD;
                             inputStream = inputStream2;
                             inputStream.close();
                             fileOutputStream.close();
-                            throw th;
+                            throw th2;
                         }
                     } catch (Exception e6) {
-                        e = e6;
                         fileOutputStream = null;
                     } catch (Throwable th3) {
-                        th = th3;
+                        
                         fileOutputStream = null;
                     }
                 } catch (Exception e7) {

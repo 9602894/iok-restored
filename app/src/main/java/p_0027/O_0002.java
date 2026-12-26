@@ -82,7 +82,7 @@ public final class O_0002 extends p_0087.O_0001 {
         }
         O_0001 o_0001 = new O_0001(this, socketAccept);
         var r2 = this.f1839O_0006;
-        if (r2 == 0 || !r2.dispatch(o_0001)) {
+        if (r2 == null || !r2.dispatch(o_0001)) {
             ((O_0005) f1957O_0020).O_0015("dispatch failed for {}", o_0001.f1954O_0012);
             o_0001.close();
         }
@@ -93,7 +93,7 @@ public final class O_0002 extends p_0087.O_0001 {
     public final void O_0017(O_0016 o_0016) throws SocketException {
         O_0001 o_0001 = (O_0001) o_0016;
         var r0 = this.f1839O_0006;
-        o_0001.O_0001(r0 != 0 ? r0.isLowOnThreads() : this.f1838O_0003.f1942O_0008.isLowOnThreads() ? this.f1845O_0012 : this.f1844O_0007);
+        o_0001.O_0001(r0 != null ? r0.isLowOnThreads() : this.f1838O_0003.f1942O_0008.isLowOnThreads() ? this.f1845O_0012 : this.f1844O_0007);
     }
 
     public final void O_0022() throws SocketException {

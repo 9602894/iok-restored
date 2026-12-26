@@ -7064,7 +7064,6 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                             iM221 = (C0014.f3 / C0016.f9) ^ 56357;
                         }
                     } catch (JSONException e2) {
-                        e = e2;
                         str2 = "۠ۡ۟";
                         strM171 = str7;
                         str7 = strM171;

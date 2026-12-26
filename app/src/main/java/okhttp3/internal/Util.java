@@ -245,7 +245,7 @@ public final class Util {
                 }
                 i5++;
             }
-            if (i5 - i == 0) {
+            if (i5 - i == null) {
                 return false;
             }
             bArr[i4] = (byte) i6;

@@ -274,7 +274,7 @@ public abstract class O_0050 {
                         linkedHashMap.put(str7, o0000O0OOoo00o0Oo0ooOOo0o0oOooooOOO00002);
                     }
                 } catch (Throwable th) {
-                    th = th;
+                    
                     try {
                         O_0011.O_0016(1, "节目解析错误：" + th.getMessage());
                         if (bufferedReader == null) {
@@ -290,7 +290,6 @@ public abstract class O_0050 {
                     }
                 }
             } catch (Throwable th2) {
-                th = th2;
                 bufferedReader = null;
             }
             try {

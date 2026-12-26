@@ -67,7 +67,6 @@ public final class O_0014 {
                     sb2.append(string);
                     return sb2.toString();
                 } catch (Throwable th) {
-                    th = th;
                     o_0012 = o_00122;
                     if (o_0012 != null) {
                         o_0012.close();
@@ -78,10 +77,8 @@ public final class O_0014 {
                     throw th;
                 }
             } catch (Throwable th2) {
-                th = th2;
             }
         } catch (Throwable th3) {
-            th = th3;
             quickJSO_0001 = null;
         }
     }

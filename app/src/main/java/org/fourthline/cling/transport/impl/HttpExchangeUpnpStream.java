@@ -94,15 +94,13 @@ public abstract class HttpExchangeUpnpStream extends UpnpStream {
                     }
                     responseSent(streamResponseMessageProcess);
                 } catch (Throwable th2) {
-                    th = th2;
                     inputStream = requestBody;
                     if (inputStream != null) {
                         inputStream.close();
                     }
-                    throw th;
+                    throw th2;
                 }
             } catch (Throwable th3) {
-                th = th3;
             }
         } catch (Throwable th4) {
             log.fine("Exception occured during UPnP stream processing: " + th4);

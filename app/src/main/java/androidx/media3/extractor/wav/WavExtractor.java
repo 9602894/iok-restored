@@ -190,7 +190,7 @@ public final class WavExtractor implements Extractor {
             L1e:
                 r1 = 0
             L1f:
-                if (r1 != 0) goto L3f
+                if (r1 != null) goto L3f
                 int r2 = r6.pendingInputBytes
                 if (r2 >= r0) goto L3f
                 int r2 = r0 - r2
@@ -236,7 +236,7 @@ public final class WavExtractor implements Extractor {
                 if (r7 < r8) goto L77
                 r6.writeSampleMetadata(r8)
             L77:
-                if (r1 == 0) goto L84
+                if (r1 == null) goto L84
                 int r7 = r6.pendingOutputBytes
                 int r7 = r6.numOutputBytesToFrames(r7)
                 if (r7 <= 0) goto L84

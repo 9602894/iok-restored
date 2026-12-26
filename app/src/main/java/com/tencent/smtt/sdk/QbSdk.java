@@ -338,10 +338,10 @@ public class QbSdk {
                 }
                 return false;
             } catch (Throwable th2) {
-                th = th2;
+                
                 bufferedInputStream = bufferedInputStream2;
                 try {
-                    th.printStackTrace();
+                    th2.printStackTrace();
                     TbsLog.i("QbSdk", "canOpenWebPlus - canLoadX5 Exception");
                     return false;
                 } finally {
@@ -354,7 +354,6 @@ public class QbSdk {
                 }
             }
         } catch (Throwable th3) {
-            th = th3;
         }
     }
 
@@ -393,14 +392,12 @@ public class QbSdk {
                     }
                     z4 = true;
                 } catch (Throwable th2) {
-                    th = th2;
                     z3 = true;
-                    TbsLog.e("QbSdk", "clearAllWebViewCache exception 2 -- " + Log.getStackTraceString(th));
+                    TbsLog.e("QbSdk", "clearAllWebViewCache exception 2 -- " + Log.getStackTraceString(th2));
                     z4 = z3;
                 }
             }
         } catch (Throwable th3) {
-            th = th3;
             z3 = false;
         }
         if (z4) {
@@ -555,7 +552,7 @@ public class QbSdk {
                     }
                     fileInputStream.close();
                 } catch (Throwable th) {
-                    th = th;
+                    
                     try {
                         th.printStackTrace();
                         if (fileInputStream != null) {
@@ -574,7 +571,6 @@ public class QbSdk {
                     }
                 }
             } catch (Throwable th3) {
-                th = th3;
                 fileInputStream = null;
             }
         } catch (IOException e4) {
@@ -690,7 +686,7 @@ public class QbSdk {
             return 0;
         }
         int iH = m.a().h(context);
-        if (iH == 0 && l.a(context).c() == 3) {
+        if (iH == null && l.a(context).c() == 3) {
             g(context);
         }
         return iH;

@@ -53,16 +53,14 @@ public final class HandlerCompat {
         try {
             return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
         } catch (IllegalAccessException e) {
-            e = e;
             Log.w(TAG, "Unable to invoke Handler(Looper, Callback, boolean) constructor", e);
             return new Handler(looper);
         } catch (InstantiationException e2) {
-            e = e2;
-            Log.w(TAG, "Unable to invoke Handler(Looper, Callback, boolean) constructor", e);
+            
+            Log.w(TAG, "Unable to invoke Handler(Looper, Callback, boolean) constructor", e2);
             return new Handler(looper);
         } catch (NoSuchMethodException e3) {
-            e = e3;
-            Log.w(TAG, "Unable to invoke Handler(Looper, Callback, boolean) constructor", e);
+            Log.w(TAG, "Unable to invoke Handler(Looper, Callback, boolean) constructor", e3);
             return new Handler(looper);
         } catch (InvocationTargetException e4) {
             Throwable cause = e4.getCause();
@@ -83,14 +81,12 @@ public final class HandlerCompat {
         try {
             return ((Boolean) Handler.class.getMethod("hasCallbacks", Runnable.class).invoke(handler, runnable)).booleanValue();
         } catch (IllegalAccessException e) {
-            e = e;
             throw new UnsupportedOperationException("Failed to call Handler.hasCallbacks(), but there is no safe failure mode for this method. Raising exception.", e);
         } catch (NoSuchMethodException e2) {
-            e = e2;
-            throw new UnsupportedOperationException("Failed to call Handler.hasCallbacks(), but there is no safe failure mode for this method. Raising exception.", e);
+            
+            throw new UnsupportedOperationException("Failed to call Handler.hasCallbacks(), but there is no safe failure mode for this method. Raising exception.", e2);
         } catch (NullPointerException e3) {
-            e = e3;
-            throw new UnsupportedOperationException("Failed to call Handler.hasCallbacks(), but there is no safe failure mode for this method. Raising exception.", e);
+            throw new UnsupportedOperationException("Failed to call Handler.hasCallbacks(), but there is no safe failure mode for this method. Raising exception.", e3);
         } catch (InvocationTargetException e4) {
             Throwable cause = e4.getCause();
             if (cause instanceof RuntimeException) {
@@ -120,16 +116,14 @@ public final class HandlerCompat {
         try {
             return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, callback, Boolean.TRUE);
         } catch (IllegalAccessException e) {
-            e = e;
             Log.w(TAG, "Unable to invoke Handler(Looper, Callback, boolean) constructor", e);
             return new Handler(looper, callback);
         } catch (InstantiationException e2) {
-            e = e2;
-            Log.w(TAG, "Unable to invoke Handler(Looper, Callback, boolean) constructor", e);
+            
+            Log.w(TAG, "Unable to invoke Handler(Looper, Callback, boolean) constructor", e2);
             return new Handler(looper, callback);
         } catch (NoSuchMethodException e3) {
-            e = e3;
-            Log.w(TAG, "Unable to invoke Handler(Looper, Callback, boolean) constructor", e);
+            Log.w(TAG, "Unable to invoke Handler(Looper, Callback, boolean) constructor", e3);
             return new Handler(looper, callback);
         } catch (InvocationTargetException e4) {
             Throwable cause = e4.getCause();

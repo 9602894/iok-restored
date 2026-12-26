@@ -65,19 +65,19 @@ public final class ProgressiveDownloader implements Downloader {
             r3.progressListener = r4
             androidx.media3.common.PriorityTaskManager r4 = r3.priorityTaskManager
             r0 = -4000(0xfffffffffffff060, float:NaN)
-            if (r4 == 0) goto Lb
+            if (r4 == null) goto Lb
             r4.add(r0)
         Lb:
             r4 = 0
         Lc:
-            if (r4 != 0) goto L5f
+            if (r4 != null) goto L5f
             boolean r1 = r3.isCanceled     // Catch: java.lang.Throwable -> L21
-            if (r1 != 0) goto L5f
+            if (r1 != null) goto L5f
             androidx.media3.exoplayer.offline.ProgressiveDownloader$1 r1 = new androidx.media3.exoplayer.offline.ProgressiveDownloader$1     // Catch: java.lang.Throwable -> L21
             r1.<init>()     // Catch: java.lang.Throwable -> L21
             r3.downloadRunnable = r1     // Catch: java.lang.Throwable -> L21
             androidx.media3.common.PriorityTaskManager r1 = r3.priorityTaskManager     // Catch: java.lang.Throwable -> L21
-            if (r1 == 0) goto L23
+            if (r1 == null) goto L23
             r1.proceed(r0)     // Catch: java.lang.Throwable -> L21
             goto L23
         L21:
@@ -113,7 +113,7 @@ public final class ProgressiveDownloader implements Downloader {
             androidx.media3.common.util.RunnableFutureTask r1 = (androidx.media3.common.util.RunnableFutureTask) r1
             r1.blockUntilFinished()
             androidx.media3.common.PriorityTaskManager r1 = r3.priorityTaskManager
-            if (r1 == 0) goto L5e
+            if (r1 == null) goto L5e
             r1.remove(r0)
         L5e:
             throw r4
@@ -123,7 +123,7 @@ public final class ProgressiveDownloader implements Downloader {
             androidx.media3.common.util.RunnableFutureTask r4 = (androidx.media3.common.util.RunnableFutureTask) r4
             r4.blockUntilFinished()
             androidx.media3.common.PriorityTaskManager r4 = r3.priorityTaskManager
-            if (r4 == 0) goto L71
+            if (r4 == null) goto L71
             r4.remove(r0)
         L71:
             return
