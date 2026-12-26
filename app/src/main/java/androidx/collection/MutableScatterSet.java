@@ -36,6 +36,11 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
             MutableScatterSet.this.clear();
         }
 
+        @Override // java.util.Set, java.util.Collection
+        public int size() {
+            return MutableScatterSet.this.getSize();
+        }
+
         @Override // androidx.collection.ScatterSet.SetWrapper, java.util.Set, java.util.Collection, java.lang.Iterable
         public Iterator<E> iterator() {
             return new MutableScatterSet$MutableSetWrapper$iterator$1(MutableScatterSet.this);
@@ -43,7 +48,7 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
 
         @Override // androidx.collection.ScatterSet.SetWrapper, java.util.Set, java.util.Collection
         public boolean remove(Object obj) {
-            return (E) (MutableScatterSet.this.remove(obj));
+            return MutableScatterSet.this.remove(obj);
         }
 
         @Override // androidx.collection.ScatterSet.SetWrapper, java.util.Set, java.util.Collection
@@ -273,7 +278,7 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
     public final boolean addAll(E[] elements) {
         O_0007.O_0005(elements, "elements");
         int size = getSize();
-        plusAssign((Object[]) elements);
+        plusAssign((E[]) elements);
         return size != getSize();
     }
 
@@ -371,7 +376,7 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
     public final boolean removeAll(E[] elements) {
         O_0007.O_0005(elements, "elements");
         int size = getSize();
-        minusAssign((Object[]) elements);
+        minusAssign((E[]) elements);
         return size != getSize();
     }
 
@@ -472,7 +477,7 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
         O_0007.O_0005(elements, "elements");
         Iterator<? extends E> it = elements.iterator();
         while (it.hasNext()) {
-            plusAssign(it.next());
+            plusAssign((E) it.next());
         }
     }
 
@@ -488,7 +493,7 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
         O_0007.O_0005(elements, "elements");
         Iterator it = elements.iterator();
         while (it.hasNext()) {
-            plusAssign(it.next());
+            plusAssign((E) it.next());
         }
     }
 
@@ -522,7 +527,7 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
                 int i2 = 8 - ((~(i - length)) >>> 31);
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
-                        plusAssign(objArr[(i << 3) + i3]);
+                        plusAssign((E) objArr[(i << 3) + i3]);
                     }
                     j >>= 8;
                 }
@@ -550,7 +555,7 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
         O_0007.O_0005(elements, "elements");
         Iterator it = elements.iterator();
         while (it.hasNext()) {
-            minusAssign(it.next());
+            minusAssign((E) it.next());
         }
     }
 
@@ -565,7 +570,7 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
         O_0007.O_0005(elements, "elements");
         Iterator<? extends E> it = elements.iterator();
         while (it.hasNext()) {
-            minusAssign(it.next());
+            minusAssign((E) it.next());
         }
     }
 
@@ -599,7 +604,7 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
                 int i2 = 8 - ((~(i - length)) >>> 31);
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
-                        minusAssign(objArr[(i << 3) + i3]);
+                        minusAssign((E) objArr[(i << 3) + i3]);
                     }
                     j >>= 8;
                 }
@@ -621,7 +626,7 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
         Object[] objArr = elements.content;
         int i = elements._size;
         for (int i2 = 0; i2 < i; i2++) {
-            plusAssign(objArr[i2]);
+            plusAssign((E) objArr[i2]);
         }
     }
 
@@ -631,7 +636,7 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
         Object[] objArr = elements.content;
         int i = elements._size;
         for (int i2 = 0; i2 < i; i2++) {
-            minusAssign(objArr[i2]);
+            minusAssign((E) objArr[i2]);
         }
     }
 }
