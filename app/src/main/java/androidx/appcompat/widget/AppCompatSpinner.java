@@ -797,7 +797,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         this.mPopup.show(getTextDirection(), getTextAlignment());
     }
 
-    public AppCompatSpinner(@NonNull Context context, int i) {
+    public AppCompatSpinner(@NonNull Context context, int i) throws Throwable {
         this(context, null, androidx.appcompat.R.attr.spinnerStyle, i);
     }
 
@@ -817,16 +817,16 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
         }
     }
 
-    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet) {
+    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet) throws Throwable {
         this(context, attributeSet, androidx.appcompat.R.attr.spinnerStyle);
     }
 
-    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
+    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) throws Throwable {
         this(context, attributeSet, i, -1);
     }
 
-    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet, int i, int i2) {
-        try { this(context, attributeSet, i, i2, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+    public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet, int i, int i2) throws Throwable {
+        this(context, attributeSet, i, i2, null);
     }
 
     /* JADX WARN: Code duplicated, block: B:33:0x0070 A[DONT_INVERT] */

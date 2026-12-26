@@ -25,8 +25,8 @@ public final class O_0001 extends p_0066.O_0001 implements Runnable, O_0011 {
     public final /* synthetic */ O_0002 f1956O_0013;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public O_0001(O_0002 o_0002, Socket socket) {
-        try { super(socket, o_0002.f1844O_0007); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+    public O_0001(O_0002 o_0002, Socket socket) throws SocketException, IOException {
+        super(socket, o_0002.f1844O_0007);
         this.f1956O_0013 = o_0002;
         this.f1954O_0012 = new O_0014(o_0002, this, o_0002.f1838O_0003);
         this.f1955O_0014 = socket;

@@ -109,8 +109,8 @@ public final class Ac4Extractor implements Extractor {
                     try { extractorInput.advancePeekPosition(ac4SyncframeSize - 7); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
-            extractorInput.resetPeekPosition();
-            i2++;
+
+
             if (i2 - i >= 8192) {
                 return false;
             }

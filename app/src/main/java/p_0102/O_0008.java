@@ -121,7 +121,7 @@ public final class O_0008 {
                         throw th;
                     }
                 }
-                o_0009.O_0002();
+
             } catch (Throwable th2) {
                 ((p_0034.O_0005) f2063O_0005).O_0011("EXCEPTION ", th2);
             }

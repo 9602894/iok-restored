@@ -272,7 +272,7 @@ public final class O_0001 implements Runnable {
                             }
                             break;
                         }
-                        z = true;
+
                         if (z3) {
                             for (boolean zO_0026 = o_0009.O_0026(); zO_0026 ^ z; zO_0026 = o_0009.O_0026()) {
                                 ((p_0034.O_0005) p_0106.O_0009.f1771O_0026).O_0015("SCEP.run() finally DISPATCHED", new Object[0]);
@@ -384,9 +384,9 @@ public final class O_0001 implements Runnable {
                                 throw th20;
                             }
                         }
-                        atomicInteger.decrementAndGet();
-                        o_0003.f2044O_0006.remove(Thread.currentThread());
-                        return;
+
+
+
                     } catch (Throwable th21) {
                         throw th21;
                     }

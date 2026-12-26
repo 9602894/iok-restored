@@ -56,9 +56,9 @@ public final class BundleListRetriever extends Binder {
                             i3++;
                         }
                     }
-                    parcelObtain2.recycle();
-                    parcelObtain.recycle();
-                    i2 = i;
+
+
+
                 } catch (RemoteException e) {
                     throw new RuntimeException(e);
                 }

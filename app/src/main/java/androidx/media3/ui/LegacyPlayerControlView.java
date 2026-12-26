@@ -787,9 +787,9 @@ public class LegacyPlayerControlView extends FrameLayout {
                         j2 = 0;
                     }
                 }
-                j3 += window.durationUs;
-                i2++;
-                z = true;
+
+
+
                 j2 = 0;
             }
             j = j3;

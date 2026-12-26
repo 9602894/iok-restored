@@ -47,11 +47,11 @@ public class MulticastReceiverConfigurationImpl implements MulticastReceiverConf
         this(inetAddress, i, TbsListener.ErrorCode.STATIC_TBS_INSTALL_MAKE_SYMBOLIC_LINK_ERR);
     }
 
-    public MulticastReceiverConfigurationImpl(String str, int i, int i2) {
-        try { this(InetAddress.getByName(str), i, i2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+    public MulticastReceiverConfigurationImpl(String str, int i, int i2) throws UnknownHostException {
+        this(InetAddress.getByName(str), i, i2);
     }
 
-    public MulticastReceiverConfigurationImpl(String str, int i) {
-        try { this(InetAddress.getByName(str), i, TbsListener.ErrorCode.STATIC_TBS_INSTALL_MAKE_SYMBOLIC_LINK_ERR); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+    public MulticastReceiverConfigurationImpl(String str, int i) throws UnknownHostException {
+        this(InetAddress.getByName(str), i, TbsListener.ErrorCode.STATIC_TBS_INSTALL_MAKE_SYMBOLIC_LINK_ERR);
     }
 }

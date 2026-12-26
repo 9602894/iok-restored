@@ -242,7 +242,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         this.largestQueuedPresentationTimeOfExpectedOutputBufferUs = C.TIME_UNSET;
     }
 
-    private void bypassRead() {
+    private void bypassRead() throws ExoPlaybackException {
         Assertions.checkState(!this.inputStreamEnded);
         FormatHolder formatHolder = getFormatHolder();
         this.bypassSampleBuffer.clear();
@@ -391,7 +391,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         return true;
     }
 
-    private void drainAndReinitializeCodec() {
+    private void drainAndReinitializeCodec() throws ExoPlaybackException {
         if (!this.codecReceivedBuffers) {
             reinitializeCodec();
         } else {
@@ -932,7 +932,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         return false;
     }
 
-    private void reinitializeCodec() {
+    private void reinitializeCodec() throws ExoPlaybackException {
         releaseCodec();
         maybeInitCodecOrBypass();
     }
@@ -1017,7 +1017,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         this.experimentalEnableProcessedStreamChangedAtStart = true;
     }
 
-    public final boolean flushOrReinitializeCodec() {
+    public final boolean flushOrReinitializeCodec() throws ExoPlaybackException {
         boolean zFlushOrReleaseCodec = flushOrReleaseCodec();
         if (zFlushOrReleaseCodec) {
             maybeInitCodecOrBypass();
@@ -1636,7 +1636,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         this.needToNotifyOutputFormatChangeAfterStreamChange = false;
     }
 
-    private boolean updateCodecOperatingRate(@Nullable Format format) {
+    private boolean updateCodecOperatingRate(@Nullable Format format) throws ExoPlaybackException {
         if (Build.VERSION.SDK_INT >= 23 && this.codec != null && this.codecDrainAction != 3 && getState() != 0) {
             float codecOperatingRateV23 = getCodecOperatingRateV23(this.targetPlaybackSpeed, (Format) Assertions.checkNotNull(format), getStreamFormats());
             float f = this.codecOperatingRate;

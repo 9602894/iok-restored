@@ -2064,8 +2064,8 @@ public final class BoxParser {
                     }
                     break;
 
-                    iArr6[i18] = i31 - 1;
-                    iArr5 = iArr12;
+
+
                 }
                 if (i31 < 0) {
                     iArr6[i18] = i30;
@@ -2076,7 +2076,7 @@ public final class BoxParser {
                         }
                         break;
 
-                        iArr6[i18] = i34 + 1;
+
                     }
                 }
                 if (trackCopyWithFormat.type == 2) {
@@ -2087,7 +2087,7 @@ public final class BoxParser {
                         }
                         break;
 
-                        iArr7[i18] = i33 + 1;
+
                     }
                 }
                 int i414 = iArr7[i18];

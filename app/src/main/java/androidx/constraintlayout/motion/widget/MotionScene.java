@@ -1045,7 +1045,7 @@ public class MotionScene {
             if (next.mConstraintSetEnd != iStateGetConstraintID2) {
             }
         }
-        this.mCurrentTransition = next;
+
         if (next != null) {
         }
     }

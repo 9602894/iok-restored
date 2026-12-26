@@ -14,8 +14,8 @@ public class RemoteService extends Service<RemoteDevice, RemoteService> {
     private final URI descriptorURI;
     private final URI eventSubscriptionURI;
 
-    public RemoteService(ServiceType serviceType, ServiceId serviceId, URI uri, URI uri2, URI uri3) {
-        try { this(serviceType, serviceId, uri, uri2, uri3, null, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+    public RemoteService(ServiceType serviceType, ServiceId serviceId, URI uri, URI uri2, URI uri3) throws ValidationException {
+        this(serviceType, serviceId, uri, uri2, uri3, null, null);
     }
 
     public URI getControlURI() {

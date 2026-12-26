@@ -304,7 +304,7 @@ public final class AdsMediaSource extends CompositeMediaSource<MediaSource.Media
                     i2++;
                 }
             }
-            i++;
+
         }
         if (zEndsWithLivePostrollPlaceHolder) {
             jArr[length - 1] = new long[0];

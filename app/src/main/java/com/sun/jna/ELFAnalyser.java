@@ -337,7 +337,7 @@ class ELFAnalyser {
         this.filename = str;
     }
 
-    public static ELFAnalyser analyse(String str) {
+    public static ELFAnalyser analyse(String str) throws IOException {
         ELFAnalyser eLFAnalyser = new ELFAnalyser(str);
         eLFAnalyser.runDetection();
         return eLFAnalyser;

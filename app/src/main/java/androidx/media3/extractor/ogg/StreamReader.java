@@ -160,7 +160,7 @@ abstract class StreamReader {
 
     public abstract long preparePayload(ParsableByteArray parsableByteArray);
 
-    public final int read(ExtractorInput extractorInput, PositionHolder positionHolder) {
+    public final int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws ParserException {
         assertInitialized();
         int i = this.state;
         if (i == 0) {

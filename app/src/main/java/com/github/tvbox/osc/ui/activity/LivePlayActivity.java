@@ -27620,7 +27620,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                     break;
                                             }
                                         }
-                                        O_0012.f1605O_0003 = o_0012;
+
                                         int i6 = 48891;
                                         while (true) {
                                             i6 ^= 48908;
@@ -27654,7 +27654,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                             }
                         }
                     }
-                    int i8 = 49790;
+
                     while (true) {
                         i8 ^= 49807;
                         switch (i8) {
@@ -27674,7 +27674,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     break;
             }
         }
-        this.f3020O_0060 = new p_0023.O_0015(this);
+
         m303(this, true, C0013.m129(C0013.m137(this)));
         f2964O_0117 = C0013.m181(this, R.drawable.shape_channel_group_recycleview_item_selected);
         f2965O_0126 = new ColorDrawable(0);
@@ -28902,9 +28902,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     break;
             }
         }
-        this.f3010O_0075 = null;
-        C0017.m711(C0016.m620(this));
-        C0017.m689(C0016.m620(this), 0.0f);
+
+
+
         O_0022 o_0022M197 = C0014.m197(this);
         int i4 = 1740;
         while (true) {

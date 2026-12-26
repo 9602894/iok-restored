@@ -62,7 +62,7 @@ public class ToolbarWidgetWrapper implements DecorToolbar {
         return 15;
     }
 
-    private void ensureSpinner() {
+    private void ensureSpinner() throws Throwable {
         if (this.mSpinner == null) {
             this.mSpinner = new AppCompatSpinner(getContext(), null, R.attr.actionDropDownStyle);
             this.mSpinner.setLayoutParams(new Toolbar.LayoutParams(-2, -2, 8388627));

@@ -360,7 +360,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
         String str4;
         String str5;
         p_0037.O_0025 o_0025;
-        String str6;
+        String str6 = null;
         ArrayList arrayList;
         String strM697;
         String str7;
@@ -983,7 +983,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
         String str4;
         String str5;
         p_0037.O_0025 o_0025;
-        String str6;
+        String str6 = null;
         p_0037.O_0025 o00000o0ooOoO0oO0Oo0O0Oo00O00OOooooo0001 = null;
         Integer num = null;
         int i4 = 0;

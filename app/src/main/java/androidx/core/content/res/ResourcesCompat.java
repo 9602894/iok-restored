@@ -408,7 +408,7 @@ public final class ResourcesCompat {
         return i2 >= 28 && i2 <= 31;
     }
 
-    private static Typeface loadFont(@NonNull Context context, int i, @NonNull TypedValue typedValue, int i2, @Nullable FontCallback fontCallback, @Nullable Handler handler, boolean z, boolean z2) {
+    private static Typeface loadFont(@NonNull Context context, int i, @NonNull TypedValue typedValue, int i2, @Nullable FontCallback fontCallback, @Nullable Handler handler, boolean z, boolean z2) throws Throwable {
         Resources resources = context.getResources();
         resources.getValue(i, typedValue, true);
         Typeface typefaceLoadFont = loadFont(context, resources, typedValue, i, i2, fontCallback, handler, z, z2);
@@ -429,7 +429,7 @@ public final class ResourcesCompat {
 
     /* JADX WARN: Code duplicated, block: B:45:0x00ab  */
     /* JADX WARN: Code duplicated, block: B:52:? A[RETURN, SYNTHETIC] */
-    private static Typeface loadFont(@NonNull Context context, Resources resources, @NonNull TypedValue typedValue, int i, int i2, @Nullable FontCallback fontCallback, @Nullable Handler handler, boolean z, boolean z2) {
+    private static Typeface loadFont(@NonNull Context context, Resources resources, @NonNull TypedValue typedValue, int i, int i2, @Nullable FontCallback fontCallback, @Nullable Handler handler, boolean z, boolean z2) throws Throwable {
         CharSequence charSequence = typedValue.string;
         if (charSequence != null) {
             String string = charSequence.toString();

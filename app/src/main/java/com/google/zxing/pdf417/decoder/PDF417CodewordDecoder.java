@@ -28,9 +28,9 @@ final class PDF417CodewordDecoder {
                         i3 >>= 1;
                     }
                 }
-                RATIOS_TABLE[i2][7 - i5] = f / 17.0f;
-                i5++;
-                i4 = i;
+
+
+
             }
             i2++;
         }

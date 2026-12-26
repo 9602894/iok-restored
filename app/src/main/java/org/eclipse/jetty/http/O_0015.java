@@ -855,7 +855,7 @@ public final class O_0015 {
                         }
                     }
                 }
-                int i19 = this.f4351O_0014;
+
                 if (i19 > 0 && this.f4361O_0019) {
                     this.f4354O_0011 = (this.f4352O_0013 || (i19 >= 100 && i19 < 200)) ? 0 : 7;
                     r10.O_0021();

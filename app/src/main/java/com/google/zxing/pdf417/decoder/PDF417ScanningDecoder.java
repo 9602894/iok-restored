@@ -515,7 +515,7 @@ public final class PDF417ScanningDecoder {
                         i2++;
                     }
                 }
-                formatter.format("%n", new Object[0]);
+
             } catch (Throwable th) {
                 try {
                     throw th;

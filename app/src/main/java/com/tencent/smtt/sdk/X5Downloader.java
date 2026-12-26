@@ -161,7 +161,7 @@ public abstract class X5Downloader implements ProgressListener {
         onFinished();
     }
 
-    public final void notifyDownloadFinished() {
+    public final void notifyDownloadFinished() throws Exception, Throwable {
         a(QbSdk.PrivateCDNMode.SELF_IMPL);
         if (a(true)) {
             j();
@@ -205,7 +205,7 @@ public abstract class X5Downloader implements ProgressListener {
         return this;
     }
 
-    public final void startDownload() {
+    public final void startDownload() throws Exception, Throwable {
         if (this.b == QbSdk.PrivateCDNMode.SELF_IMPL && this.l == null) {
             throw new IllegalStateException("is SELF_IMPL mode, but delegate is null. Please set setDownloadDelegate()");
         }

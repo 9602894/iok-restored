@@ -301,7 +301,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
         return new androidx.media3.extractor.mkv.O_0001(factory, 2);
     }
 
-    private void processAtomEnded(long j) {
+    private void processAtomEnded(long j) throws ParserException {
         while (!this.containerAtoms.isEmpty() && this.containerAtoms.peek().endPosition == j) {
             Mp4Box.ContainerBox containerBoxPop = this.containerAtoms.pop();
             if (containerBoxPop.type == 1836019574) {
@@ -346,7 +346,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
         return 0;
     }
 
-    private void processMoovAtom(Mp4Box.ContainerBox containerBox) {
+    private void processMoovAtom(Mp4Box.ContainerBox containerBox) throws ParserException {
         List<Integer> list;
         Metadata metadata;
         Metadata metadata2;
@@ -516,7 +516,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
     }
 
     /* JADX WARN: Code duplicated, block: B:22:0x006f  */
-    private boolean readAtomPayload(ExtractorInput extractorInput, PositionHolder positionHolder) {
+    private boolean readAtomPayload(ExtractorInput extractorInput, PositionHolder positionHolder) throws ParserException {
         boolean z = false;
         long j = this.atomSize - ((long) this.atomHeaderBytesRead);
         long position = extractorInput.getPosition() + j;

@@ -280,8 +280,8 @@ public abstract class O_0001 extends p_0065.O_0005 {
                         }
                         try {
                             continue;
-                            time = ((Date) simpleDateFormatArr[i3].parseObject(strO_0003)).getTime();
-                            break;
+
+
                         } catch (Exception unused2) {
                             i3 += i;
                         }

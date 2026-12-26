@@ -32,8 +32,8 @@ public class O_0001 extends O_0002 {
         f1747O_0007 = O_0003.O_0001(O_0001.class.getName());
     }
 
-    public O_0001(Socket socket) {
-        try { super(socket.getInputStream(), socket.getOutputStream()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+    public O_0001(Socket socket) throws IOException {
+        super(socket.getInputStream(), socket.getOutputStream());
         this.f1748O_0009 = socket;
         this.f1749O_0008 = (InetSocketAddress) socket.getLocalSocketAddress();
         this.f1750O_0010 = (InetSocketAddress) socket.getRemoteSocketAddress();
@@ -199,8 +199,8 @@ public class O_0001 extends O_0002 {
         return this.f1749O_0008 + " <--> " + this.f1750O_0010;
     }
 
-    public O_0001(Socket socket, int i) throws SocketException {
-        try { super(socket.getInputStream(), socket.getOutputStream()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+    public O_0001(Socket socket, int i) throws SocketException, IOException {
+        super(socket.getInputStream(), socket.getOutputStream());
         this.f1748O_0009 = socket;
         this.f1749O_0008 = (InetSocketAddress) socket.getLocalSocketAddress();
         this.f1750O_0010 = (InetSocketAddress) socket.getRemoteSocketAddress();

@@ -16,8 +16,8 @@ public final class WhiteRectangleDetector {
     private final int upInit;
     private final int width;
 
-    public WhiteRectangleDetector(BitMatrix bitMatrix) {
-        try { this(bitMatrix, 10, bitMatrix.getWidth() / 2, bitMatrix.getHeight() / 2); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+    public WhiteRectangleDetector(BitMatrix bitMatrix) throws NotFoundException {
+        this(bitMatrix, 10, bitMatrix.getWidth() / 2, bitMatrix.getHeight() / 2);
     }
 
     private ResultPoint[] centerEdges(ResultPoint resultPoint, ResultPoint resultPoint2, ResultPoint resultPoint3, ResultPoint resultPoint4) {

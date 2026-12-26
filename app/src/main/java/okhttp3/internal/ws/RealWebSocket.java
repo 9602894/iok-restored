@@ -492,7 +492,7 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
                     Util.closeQuietly(streams);
                     throw th;
                 }
-                i = -1;
+
             } catch (Throwable th2) {
                 try { throw th2; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }

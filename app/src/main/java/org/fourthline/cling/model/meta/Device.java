@@ -35,7 +35,7 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device<DI, D, 
     private final DeviceType type;
     private final UDAVersion version;
 
-    public Device(DI di) {
+    public Device(DI di) throws ValidationException {
         this(di, null, null, null, null, null);
     }
 
@@ -256,8 +256,8 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device<DI, D, 
         return arrayList;
     }
 
-    public Device(DI di, DeviceType deviceType, DeviceDetails deviceDetails, Icon[] iconArr, S[] sArr) {
-        try { this(di, null, deviceType, deviceDetails, iconArr, sArr, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+    public Device(DI di, DeviceType deviceType, DeviceDetails deviceDetails, Icon[] iconArr, S[] sArr) throws ValidationException {
+        this(di, null, deviceType, deviceDetails, iconArr, sArr, null);
     }
 
     public D[] findDevices(ServiceType serviceType) {
@@ -285,8 +285,8 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device<DI, D, 
         return getDetails();
     }
 
-    public Device(DI di, DeviceType deviceType, DeviceDetails deviceDetails, Icon[] iconArr, S[] sArr, D[] dArr) {
-        try { this(di, null, deviceType, deviceDetails, iconArr, sArr, dArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+    public Device(DI di, DeviceType deviceType, DeviceDetails deviceDetails, Icon[] iconArr, S[] sArr, D[] dArr) throws ValidationException {
+        this(di, null, deviceType, deviceDetails, iconArr, sArr, dArr);
     }
 
     public S findService(ServiceType serviceType) {

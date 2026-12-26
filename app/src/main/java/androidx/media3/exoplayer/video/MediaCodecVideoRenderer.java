@@ -1866,7 +1866,7 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
         mediaCodecAdapter.setParameters(bundle);
     }
 
-    private void setOutput(@Nullable Object obj) {
+    private void setOutput(@Nullable Object obj) throws ExoPlaybackException {
         Surface surface = obj instanceof Surface ? (Surface) obj : null;
         if (this.displaySurface == surface) {
             if (surface != null) {
@@ -2370,7 +2370,7 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
         return this.videoFrameReleaseControl.isReady(zIsReady);
     }
 
-    public boolean maybeDropBuffersToKeyframe(long j, boolean z) {
+    public boolean maybeDropBuffersToKeyframe(long j, boolean z) throws ExoPlaybackException {
         int iSkipSource = skipSource(j);
         if (iSkipSource == 0) {
             return false;

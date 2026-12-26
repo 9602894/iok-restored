@@ -429,7 +429,7 @@ public final class StreamAllocation {
             }
             throw new IllegalStateException("expected " + this.codec + " but was " + httpCodec);
         }
-        Util.closeQuietly(socketDeallocate);
+
         if (realConnection != null) {
             this.eventListener.connectionReleased(this.call, realConnection);
         }

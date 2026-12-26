@@ -602,7 +602,7 @@ final class DashMediaPeriod implements MediaPeriod, SequenceableLoader.Callback<
                             i3 = i6;
                         }
                     }
-                    arrayList.add(new StreamKey(this.periodIndex, iArr[i2], i5 - i3));
+
                 }
             }
         }

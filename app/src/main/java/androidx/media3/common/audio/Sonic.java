@@ -92,8 +92,8 @@ final class Sonic {
                         i7++;
                     }
                 }
-                this.newRatePosition++;
-                this.outputFrameCount++;
+
+
             }
             int i9 = i2 + 1;
             this.oldRatePosition = i9;

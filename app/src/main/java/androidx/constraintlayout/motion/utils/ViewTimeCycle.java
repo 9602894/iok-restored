@@ -102,7 +102,7 @@ public abstract class ViewTimeCycle extends TimeCycleSplineSet {
                         i4++;
                     }
                 }
-                double[] dArr3 = dArr2[i3];
+
                 dArr3[iNumberOfInterpolatedValues] = fArrValueAt[0];
                 dArr3[iNumberOfInterpolatedValues + 1] = fArrValueAt[1];
             }

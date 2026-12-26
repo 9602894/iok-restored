@@ -73,7 +73,7 @@ public final class InflaterSource implements Source {
                 throw new IOException(e);
             }
         } while (!zRefill);
-        throw new EOFException("source exhausted prematurely");
+
     }
 
     public final boolean refill() throws IOException {

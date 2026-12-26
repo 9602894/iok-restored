@@ -728,12 +728,12 @@ public final class Http2Connection implements Closeable {
                         try { throw th; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 }
-                iMin = Math.min((int) Math.min(j, j2), this.writer.maxDataLength());
-                j3 = iMin;
-                this.bytesLeftInWriteWindow -= j3;
+
+
+
             }
-            j -= j3;
-            this.writer.data(z && j == 0, i, buffer, iMin);
+
+
         }
     }
 

@@ -1492,9 +1492,9 @@ public class PlayerControlView extends FrameLayout {
                         j = C.TIME_UNSET;
                     }
                 }
-                j2 += window.durationUs;
-                i2++;
-                z = true;
+
+
+
                 j = C.TIME_UNSET;
             }
             jMsToUs = j2;

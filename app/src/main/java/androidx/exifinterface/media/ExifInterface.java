@@ -1506,7 +1506,7 @@ public class ExifInterface {
         return null;
     }
 
-    private void getHeifAttributes(final SeekableByteOrderedDataInputStream seekableByteOrderedDataInputStream) throws IOException {
+    private void getHeifAttributes(final SeekableByteOrderedDataInputStream seekableByteOrderedDataInputStream) throws IOException, Throwable {
         String strExtractMetadata;
         String strExtractMetadata2;
         String strExtractMetadata3;
@@ -1871,7 +1871,7 @@ public class ExifInterface {
         this.mAttributes[1].put(TAG_PHOTOGRAPHIC_SENSITIVITY, exifAttribute2);
     }
 
-    private void getStandaloneAttributes(SeekableByteOrderedDataInputStream seekableByteOrderedDataInputStream) throws IOException {
+    private void getStandaloneAttributes(SeekableByteOrderedDataInputStream seekableByteOrderedDataInputStream) throws IOException, Throwable {
         byte[] bArr = IDENTIFIER_EXIF_APP1;
         seekableByteOrderedDataInputStream.skipFully(bArr.length);
         byte[] bArr2 = new byte[seekableByteOrderedDataInputStream.available()];
@@ -2553,7 +2553,7 @@ public class ExifInterface {
         throw new IOException("Invalid byte order: " + Integer.toHexString(s));
     }
 
-    private void readExifSegment(byte[] bArr, int i) throws IOException {
+    private void readExifSegment(byte[] bArr, int i) throws IOException, Throwable {
         SeekableByteOrderedDataInputStream seekableByteOrderedDataInputStream = new SeekableByteOrderedDataInputStream(bArr);
         parseTiffHeaders(seekableByteOrderedDataInputStream);
         readImageFileDirectory(seekableByteOrderedDataInputStream, i);
@@ -4624,7 +4624,7 @@ public class ExifInterface {
         }
     }
 
-    public ExifInterface(@NonNull InputStream inputStream) {
+    public ExifInterface(@NonNull InputStream inputStream) throws IOException {
         this(inputStream, 0);
     }
 

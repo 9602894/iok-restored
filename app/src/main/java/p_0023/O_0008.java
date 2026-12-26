@@ -233,7 +233,7 @@ public final class O_0008 extends SQLiteOpenHelper {
         } finally {
             reentrantLock.unlock();
         }
-        reentrantLock.unlock();
+
     }
 
     @Override // android.database.sqlite.SQLiteOpenHelper

@@ -444,10 +444,10 @@ public class JsonReader implements Closeable {
                     }
                 }
             }
-            sb.append(cArr, i, i2 - i);
-            this.pos = i2;
+
+
         } while (fillBuffer(1));
-        throw syntaxError("Unterminated string");
+
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:32:0x0044. Please report as an issue. */
