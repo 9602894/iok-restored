@@ -13,7 +13,7 @@ public class ConditionVariable {
     public synchronized void block() {
         while (!this.isOpen) {
             this.clock.onThreadBlocked();
-            wait();
+            try { wait(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -74,7 +74,7 @@ public class ConditionVariable {
             }
             return this.isOpen;
         } catch (Throwable th) {
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

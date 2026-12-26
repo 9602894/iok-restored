@@ -199,7 +199,7 @@ final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutput, Load
                                     this.loadCondition.close();
                                     ProgressiveMediaPeriod.this.handler.post(ProgressiveMediaPeriod.this.onContinueLoadingRequestedRunnable);
                                 }
-                            } catch (InterruptedException unused) {
+                            } catch (Exception unused) {
                                 throw new InterruptedIOException();
                             }
                         }
@@ -215,7 +215,7 @@ final class ProgressiveMediaPeriod implements MediaPeriod, ExtractorOutput, Load
                         this.positionHolder.position = this.progressiveMediaExtractor.getCurrentInputPosition();
                     }
                     DataSourceUtil.closeQuietly(this.dataSource);
-                    throw th;
+                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
         }

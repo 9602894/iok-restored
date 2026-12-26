@@ -351,7 +351,7 @@ public final class MediaExtractorCompat {
                     skipOneSample();
                 }
             }
-        } catch (IOException e2) {
+        } catch (Exception e2) {
             Log.w(TAG, "Treating exception as the end of input.", e2);
             return false;
         }
@@ -422,7 +422,8 @@ public final class MediaExtractorCompat {
         this.hasBeenPrepared = true;
         this.offsetInCurrentFile = dataSpec.position;
         this.currentDataSource = dataSource;
-        ExtractorInput defaultExtractorInput = new DefaultExtractorInput(this.currentDataSource, 0L, dataSource.open(dataSpec));
+        ExtractorInput defaultExtractorInput = null;
+        try { defaultExtractorInput = new DefaultExtractorInput(this.currentDataSource, 0L, dataSource.open(dataSpec)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         Extractor extractorSelectExtractor = selectExtractor(defaultExtractorInput);
         Throwable e = null;
         extractorSelectExtractor.init(new ExtractorOutputImpl());
@@ -452,7 +453,8 @@ public final class MediaExtractorCompat {
         DataSource dataSource = (DataSource) Assertions.checkNotNull(this.currentDataSource);
         Uri uri = (Uri) Assertions.checkNotNull(dataSource.getUri());
         DataSourceUtil.closeQuietly(dataSource);
-        long jOpen = dataSource.open(buildDataSpec(uri, this.offsetInCurrentFile + j));
+        long jOpen = 0;
+        try { jOpen = dataSource.open(buildDataSpec(uri, this.offsetInCurrentFile + j)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (jOpen != -1) {
             jOpen += j;
         }
@@ -475,7 +477,7 @@ public final class MediaExtractorCompat {
                     extractorInput.resetPeekPosition();
                     break;
                 }
-            } catch (EOFException unused) {
+            } catch (Exception unused) {
             } catch (Throwable th) {
                 extractorInput.resetPeekPosition();
                 throw th;
@@ -777,11 +779,11 @@ public final class MediaExtractorCompat {
                     } catch (Throwable th2) {
                         th.addSuppressed(th2);
                     }
-                    throw th;
+                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
             if (assetFileDescriptorOpenAssetFileDescriptor != null) {
-                assetFileDescriptorOpenAssetFileDescriptor.close();
+                try { assetFileDescriptorOpenAssetFileDescriptor.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             setDataSource(uri.toString(), map);
         } catch (FileNotFoundException | SecurityException unused) {

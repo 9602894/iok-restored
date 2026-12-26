@@ -603,7 +603,7 @@ public final class Native implements Version {
             return getNativeSize(cls.getComponentType(), Array.get(obj, 0)) * length;
         }
         if (Structure.class.isAssignableFrom(cls) && !Structure.ByReference.class.isAssignableFrom(cls)) {
-            return Structure.size(cls, (Structure) obj);
+            return Structure.size((Class<Structure>) cls, (Structure) obj);
         }
         try {
             return getNativeSize(cls);
@@ -1671,7 +1671,7 @@ public final class Native implements Version {
             }
             if (Structure.class.isAssignableFrom(cls)) {
                 if (Structure.ByValue.class.isAssignableFrom(cls)) {
-                    return Structure.size(cls);
+                    return Structure.size((Class<? extends Structure>) cls);
                 }
                 return POINTER_SIZE;
             }

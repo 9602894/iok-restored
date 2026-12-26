@@ -53,7 +53,7 @@ final class WebSocketWriter {
 
         @Override // okio.Sink
         public Timeout timeout() {
-            return WebSocketWriter.this.sink.timeout();
+            try { return WebSocketWriter.this.sink.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // okio.Sink
@@ -81,7 +81,7 @@ final class WebSocketWriter {
         }
         this.isClient = z;
         this.sink = bufferedSink;
-        this.sinkBuffer = bufferedSink.buffer();
+        try { this.sinkBuffer = bufferedSink.buffer(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.random = random;
         this.maskKey = z ? new byte[4] : null;
         this.maskCursor = z ? new Buffer.UnsafeCursor() : null;
@@ -142,7 +142,7 @@ final class WebSocketWriter {
             byteString2 = buffer.readByteString();
         }
         try {
-            writeControlFrame(8, byteString2);
+            try { writeControlFrame(8, byteString2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             this.writerClosed = true;
         }

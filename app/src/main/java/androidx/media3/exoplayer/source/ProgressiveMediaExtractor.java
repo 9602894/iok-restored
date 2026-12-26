@@ -8,6 +8,7 @@ import androidx.media3.extractor.ExtractorOutput;
 import androidx.media3.extractor.PositionHolder;
 import java.util.List;
 import java.util.Map;
+import java.io.IOException;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi

@@ -86,7 +86,7 @@ public class UpnpServiceImpl implements UpnpService {
     public void shutdownRouter() {
         try {
             getRouter().shutdown();
-        } catch (RouterException e) {
+        } catch (Exception e) {
             Throwable thO_0018 = O_0003.O_0018(e);
             if (thO_0018 instanceof InterruptedException) {
                 log.log(Level.INFO, "Router shutdown was interrupted: " + e, thO_0018);
@@ -116,7 +116,7 @@ public class UpnpServiceImpl implements UpnpService {
             routerCreateRouter.enable();
             this.controlPoint = createControlPoint(this.protocolFactory, this.registry);
             log.info("<<< UPnP service started successfully");
-        } catch (RouterException e) {
+        } catch (Exception e) {
             throw new RuntimeException("Enabling network router failed: " + e, e);
         }
     }

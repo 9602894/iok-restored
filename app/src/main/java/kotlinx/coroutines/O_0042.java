@@ -91,7 +91,7 @@ public class O_0042 implements O_0051, O_0023 {
     }
 
     public final boolean O_0006(Object obj) {
-        p_0008.O_0002 o_0002;
+        p_0008.O_0002 o_0002 = null;
         Object objO_0029 = O_0026.f4084O_0002;
         if (this instanceof O_0089) {
             do {
@@ -598,14 +598,14 @@ public class O_0042 implements O_0051, O_0023 {
     }
 
     @Override // kotlin.coroutines.O_0004
-    public final Object fold(Object obj, Function2 operation) {
+    public final <R> R fold(R obj, Function2<? super R, ? super kotlin.coroutines.O_0012, ? extends R> operation) {
         kotlin.jvm.internal.O_0007.O_0005(operation, "operation");
         return operation.invoke(obj, this);
     }
 
     @Override // kotlin.coroutines.O_0004
-    public final kotlin.coroutines.O_0012 get(kotlin.coroutines.O_0014 o_0014) {
-        return com.bumptech.glide.O_0003.O_0009(this, o_0014);
+    public final <E extends kotlin.coroutines.O_0012> E get(kotlin.coroutines.O_0014 o_0014) {
+        return (E) com.bumptech.glide.O_0003.O_0009(this, o_0014);
     }
 
     @Override // kotlin.coroutines.O_0012

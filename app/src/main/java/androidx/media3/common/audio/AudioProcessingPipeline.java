@@ -55,11 +55,12 @@ public final class AudioProcessingPipeline {
     @CanIgnoreReturnValue
     public AudioProcessor.AudioFormat configure(AudioProcessor.AudioFormat audioFormat) {
         if (audioFormat.equals(AudioProcessor.AudioFormat.NOT_SET)) {
-            throw new AudioProcessor.UnhandledAudioFormatException(audioFormat);
+            try { throw new AudioProcessor.UnhandledAudioFormatException(audioFormat); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         for (int i = 0; i < this.audioProcessors.size(); i++) {
             AudioProcessor audioProcessor = (AudioProcessor) this.audioProcessors.get(i);
-            AudioProcessor.AudioFormat audioFormatConfigure = audioProcessor.configure(audioFormat);
+            AudioProcessor.AudioFormat audioFormatConfigure = null;
+            try { audioFormatConfigure = audioProcessor.configure(audioFormat); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (audioProcessor.isActive()) {
                 Assertions.checkState(!audioFormatConfigure.equals(AudioProcessor.AudioFormat.NOT_SET));
                 audioFormat = audioFormatConfigure;

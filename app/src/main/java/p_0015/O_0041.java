@@ -26,7 +26,7 @@ public final class O_0041 extends Exception {
     private p_0004.O_0010 key;
 
     public O_0041(String str) {
-        this(str, (List<Throwable>) Collections.emptyList());
+        this(str, (List) Collections.emptyList());
     }
 
     public static void O_0001(Throwable th, ArrayList arrayList) {

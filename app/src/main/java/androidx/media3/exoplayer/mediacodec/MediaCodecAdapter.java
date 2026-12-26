@@ -55,7 +55,7 @@ public interface MediaCodecAdapter {
         @Deprecated
         public static final Factory DEFAULT = new DefaultMediaCodecAdapterFactory();
 
-        MediaCodecAdapter createAdapter(Configuration configuration);
+        MediaCodecAdapter createAdapter(Configuration configuration) throws Exception;
     }
 
     public interface OnBufferAvailableListener {

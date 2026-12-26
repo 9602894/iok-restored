@@ -19,7 +19,7 @@ public final /* synthetic */ class O_0084 implements BinaryOperator {
             case 0:
                 O_0165 o_0165 = (O_0165) obj;
                 o_0165.getClass();
-                for (O_0036 o_0036 : ((O_0165) obj2).f3551O_0001) {
+                for (O_0036 o_0036 : (Iterable<O_0036>) ((O_0165) obj2).f3551O_0001) {
                     if (o_0036.isEmpty()) {
                         throw new IllegalArgumentException(p_0050.O_0003.O_0015("range must not be empty, but was %s", o_0036));
                     }

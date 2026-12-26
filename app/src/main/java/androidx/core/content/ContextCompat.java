@@ -233,7 +233,7 @@ public class ContextCompat {
             HashMap<Class<?>, String> map = new HashMap<>();
             SERVICES = map;
             if (Build.VERSION.SDK_INT >= 22) {
-                map.put(android.support.v4.media.session.O_0001.O_0003(), "telephony_subscription_service");
+                map.put(android.telephony.SubscriptionManager.class, "telephony_subscription_service");
                 map.put(UsageStatsManager.class, "usagestats");
             }
             map.put(AppWidgetManager.class, "appwidget");

@@ -14,7 +14,7 @@ public final class ViewModelInitializer<T extends ViewModel> {
         O_0007.O_0005(clazz, "clazz");
         O_0007.O_0005(initializer, "initializer");
         this.clazz = clazz;
-        this.initializer = initializer;
+        this.initializer = (Function1) initializer;
     }
 
     public final Class<T> getClazz$lifecycle_viewmodel_release() {

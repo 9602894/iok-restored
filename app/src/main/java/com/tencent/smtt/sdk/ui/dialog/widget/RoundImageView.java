@@ -39,7 +39,7 @@ public class RoundImageView extends ImageView {
         this.i = new Path();
         this.d = new float[8];
         this.e = new RectF();
-        this.h = a.a(context, 16.46f);
+        this.h = com.tencent.smtt.sdk.ui.dialog.a.a(context, 16.46f);
         int i = 0;
         while (true) {
             float[] fArr = this.d;

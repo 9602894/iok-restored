@@ -50,4 +50,14 @@ public final class O_0018 extends O_0013 implements Serializable {
         }
         return iHash;
     }
+
+    @Override // com.google.common.base.O_0013
+    public boolean doEquivalent(Object obj, Object obj2) {
+        return doEquivalent((Iterable<Object>) obj, (Iterable<Object>) obj2);
+    }
+
+    @Override // com.google.common.base.O_0013
+    public int doHash(Object obj) {
+        return doHash((Iterable<Object>) obj);
+    }
 }

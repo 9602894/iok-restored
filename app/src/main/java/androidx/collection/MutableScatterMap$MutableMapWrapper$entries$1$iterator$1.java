@@ -203,7 +203,7 @@ public final class MutableScatterMap$MutableMapWrapper$entries$1$iterator$1<K, V
     }
 
     public final Iterator<Map.Entry<K, V>> getIterator() {
-        return this.iterator;
+        return (Iterator) this.iterator;
     }
 
     @Override // java.util.Iterator

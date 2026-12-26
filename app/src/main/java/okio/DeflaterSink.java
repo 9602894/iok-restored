@@ -1,5 +1,7 @@
 package okio;
 
+import java.io.IOException;
+
 import java.util.zip.Deflater;
 import org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement;
 
@@ -17,7 +19,8 @@ public final class DeflaterSink implements Sink {
     private void deflate(boolean z) {
         Segment segmentWritableSegment;
         int iDeflate;
-        Buffer buffer = this.sink.buffer();
+        Buffer buffer = null;
+        try { buffer = this.sink.buffer(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         while (true) {
             segmentWritableSegment = buffer.writableSegment(1);
             if (z) {
@@ -34,7 +37,7 @@ public final class DeflaterSink implements Sink {
             if (iDeflate > 0) {
                 segmentWritableSegment.limit += iDeflate;
                 buffer.size += (long) iDeflate;
-                this.sink.emitCompleteSegments();
+                try { this.sink.emitCompleteSegments(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             } else if (this.deflater.needsInput()) {
                 break;
             }
@@ -46,24 +49,28 @@ public final class DeflaterSink implements Sink {
     }
 
     @Override // okio.Sink, java.io.Closeable, java.lang.AutoCloseable
-    public void close() throws Throwable {
+    public void close() throws IOException {
         if (this.closed) {
             return;
         }
-        finishDeflate();
-        th = null;
+        Throwable th = null;
+        try {
+            finishDeflate();
+        } catch (Throwable th0) {
+            th = th0;
+        }
         try {
             this.deflater.end();
-        } catch (Throwable th) {
+        } catch (Throwable th1) {
             if (th == null) {
-                
+                th = th1;
             }
         }
         try {
             this.sink.close();
         } catch (Throwable th2) {
-            if (th2 == null) {
-                
+            if (th == null) {
+                th = th2;
             }
         }
         this.closed = true;
@@ -80,12 +87,12 @@ public final class DeflaterSink implements Sink {
     @Override // okio.Sink, java.io.Flushable
     public void flush() {
         deflate(true);
-        this.sink.flush();
+        try { this.sink.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okio.Sink
     public Timeout timeout() {
-        return this.sink.timeout();
+        try { return this.sink.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public String toString() {

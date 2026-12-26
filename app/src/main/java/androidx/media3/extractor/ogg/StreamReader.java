@@ -13,6 +13,7 @@ import androidx.media3.extractor.TrackOutput;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNullIf;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
+import androidx.media3.common.ParserException;
 
 /* JADX INFO: loaded from: classes.dex */
 abstract class StreamReader {
@@ -104,7 +105,8 @@ abstract class StreamReader {
 
     @RequiresNonNull({"trackOutput", "oggSeeker", "extractorOutput"})
     private int readPayload(ExtractorInput extractorInput, PositionHolder positionHolder) {
-        long j = this.oggSeeker.read(extractorInput);
+        long j = 0;
+        try { j = this.oggSeeker.read(extractorInput); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (j >= 0) {
             positionHolder.position = j;
             return 1;
@@ -165,7 +167,7 @@ abstract class StreamReader {
             return readHeadersAndUpdateState(extractorInput);
         }
         if (i == 1) {
-            extractorInput.skipFully((int) this.payloadStartPosition);
+            try { extractorInput.skipFully((int) this.payloadStartPosition); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             this.state = 2;
             return 0;
         }

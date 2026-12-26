@@ -87,7 +87,7 @@ public final class PDF417ScanningDecoder {
                     }
                     if (z == bitMatrix.get(i6, i4)) {
                         break;
-                        break;
+
                     }
                     if (Math.abs(i3 - i6) > 2) {
                         return i3;
@@ -101,7 +101,7 @@ public final class PDF417ScanningDecoder {
                         break;
                     }
                     if (Math.abs(i3 - i6) > 2) {
-                        return i3;
+                        return i3 = null;
                     }
                     i6 += i5;
                 }
@@ -178,7 +178,7 @@ public final class PDF417ScanningDecoder {
         for (int i4 = 0; i4 < size; i4++) {
             iArr2[i4] = (int[]) arrayList2.get(i4);
         }
-        return createDecoderResultFromAmbiguousValues(detectionResult.getBarcodeECLevel(), iArr, PDF417Common.toIntArray(arrayList), PDF417Common.toIntArray(arrayList3), iArr2);
+        try { return createDecoderResultFromAmbiguousValues(detectionResult.getBarcodeECLevel(), iArr, PDF417Common.toIntArray(arrayList), PDF417Common.toIntArray(arrayList3), iArr2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static DecoderResult createDecoderResultFromAmbiguousValues(int i, int[] iArr, int[] iArr2, int[] iArr3, int[][] iArr4) throws ChecksumException {
@@ -194,8 +194,8 @@ public final class PDF417ScanningDecoder {
                 iArr[iArr3[i4]] = iArr4[i4][iArr5[i4]];
             }
             try {
-                return decodeCodewords(iArr, i, iArr2);
-            } catch (ChecksumException unused) {
+                try { return decodeCodewords(iArr, i, iArr2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            } catch (Exception unused) {
                 if (length == 0) {
                     throw ChecksumException.getChecksumInstance();
                 }
@@ -216,9 +216,9 @@ public final class PDF417ScanningDecoder {
     }
 
     public static DecoderResult decode(BitMatrix bitMatrix, ResultPoint resultPoint, ResultPoint resultPoint2, ResultPoint resultPoint3, ResultPoint resultPoint4, int i, int i2) throws NotFoundException {
-        int i3;
-        int i4;
-        DetectionResultColumn detectionResultColumn;
+        int i3 = 0;
+        int i4 = 0;
+        DetectionResultColumn detectionResultColumn = null;
         DetectionResultRowIndicatorColumn rowIndicatorColumn = null;
         DetectionResultRowIndicatorColumn rowIndicatorColumn2 = null;
         BoundingBox boundingBox = new BoundingBox(bitMatrix, resultPoint, resultPoint2, resultPoint3, resultPoint4);
@@ -394,7 +394,7 @@ public final class PDF417ScanningDecoder {
                 }
                 if (i6 < 8) {
                     break;
-                    break;
+
                 }
                 if (bitMatrix.get(i3, i4) == z2) {
                     iArr[i6] = iArr[i6] + 1;

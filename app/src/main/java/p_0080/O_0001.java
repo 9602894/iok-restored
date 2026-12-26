@@ -35,7 +35,7 @@ public final class O_0001 implements Runnable {
                         }
                     }
                     this.f2069O_0002.O_0003(o_0007O_0021);
-                } catch (InterruptedException e) {
+                } catch (Exception e) {
                     this.f2069O_0002.f2094O_0016.O_0022(Level.WARNING, Thread.currentThread().getName() + " was interruppted", e);
                     this.f2070O_0003 = false;
                     return;

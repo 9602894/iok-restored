@@ -70,20 +70,16 @@ final class AudioBecomingNoisyManager {
             this.backgroundHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.O_0001
 
                 /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-                public final /* synthetic */ AudioBecomingNoisyManager f2331O_0002;
 
-                {
-                    this.f2331O_0002 = this;
-                }
 
                 @Override // java.lang.Runnable
                 public final void run() {
                     switch (i) {
                         case 0:
-                            this.f2331O_0002.lambda$setEnabled$0();
+                            AudioBecomingNoisyManager.this.lambda$setEnabled$0();
                             break;
                         default:
-                            this.f2331O_0002.lambda$setEnabled$1();
+                            AudioBecomingNoisyManager.this.lambda$setEnabled$1();
                             break;
                     }
                 }
@@ -94,20 +90,16 @@ final class AudioBecomingNoisyManager {
             this.backgroundHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.O_0001
 
                 /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-                public final /* synthetic */ AudioBecomingNoisyManager f2331O_0002;
 
-                {
-                    this.f2331O_0002 = this;
-                }
 
                 @Override // java.lang.Runnable
                 public final void run() {
                     switch (i2) {
                         case 0:
-                            this.f2331O_0002.lambda$setEnabled$0();
+                            AudioBecomingNoisyManager.this.lambda$setEnabled$0();
                             break;
                         default:
-                            this.f2331O_0002.lambda$setEnabled$1();
+                            AudioBecomingNoisyManager.this.lambda$setEnabled$1();
                             break;
                     }
                 }

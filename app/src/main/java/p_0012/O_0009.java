@@ -20,7 +20,7 @@ public final class O_0009 implements Comparable<O_0009>, java.io.Serializable {
     public static final /* synthetic */ O_0009[] f104O_0001;
 
     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-    public static final /* synthetic */ kotlin.enums.O_0003 f105O_0002;
+    public static final /* synthetic */ kotlin.enums.O_0001 f105O_0002;
     public static final O_0009 PAUSED;
     public static final O_0009 PLAYING;
     public static final O_0009 PREPARING;
@@ -41,9 +41,7 @@ public final class O_0009 implements Comparable<O_0009>, java.io.Serializable {
         ERROR = o_00096;
         O_0009[] o_0009Arr = {o_0009, o_00092, o_00093, o_00094, o_00095, o_00096};
         f104O_0001 = o_0009Arr;
-        kotlin.enums.O_0003 o_0003 = new kotlin.enums.O_0003(new kotlin.enums.O_0002(o_0009Arr));
-        o_0003.size();
-        f105O_0002 = o_0003;
+        f105O_0002 = new Entries(o_0009Arr);
     }
 
     public static kotlin.enums.O_0001 getEntries() {
@@ -67,5 +65,23 @@ public final class O_0009 implements Comparable<O_0009>, java.io.Serializable {
             return (i == 4 || i == 5) ? TransportState.STOPPED : TransportState.NO_MEDIA_PRESENT;
         }
         return TransportState.PAUSED_PLAYBACK;
+    }
+
+    private static final class Entries extends java.util.AbstractList<O_0009> implements kotlin.enums.O_0001<O_0009> {
+        private final O_0009[] entries;
+
+        Entries(O_0009[] entries) {
+            this.entries = entries;
+        }
+
+        @Override // java.util.AbstractList, java.util.List
+        public O_0009 get(int i) {
+            return this.entries[i];
+        }
+
+        @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+        public int size() {
+            return this.entries.length;
+        }
     }
 }

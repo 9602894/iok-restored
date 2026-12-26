@@ -120,7 +120,7 @@ public final class DefaultGainProvider implements GainProcessor.GainProvider {
     private DefaultGainProvider(O_0169 o_0169, float f) {
         O_0169 o_01692 = new O_0169();
         this.gainMap = o_01692;
-        for (Map.Entry entry : ((O_0209) o_0169.O_0001()).entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (((O_0209) o_0169.O_0001()).entrySet())) {
             o_01692.O_0003((O_0036) entry.getKey(), entry.getValue());
         }
         this.defaultGain = f;

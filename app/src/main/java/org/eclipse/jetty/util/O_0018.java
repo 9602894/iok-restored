@@ -156,7 +156,7 @@ public abstract class O_0018 {
             sb.append((char) ((i > 9 ? 55 : 48) + i));
             int i2 = b & 15;
             sb.append((char) ((i2 > 9 ? 55 : 48) + i2));
-        } catch (IOException e) {
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }

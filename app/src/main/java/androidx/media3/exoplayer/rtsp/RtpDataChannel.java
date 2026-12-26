@@ -7,7 +7,7 @@ import androidx.media3.datasource.DataSource;
 interface RtpDataChannel extends DataSource {
 
     public interface Factory {
-        RtpDataChannel createAndOpenDataChannel(int i);
+        RtpDataChannel createAndOpenDataChannel(int i) throws java.io.IOException;
 
         @Nullable
         Factory createFallbackDataChannelFactory();

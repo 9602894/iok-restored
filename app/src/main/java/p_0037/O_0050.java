@@ -3,10 +3,11 @@ package p_0037;
 import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
+import android.view.View;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0050 extends RecyclerView.ViewHolder {
-    public O_0050(View arg0) {}
+    public O_0050(View arg0) { super(arg0); }
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */

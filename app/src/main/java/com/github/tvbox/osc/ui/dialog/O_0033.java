@@ -315,7 +315,7 @@ public final class O_0033 implements p_0067.O_0005, View.OnKeyListener, View.OnC
             this.f3250O_0006.setPaddingRelative(dimensionPixelSize2, 0, dimensionPixelSize2, 0);
         }
         this.f3252O_0009.update();
-        this.f3252O_0009.setAnimationStyle(android.R.style.Animation.Dialog);
+        this.f3252O_0009.setAnimationStyle(android.R.style.Animation_Dialog);
         this.f3252O_0009.showAtLocation(livePlayActivity.f2970O_0003, 81, 0, 0);
         this.f3255O_0007.requestFocus();
         if (this.f3268O_0020 == null) {

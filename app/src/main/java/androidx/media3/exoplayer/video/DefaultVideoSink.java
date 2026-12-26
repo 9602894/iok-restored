@@ -76,7 +76,7 @@ final class DefaultVideoSink implements VideoSink {
                 formatBuild = new Format.Builder().build();
             }
             DefaultVideoSink.this.videoFrameMetadataListener.onVideoFrameAboutToBeRendered(j2, j, formatBuild, null);
-            ((VideoSink.VideoFrameHandler) DefaultVideoSink.this.videoFrameHandlers.remove()).render(j);
+            try { ((VideoSink.VideoFrameHandler) DefaultVideoSink.this.videoFrameHandlers.remove()).render(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -200,7 +200,7 @@ final class DefaultVideoSink implements VideoSink {
     public void render(long j, long j2) throws VideoSink.VideoSinkException {
         try {
             this.videoFrameRenderControl.render(j, j2);
-        } catch (ExoPlaybackException e) {
+        } catch (Exception e) {
             throw new VideoSink.VideoSinkException(e, this.inputFormat);
         }
     }

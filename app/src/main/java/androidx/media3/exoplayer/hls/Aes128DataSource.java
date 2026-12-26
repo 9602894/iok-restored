@@ -44,12 +44,12 @@ class Aes128DataSource implements DataSource {
     public void close() {
         if (this.cipherInputStream != null) {
             this.cipherInputStream = null;
-            this.upstream.close();
+            try { this.upstream.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     public Cipher getCipherInstance() {
-        return Cipher.getInstance("AES/CBC/PKCS7Padding");
+        try { return Cipher.getInstance("AES/CBC/PKCS7Padding"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.datasource.DataSource
@@ -76,7 +76,7 @@ class Aes128DataSource implements DataSource {
             } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
                 throw new RuntimeException(e);
             }
-        } catch (NoSuchAlgorithmException | NoSuchPaddingException e2) {
+        } catch (Exception e2) {
             throw new RuntimeException(e2);
         }
     }

@@ -87,9 +87,9 @@ public final class BundledExtractorsAdapter implements ProgressiveMediaExtractor
                         Assertions.checkState(z2);
                         defaultExtractorInput.resetPeekPosition();
                     }
-                } catch (EOFException unused) {
-                    if (this.extractor != null || defaultExtractorInput.getPosition() == j) {
-                    }
+                } catch (Exception unused) {
+                    Assertions.checkState(this.extractor != null || defaultExtractorInput.getPosition() == j);
+                    defaultExtractorInput.resetPeekPosition();
                 } catch (Throwable th) {
                     if (this.extractor == null && defaultExtractorInput.getPosition() != j) {
                         z = false;
@@ -98,8 +98,6 @@ public final class BundledExtractorsAdapter implements ProgressiveMediaExtractor
                     defaultExtractorInput.resetPeekPosition();
                     throw th;
                 }
-                Assertions.checkState(z2);
-                defaultExtractorInput.resetPeekPosition();
             }
             if (this.extractor == null) {
                 throw new UnrecognizedInputFormatException("None of the available extractors (" + new com.google.common.base.O_0015(", ").O_0002(O_0039.O_0086(O_0027.copyOf(extractorArrCreateExtractors), new O_0014(1))) + ") could read the stream.", (Uri) Assertions.checkNotNull(uri), o_0066BuilderWithExpectedSize.O_0002());
@@ -110,7 +108,7 @@ public final class BundledExtractorsAdapter implements ProgressiveMediaExtractor
 
     @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor
     public int read(PositionHolder positionHolder) {
-        return ((Extractor) Assertions.checkNotNull(this.extractor)).read((ExtractorInput) Assertions.checkNotNull(this.extractorInput), positionHolder);
+        try { return ((Extractor) Assertions.checkNotNull(this.extractor)).read((ExtractorInput) Assertions.checkNotNull(this.extractorInput), positionHolder); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.source.ProgressiveMediaExtractor

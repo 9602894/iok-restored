@@ -8,7 +8,7 @@ public final class O_0008 implements O_0017 {
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
-    public final /* synthetic */ int f84O_0001;
+    public /* synthetic */ int f84O_0001;
 
     @Override // p_0007.O_0017
     public final void O_0002(String str, EventedValue eventedValue) {

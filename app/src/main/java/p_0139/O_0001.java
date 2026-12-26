@@ -14,6 +14,7 @@ import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
 import java.security.Security;
 import java.security.UnrecoverableKeyException;
+import java.security.cert.CertificateException;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.Properties;
@@ -95,19 +96,9 @@ public final class O_0001 extends org.eclipse.jetty.util.component.O_0001 {
     /* JADX WARN: Type inference failed for: r2v4 */
     /* JADX WARN: Type inference failed for: r2v5 */
     /* JADX WARN: Type inference failed for: r3v2, types: [java.security.KeyStore] */
-    public static KeyStore O_0014(ByteArrayInputStream byteArrayInputStream, String str) throws IOException {
-        byteArrayInputStream = byteArrayInputStream;
+    public static KeyStore O_0014(ByteArrayInputStream byteArrayInputStream, String str) throws IOException, NoSuchAlgorithmException, CertificateException {
         if (byteArrayInputStream == null) {
             return null;
-        }
-        if (byteArrayInputStream == null) {
-            try {
-                byteArrayInputStream = O_0009.O_0003(null).O_0001();
-            } finally {
-                if (byteArrayInputStream != null) {
-                    byteArrayInputStream.close();
-                }
-            }
         }
         var keyStore = KeyStore.getInstance(str);
         keyStore.load(byteArrayInputStream, null);
@@ -153,7 +144,7 @@ public final class O_0001 extends org.eclipse.jetty.util.component.O_0001 {
     }
 
     @Override // org.eclipse.jetty.util.component.O_0001
-    public final void doStart() throws NoSuchAlgorithmException, UnrecoverableKeyException, IOException, KeyManagementException, KeyStoreException {
+    public final void doStart() throws NoSuchAlgorithmException, UnrecoverableKeyException, IOException, KeyManagementException, KeyStoreException, CertificateException {
         KeyManager[] keyManagers;
         TrustManager[] trustManagers;
         TrustManager[] trustManagerArr;

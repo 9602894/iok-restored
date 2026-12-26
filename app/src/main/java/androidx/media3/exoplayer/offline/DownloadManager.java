@@ -155,7 +155,7 @@ public final class DownloadManager {
                         try {
                             this.downloader.download(this);
                             break;
-                        } catch (IOException e) {
+                        } catch (Exception e) {
                             if (!this.isCanceled) {
                                 long j2 = this.downloadProgress.bytesDownloaded;
                                 if (j2 != j) {
@@ -328,7 +328,7 @@ public final class DownloadManager {
             }
         } else {
             z = false;
-            return null;
+            return false;
         }
         boolean z2 = this.waitingForRequirements != z;
         this.waitingForRequirements = z;

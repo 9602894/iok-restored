@@ -46,7 +46,7 @@ class GnssStatusWrapper extends GnssStatusCompat {
     }
 
     public GnssStatusWrapper(Object obj) {
-        this.mWrapped = p_0053.O_0001.O_0009(Preconditions.checkNotNull(p_0053.O_0001.O_0009(obj)));
+        this.mWrapped = Preconditions.checkNotNull((GnssStatus) obj);
     }
 
     public boolean equals(Object obj) {

@@ -291,9 +291,9 @@ public final class Mp4Extractor implements Extractor, SeekMap {
 
     private void maybeSkipRemainingMetaAtomHeaderBytes(ExtractorInput extractorInput) {
         this.scratch.reset(8);
-        extractorInput.peekFully(this.scratch.getData(), 0, 8);
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         BoxParser.maybeSkipRemainingMetaBoxHeaderBytes(this.scratch);
-        extractorInput.skipFully(this.scratch.getPosition());
+        try { extractorInput.skipFully(this.scratch.getPosition()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         extractorInput.resetPeekPosition();
     }
 
@@ -471,7 +471,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
         }
         long j = this.atomSize;
         if (j == 1) {
-            extractorInput.readFully(this.atomHeader.getData(), 8, 8);
+            try { extractorInput.readFully(this.atomHeader.getData(), 8, 8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             this.atomHeaderBytesRead += 8;
             this.atomSize = this.atomHeader.readUnsignedLongToLong();
         } else if (j == 0) {
@@ -517,7 +517,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
 
     /* JADX WARN: Code duplicated, block: B:22:0x006f  */
     private boolean readAtomPayload(ExtractorInput extractorInput, PositionHolder positionHolder) {
-        boolean z;
+        boolean z = false;
         long j = this.atomSize - ((long) this.atomHeaderBytesRead);
         long position = extractorInput.getPosition() + j;
         ParsableByteArray parsableByteArray = this.atomData;
@@ -526,7 +526,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
                 this.fileType = 1;
             }
             if (j < 262144) {
-                extractorInput.skipFully((int) j);
+                try { extractorInput.skipFully((int) j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             } else {
                 positionHolder.position = extractorInput.getPosition() + j;
                 z = true;
@@ -540,7 +540,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
             }
             return (z || this.parserState == 2) ? false : true;
         }
-        extractorInput.readFully(parsableByteArray.getData(), this.atomHeaderBytesRead, (int) j);
+        try { extractorInput.readFully(parsableByteArray.getData(), this.atomHeaderBytesRead, (int) j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (this.atomType == 1718909296) {
             this.seenFtypAtom = true;
             this.fileType = processFtypAtom(parsableByteArray);
@@ -557,6 +557,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
         }
         if (z) {
         }
+        return false;
     }
 
     /* JADX WARN: Type inference failed for: r5v20 */
@@ -592,7 +593,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
             j2 += 8;
             i2 -= 8;
         }
-        extractorInput.skipFully((int) j2);
+        try { extractorInput.skipFully((int) j2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (!canReadWithinGopSampleDependencies(mp4Track.track.format)) {
             this.isSampleDependedOn = true;
         }
@@ -614,7 +615,8 @@ public final class Mp4Extractor implements Extractor, SeekMap {
                 if (i4 >= i2) {
                     break;
                 }
-                int iSampleData = trackOutput.sampleData((DataReader) extractorInput, i2 - i4, false);
+                int iSampleData = 0;
+                try { iSampleData = trackOutput.sampleData((DataReader) extractorInput, i2 - i4, false); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 this.sampleBytesRead += iSampleData;
                 this.sampleBytesWritten += iSampleData;
                 this.sampleCurrentNalBytesRemaining -= iSampleData;
@@ -637,7 +639,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
                         iNumberOfBytesInNalUnitHeader = NalUnitUtil.numberOfBytesInNalUnitHeader(mp4Track.track.format);
                         i7 = mp4Track.track.nalUnitLengthFieldLength + iNumberOfBytesInNalUnitHeader;
                     }
-                    extractorInput.readFully(data, i5, i7);
+                    try { extractorInput.readFully(data, i5, i7); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     this.sampleBytesRead += i7;
                     this.nalPrefix.setPosition(0);
                     int i8 = this.nalPrefix.readInt();
@@ -656,7 +658,8 @@ public final class Mp4Extractor implements Extractor, SeekMap {
                         }
                     }
                 } else {
-                    int iSampleData2 = trackOutput.sampleData((DataReader) extractorInput, i6, false);
+                    int iSampleData2 = 0;
+                    try { iSampleData2 = trackOutput.sampleData((DataReader) extractorInput, i6, false); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     this.sampleBytesRead += iSampleData2;
                     this.sampleBytesWritten += iSampleData2;
                     this.sampleCurrentNalBytesRemaining -= iSampleData2;
@@ -770,7 +773,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
             if (i != 0) {
                 if (i != 1) {
                     if (i == 2) {
-                        return readSample(extractorInput, positionHolder);
+                        try { return readSample(extractorInput, positionHolder); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                     if (i == 3) {
                         return readSefData(extractorInput, positionHolder);
@@ -840,8 +843,8 @@ public final class Mp4Extractor implements Extractor, SeekMap {
     public SeekMap.SeekPoints getSeekPoints(long j, int i) {
         long j2;
         long j3;
-        long jMaybeAdjustSeekOffset;
-        long j4;
+        long jMaybeAdjustSeekOffset = 0;
+        long j4 = 0;
         int i2;
         Mp4Track[] mp4TrackArr;
         TrackSampleTable trackSampleTable;
@@ -894,7 +897,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
                 mp4TrackArr = this.tracks;
                 if (i2 < mp4TrackArr.length) {
                     break;
-                    break;
+
                 }
                 if (i2 != this.firstVideoTrackIndex) {
                     trackSampleTable = mp4TrackArr[i2].sampleTable;
@@ -910,6 +913,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
         SeekPoint seekPoint2 = new SeekPoint(j3, j2);
         if (j4 == C.TIME_UNSET) {
         }
+        return null;
     }
 
     @Override // androidx.media3.extractor.Extractor

@@ -131,7 +131,7 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
             public void run() {
                 do {
                     try {
-                    } catch (IOException e) {
+                    } catch (Exception e) {
                         RealWebSocket.this.failWebSocket(e, null);
                         return;
                     }
@@ -406,9 +406,9 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
     /* JADX WARN: Code duplicated, block: B:46:0x00a8 A[Catch: all -> 0x005d, TRY_ENTER, TryCatch #2 {all -> 0x005d, blocks: (B:26:0x0059, B:29:0x005f, B:31:0x0063, B:32:0x007f, B:38:0x008e, B:39:0x008f, B:41:0x0093, B:43:0x009e, B:46:0x00a8, B:47:0x00ad, B:33:0x0080, B:34:0x008a), top: B:55:0x0057, inners: #1 }] */
     /* JADX WARN: Code duplicated, block: B:53:0x0080 A[EXC_TOP_SPLITTER, SYNTHETIC] */
     public boolean writeOneFrame() {
-        Streams streams;
+        Streams streams = null;
         String str;
-        int i;
+        int i = 0;
         ByteString byteString;
         synchronized (this) {
             try {
@@ -494,7 +494,7 @@ public final class RealWebSocket implements WebSocket, WebSocketReader.FrameCall
                 }
                 i = -1;
             } catch (Throwable th2) {
-                throw th2;
+                try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }

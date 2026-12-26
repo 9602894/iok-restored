@@ -77,7 +77,7 @@ public abstract class RemoteGENASubscription extends GENASubscription<RemoteServ
         }
         this.currentSequence = unsignedIntegerFourBytes;
         for (StateVariableValue stateVariableValue : collection) {
-            this.currentValues.put(stateVariableValue.getStateVariable().getName(), (StateVariableValue<S>) stateVariableValue);
+            this.currentValues.put(stateVariableValue.getStateVariable().getName(), (StateVariableValue<RemoteService>) stateVariableValue);
         }
         eventReceived();
     }

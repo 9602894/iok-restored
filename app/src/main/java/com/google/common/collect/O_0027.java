@@ -85,7 +85,7 @@ public abstract class O_0027 extends O_0062 implements List, RandomAccess {
     @CanIgnoreReturnValue
     @DoNotCall("Always throws UnsupportedOperationException")
     @Deprecated
-    public final boolean addAll(int i, Collection<Object> collection) {
+    public final boolean addAll(int i, Collection collection) {
         throw new UnsupportedOperationException();
     }
 
@@ -288,7 +288,7 @@ public abstract class O_0027 extends O_0062 implements List, RandomAccess {
         }
         Object[] array = collection.toArray();
         O_0039.O_0006(array.length, array);
-        Arrays.sort(array, comparator);
+        Arrays.sort(array, (Comparator) comparator);
         return asImmutableList(array);
     }
 

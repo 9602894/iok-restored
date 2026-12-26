@@ -387,10 +387,10 @@ public class LinearLayoutCompat extends ViewGroup {
     /* JADX WARN: Code duplicated, block: B:48:0x0103  */
     public void layoutHorizontal(int i, int i2, int i3, int i4) {
         int paddingLeft;
-        int i5;
-        int i6;
-        int i7;
-        int baseline;
+        int i5 = 0;
+        int i6 = 0;
+        int i7 = 0;
+        int baseline = 0;
         int i8;
         int i9;
         int measuredHeight;
@@ -507,9 +507,9 @@ public class LinearLayoutCompat extends ViewGroup {
     /* JADX WARN: Code duplicated, block: B:31:0x00a2  */
     public void layoutVertical(int i, int i2, int i3, int i4) {
         int paddingTop;
-        int i5;
-        int i6;
-        int i7;
+        int i5 = 0;
+        int i6 = 0;
+        int i7 = 0;
         int paddingLeft = getPaddingLeft();
         int i8 = i3 - i;
         int paddingRight = i8 - getPaddingRight();
@@ -589,20 +589,20 @@ public class LinearLayoutCompat extends ViewGroup {
         int iMax;
         int i4;
         int i5;
-        int baseline;
+        int baseline = 0;
         int i6;
         int i7;
         int i8;
         int i9;
-        boolean z;
-        boolean z2;
+        boolean z = false;
+        boolean z2 = false;
         View view;
-        int i10;
+        int i10 = 0;
         boolean z3;
         int i11;
         int measuredHeight;
-        int childrenSkipCount;
-        int baseline2;
+        int childrenSkipCount = 0;
+        int baseline2 = 0;
         int i12;
         this.mTotalLength = 0;
         int virtualChildCount = getVirtualChildCount();
@@ -903,6 +903,7 @@ public class LinearLayoutCompat extends ViewGroup {
                         this.mTotalLength = Math.max(i31, getNextLocationOffset(virtualChildAt3) + virtualChildAt3.getMeasuredWidth() + i31 + ((LinearLayout.LayoutParams) layoutParams3).leftMargin + ((LinearLayout.LayoutParams) layoutParams3).rightMargin);
                     }
                     boolean z12 = mode2 != 1073741824 && ((LinearLayout.LayoutParams) layoutParams3).height == -1;
+                    boolean z13 = ((LinearLayout.LayoutParams) layoutParams3).height == -1;
                     int i32 = ((LinearLayout.LayoutParams) layoutParams3).topMargin + ((LinearLayout.LayoutParams) layoutParams3).bottomMargin;
                     int measuredHeight2 = virtualChildAt3.getMeasuredHeight() + i32;
                     iMax8 = Math.max(iMax8, measuredHeight2);
@@ -912,7 +913,6 @@ public class LinearLayoutCompat extends ViewGroup {
                     int iMax9 = Math.max(i27, i32);
                     if (z8) {
                         i5 = -1;
-                        boolean z13 = ((LinearLayout.LayoutParams) layoutParams3).height == -1;
                         if (z11 && (baseline = virtualChildAt3.getBaseline()) != i5) {
                             i6 = ((LinearLayout.LayoutParams) layoutParams3).gravity;
                             if (i6 < 0) {

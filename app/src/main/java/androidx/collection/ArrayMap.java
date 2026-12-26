@@ -374,7 +374,7 @@ public class ArrayMap<K, V> extends SimpleArrayMap<K, V> implements Map<K, V> {
                 tArr = (T[]) ((Object[]) Array.newInstance(tArr.getClass().getComponentType(), size));
             }
             for (int i = 0; i < size; i++) {
-                tArr[i] = ArrayMap.this.keyAt(i);
+                tArr[i] = (T) ArrayMap.this.keyAt(i);
             }
             if (tArr.length > size) {
                 tArr[size] = null;
@@ -497,7 +497,7 @@ public class ArrayMap<K, V> extends SimpleArrayMap<K, V> implements Map<K, V> {
                 tArr = (T[]) ((Object[]) Array.newInstance(tArr.getClass().getComponentType(), size));
             }
             for (int i = 0; i < size; i++) {
-                tArr[i] = ArrayMap.this.valueAt(i);
+                tArr[i] = (T) ArrayMap.this.valueAt(i);
             }
             if (tArr.length > size) {
                 tArr[size] = null;

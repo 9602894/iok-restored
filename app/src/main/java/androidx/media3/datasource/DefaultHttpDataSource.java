@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.zip.GZIPInputStream;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSource {
@@ -189,7 +190,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         }
 
         @Override // com.google.common.collect.O_0110, java.util.Map
-        public Set<Map.Entry<String, List<String>>> entrySet() {
+        public Set entrySet() {
             return O_0039.O_0015(super.entrySet(), new O_0009(0));
         }
 
@@ -212,7 +213,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         }
 
         @Override // com.google.common.collect.O_0110, java.util.Map
-        public Set<String> keySet() {
+        public Set keySet() {
             return O_0039.O_0015(super.keySet(), new O_0009(1));
         }
 
@@ -381,7 +382,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
 
     @Override // androidx.media3.datasource.DataSource
     @UnstableApi
-    public void close() {
+    public void close() throws java.io.IOException {
         try {
             InputStream inputStream = this.inputStream;
             if (inputStream != null) {
@@ -535,7 +536,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
 
     @VisibleForTesting
     public HttpURLConnection openConnection(URL url) {
-        return (HttpURLConnection) url.openConnection();
+        try { return (HttpURLConnection) url.openConnection(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.common.DataReader
@@ -583,7 +584,7 @@ public class DefaultHttpDataSource extends BaseDataSource implements HttpDataSou
         }
         map2.putAll(this.requestProperties.getSnapshot());
         map2.putAll(map);
-        for (Map.Entry entry : (Entry) map2.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map2.entrySet())) {
             httpURLConnectionOpenConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
         }
         String strBuildRangeRequestHeader = HttpUtil.buildRangeRequestHeader(j, j2);

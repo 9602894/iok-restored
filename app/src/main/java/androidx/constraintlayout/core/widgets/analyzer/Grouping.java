@@ -83,7 +83,7 @@ public class Grouping {
     /* JADX WARN: Code duplicated, block: B:179:0x0353  */
     public static boolean simpleSolvingPass(ConstraintWidgetContainer constraintWidgetContainer, BasicMeasure.Measurer measurer) {
         WidgetGroup widgetGroup;
-        WidgetGroup widgetGroup2;
+        WidgetGroup widgetGroup2 = null;
         ArrayList<ConstraintWidget> children = constraintWidgetContainer.getChildren();
         int size = children.size();
         int i = 0;
@@ -325,6 +325,7 @@ public class Grouping {
         widgetGroup2 = null;
         if (widgetGroup == null) {
         }
+        return false;
     }
 
     public static boolean validInGroup(ConstraintWidget.DimensionBehaviour dimensionBehaviour, ConstraintWidget.DimensionBehaviour dimensionBehaviour2, ConstraintWidget.DimensionBehaviour dimensionBehaviour3, ConstraintWidget.DimensionBehaviour dimensionBehaviour4) {

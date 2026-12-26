@@ -9,7 +9,7 @@ public final class ObjectLongMapKt {
     public static final <K> ObjectLongMap<K> emptyObjectLongMap() {
         MutableObjectLongMap<Object> mutableObjectLongMap = EmptyObjectLongMap;
         O_0007.O_0003(mutableObjectLongMap, "null cannot be cast to non-null type androidx.collection.ObjectLongMap<K of androidx.collection.ObjectLongMapKt.emptyObjectLongMap>");
-        return mutableObjectLongMap;
+        return (ObjectLongMap) mutableObjectLongMap;
     }
 
     public static final <K> MutableObjectLongMap<K> mutableObjectLongMapOf() {
@@ -19,7 +19,7 @@ public final class ObjectLongMapKt {
     public static final <K> ObjectLongMap<K> objectLongMap() {
         MutableObjectLongMap<Object> mutableObjectLongMap = EmptyObjectLongMap;
         O_0007.O_0003(mutableObjectLongMap, "null cannot be cast to non-null type androidx.collection.ObjectLongMap<K of androidx.collection.ObjectLongMapKt.objectLongMap>");
-        return mutableObjectLongMap;
+        return (ObjectLongMap) mutableObjectLongMap;
     }
 
     public static final <K> ObjectLongMap<K> objectLongMapOf(K k, long j) {

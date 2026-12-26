@@ -231,20 +231,16 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
         addOnConfigurationChangedListener(new Consumer() { // from class: androidx.fragment.app.O_0002
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ FragmentActivity f2239O_0002;
 
-            {
-                this.f2239O_0002 = this;
-            }
 
             @Override // androidx.core.util.Consumer
             public final void accept(Object obj) {
                 switch (i) {
                     case 0:
-                        this.f2239O_0002.lambda$init$1((Configuration) obj);
+                        FragmentActivity.this.lambda$init$1((Configuration) obj);
                         break;
                     default:
-                        this.f2239O_0002.lambda$init$2((Intent) obj);
+                        FragmentActivity.this.lambda$init$2((Intent) obj);
                         break;
                 }
             }
@@ -253,20 +249,16 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
         addOnNewIntentListener(new Consumer() { // from class: androidx.fragment.app.O_0002
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ FragmentActivity f2239O_0002;
 
-            {
-                this.f2239O_0002 = this;
-            }
 
             @Override // androidx.core.util.Consumer
             public final void accept(Object obj) {
                 switch (i2) {
                     case 0:
-                        this.f2239O_0002.lambda$init$1((Configuration) obj);
+                        FragmentActivity.this.lambda$init$1((Configuration) obj);
                         break;
                     default:
-                        this.f2239O_0002.lambda$init$2((Intent) obj);
+                        FragmentActivity.this.lambda$init$2((Intent) obj);
                         break;
                 }
             }
@@ -485,7 +477,7 @@ public class FragmentActivity extends ComponentActivity implements ActivityCompa
     }
 
     @Deprecated
-    public void startIntentSenderFromFragment(@NonNull Fragment fragment, @SuppressLint({"UnknownNullness"}) IntentSender intentSender, int i, @Nullable Intent intent, int i2, int i3, int i4, @Nullable Bundle bundle) {
+    public void startIntentSenderFromFragment(@NonNull Fragment fragment, @SuppressLint({"UnknownNullness"}) IntentSender intentSender, int i, @Nullable Intent intent, int i2, int i3, int i4, @Nullable Bundle bundle) throws IntentSender.SendIntentException {
         if (i == -1) {
             ActivityCompat.startIntentSenderForResult(this, intentSender, i, intent, i2, i3, i4, bundle);
         } else {

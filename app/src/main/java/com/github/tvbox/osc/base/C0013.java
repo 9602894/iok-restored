@@ -365,7 +365,7 @@ public class C0013 {
     /* JADX INFO: renamed from: ۟ۤۧۤ, reason: not valid java name and contains not printable characters */
     public static PackageInfo m132(Object obj, Object obj2, int i) {
         if (m114() > 0) {
-            return ((PackageManager) obj).getPackageInfo((String) obj2, i);
+            try { return ((PackageManager) obj).getPackageInfo((String) obj2, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return null;
     }

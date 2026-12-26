@@ -15,14 +15,7 @@ public final class O_0140 extends O_0108 {
     }
 
     @Override // com.google.common.collect.O_0108, com.google.common.collect.O_0128
-    public final O_0128 O_0001(Object obj) {
-        super.O_0001(obj);
-        return this;
-    }
-
-    @Override // com.google.common.collect.O_0108
-    /* JADX INFO: renamed from: O_0007 */
-    public final O_0108 O_0001(Object obj) {
+    public final O_0140 O_0001(Object obj) {
         super.O_0001(obj);
         return this;
     }

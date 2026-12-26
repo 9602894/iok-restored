@@ -27,7 +27,7 @@ public class TbsVersionController {
     }
 
     public static void checkVersion(Context context, CallBack callBack) {
-        throw new com.tencent.smtt.utils.a.a();
+        throw new com.tencent.smtt.utils.TbsUnsupportedException();
     }
 
     public static void setCheckInterval(IntervalChoice intervalChoice) {

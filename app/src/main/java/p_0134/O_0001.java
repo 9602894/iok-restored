@@ -4,6 +4,7 @@ import p_0023.O_0007;
 import android.webkit.JavascriptInterface;
 import com.quickjs.JSArray;
 import com.quickjs.JSObject;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 /* JADX INFO: loaded from: classes2.dex */
@@ -14,6 +15,9 @@ public abstract class O_0001 {
 
     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
     public final HashMap f1640O_0002 = new HashMap();
+
+    /* JADX INFO: renamed from: O_0003, reason: collision with root package name */
+    public ArrayList f1385O_0003;
 
     @JavascriptInterface
     public void clear() {

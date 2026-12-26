@@ -9,7 +9,7 @@ public final class O_0001 implements X509TrustManager {
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
-    public final /* synthetic */ int f872O_0001;
+    public /* synthetic */ int f872O_0001;
 
     @Override // javax.net.ssl.X509TrustManager
     public final void checkClientTrusted(X509Certificate[] x509CertificateArr, String str) {

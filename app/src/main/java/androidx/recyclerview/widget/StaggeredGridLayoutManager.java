@@ -408,7 +408,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
             } else {
                 addView(next, r9);
             }
-            measureChildWithDecorationsAndMargin(next, layoutParams, r9);
+            measureChildWithDecorationsAndMargin(next, layoutParams, (r9 != 0));
             if (layoutState.mLayoutDirection == 1) {
                 int maxEnd2 = layoutParams.mFullSpan ? getMaxEnd(endAfterPadding) : span2.getEndLine(endAfterPadding);
                 int decoratedMeasurement4 = this.mPrimaryOrientation.getDecoratedMeasurement(next) + maxEnd2;
@@ -633,7 +633,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
     /* JADX WARN: Code duplicated, block: B:31:? A[RETURN, SYNTHETIC] */
     private void handleUpdate(int i, int i2, int i3) {
         int i4;
-        int i5;
+        int i5 = 0;
         int lastChildPosition;
         int lastChildPosition2 = this.mShouldReverseLayout ? getLastChildPosition() : getFirstChildPosition();
         if (i3 == 8) {
@@ -875,7 +875,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
     /* JADX WARN: Code duplicated, block: B:18:0x004e  */
     private void updateLayoutState(int i, RecyclerView.State state) {
         int totalSpace;
-        int totalSpace2;
+        int totalSpace2 = 0;
         int targetScrollPosition;
         LayoutState layoutState = this.mLayoutState;
         boolean z = false;
@@ -1848,7 +1848,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
 
     /* JADX WARN: Code duplicated, block: B:86:0x0155  */
     private void onLayoutChildren(RecyclerView.Recycler recycler, RecyclerView.State state, boolean z) {
-        boolean z2;
+        boolean z2 = false;
         SavedState savedState;
         AnchorInfo anchorInfo = this.mAnchorInfo;
         if (!(this.mPendingSavedState == null && this.mPendingScrollPosition == -1) && state.getItemCount() == 0) {

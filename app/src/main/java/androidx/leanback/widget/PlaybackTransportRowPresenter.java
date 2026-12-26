@@ -396,10 +396,10 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
         /* JADX WARN: Code duplicated, block: B:39:0x00b1 A[LOOP:2: B:38:0x00af->B:39:0x00b1, LOOP_END] */
         /* JADX WARN: Code duplicated, block: B:44:0x00ac A[EDGE_INSN: B:44:0x00ac->B:37:0x00ac BREAK  A[LOOP:1: B:34:0x009c->B:36:0x00a4], SYNTHETIC] */
         public void updateThumbsInSeek(int i, boolean z) {
-            int iMin;
+            int iMin = 0;
             int i2;
             int i3;
-            int i4;
+            int i4 = 0;
             if (this.mThumbHeroIndex == i) {
                 return;
             }
@@ -473,7 +473,7 @@ public class PlaybackTransportRowPresenter extends PlaybackRowPresenter {
                 i3 = this.mThumbHeroIndex;
                 if (i6 < (i5 - i3) + iMax) {
                     break;
-                    break;
+
                 } else {
                     this.mThumbsBar.setThumbBitmap(i6, null);
                     i6++;

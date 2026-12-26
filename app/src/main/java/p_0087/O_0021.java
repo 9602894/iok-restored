@@ -175,7 +175,17 @@ public final class O_0021 extends p_0095.O_0009 {
     }
 
     @Override // p_0095.O_0009, p_0095.O_0001, org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
-    public final void doStop() throws Exception {
+    public final void doStop() {
+        try {
+            doStopImpl();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void doStopImpl() throws Exception {
         int i;
         org.eclipse.jetty.util.O_0012 o_0012 = new org.eclipse.jetty.util.O_0012();
         if (this.f1945O_0012 > 0) {

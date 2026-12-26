@@ -17,8 +17,8 @@ public abstract class O_0001 implements O_0012 {
     }
 
     @Override // kotlin.coroutines.O_0004
-    public O_0012 get(O_0014 o_0014) {
-        return com.bumptech.glide.O_0003.O_0009(this, o_0014);
+    public <E extends O_0012> E get(O_0014 o_0014) {
+        return (E) com.bumptech.glide.O_0003.O_0009(this, o_0014);
     }
 
     @Override // kotlin.coroutines.O_0012

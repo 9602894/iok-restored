@@ -725,7 +725,7 @@ public class WindowInsetsCompat {
         }
 
         public static int toPlatformType(int i) {
-            int iStatusBars;
+            int iStatusBars = 0;
             int i2 = 0;
             for (int i3 = 1; i3 <= 256; i3 <<= 1) {
                 if ((i & i3) != 0) {

@@ -175,7 +175,7 @@ public class UDA10DeviceDescriptorBinderSAXImpl extends UDA10DeviceDescriptorBin
             if (elementValueOrNullOf == null) {
                 return;
             }
-            endElement(elementValueOrNullOf);
+            try { endElement(elementValueOrNullOf); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // org.seamless.xml.O_0011
@@ -532,7 +532,7 @@ public class UDA10DeviceDescriptorBinderSAXImpl extends UDA10DeviceDescriptorBin
             new RootHandler(mutableDevice, o_0016);
             o_0016.parse(new InputSource(new StringReader(str.trim())));
             return (D) mutableDevice.build(d);
-        } catch (ValidationException e) {
+        } catch (Exception e) {
             throw e;
         } catch (Exception e2) {
             throw new DescriptorBindingException("Could not parse device descriptor: " + e2.toString(), e2);

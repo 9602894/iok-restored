@@ -10,7 +10,7 @@ public final /* synthetic */ class O_0005 implements O_0004 {
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
-    public final /* synthetic */ int f2713O_0001;
+    public /* synthetic */ int f2713O_0001;
 
     @Override // com.google.common.base.O_0004
     public final Object apply(Object obj) {

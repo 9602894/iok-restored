@@ -54,7 +54,7 @@ public class ReceivingAction extends ReceivingSync<StreamRequestMessage, StreamR
             logger.fine("Reading body of request message");
             getUpnpService().getConfiguration().getSoapActionProcessor().readBody(incomingActionRequestMessage, remoteActionInvocation);
             logger.fine("Executing on local service: " + remoteActionInvocation);
-            serviceControlResource.getModel().getExecutor(remoteActionInvocation.getAction()).execute(remoteActionInvocation);
+            try { serviceControlResource.getModel().getExecutor(remoteActionInvocation.getAction()).execute(remoteActionInvocation); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (remoteActionInvocation.getFailure() == null) {
                 outgoingActionResponseMessage = new OutgoingActionResponseMessage(remoteActionInvocation.getAction());
             } else {

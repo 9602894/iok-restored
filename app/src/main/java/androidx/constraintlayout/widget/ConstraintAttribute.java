@@ -115,8 +115,8 @@ public class ConstraintAttribute {
     }
 
     public static void parse(Context context, XmlPullParser xmlPullParser, HashMap<String, ConstraintAttribute> map) {
-        AttributeType attributeType;
-        Object objValueOf;
+        AttributeType attributeType = null;
+        Object objValueOf = null;
         TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(Xml.asAttributeSet(xmlPullParser), R.styleable.CustomAttribute);
         int indexCount = typedArrayObtainStyledAttributes.getIndexCount();
         String string = null;

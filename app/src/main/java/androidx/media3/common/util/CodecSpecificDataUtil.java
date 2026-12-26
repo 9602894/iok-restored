@@ -229,7 +229,7 @@ public final class CodecSpecificDataUtil {
 
     public static byte[] buildDolbyVisionInitializationData(int i, int i2) {
         int i3;
-        int i4;
+        int i4 = 0;
         byte[] bArr = new byte[24];
         if (i != 8) {
             if (i == 9) {

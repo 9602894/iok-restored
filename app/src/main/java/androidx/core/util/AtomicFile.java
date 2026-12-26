@@ -93,7 +93,7 @@ public class AtomicFile {
         if (this.mNewName.exists() && this.mBaseName.exists() && !this.mNewName.delete()) {
             Log.e(LOG_TAG, "Failed to delete outdated new file " + this.mNewName);
         }
-        return new FileInputStream(this.mBaseName);
+        try { return new FileInputStream(this.mBaseName); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @NonNull

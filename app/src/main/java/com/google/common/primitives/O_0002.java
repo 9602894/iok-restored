@@ -10,7 +10,7 @@ import javax.annotation.CheckForNull;
 public final class O_0002 extends AbstractList implements RandomAccess, Serializable {
     private final O_0006 parent;
 
-    public O_0002(O_0006 o_0006, O_0001 o_0001) {
+    public O_0002(O_0006 o_0006, Object o_0001) {
         this.parent = o_0006;
     }
 

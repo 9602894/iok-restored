@@ -68,7 +68,7 @@ public final class O_0008 extends O_0010 implements Iterator, kotlin.coroutines.
             kotlin.coroutines.O_0008 o_0008 = this.f4039O_0006;
             kotlin.jvm.internal.O_0007.O_0002(o_0008);
             this.f4039O_0006 = null;
-            o_0008.resumeWith(p_0048.O_0010.m1constructorimpl(p_0048.O_0013.f1681O_0001));
+            try { o_0008.resumeWith(p_0048.O_0010.m1constructorimpl(p_0048.O_0013.f1681O_0001)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

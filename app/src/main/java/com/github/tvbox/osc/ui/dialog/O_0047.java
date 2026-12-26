@@ -4,7 +4,9 @@ import p_0037.O_0134;
 
 /* JADX INFO: loaded from: classes.dex */
 public final /* synthetic */ class O_0047 implements O_0134, p_0044.O_0009 {
-    public O_0047(O_0060 arg0) {}
+    public O_0047(O_0060 arg0) {
+        this.f3305O_0001 = arg0;
+    }
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */

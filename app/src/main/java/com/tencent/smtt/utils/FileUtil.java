@@ -324,18 +324,14 @@ public class FileUtil {
                         channel.close();
                         return false;
                     } catch (Throwable th) {
-                        FileChannel fileChannel2 = channel;
-                        channel = channel2;
-                        
-                        fileChannel = fileChannel2;
+                        if (channel2 != null) {
+                            channel2.close();
+                        }
+                        if (channel != null) {
+                            channel.close();
+                        }
+                        throw th;
                     }
-                    if (channel != null) {
-                        channel.close();
-                    }
-                    if (fileChannel != null) {
-                        fileChannel.close();
-                    }
-                    throw th;
                 }
                 return false;
             } catch (Throwable th2) {
@@ -344,6 +340,7 @@ public class FileUtil {
         } else {
             return false;
         }
+        return false;
     }
 
     public static FileLock a(Context context, FileOutputStream fileOutputStream) {
@@ -356,9 +353,10 @@ public class FileUtil {
                 return fileLockTryLock;
             }
             return null;
-        } catch (OverlappingFileLockException | Exception e2) {
+        } catch (Exception e2) {
             e2.printStackTrace();
         }
+        return null;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -406,8 +404,9 @@ public class FileUtil {
                 }
             } catch (Throwable th2) {
             }
-        } catch (IOException e3) {
+        } catch (Exception e3) {
         }
+        return false;
     }
 
     public static synchronized void a(Context context, FileLock fileLock) {
@@ -542,7 +541,7 @@ public class FileUtil {
             return false;
         }
         if (file.isFile()) {
-            return b(file, file2, fileFilter, aVar);
+            try { return b(file, file2, fileFilter, aVar); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         File[] fileArrListFiles = file.listFiles(fileFilter);
         if (fileArrListFiles == null) {
@@ -589,6 +588,7 @@ public class FileUtil {
             }
         } catch (Throwable th2) {
         }
+        return true;
     }
 
     @SuppressLint({"InlinedApi"})
@@ -596,7 +596,7 @@ public class FileUtil {
         return a(str, str2, Build.CPU_ABI, Build.CPU_ABI2, PropertyUtils.getQuickly("ro.product.cpu.upgradeabi", "armeabi"));
     }
 
-    private static boolean a(String str, String str2, String str3, String str4, b bVar) throws Throwable {
+    private static boolean a(String str, String str2, String str3, String str4, b bVar) {
         ZipFile zipFile = null;
         try {
             ZipFile zipFile2 = new ZipFile(str);
@@ -651,16 +651,17 @@ public class FileUtil {
             }
         } catch (Throwable th3) {
         }
+        return false;
     }
 
     private static boolean a(String str, final String str2, String str3, String str4, String str5) {
         return a(str, str3, str4, str5, new b() { // from class: com.tencent.smtt.utils.FileUtil.1
             @Override // com.tencent.smtt.utils.FileUtil.b
-            public boolean a(InputStream inputStream, ZipEntry zipEntry, String str6) throws Exception {
+            public boolean a(InputStream inputStream, ZipEntry zipEntry, String str6) {
                 try {
                     return FileUtil.b(inputStream, zipEntry, str2, str6);
-                } catch (Exception e2) {
-                    throw new Exception("copyFileIfChanged Exception", e2);
+                } catch (Throwable e2) {
+                    throw new RuntimeException("copyFileIfChanged Exception", e2);
                 }
             }
         });

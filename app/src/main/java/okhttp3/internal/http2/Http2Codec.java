@@ -150,7 +150,7 @@ public final class Http2Codec implements HttpCodec {
 
     @Override // okhttp3.internal.http.HttpCodec
     public void finishRequest() {
-        this.stream.getSink().close();
+        try { this.stream.getSink().close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okhttp3.internal.http.HttpCodec

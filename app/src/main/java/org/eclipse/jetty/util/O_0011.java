@@ -6,6 +6,14 @@ import java.util.StringTokenizer;
 
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class O_0011 extends StringTokenizer {
+    public O_0011(String str) {
+        super(str);
+    }
+
+    public O_0011(String str, String str2, boolean z) {
+        super(str, str2, z);
+    }
+
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public static final char[] f4483O_0001;
@@ -56,7 +64,7 @@ public abstract class O_0011 extends StringTokenizer {
                     }
                     stringBuffer.append('\"');
                     return stringBuffer.toString();
-                } catch (IOException e) {
+                } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
             }

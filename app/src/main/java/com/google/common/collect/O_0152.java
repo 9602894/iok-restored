@@ -5,7 +5,9 @@ import java.util.Set;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0152 extends O_0173 {
-    public O_0152(int arg0) {}
+    public O_0152() { super(); }
+
+    public O_0152(int arg0) { super(arg0); }
 
     @Override // com.google.common.collect.O_0173
     public final int O_0002(Iterable iterable) {

@@ -114,7 +114,7 @@ public class ListRowPresenter extends RowPresenter {
         public void run(Presenter.ViewHolder viewHolder) {
             if (viewHolder instanceof ViewHolder) {
                 HorizontalGridView gridView = ((ViewHolder) viewHolder).getGridView();
-                ViewHolderTask viewHolderTask = this.mItemTask != null ? new ViewHolderTask() { // from class: androidx.leanback.widget.ListRowPresenter.SelectItemViewHolderTask.1
+                androidx.leanback.widget.ViewHolderTask viewHolderTask = this.mItemTask != null ? new androidx.leanback.widget.ViewHolderTask() { // from class: androidx.leanback.widget.ListRowPresenter.SelectItemViewHolderTask.1
                     final Presenter.ViewHolderTask itemTask;
 
                     {

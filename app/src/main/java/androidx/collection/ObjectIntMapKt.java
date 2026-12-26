@@ -9,7 +9,7 @@ public final class ObjectIntMapKt {
     public static final <K> ObjectIntMap<K> emptyObjectIntMap() {
         MutableObjectIntMap<Object> mutableObjectIntMap = EmptyObjectIntMap;
         O_0007.O_0003(mutableObjectIntMap, "null cannot be cast to non-null type androidx.collection.ObjectIntMap<K of androidx.collection.ObjectIntMapKt.emptyObjectIntMap>");
-        return mutableObjectIntMap;
+        return (ObjectIntMap) mutableObjectIntMap;
     }
 
     public static final <K> MutableObjectIntMap<K> mutableObjectIntMapOf() {
@@ -19,7 +19,7 @@ public final class ObjectIntMapKt {
     public static final <K> ObjectIntMap<K> objectIntMap() {
         MutableObjectIntMap<Object> mutableObjectIntMap = EmptyObjectIntMap;
         O_0007.O_0003(mutableObjectIntMap, "null cannot be cast to non-null type androidx.collection.ObjectIntMap<K of androidx.collection.ObjectIntMapKt.objectIntMap>");
-        return mutableObjectIntMap;
+        return (ObjectIntMap) mutableObjectIntMap;
     }
 
     public static final <K> ObjectIntMap<K> objectIntMapOf(K k, int i) {

@@ -12,7 +12,6 @@ public final class O_0040 implements Comparable<O_0040>, java.io.Serializable, E
     public final String name() { return this.name; }
     public final int ordinal() { return this.ordinal; }
     public int compareTo(O_0040 other) { return Integer.compare(this.ordinal, other.ordinal); }
-    public String toString() { return this.name; }
     public static final O_0040 INSTANCE;
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */

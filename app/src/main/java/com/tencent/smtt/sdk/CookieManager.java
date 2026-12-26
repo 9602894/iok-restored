@@ -9,8 +9,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 public class CookieManager {
     public static String LOGTAG = "CookieManager";
     private static CookieManager c;
-    CopyOnWriteArrayList<b> a;
-    a b = com.tencent.smtt.sdk.a.MODE_NONE;
+    CopyOnWriteArrayList<b> aList;
+    a b = a.MODE_NONE;
     private boolean d = false;
 
     public enum a {
@@ -73,11 +73,11 @@ public class CookieManager {
 
     public synchronized void a() {
         try {
-            CopyOnWriteArrayList<b> copyOnWriteArrayList = this.a;
+            CopyOnWriteArrayList<b> copyOnWriteArrayList = this.aList;
             if (copyOnWriteArrayList != null && copyOnWriteArrayList.size() != 0) {
                 u uVarA = u.a();
                 if (uVarA == null || !uVarA.b()) {
-                    for (b bVar : this.a) {
+                    for (b bVar : this.aList) {
                         int i = bVar.a;
                         if (i != 1) {
                             if (i == 2) {
@@ -94,7 +94,7 @@ public class CookieManager {
                         }
                     }
                 } else {
-                    for (b bVar2 : this.a) {
+                    for (b bVar2 : this.aList) {
                         int i2 = bVar2.a;
                         if (i2 == 1) {
                             setCookie(bVar2.b, bVar2.c, bVar2.d);
@@ -103,7 +103,7 @@ public class CookieManager {
                         }
                     }
                 }
-                this.a.clear();
+                this.aList.clear();
             }
         } catch (Throwable th) {
             throw th;
@@ -181,7 +181,7 @@ public class CookieManager {
 
     @Deprecated
     public void removeAllCookie() {
-        CopyOnWriteArrayList<b> copyOnWriteArrayList = this.a;
+        CopyOnWriteArrayList<b> copyOnWriteArrayList = this.aList;
         if (copyOnWriteArrayList != null) {
             copyOnWriteArrayList.clear();
         }
@@ -197,7 +197,7 @@ public class CookieManager {
     }
 
     public void removeAllCookies(ValueCallback<Boolean> valueCallback) {
-        CopyOnWriteArrayList<b> copyOnWriteArrayList = this.a;
+        CopyOnWriteArrayList<b> copyOnWriteArrayList = this.aList;
         if (copyOnWriteArrayList != null) {
             copyOnWriteArrayList.clear();
         }
@@ -306,10 +306,10 @@ public class CookieManager {
                     bVar.b = str;
                     bVar.c = str2;
                     bVar.d = valueCallback;
-                    if (this.a == null) {
-                        this.a = new CopyOnWriteArrayList<>();
+                    if (this.aList == null) {
+                        this.aList = new CopyOnWriteArrayList<>();
                     }
-                    this.a.add(bVar);
+                    this.aList.add(bVar);
                 }
                 if (checkSysCoreNotExist()) {
                 } else {
@@ -343,10 +343,10 @@ public class CookieManager {
                 bVar.b = str;
                 bVar.c = str2;
                 bVar.d = null;
-                if (this.a == null) {
-                    this.a = new CopyOnWriteArrayList<>();
+                if (this.aList == null) {
+                    this.aList = new CopyOnWriteArrayList<>();
                 }
-                this.a.add(bVar);
+                this.aList.add(bVar);
             }
             if (checkSysCoreNotExist()) {
                 return;

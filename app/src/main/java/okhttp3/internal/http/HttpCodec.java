@@ -4,6 +4,8 @@ import okhttp3.Request;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
 import okio.Sink;
+import java.io.IOException;
+import java.net.ProtocolException;
 
 /* JADX INFO: loaded from: classes2.dex */
 public interface HttpCodec {

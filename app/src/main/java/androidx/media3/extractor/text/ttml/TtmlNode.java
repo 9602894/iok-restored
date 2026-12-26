@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class TtmlNode {
@@ -330,7 +331,7 @@ public final class TtmlNode {
 
     public List<Cue> getCues(long j, Map<String, TtmlStyle> map, Map<String, TtmlRegion> map2, Map<String, String> map3) {
         ArrayList<Pair> arrayList = new ArrayList();
-        traverseForImage(j, this.regionId, arrayList);
+        traverseForImage(j, this.regionId, (List) arrayList);
         TreeMap treeMap = new TreeMap();
         traverseForText(j, false, this.regionId, treeMap);
         traverseForStyle(j, map, map2, this.regionId, treeMap);
@@ -344,7 +345,7 @@ public final class TtmlNode {
                 arrayList2.add(new Cue.Builder().setBitmap(bitmapDecodeByteArray).setPosition(ttmlRegion.position).setPositionAnchor(0).setLine(ttmlRegion.line, 0).setLineAnchor(ttmlRegion.lineAnchor).setSize(ttmlRegion.width).setBitmapHeight(ttmlRegion.height).setVerticalType(ttmlRegion.verticalType).build());
             }
         }
-        for (Map.Entry entry : (Entry) treeMap.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (treeMap.entrySet())) {
             TtmlRegion ttmlRegion2 = (TtmlRegion) Assertions.checkNotNull(map2.get(entry.getKey()));
             Cue.Builder builder = (Cue.Builder) entry.getValue();
             cleanUpText((SpannableStringBuilder) Assertions.checkNotNull(builder.getText()));

@@ -69,7 +69,7 @@ public class Chain {
         ConstraintAnchor constraintAnchor2;
         SolverVariable solverVariable3;
         Object r5 = null;
-        SolverVariable solverVariable4;
+        SolverVariable solverVariable4 = null;
         float f;
         int size;
         ConstraintAnchor constraintAnchor3;
@@ -441,6 +441,6 @@ public class Chain {
         if (solverVariable20 == null || r5 == null) {
             return;
         }
-        linearSystem.addCentering(constraintAnchor27.mSolverVariable, solverVariable20, constraintAnchor27.getMargin(), 0.5f, r5, constraintAnchor28.mSolverVariable, constraintWidget4.mListAnchors[i22].getMargin(), 5);
+        linearSystem.addCentering(constraintAnchor27.mSolverVariable, solverVariable20, constraintAnchor27.getMargin(), 0.5f, (SolverVariable) r5, constraintAnchor28.mSolverVariable, constraintWidget4.mListAnchors[i22].getMargin(), 5);
     }
 }

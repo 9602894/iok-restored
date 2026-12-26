@@ -270,7 +270,7 @@ abstract class SpecialEffectsController {
                 while (it.hasNext()) {
                     it.next().onStart();
                 }
-                for (Operation operation : new ArrayList(this.mRunningOperations)) {
+                for (Operation operation : (Iterable<Operation>) (Iterable) (new ArrayList(this.mRunningOperations))) {
                     if (FragmentManager.isLoggingEnabled(2)) {
                         StringBuilder sb = new StringBuilder();
                         sb.append("SpecialEffectsController: ");
@@ -281,7 +281,7 @@ abstract class SpecialEffectsController {
                     }
                     operation.cancel();
                 }
-                for (Operation operation2 : new ArrayList(this.mPendingOperations)) {
+                for (Operation operation2 : (Iterable<Operation>) (Iterable) (new ArrayList(this.mPendingOperations))) {
                     if (FragmentManager.isLoggingEnabled(2)) {
                         StringBuilder sb2 = new StringBuilder();
                         sb2.append("SpecialEffectsController: ");

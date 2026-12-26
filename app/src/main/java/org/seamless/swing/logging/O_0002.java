@@ -11,7 +11,7 @@ public final class O_0002 {
     public final String f4515O_0001;
 
     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-    public final List f4516O_0002;
+    public List f4516O_0002;
 
     public O_0002(String str, O_0001[] o_0001Arr) {
         this.f4516O_0002 = new ArrayList();

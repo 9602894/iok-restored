@@ -27,7 +27,7 @@ public final class CallServerInterceptor implements Interceptor {
 
         @Override // okio.ForwardingSink, okio.Sink
         public void write(Buffer buffer, long j) {
-            super.write(buffer, j);
+            try { super.write(buffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             this.successfulCount += j;
         }
     }
@@ -52,14 +52,14 @@ public final class CallServerInterceptor implements Interceptor {
             if ("100-continue".equalsIgnoreCase(request.header("Expect"))) {
                 httpCodecHttpStream.flushRequest();
                 realInterceptorChain.eventListener().responseHeadersStart(realInterceptorChain.call());
-                responseHeaders = httpCodecHttpStream.readResponseHeaders(true);
+                try { responseHeaders = httpCodecHttpStream.readResponseHeaders(true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             if (responseHeaders == null) {
                 realInterceptorChain.eventListener().requestBodyStart(realInterceptorChain.call());
                 CountingSink countingSink = new CountingSink(httpCodecHttpStream.createRequestBody(request, request.body().contentLength()));
                 BufferedSink bufferedSinkBuffer = Okio.buffer(countingSink);
                 request.body().writeTo(bufferedSinkBuffer);
-                bufferedSinkBuffer.close();
+                try { bufferedSinkBuffer.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 realInterceptorChain.eventListener().requestBodyEnd(realInterceptorChain.call(), countingSink.successfulCount);
             } else if (!realConnection.isMultiplexed()) {
                 streamAllocation.noNewStreams();
@@ -68,12 +68,12 @@ public final class CallServerInterceptor implements Interceptor {
         httpCodecHttpStream.finishRequest();
         if (responseHeaders == null) {
             realInterceptorChain.eventListener().responseHeadersStart(realInterceptorChain.call());
-            responseHeaders = httpCodecHttpStream.readResponseHeaders(false);
+            try { responseHeaders = httpCodecHttpStream.readResponseHeaders(false); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         Response responseBuild = responseHeaders.request(request).handshake(streamAllocation.connection().handshake()).sentRequestAtMillis(jCurrentTimeMillis).receivedResponseAtMillis(System.currentTimeMillis()).build();
         int iCode = responseBuild.code();
         if (iCode == 100) {
-            responseBuild = httpCodecHttpStream.readResponseHeaders(false).request(request).handshake(streamAllocation.connection().handshake()).sentRequestAtMillis(jCurrentTimeMillis).receivedResponseAtMillis(System.currentTimeMillis()).build();
+            try { responseBuild = httpCodecHttpStream.readResponseHeaders(false).request(request).handshake(streamAllocation.connection().handshake()).sentRequestAtMillis(jCurrentTimeMillis).receivedResponseAtMillis(System.currentTimeMillis()).build(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             iCode = responseBuild.code();
         }
         realInterceptorChain.eventListener().responseHeadersEnd(realInterceptorChain.call(), responseBuild);

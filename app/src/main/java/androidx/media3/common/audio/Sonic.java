@@ -115,7 +115,7 @@ final class Sonic {
     }
 
     private void changeSpeed(double d) {
-        int iInsertPitchPeriod;
+        int iInsertPitchPeriod = 0;
         int i = this.inputFrameCount;
         if (i < this.maxRequiredFrameCount) {
             return;

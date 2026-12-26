@@ -30,6 +30,7 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import okhttp3.ResponseBody;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi
@@ -156,7 +157,7 @@ public class OkHttpDataSource extends BaseDataSource implements HttpDataSource {
         }
         map.putAll(this.requestProperties.getSnapshot());
         map.putAll(dataSpec.httpRequestHeaders);
-        for (Map.Entry entry : (Entry) map.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map.entrySet())) {
             builderUrl.header((String) entry.getKey(), (String) entry.getValue());
         }
         String strBuildRangeRequestHeader = HttpUtil.buildRangeRequestHeader(j, j2);
@@ -300,7 +301,7 @@ public class OkHttpDataSource extends BaseDataSource implements HttpDataSource {
                 }
                 try {
                     byteArray = Util.toByteArray((InputStream) Assertions.checkNotNull(this.responseByteStream));
-                } catch (IOException unused) {
+                } catch (Exception unused) {
                     byteArray = Util.EMPTY_BYTE_ARRAY;
                 }
                 byte[] bArr = byteArray;

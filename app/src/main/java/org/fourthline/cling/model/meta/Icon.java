@@ -114,35 +114,32 @@ public class Icon implements Validatable {
         return arrayList;
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     public Icon(String str, int i, int i2, int i3, URL url) {
-        URI uri;
-        O_0003 o_0003 = O_0007.f4533O_0001;
+        this(str, i, i2, i3, toUri(url));
+    }
+
+    private static URI toUri(URL url) {
         if (url == null) {
-            uri = null;
-        } else {
-            try {
-                uri = url.toURI();
-            } catch (URISyntaxException e) {
-        this(str, i, i2, i3, new File(uri));
-                throw new RuntimeException(e);
-            }
+            return null;
+        }
+        try {
+            return url.toURI();
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static byte[] readFile(File file) throws IOException {
+        try (FileInputStream fileInputStream = new FileInputStream(file)) {
+            return p_0168.O_0003.O_0001(fileInputStream);
         }
     }
 
     public Icon(String str, int i, int i2, int i3, File file) throws IOException {
-            this(str, i, i2, i3, file.getName(), p_0168.O_0003.O_0001(fileInputStream));
-        int i4 = p_0168.O_0003.f2139O_0001;
-        FileInputStream fileInputStream = new FileInputStream(file);
-        try {
-            fileInputStream.close();
-        } catch (Throwable th) {
-            fileInputStream.close();
-            throw th;
-        }
+        this(str, i, i2, i3, file.getName(), readFile(file));
     }
 
-    public Icon(String str, int i, int i2, int i3, String str2, InputStream inputStream) {
+    public Icon(String str, int i, int i2, int i3, String str2, InputStream inputStream) throws IOException {
         this(str, i, i2, i3, str2, p_0168.O_0003.O_0001(inputStream));
     }
 

@@ -153,7 +153,7 @@ final class MinimalEncoder {
             /* JADX INFO: Access modifiers changed from: private */
             public int getSize(Version version) {
                 int characterCountIndicator;
-                int i;
+                int i = 0;
                 int characterCountBits = this.mode.getCharacterCountBits(version);
                 int i2 = characterCountBits + 4;
                 int i3 = AnonymousClass1.$SwitchMap$com$google$zxing$qrcode$decoder$Mode[this.mode.ordinal()];
@@ -333,7 +333,7 @@ final class MinimalEncoder {
     }
 
     public static ResultList encode(String str, Version version, Charset charset, boolean z, ErrorCorrectionLevel errorCorrectionLevel) {
-        return new MinimalEncoder(str, charset, z, errorCorrectionLevel).encode(version);
+        try { return new MinimalEncoder(str, charset, z, errorCorrectionLevel).encode(version); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static int getCompactedOrdinal(Mode mode) {

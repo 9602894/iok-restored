@@ -156,7 +156,7 @@ public class MttLoader {
                     }
                 } catch (Exception unused6) {
                 }
-            } catch (PackageManager.NameNotFoundException unused7) {
+            } catch (Exception unused7) {
                 packageInfo = packageManager.getPackageInfo("com.tencent.mtt.x86", 0);
                 browserInfo.packageName = "com.tencent.mtt.x86";
                 browserInfo.browserType = 2;
@@ -220,7 +220,7 @@ public class MttLoader {
         if (browserInfo.ver >= j2) {
             return true;
         }
-        return z;
+        return z = null;
     }
 
     public static boolean isSupportQBScheme(Context context) {
@@ -272,7 +272,7 @@ public class MttLoader {
     /* JADX WARN: Instruction removed from duplicated block: B:34:0x0080, please report this as an issue */
     public static boolean openDocWithQb(Context context, String str, int i, String str2, String str3, HashMap<String, String> map, Bundle bundle) {
         Uri uriA;
-        String str4;
+        String str4 = null;
         Set<String> setKeySet;
         try {
             Intent intent = new Intent("com.tencent.QQBrowser.action.sdk.document");
@@ -497,7 +497,7 @@ public class MttLoader {
     }
 
     public static int loadUrl(Context context, String str, HashMap<String, String> map, String str2, WebView webView) {
-        boolean z;
+        boolean z = false;
         PackageInfo packageInfo;
         StringBuilder sb = new StringBuilder(QQBROWSER_SCHEME);
         boolean z2 = false;

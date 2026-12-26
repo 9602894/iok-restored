@@ -29,7 +29,7 @@ public final class BackgroundThreadStateHandler<T> {
     /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ void lambda$setStateInBackground$2(Object obj) {
         if (this.pendingOperations == 0) {
-            updateStateInForeground(obj);
+            updateStateInForeground((T) obj);
         }
     }
 
@@ -39,7 +39,7 @@ public final class BackgroundThreadStateHandler<T> {
         int i = this.pendingOperations - 1;
         this.pendingOperations = i;
         if (i == 0) {
-            updateStateInForeground(obj);
+            updateStateInForeground((T) obj);
         }
     }
 

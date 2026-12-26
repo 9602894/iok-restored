@@ -185,8 +185,6 @@ class SuggestionsAdapter extends ResourceCursorAdapter implements View.OnClickLi
             Log.w(LOG_TAG, "Icon not found: " + uri + ", " + e3.getMessage());
             return null;
         }
-        Log.w(LOG_TAG, "Icon not found: " + uri + ", " + e3.getMessage());
-        return null;
     }
 
     private Drawable getDrawableFromResourceValue(String str) {

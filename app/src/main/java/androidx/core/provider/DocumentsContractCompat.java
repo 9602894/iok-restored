@@ -49,7 +49,7 @@ public final class DocumentsContractCompat {
 
         @DoNotInline
         public static Uri createDocument(ContentResolver contentResolver, Uri uri, String str, String str2) {
-            return DocumentsContract.createDocument(contentResolver, uri, str, str2);
+            try { return DocumentsContract.createDocument(contentResolver, uri, str, str2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @DoNotInline
@@ -59,7 +59,7 @@ public final class DocumentsContractCompat {
 
         @DoNotInline
         public static Uri renameDocument(@NonNull ContentResolver contentResolver, @NonNull Uri uri, @NonNull String str) {
-            return DocumentsContract.renameDocument(contentResolver, uri, str);
+            try { return DocumentsContract.renameDocument(contentResolver, uri, str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -75,7 +75,7 @@ public final class DocumentsContractCompat {
 
         @DoNotInline
         public static boolean removeDocument(ContentResolver contentResolver, Uri uri, Uri uri2) {
-            return DocumentsContract.removeDocument(contentResolver, uri, uri2);
+            try { return DocumentsContract.removeDocument(contentResolver, uri, uri2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -135,7 +135,7 @@ public final class DocumentsContractCompat {
     }
 
     public static boolean removeDocument(@NonNull ContentResolver contentResolver, @NonNull Uri uri, @NonNull Uri uri2) {
-        return Build.VERSION.SDK_INT >= 24 ? DocumentsContractApi24Impl.removeDocument(contentResolver, uri, uri2) : DocumentsContract.deleteDocument(contentResolver, uri);
+        try { return Build.VERSION.SDK_INT >= 24 ? DocumentsContractApi24Impl.removeDocument(contentResolver, uri, uri2) : DocumentsContract.deleteDocument(contentResolver, uri); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Nullable

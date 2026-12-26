@@ -62,7 +62,7 @@ public final class O_0063 implements O_0057 {
 
     /* JADX WARN: Type inference failed for: r0v0, types: [boolean, int] */
     public final boolean O_0005() {
-        return this._isCompleting;
+        return this._isCompleting != 0;
     }
 
     public final boolean O_0009() {
@@ -107,6 +107,6 @@ public final class O_0063 implements O_0057 {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r1v3, types: [boolean, int] */
     public final String toString() {
-        return "Finishing[cancelling=" + O_0006() + ", completing=" + ((boolean) this._isCompleting) + ", rootCause=" + ((Throwable) this._rootCause) + ", exceptions=" + this._exceptionsHolder + ", list=" + this.f4113O_0001 + ']';
+        return "Finishing[cancelling=" + O_0006() + ", completing=" + (this._isCompleting != 0) + ", rootCause=" + ((Throwable) this._rootCause) + ", exceptions=" + this._exceptionsHolder + ", list=" + this.f4113O_0001 + ']';
     }
 }

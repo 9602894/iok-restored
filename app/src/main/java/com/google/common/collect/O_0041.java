@@ -52,11 +52,6 @@ public final class O_0041 extends O_0110 implements NavigableMap {
         return o_0059Reverse;
     }
 
-    @Override // com.google.common.collect.O_0160
-    public final Object delegate() {
-        return this.f3444O_0006;
-    }
-
     @Override // java.util.NavigableMap
     public final NavigableSet descendingKeySet() {
         O_0055 o_0055 = this.f3444O_0006;

@@ -167,7 +167,7 @@ class AsynchronousMediaCodecBufferEnqueuer implements MediaCodecBufferEnqueuer {
         if (this.started) {
             try {
                 flushHandlerThread();
-            } catch (InterruptedException e) {
+            } catch (Exception e) {
                 Thread.currentThread().interrupt();
                 throw new IllegalStateException(e);
             }

@@ -287,7 +287,7 @@ public final class C$Gson$Types {
         }
         if (!cls.isInterface()) {
             while (cls != Object.class) {
-                Class<? super Object> superclass = cls.getSuperclass();
+                Class<? super Object> superclass = (Class) cls.getSuperclass();
                 if (superclass == cls2) {
                     return cls.getGenericSuperclass();
                 }
@@ -357,7 +357,7 @@ public final class C$Gson$Types {
 
     public static Type resolve(Type type, Class<?> cls, Type type2) {
         Type type3;
-        WildcardType wildcardType;
+        WildcardType wildcardType = null;
         Type type4 = type2;
         while (type4 instanceof TypeVariable) {
             TypeVariable typeVariable = (TypeVariable) type4;

@@ -17,7 +17,7 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
         @Override // com.google.gson.TypeAdapterFactory
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
             if (typeToken.getRawType() == Object.class) {
-                return new ObjectTypeAdapter(gson);
+                return (TypeAdapter) new ObjectTypeAdapter(gson);
             }
             return null;
         }
@@ -99,7 +99,7 @@ public final class ObjectTypeAdapter extends TypeAdapter<Object> {
         }
         TypeAdapter adapter = this.gson.getAdapter(obj.getClass());
         if (!(adapter instanceof ObjectTypeAdapter)) {
-            adapter.write(jsonWriter, obj);
+            try { adapter.write(jsonWriter, obj); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
             jsonWriter.beginObject();
             jsonWriter.endObject();

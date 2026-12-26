@@ -117,7 +117,7 @@ public class ForwardingRenderer implements Renderer {
 
     @Override // androidx.media3.exoplayer.Renderer
     public void render(long j, long j2) {
-        this.renderer.render(j, j2);
+        try { this.renderer.render(j, j2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.Renderer

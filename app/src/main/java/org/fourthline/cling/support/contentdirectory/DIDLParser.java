@@ -474,7 +474,8 @@ public class DIDLParser extends O_0016 {
     public Document buildDOM(DIDLContent dIDLContent, boolean z) {
         DocumentBuilderFactory documentBuilderFactoryNewInstance = DocumentBuilderFactory.newInstance();
         documentBuilderFactoryNewInstance.setNamespaceAware(true);
-        Document documentNewDocument = documentBuilderFactoryNewInstance.newDocumentBuilder().newDocument();
+        Document documentNewDocument = null;
+        try { documentNewDocument = documentBuilderFactoryNewInstance.newDocumentBuilder().newDocument(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         generateRoot(dIDLContent, documentNewDocument, z);
         return documentNewDocument;
     }
@@ -813,7 +814,7 @@ public class DIDLParser extends O_0016 {
             if (resourceAsStream != null) {
                 resourceAsStream.close();
             }
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -832,6 +833,6 @@ public class DIDLParser extends O_0016 {
     }
 
     public String generate(DIDLContent dIDLContent, boolean z) {
-        return documentToString(buildDOM(dIDLContent, z), true);
+        try { return documentToString(buildDOM(dIDLContent, z), true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

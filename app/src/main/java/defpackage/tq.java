@@ -33,16 +33,11 @@ public final class tq {
         initWeatherColorConfig(context);
         AlertDialog alertDialogCreate = new AlertDialog.Builder(context).setMessage("正在获取天气...").setCancelable(false).create();
         alertDialogCreate.setOnShowListener(new DialogInterface.OnShowListener() { // from class: tq.100000000
-            private final AlertDialog val$loadingDialog;
-
-            {
-                this.val$loadingDialog = alertDialogCreate;
-            }
 
             @Override // android.content.DialogInterface.OnShowListener
             public void onShow(DialogInterface dialogInterface) {
-                this.val$loadingDialog.getWindow().getDecorView().setBackgroundColor(Color.parseColor(tq.c));
-                TextView textView = (TextView) this.val$loadingDialog.findViewById(R.id.message);
+                alertDialogCreate.getWindow().getDecorView().setBackgroundColor(Color.parseColor(tq.c));
+                TextView textView = (TextView) alertDialogCreate.findViewById(R.id.message);
                 if (textView != null) {
                     textView.setTextColor(Color.parseColor(tq.b));
                 }
@@ -50,42 +45,24 @@ public final class tq {
         });
         alertDialogCreate.show();
         new Thread(new Runnable() { // from class: tq.100000002
-            private final Context val$c;
-            private final AlertDialog val$loadingDialog;
-
-            {
-                this.val$c = context;
-                this.val$loadingDialog = alertDialogCreate;
-            }
 
             @Override // java.lang.Runnable
             public void run() {
                 String fullWeather;
-                String weatherApiUrl = tq.readWeatherApiUrl(this.val$c);
+                String weatherApiUrl = tq.readWeatherApiUrl(context);
                 if (weatherApiUrl.isEmpty()) {
-                    fullWeather = new StringBuffer().append(new StringBuffer().append("接口地址为空\n请在 /").append(this.val$c.getApplicationInfo().loadLabel(this.val$c.getPackageManager()).toString()).toString()).append("/配置/天气预报接口.txt 中填写天气接口").toString();
+                    fullWeather = new StringBuffer().append(new StringBuffer().append("接口地址为空\n请在 /").append(context.getApplicationInfo().loadLabel(context.getPackageManager()).toString()).toString()).append("/配置/天气预报接口.txt 中填写天气接口").toString();
                 } else {
                     fullWeather = tq.getFullWeather(tq.getCityByIP(), weatherApiUrl);
                 }
                 new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: tq.100000002.100000001
-                    private final AnonymousClass100000002 this$0;
-                    private final Context val$c;
-                    private final AlertDialog val$loadingDialog;
-                    private final String val$weatherInfo;
-
-                    {
-                        this.this$0 = this;
-                        this.val$loadingDialog = alertDialog;
-                        this.val$c = context;
-                        this.val$weatherInfo = fullWeather;
-                    }
 
                     @Override // java.lang.Runnable
                     public void run() {
-                        if (this.val$loadingDialog.isShowing()) {
-                            this.val$loadingDialog.dismiss();
+                        if (alertDialogCreate.isShowing()) {
+                            alertDialogCreate.dismiss();
                         }
-                        tq.showWeatherDialog(this.val$c, this.val$weatherInfo);
+                        tq.showWeatherDialog(context, fullWeather);
                     }
                 });
             }
@@ -498,17 +475,12 @@ public final class tq {
         builder.setTitle("今日天气").setView(textView).setPositiveButton("关闭", (DialogInterface.OnClickListener) null).setCancelable(true);
         AlertDialog alertDialogCreate = builder.create();
         alertDialogCreate.setOnShowListener(new DialogInterface.OnShowListener() { // from class: tq.100000003
-            private final AlertDialog val$dialog;
-
-            {
-                this.val$dialog = alertDialogCreate;
-            }
 
             @Override // android.content.DialogInterface.OnShowListener
             public void onShow(DialogInterface dialogInterface) {
-                this.val$dialog.getWindow().getDecorView().setBackgroundColor(Color.parseColor(tq.c));
-                this.val$dialog.getButton(-1).setTextColor(Color.parseColor(tq.a));
-                TextView textView2 = (TextView) this.val$dialog.findViewById(this.val$dialog.getContext().getResources().getIdentifier("alertTitle", TtmlNode.ATTR_ID, "android"));
+                alertDialogCreate.getWindow().getDecorView().setBackgroundColor(Color.parseColor(tq.c));
+                alertDialogCreate.getButton(-1).setTextColor(Color.parseColor(tq.a));
+                TextView textView2 = (TextView) alertDialogCreate.findViewById(alertDialogCreate.getContext().getResources().getIdentifier("alertTitle", TtmlNode.ATTR_ID, "android"));
                 if (textView2 != null) {
                     textView2.setTextColor(Color.parseColor(tq.b));
                 }

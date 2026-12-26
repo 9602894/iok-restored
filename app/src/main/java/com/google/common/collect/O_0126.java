@@ -4,7 +4,7 @@ import java.util.NoSuchElementException;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0126 extends O_0046 {
-    public O_0126(String arg0) {}
+    public O_0126(String arg0) { super(arg0); }
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
@@ -55,7 +55,7 @@ public final class O_0126 extends O_0046 {
     }
 
     // com.google.common.collect.O_0046
-    public boolean isLessThan(Comparable<?> comparable) {
+    public boolean isLessThan(Comparable comparable) {
         return true;
     }
 
@@ -86,5 +86,10 @@ public final class O_0126 extends O_0046 {
     @Override // com.google.common.collect.O_0046
     public O_0046 withUpperBoundType(O_0045 o_0045, O_0067 o_0067) {
         throw new AssertionError("this statement should be unreachable");
+    }
+
+    @Override // java.lang.Comparable
+    public int compareTo(Object obj) {
+        return compareTo((O_0046) obj);
     }
 }

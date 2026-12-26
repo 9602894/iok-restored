@@ -76,7 +76,8 @@ final class RtpExtractor implements Extractor {
     @Override // androidx.media3.extractor.Extractor
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) {
         Assertions.checkNotNull(this.output);
-        int i = extractorInput.read(this.rtpPacketScratchBuffer.getData(), 0, RtpPacket.MAX_SIZE);
+        int i = 0;
+        try { i = extractorInput.read(this.rtpPacketScratchBuffer.getData(), 0, RtpPacket.MAX_SIZE); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (i == -1) {
             return -1;
         }
@@ -122,7 +123,7 @@ final class RtpExtractor implements Extractor {
                     this.playbackStartTimeUs = C.TIME_UNSET;
                 }
             } catch (Throwable th) {
-                throw th;
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return 0;

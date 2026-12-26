@@ -160,7 +160,7 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
 
     @Nullable
     public static MediaMetricsListener create(Context context) {
-        MediaMetricsManager mediaMetricsManagerO_0001 = O_0040.O_0001(context.getSystemService("media_metrics"));
+        MediaMetricsManager mediaMetricsManagerO_0001 = (MediaMetricsManager) context.getSystemService("media_metrics");
         if (mediaMetricsManagerO_0001 == null) {
             return null;
         }
@@ -319,7 +319,7 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
             int errorCodeFromPlatformDiagnosticsInfo = Util.getErrorCodeFromPlatformDiagnosticsInfo(((MediaDrm.MediaDrmStateException) th2).getDiagnosticInfo());
             return new ErrorInfo(getDrmErrorCode(errorCodeFromPlatformDiagnosticsInfo), errorCodeFromPlatformDiagnosticsInfo);
         }
-        if (androidx.media3.common.util.O_0008.O_0025(th2)) {
+        if (th2 instanceof android.media.MediaDrmResetException) {
             return new ErrorInfo(27, 0);
         }
         if (th2 instanceof NotProvisionedException) {
@@ -522,7 +522,7 @@ public final class MediaMetricsListener implements AnalyticsListener, PlaybackSe
             }
         }
         if (events.contains(2) && this.metricsBuilder != null && (drmInitData = getDrmInitData(player.getCurrentTracks().getGroups())) != null) {
-            O_0040.O_0012(Util.castNonNull(this.metricsBuilder)).setDrmType(getDrmType(drmInitData));
+            Util.castNonNull(this.metricsBuilder).setDrmType(getDrmType(drmInitData));
         }
         if (events.contains(1011)) {
             this.audioUnderruns++;

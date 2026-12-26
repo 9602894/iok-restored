@@ -205,6 +205,11 @@ public final class O_0026 extends RecyclerView.Adapter {
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    public final void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
+        onBindViewHolder(viewHolder, i, java.util.Collections.emptyList());
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public final void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i, List list) {
         int i2;
         O_0031 o_0031 = (O_0031) viewHolder;

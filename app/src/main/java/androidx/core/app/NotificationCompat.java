@@ -2641,9 +2641,7 @@ public class NotificationCompat {
         public void apply(NotificationBuilderWithBuilderAccessor notificationBuilderWithBuilderAccessor) {
             int i = Build.VERSION.SDK_INT;
             CharSequence defaultText = null;
-            callStyleForIncomingCall = null;
             Notification.CallStyle callStyleForIncomingCall = null;
-            defaultText = null;
             if (i < 31) {
                 Notification.Builder builder = notificationBuilderWithBuilderAccessor.getBuilder();
                 Person person = this.mPerson;
@@ -3153,7 +3151,7 @@ public class NotificationCompat {
         @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
         public RemoteViews applyStandardTemplate(boolean z, int i, boolean z2) {
             boolean z3;
-            boolean z4;
+            boolean z4 = false;
             CharSequence charSequence;
             int i2;
             int i3;
@@ -3624,7 +3622,7 @@ public class NotificationCompat {
         public Builder extend(@NonNull Builder builder) {
             Bundle bundle = new Bundle();
             if (!this.mActions.isEmpty()) {
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.mActions.size());
+                ArrayList<Parcelable> arrayList = new ArrayList<>(this.mActions.size());
                 Iterator<Action> it = this.mActions.iterator();
                 while (it.hasNext()) {
                     arrayList.add(getActionFromActionCompat(it.next()));

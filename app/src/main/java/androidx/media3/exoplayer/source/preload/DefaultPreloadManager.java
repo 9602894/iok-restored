@@ -54,11 +54,10 @@ public final class DefaultPreloadManager extends BasePreloadManager<Integer, Def
 
         /* JADX WARN: Illegal instructions before constructor call */
         public Builder(final Context context, TargetPreloadStatusControl<Integer, PreloadStatus> targetPreloadStatusControl) {
-            final int i = 0;
-            super(new RankingDataComparator(), targetPreloadStatusControl, p_0047.O_0001.O_0018(new O_0026() { // from class: androidx.media3.exoplayer.source.preload.O_0009
+            super(new RankingDataComparator(), targetPreloadStatusControl, p_0047.O_0001.O_0018(new O_0026() {
                 @Override // com.google.common.base.O_0026
                 public final Object get() {
-                    switch (i) {
+                    switch (0) {
                         case 0:
                             return DefaultPreloadManager.Builder.lambda$new$0(context);
                         case 1:

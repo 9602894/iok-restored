@@ -116,7 +116,7 @@ public final class AudioFocusRequestCompat {
             Util.postOrRun(this.handler, new Runnable() { // from class: androidx.media3.common.audio.O_0001
                 @Override // java.lang.Runnable
                 public final void run() {
-                    AudioFocusRequestCompat.this.lambda$onAudioFocusChange$0(i);
+                    OnAudioFocusChangeListenerHandlerCompat.this.lambda$onAudioFocusChange$0(i);
                 }
             });
         }
@@ -141,7 +141,7 @@ public final class AudioFocusRequestCompat {
     }
 
     public Builder buildUpon() {
-        return new Builder();
+        return new Builder(this);
     }
 
     public boolean equals(@Nullable Object obj) {
@@ -161,7 +161,7 @@ public final class AudioFocusRequestCompat {
 
     @RequiresApi(26)
     public AudioFocusRequest getAudioFocusRequest() {
-        return androidx.emoji2.text.flatbuffer.O_0001.O_0004(Assertions.checkNotNull(this.frameworkAudioFocusRequest));
+        return (AudioFocusRequest) Assertions.checkNotNull(this.frameworkAudioFocusRequest);
     }
 
     public Handler getFocusChangeHandler() {

@@ -33,7 +33,7 @@ public final class Pipe {
                     pipe2.sinkClosed = true;
                     pipe2.buffer.notifyAll();
                 } catch (Throwable th) {
-                    throw th;
+                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
         }
@@ -50,7 +50,7 @@ public final class Pipe {
                         throw new IOException("source is closed");
                     }
                 } catch (Throwable th) {
-                    throw th;
+                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
         }
@@ -83,7 +83,7 @@ public final class Pipe {
                         }
                     }
                 } catch (Throwable th) {
-                    throw th;
+                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
         }
@@ -122,7 +122,7 @@ public final class Pipe {
                     Pipe.this.buffer.notifyAll();
                     return j2;
                 } catch (Throwable th) {
-                    throw th;
+                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
         }

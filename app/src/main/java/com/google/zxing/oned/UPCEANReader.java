@@ -49,7 +49,7 @@ public abstract class UPCEANReader extends OneDReader {
             return false;
         }
         int i = length - 1;
-        return getStandardUPCEANChecksum(charSequence.subSequence(0, i)) == Character.digit(charSequence.charAt(i), 10);
+        try { return getStandardUPCEANChecksum(charSequence.subSequence(0, i)) == Character.digit(charSequence.charAt(i), 10); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static int decodeDigit(BitArray bitArray, int[] iArr, int i, int[][] iArr2) throws NotFoundException {
@@ -71,7 +71,7 @@ public abstract class UPCEANReader extends OneDReader {
     }
 
     public static int[] findGuardPattern(BitArray bitArray, int i, boolean z, int[] iArr) {
-        return findGuardPattern(bitArray, i, z, iArr, new int[iArr.length]);
+        try { return findGuardPattern(bitArray, i, z, iArr, new int[iArr.length]); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static int[] findStartGuardPattern(BitArray bitArray) throws NotFoundException {
@@ -127,7 +127,7 @@ public abstract class UPCEANReader extends OneDReader {
 
     @Override // com.google.zxing.oned.OneDReader
     public Result decodeRow(int i, BitArray bitArray, Map<DecodeHintType, ?> map) {
-        return decodeRow(i, bitArray, findStartGuardPattern(bitArray), map);
+        try { return decodeRow(i, bitArray, findStartGuardPattern(bitArray), map); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public abstract BarcodeFormat getBarcodeFormat();
@@ -204,7 +204,7 @@ public abstract class UPCEANReader extends OneDReader {
             result.putAllMetadata(resultDecodeRow.getResultMetadata());
             result.addResultPoints(resultDecodeRow.getResultPoints());
             length = resultDecodeRow.getText().length();
-        } catch (ReaderException unused) {
+        } catch (Exception unused) {
             length = 0;
         }
         int[] iArr2 = map != null ? (int[]) map.get(DecodeHintType.ALLOWED_EAN_EXTENSIONS) : null;

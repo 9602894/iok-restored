@@ -380,23 +380,23 @@ public class ConstraintWidget {
     /* JADX WARN: Code duplicated, block: B:98:0x0168  */
     private void applyConstraints(LinearSystem linearSystem, boolean z, boolean z2, boolean z3, boolean z4, SolverVariable solverVariable, SolverVariable solverVariable2, DimensionBehaviour dimensionBehaviour, boolean z5, ConstraintAnchor constraintAnchor, ConstraintAnchor constraintAnchor2, int i, int i2, int i3, int i4, float f, boolean z6, boolean z7, boolean z8, boolean z9, boolean z10, int i5, int i6, int i7, int i8, float f2, boolean z11) {
         int i9;
-        boolean z12;
+        boolean z12 = false;
         int iMin;
         int i10;
         int i11;
-        int i12;
+        int i12 = 0;
         boolean z13;
         ConstraintAnchor.Type type;
         ConstraintAnchor.Type type2;
         SolverVariable solverVariableCreateObjectVariable;
         SolverVariable solverVariableCreateObjectVariable2;
         int i13;
-        char c;
+        char c = 0;
         boolean z14;
         ConstraintAnchor constraintAnchor3;
-        int i14;
-        int i15;
-        int i16;
+        int i14 = 0;
+        int i15 = 0;
+        int i16 = 0;
         boolean z15;
         boolean z16;
         boolean z17;
@@ -405,7 +405,7 @@ public class ConstraintWidget {
         ConstraintWidget constraintWidget;
         boolean z19;
         ConstraintWidget constraintWidget2;
-        int iMax;
+        int iMax = 0;
         int margin;
         int iMin2;
         int i18;
@@ -1327,11 +1327,11 @@ public class ConstraintWidget {
         int i4;
         SolverVariable solverVariable;
         SolverVariable solverVariable2;
-        int i5;
-        int i6;
-        char c;
+        int i5 = 0;
+        int i6 = 0;
+        char c = 0;
         ConstraintWidget constraintWidget3;
-        boolean z9;
+        boolean z9 = false;
         boolean z10;
         boolean z11;
         VerticalWidgetRun verticalWidgetRun;
@@ -1717,7 +1717,7 @@ public class ConstraintWidget {
                             if (constraintAnchor5.mTarget != null) {
                                 linearSystem.addEquality(solverVariable3, solverVariable5, getBaselineDistance(), i5);
                                 linearSystem.addEquality(solverVariable3, linearSystem.createObjectVariable(constraintWidget3.mBaseline.mTarget), constraintWidget3.mBaseline.getMargin(), i5);
-                                if (z3 != 0) {
+                                if (z3) {
                                     linearSystem.addGreaterThan(solverVariableCreateObjectVariable8, linearSystem.createObjectVariable(constraintWidget3.mBottom), i6, 5);
                                 }
                                 z11 = false;
@@ -2736,7 +2736,7 @@ public class ConstraintWidget {
   0x0087: PHI (r0v2 int) = (r0v1 int), (r0v0 int), (r0v0 int), (r0v0 int), (r0v0 int), (r0v0 int) binds: [B:39:0x0086, B:36:0x007f, B:24:0x0051, B:26:0x0057, B:28:0x0063, B:30:0x0067] A[DONT_GENERATE, DONT_INLINE]] */
     /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:40:0x0087 -> B:41:0x0088). Please report as a decompilation issue!!! */
     public void setDimensionRatio(String str) {
-        float fAbs;
+        float fAbs = 0;
         int i = 0;
         if (str == null || str.length() == 0) {
             this.mDimensionRatio = 0.0f;

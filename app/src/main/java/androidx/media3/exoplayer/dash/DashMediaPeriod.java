@@ -621,7 +621,7 @@ final class DashMediaPeriod implements MediaPeriod, SequenceableLoader.Callback<
 
     @Override // androidx.media3.exoplayer.source.MediaPeriod
     public void maybeThrowPrepareError() {
-        this.manifestLoaderErrorThrower.maybeThrowError();
+        try { this.manifestLoaderErrorThrower.maybeThrowError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.source.chunk.ChunkSampleStream.ReleaseCallback

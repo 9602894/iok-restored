@@ -35,7 +35,7 @@ public class PlaybackTransportRowView extends LinearLayout {
 
     @Override // android.view.ViewGroup, android.view.ViewParent
     public View focusSearch(View view, int i) {
-        View childAt;
+        View childAt = null;
         if (view != null) {
             if (i == 33) {
                 for (int iIndexOfChild = indexOfChild(getFocusedChild()) - 1; iIndexOfChild >= 0; iIndexOfChild--) {
@@ -53,7 +53,7 @@ public class PlaybackTransportRowView extends LinearLayout {
                             childAt = getChildAt(iIndexOfChild2);
                         }
                     } while (!childAt.hasFocusable());
-                    return childAt;
+                    return childAt = null;
                 }
                 if ((i == 17 || i == 66) && (getFocusedChild() instanceof ViewGroup)) {
                     return FocusFinder.getInstance().findNextFocus((ViewGroup) getFocusedChild(), view, i);

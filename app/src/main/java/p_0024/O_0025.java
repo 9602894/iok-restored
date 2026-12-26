@@ -8,7 +8,8 @@ public class O_0025 extends O_0001 {
 
     /* JADX WARN: Illegal instructions before constructor call */
     public O_0025(O_0008 o_0008) {
-        super(2, !(O_0001) o_0008.O_0019());
+        super(2, !o_0008.O_0009());
+        O_0001 o_0001 = (O_0001) o_0008;
         this.f1746O_0013 = o_0001.buffer();
         O_0038(o_0001.f1711O_0006);
         O_0029(o_0001.f1710O_0003);
@@ -112,6 +113,10 @@ public class O_0025 extends O_0001 {
 
     public O_0025() {
         super(2, true);
+    }
+
+    public O_0025(int i, boolean z) {
+        super(i, z);
     }
 
     @Override // p_0024.O_0001, p_0024.O_0008

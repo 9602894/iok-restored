@@ -34,7 +34,9 @@ public final class O_0259 extends O_0059 implements Serializable {
     }
 
     // java.util.Comparator
-    public int compare(Iterable<Object> iterable, Iterable<Object> iterable2) {
+    public int compare(Object obj, Object obj2) {
+        Iterable<Object> iterable = (Iterable<Object>) obj;
+        Iterable<Object> iterable2 = (Iterable<Object>) obj2;
         Iterator<Object> it = iterable.iterator();
         Iterator<Object> it2 = iterable2.iterator();
         while (it.hasNext()) {

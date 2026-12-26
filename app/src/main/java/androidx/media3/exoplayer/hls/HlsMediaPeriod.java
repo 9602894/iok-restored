@@ -181,11 +181,11 @@ final class HlsMediaPeriod implements MediaPeriod, HlsPlaylistTracker.PlaylistEv
     private void buildAndPrepareMainSampleStreamWrapper(HlsMultivariantPlaylist hlsMultivariantPlaylist, long j, List<HlsSampleStreamWrapper> list, List<int[]> list2, Map<String, DrmInitData> map) {
         int i;
         boolean z;
-        boolean z2;
+        boolean z2 = false;
         Uri[] uriArr;
         Format[] formatArr;
         int[] iArr;
-        int i2;
+        int i2 = 0;
         int i3;
         int i4;
         int size = hlsMultivariantPlaylist.variants.size();
@@ -526,7 +526,7 @@ final class HlsMediaPeriod implements MediaPeriod, HlsPlaylistTracker.PlaylistEv
             TrackGroup trackGroup = exoTrackSelection.getTrackGroup();
             int iIndexOf = trackGroups.indexOf(trackGroup);
             if (iIndexOf == -1) {
-                var r14 = z;
+                int r14 = z ? 1 : 0;
                 while (true) {
                     HlsSampleStreamWrapper[] hlsSampleStreamWrapperArr = this.sampleStreamWrappers;
                     if (r14 >= hlsSampleStreamWrapperArr.length) {

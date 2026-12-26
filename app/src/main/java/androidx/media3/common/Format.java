@@ -782,7 +782,7 @@ public final class Format {
 
     @UnstableApi
     public Builder buildUpon() {
-        return new Builder();
+        return new Builder(this);
     }
 
     @UnstableApi

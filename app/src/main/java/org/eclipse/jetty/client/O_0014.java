@@ -25,10 +25,10 @@ public final class O_0014 extends org.eclipse.jetty.util.component.O_0003 implem
     public final ConcurrentHashMap f4230O_0010;
 
     /* JADX INFO: renamed from: O_0007, reason: collision with root package name */
-    public org.eclipse.jetty.util.component.O_0001 f4231O_0007;
+    public p_0102.O_0005 f4231O_0007;
 
     /* JADX INFO: renamed from: O_0012, reason: collision with root package name */
-    public org.eclipse.jetty.util.component.O_0001 f4232O_0012;
+    public O_0007 f4232O_0012;
 
     /* JADX INFO: renamed from: O_0014, reason: collision with root package name */
     public final long f4233O_0014;
@@ -125,16 +125,16 @@ public final class O_0014 extends org.eclipse.jetty.util.component.O_0003 implem
             this.f4231O_0007 = o_0012;
             O_0013(o_0012, true);
         }
-        org.eclipse.jetty.util.component.O_0001 o_0021 = i == 2 ? new O_0021(this) : new O_0019(this);
+        O_0007 o_0021 = i == 2 ? new O_0021(this) : new O_0019(this);
         this.f4232O_0012 = o_0021;
         O_0013(o_0021, true);
-        super.doStart();
+        try { super.doStart(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.f4231O_0007.dispatch(new O_0010(this));
     }
 
     @Override // org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
     public final void doStop() {
-        for (O_0013 o_0013 : (O_0013) this.f4230O_0010.values()) {
+        for (O_0013 o_0013 : (Iterable<O_0013>) (Iterable) (this.f4230O_0010.values())) {
             synchronized (o_0013) {
                 try {
                     Iterator it = o_0013.f4242O_0002.iterator();
@@ -148,8 +148,8 @@ public final class O_0014 extends org.eclipse.jetty.util.component.O_0003 implem
         }
         this.f4236O_0011.O_0001();
         this.f4237O_0015.O_0001();
-        super.doStop();
-        org.eclipse.jetty.util.component.O_0001 o_0001 = this.f4231O_0007;
+        try { super.doStop(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        p_0102.O_0005 o_0001 = this.f4231O_0007;
         if (o_0001 instanceof O_0012) {
             O_0004(o_0001);
             this.f4231O_0007 = null;

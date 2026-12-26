@@ -309,7 +309,7 @@ public abstract class SimpleBasePlayer extends BasePlayer {
         }
 
         public Builder buildUpon() {
-            return new Builder();
+            return new Builder(this);
         }
 
         public boolean equals(@Nullable Object obj) {
@@ -448,7 +448,7 @@ public abstract class SimpleBasePlayer extends BasePlayer {
         }
 
         public Builder buildUpon() {
-            return new Builder();
+            return new Builder(this);
         }
 
         public boolean equals(@Nullable Object obj) {
@@ -586,52 +586,52 @@ public abstract class SimpleBasePlayer extends BasePlayer {
     }
 
     public static final class State {
-        public final PositionSupplier adBufferedPositionMsSupplier;
-        public final PositionSupplier adPositionMsSupplier;
-        public final AudioAttributes audioAttributes;
-        public final Player.Commands availableCommands;
-        public final PositionSupplier contentBufferedPositionMsSupplier;
-        public final PositionSupplier contentPositionMsSupplier;
-        public final int currentAdGroupIndex;
-        public final int currentAdIndexInAdGroup;
-        public final CueGroup currentCues;
-        public final int currentMediaItemIndex;
-        public final MediaMetadata currentMetadata;
-        public final Tracks currentTracks;
-        public final DeviceInfo deviceInfo;
+        public PositionSupplier adBufferedPositionMsSupplier;
+        public PositionSupplier adPositionMsSupplier;
+        public AudioAttributes audioAttributes;
+        public Player.Commands availableCommands;
+        public PositionSupplier contentBufferedPositionMsSupplier;
+        public PositionSupplier contentPositionMsSupplier;
+        public int currentAdGroupIndex;
+        public int currentAdIndexInAdGroup;
+        public CueGroup currentCues;
+        public int currentMediaItemIndex;
+        public MediaMetadata currentMetadata;
+        public Tracks currentTracks;
+        public DeviceInfo deviceInfo;
 
         @IntRange(from = MediaDescriptionCompat.BT_FOLDER_TYPE_MIXED)
-        public final int deviceVolume;
-        public final long discontinuityPositionMs;
-        public final boolean hasPositionDiscontinuity;
-        public final boolean isDeviceMuted;
-        public final boolean isLoading;
-        public final long maxSeekToPreviousPositionMs;
-        public final boolean newlyRenderedFirstFrame;
-        public final boolean playWhenReady;
-        public final int playWhenReadyChangeReason;
-        public final PlaybackParameters playbackParameters;
-        public final int playbackState;
-        public final int playbackSuppressionReason;
+        public int deviceVolume;
+        public long discontinuityPositionMs;
+        public boolean hasPositionDiscontinuity;
+        public boolean isDeviceMuted;
+        public boolean isLoading;
+        public long maxSeekToPreviousPositionMs;
+        public boolean newlyRenderedFirstFrame;
+        public boolean playWhenReady;
+        public int playWhenReadyChangeReason;
+        public PlaybackParameters playbackParameters;
+        public int playbackState;
+        public int playbackSuppressionReason;
 
         @Nullable
-        public final PlaybackException playerError;
-        public final MediaMetadata playlistMetadata;
-        public final int positionDiscontinuityReason;
-        public final int repeatMode;
-        public final long seekBackIncrementMs;
-        public final long seekForwardIncrementMs;
-        public final boolean shuffleModeEnabled;
-        public final Size surfaceSize;
-        public final Metadata timedMetadata;
-        public final Timeline timeline;
-        public final PositionSupplier totalBufferedDurationMsSupplier;
-        public final TrackSelectionParameters trackSelectionParameters;
-        private final boolean usesDerivedMediaMetadata;
-        public final VideoSize videoSize;
+        public PlaybackException playerError;
+        public MediaMetadata playlistMetadata;
+        public int positionDiscontinuityReason;
+        public int repeatMode;
+        public long seekBackIncrementMs;
+        public long seekForwardIncrementMs;
+        public boolean shuffleModeEnabled;
+        public Size surfaceSize;
+        public Metadata timedMetadata;
+        public Timeline timeline;
+        public PositionSupplier totalBufferedDurationMsSupplier;
+        public TrackSelectionParameters trackSelectionParameters;
+        private boolean usesDerivedMediaMetadata;
+        public VideoSize videoSize;
 
         @FloatRange(from = 0.0d, to = 1.0d)
-        public final float volume;
+        public float volume;
 
         public static final class Builder {
             private PositionSupplier adBufferedPositionMsSupplier;
@@ -1031,7 +1031,7 @@ public abstract class SimpleBasePlayer extends BasePlayer {
         }
 
         public Builder buildUpon() {
-            return new Builder();
+            return new Builder(this);
         }
 
         public boolean equals(@Nullable Object obj) {
@@ -1081,7 +1081,7 @@ public abstract class SimpleBasePlayer extends BasePlayer {
         /* JADX WARN: Code duplicated, block: B:81:0x018b  */
         /* JADX WARN: Code duplicated, block: B:90:0x01b2  */
         private State(Builder builder) {
-            boolean z;
+            boolean z = false;
             PositionSupplier positionSupplierO_0001;
             PositionSupplier positionSupplierO_00012;
             Tracks tracks = builder.currentTracks;
@@ -1930,18 +1930,10 @@ public abstract class SimpleBasePlayer extends BasePlayer {
         final int mediaItemTransitionReason = getMediaItemTransitionReason(state2, state, positionDiscontinuityReason, z2, this.window);
         if (!zEquals) {
             final int timelineChangeReason = getTimelineChangeReason(state2.timeline, state.timeline, this.window);
-            final int i = 1;
-            this.listeners.queueEvent(0, new ListenerSet.Event() { // from class: androidx.media3.common.O_0011
+            this.listeners.queueEvent(0, new ListenerSet.Event() {
                 @Override // androidx.media3.common.util.ListenerSet.Event
                 public final void invoke(Object obj) {
-                    switch (i) {
-                        case 0:
-                            ((Player.Listener) obj).onMediaItemTransition((MediaItem) state, timelineChangeReason);
-                            break;
-                        default:
-                            SimpleBasePlayer.lambda$updateStateAndInformListeners$32((SimpleBasePlayer.State) state, timelineChangeReason, (Player.Listener) obj);
-                            break;
-                    }
+                    SimpleBasePlayer.lambda$updateStateAndInformListeners$32(state, timelineChangeReason, (Player.Listener) obj);
                 }
             });
         }
@@ -1950,18 +1942,10 @@ public abstract class SimpleBasePlayer extends BasePlayer {
         }
         if (mediaItemTransitionReason != -1) {
             final MediaItem mediaItem = state.timeline.isEmpty() ? null : state.timeline.getWindow(getCurrentMediaItemIndexInternal(state), this.window).mediaItem;
-            final int i2 = 0;
-            this.listeners.queueEvent(1, new ListenerSet.Event() { // from class: androidx.media3.common.O_0011
+            this.listeners.queueEvent(1, new ListenerSet.Event() {
                 @Override // androidx.media3.common.util.ListenerSet.Event
                 public final void invoke(Object obj) {
-                    switch (i2) {
-                        case 0:
-                            ((Player.Listener) obj).onMediaItemTransition((MediaItem) mediaItem, mediaItemTransitionReason);
-                            break;
-                        default:
-                            SimpleBasePlayer.lambda$updateStateAndInformListeners$32((SimpleBasePlayer.State) mediaItem, mediaItemTransitionReason, (Player.Listener) obj);
-                            break;
-                    }
+                    ((Player.Listener) obj).onMediaItemTransition(mediaItem, mediaItemTransitionReason);
                 }
             });
         }

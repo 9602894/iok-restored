@@ -36,7 +36,7 @@ final class TimeOffsetMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
 
         @Override // androidx.media3.exoplayer.source.SampleStream
         public void maybeThrowError() {
-            this.sampleStream.maybeThrowError();
+            try { this.sampleStream.maybeThrowError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // androidx.media3.exoplayer.source.SampleStream
@@ -113,7 +113,7 @@ final class TimeOffsetMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
 
     @Override // androidx.media3.exoplayer.source.MediaPeriod
     public void maybeThrowPrepareError() {
-        this.mediaPeriod.maybeThrowPrepareError();
+        try { this.mediaPeriod.maybeThrowPrepareError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.source.MediaPeriod.Callback

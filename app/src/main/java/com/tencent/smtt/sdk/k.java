@@ -250,7 +250,7 @@ class k {
 
     private boolean n() {
         HttpURLConnection httpURLConnection;
-        boolean z;
+        boolean z = false;
         boolean z2 = Apn.getApnType(this.g) == 3;
         TbsLog.i(TbsDownloader.LOGTAG, "[TbsApkDwonloader.detectWifiNetworkAvailable] isWifi=" + z2);
         if (z2) {
@@ -302,7 +302,7 @@ class k {
             this.A = false;
             this.z.sendMessageDelayed(this.z.obtainMessage(TbsListener.ErrorCode.STARTDOWNLOAD_API_LEVEL_BELOW_FROYO, null), 120000L);
         }
-        return z;
+        return z = null;
     }
 
     public void b() {
@@ -456,7 +456,7 @@ class k {
                 return;
             }
         }
-        Thread.sleep(j);
+        try { Thread.sleep(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static void a(Context context) {
@@ -487,7 +487,8 @@ class k {
     }
 
     private void a(String str) throws ProtocolException {
-        URL url = new URL(str);
+        URL url = null;
+        try { url = new URL(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         HttpURLConnection httpURLConnection = this.t;
         if (httpURLConnection != null) {
             try {
@@ -496,7 +497,8 @@ class k {
                 TbsLog.e(TbsDownloader.LOGTAG, "[initHttpRequest] mHttpRequest.disconnect() Throwable:" + th.toString());
             }
         }
-        HttpURLConnection httpURLConnection2 = (HttpURLConnection) url.openConnection();
+        HttpURLConnection httpURLConnection2 = null;
+        try { httpURLConnection2 = (HttpURLConnection) url.openConnection(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.t = httpURLConnection2;
         httpURLConnection2.setRequestProperty("User-Agent", TbsDownloader.b(this.g));
         this.t.setRequestProperty(O_0001.HEAD_KEY_ACCEPT_ENCODING, "identity");

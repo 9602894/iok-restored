@@ -3,7 +3,7 @@ package kotlinx.coroutines;
 import kotlin.jvm.functions.Function1;
 
 /* JADX INFO: loaded from: classes2.dex */
-public final class O_0083 extends kotlin.jvm.internal.O_0012 implements Function1 {
+public final class O_0083 extends kotlin.jvm.internal.O_0012 implements Function1<kotlin.coroutines.O_0012, O_0045> {
     public static final O_0083 INSTANCE = new O_0083();
 
     public O_0083() {

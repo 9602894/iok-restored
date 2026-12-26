@@ -36,7 +36,7 @@ public abstract class O_0062 extends AbstractCollection implements Serializable 
     @CanIgnoreReturnValue
     @DoNotCall("Always throws UnsupportedOperationException")
     @Deprecated
-    public final boolean addAll(Collection<Object> collection) {
+    public final boolean addAll(Collection collection) {
         throw new UnsupportedOperationException();
     }
 
@@ -94,7 +94,7 @@ public abstract class O_0062 extends AbstractCollection implements Serializable 
     @CanIgnoreReturnValue
     @DoNotCall("Always throws UnsupportedOperationException")
     @Deprecated
-    public final boolean removeAll(Collection<?> collection) {
+    public final boolean removeAll(Collection collection) {
         throw new UnsupportedOperationException();
     }
 
@@ -102,7 +102,7 @@ public abstract class O_0062 extends AbstractCollection implements Serializable 
     @CanIgnoreReturnValue
     @DoNotCall("Always throws UnsupportedOperationException")
     @Deprecated
-    public final boolean retainAll(Collection<?> collection) {
+    public final boolean retainAll(Collection collection) {
         throw new UnsupportedOperationException();
     }
 
@@ -122,18 +122,18 @@ public abstract class O_0062 extends AbstractCollection implements Serializable 
 
     // java.util.AbstractCollection, java.util.Collection
     @CanIgnoreReturnValue
-    public final <T> T[] toArray(T[] tArr) {
+    public final Object[] toArray(Object[] tArr) {
         tArr.getClass();
         int size = size();
         if (tArr.length < size) {
             Object[] objArrInternalArray = internalArray();
             if (objArrInternalArray != null) {
-                return (T[]) Arrays.copyOfRange(objArrInternalArray, internalArrayStart(), internalArrayEnd(), tArr.getClass());
+                return (Object[]) Arrays.copyOfRange(objArrInternalArray, internalArrayStart(), internalArrayEnd(), tArr.getClass());
             }
             if (tArr.length != 0) {
-                tArr = (T[]) Arrays.copyOf(tArr, 0);
+                tArr = (Object[]) Arrays.copyOf(tArr, 0);
             }
-            tArr = (T[]) Arrays.copyOf(tArr, size);
+            tArr = (Object[]) Arrays.copyOf(tArr, size);
         } else if (tArr.length > size) {
             tArr[size] = null;
         }

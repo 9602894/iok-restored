@@ -128,4 +128,17 @@ public final class O_0104 extends O_0077 {
     public O_0036 range(O_0045 o_0045, O_0045 o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1) {
         throw new NoSuchElementException();
     }
+    @Override // com.google.common.collect.O_0072
+    public O_0072 headSetImpl(Object obj, boolean z) {
+        return headSetImpl((Comparable) obj, z);
+    }
+
+    @Override // com.google.common.collect.O_0072
+    public O_0072 tailSetImpl(Object obj, boolean z) {
+        return tailSetImpl((Comparable) obj, z);
+    }
+    @Override // com.google.common.collect.O_0072
+    public O_0072 subSetImpl(Object obj, boolean z, Object obj2, boolean z2) {
+        return subSetImpl((Comparable) obj, z, (Comparable) obj2, z2);
+    }
 }

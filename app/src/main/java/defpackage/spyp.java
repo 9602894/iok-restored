@@ -121,12 +121,6 @@ public class spyp {
                         e.printStackTrace();
                     }
                     new Thread(new Runnable() { // from class: spyp.100000004.100000002
-                        private final AnonymousClass100000004 this$0;
-
-                        {
-                            this.this$0 = this;
-                        }
-
                         @Override // java.lang.Runnable
                         public void run() {
                             Process.setThreadPriority(-2);
@@ -150,12 +144,6 @@ public class spyp {
                                 e2.printStackTrace();
                             }
                             new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: spyp.100000004.100000002.100000001
-                                private final AnonymousClass100000002 this$0;
-
-                                {
-                                    this.this$0 = this;
-                                }
-
                                 @Override // java.lang.Runnable
                                 public void run() {
                                     if (spyp.mCallBack != null) {
@@ -166,12 +154,6 @@ public class spyp {
                         }
                     }).start();
                     new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: spyp.100000004.100000003
-                        private final AnonymousClass100000004 this$0;
-
-                        {
-                            this.this$0 = this;
-                        }
-
                         @Override // java.lang.Runnable
                         public void run() {
                             if (spyp.mCallBack != null) {

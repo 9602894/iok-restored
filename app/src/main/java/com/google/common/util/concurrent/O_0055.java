@@ -50,7 +50,7 @@ public abstract class O_0055 extends AtomicReference implements Runnable {
         Runnable runnable = (Runnable) get();
         if (runnable instanceof Thread) {
             O_0041 o_0041 = new O_0041(this, null);
-            o_0041.setExclusiveOwnerThread(Thread.currentThread());
+            o_0041.setOwnerThread(Thread.currentThread());
             if (compareAndSet(runnable, o_0041)) {
                 try {
                     ((Thread) runnable).interrupt();

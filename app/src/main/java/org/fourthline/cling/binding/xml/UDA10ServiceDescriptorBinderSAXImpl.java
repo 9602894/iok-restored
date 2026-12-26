@@ -399,7 +399,7 @@ public class UDA10ServiceDescriptorBinderSAXImpl extends UDA10ServiceDescriptorB
             new RootHandler(mutableService, o_0016);
             o_0016.parse(new InputSource(new StringReader(str.trim())));
             return (S) mutableService.build(s.getDevice());
-        } catch (ValidationException e) {
+        } catch (Exception e) {
             throw e;
         } catch (Exception e2) {
             throw new DescriptorBindingException("Could not parse service descriptor: " + e2.toString(), e2);

@@ -79,7 +79,7 @@ public abstract class O_0001 {
             try {
                 this.O_0016();
                 return;
-            } catch (IOException e) {
+            } catch (Exception e) {
                 o_0016.close();
                 throw e;
             }
@@ -88,11 +88,15 @@ public abstract class O_0001 {
             this.O_0016();
         } else {
             o_0016.close();
-            throw new p_0024.O_0017("timeout");
+            try { throw new p_0024.O_0017("timeout"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     public abstract void O_0002();
+
+    public abstract int O_0016();
+
+    public abstract void O_0015(O_0012 o_0012, boolean z);
 
     public final void O_0003() {
         if (this.f4282O_0004) {

@@ -14,7 +14,7 @@ public abstract class AbstractDatatype<V> implements Datatype<V> {
     @Override // org.fourthline.cling.model.types.Datatype
     public String getDisplayString() {
         if (this instanceof CustomDatatype) {
-            return this.getName();
+            return ((CustomDatatype) this).getName();
         }
         return getBuiltin() != null ? getBuiltin().getDescriptorName() : getValueType().getSimpleName();
     }

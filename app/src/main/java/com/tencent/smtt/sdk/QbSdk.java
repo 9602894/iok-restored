@@ -355,6 +355,7 @@ public class QbSdk {
             }
         } catch (Throwable th3) {
         }
+        return false;
     }
 
     public static boolean canUseVideoFeatrue(Context context, int i2) {
@@ -573,7 +574,7 @@ public class QbSdk {
             } catch (Throwable th3) {
                 fileInputStream = null;
             }
-        } catch (IOException e4) {
+        } catch (Exception e4) {
             e4.printStackTrace();
         }
         return null;
@@ -751,7 +752,7 @@ public class QbSdk {
                     String absolutePath = fileN.getAbsolutePath();
                     com.tencent.smtt.sdk.u.a().b(context);
                     com.tencent.smtt.utils.n.a(context);
-                    r = new DexLoader(file.getParent(), context, new String[]{file.getAbsolutePath()}, absolutePath, getSettings()).loadClass("com.tencent.tbs.sdk.extension.TbsSDKExtension");
+                    try { r = new DexLoader(file.getParent(), context, new String[]{file.getAbsolutePath()}, absolutePath, getSettings()).loadClass("com.tencent.tbs.sdk.extension.TbsSDKExtension"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     return;
                 }
                 str = "QbSdk initForinitAndNotLoadSo dexFile.exists()=false";
@@ -801,7 +802,7 @@ public class QbSdk {
             }
         };
         if (TbsShareManager.isThirdPartyApp(context)) {
-            com.tencent.smtt.sdk.m.a().b(context, f.a == 0);
+            com.tencent.smtt.sdk.m.a().b(context, com.tencent.smtt.sdk.f.a == 0);
         }
         TbsDownloader.needDownload(context, false, false, true, new TbsDownloader.TbsDownloaderCallback() { // from class: com.tencent.smtt.sdk.QbSdk.4
             @Override // com.tencent.smtt.sdk.TbsDownloader.TbsDownloaderCallback
@@ -816,7 +817,6 @@ public class QbSdk {
                     TbsDownloader.a(context, new Runnable() { // from class: com.tencent.smtt.sdk.QbSdk.4.1
                         @Override // java.lang.Runnable
                         public void run() {
-                            AnonymousClass4 anonymousClass4 = AnonymousClass4.this;
                             QbSdk.preInit(context, preInitCallback);
                         }
                     });
@@ -829,7 +829,7 @@ public class QbSdk {
     }
 
     public static boolean installLocalQbApk(Context context, String str, String str2, Bundle bundle) {
-        f fVarA = f.a(true);
+        f fVarA = com.tencent.smtt.sdk.f.a(true);
         fVarA.a(context, false, false);
         if (fVarA.b()) {
             return fVarA.a().a(context, str, str2, bundle);
@@ -919,7 +919,7 @@ public class QbSdk {
     }
 
     public static boolean isTbsCoreInited() {
-        f fVarA = f.a(false);
+        f fVarA = com.tencent.smtt.sdk.f.a(false);
         return fVarA != null && fVarA.h();
     }
 
@@ -1116,7 +1116,7 @@ public class QbSdk {
     }
 
     public static void setSystemCoreProtector(SystemCoreProtector systemCoreProtector) {
-        throw new com.tencent.smtt.utils.a.a();
+        throw new com.tencent.smtt.utils.TbsUnsupportedException();
     }
 
     public static void setTBSInstallingStatus(boolean z2) {
@@ -1232,7 +1232,7 @@ public class QbSdk {
     }
 
     public static void usePrivateCDN() {
-        throw new com.tencent.smtt.utils.a.a();
+        throw new com.tencent.smtt.utils.TbsUnsupportedException();
     }
 
     public static boolean useSoftWare() {
@@ -1390,7 +1390,7 @@ public class QbSdk {
     }
 
     public static void usePrivateCDN(PrivateCDNMode privateCDNMode) {
-        throw new com.tencent.smtt.utils.a.a();
+        throw new com.tencent.smtt.utils.TbsUnsupportedException();
     }
 
     public static String a() {
@@ -1470,7 +1470,7 @@ public class QbSdk {
                     int iA = com.tencent.smtt.sdk.m.a().a(true, context);
                     TbsDownloader.setAppContext(context);
                     TbsLog.i("QbSdk", "QbSdk preinit ver is " + iA);
-                    com.tencent.smtt.sdk.m.a().b(context, f.a == 0);
+                    com.tencent.smtt.sdk.m.a().b(context, com.tencent.smtt.sdk.f.a == 0);
                     TbsLog.i("QbSdk", "preInit", "#2-1# prepare initAndLoadSo");
                     u uVarA = com.tencent.smtt.sdk.u.a();
                     uVarA.a(context);
@@ -1552,7 +1552,7 @@ public class QbSdk {
             TbsLog.e("QbSdk", "isSuiteableGetSensitative check failed,can not use x5");
             return false;
         }
-        com.tencent.smtt.sdk.m.a().b(context, f.a == 0);
+        com.tencent.smtt.sdk.m.a().b(context, com.tencent.smtt.sdk.f.a == 0);
         if (d(context)) {
             return TbsDownloader.isTbsCoreDisabledBySwitch(context.getApplicationContext(), i2);
         }
@@ -1663,7 +1663,7 @@ public class QbSdk {
         boolean z4;
         Object objA;
         TbsLog.i("QbSdk", "canLoadX5", "#1# installTbsCoreIfNeeded");
-        com.tencent.smtt.sdk.m.a().b(context, f.a == 0);
+        com.tencent.smtt.sdk.m.a().b(context, com.tencent.smtt.sdk.f.a == 0);
         int disabledCoreVersion = TbsPVConfig.getInstance(context).getDisabledCoreVersion();
         int iG = com.tencent.smtt.sdk.m.a().g(context);
         TbsLog.i("QbSdk", "canLoadX5", "#1-1# disabledCoreVersion is " + disabledCoreVersion + " localCoreVersion is " + iG);
@@ -1690,8 +1690,8 @@ public class QbSdk {
             if (((objA3 instanceof String) && ((String) objA3).equalsIgnoreCase("AuthenticationFail")) || !(objA3 instanceof Boolean)) {
                 return false;
             }
-            p = f.d();
-            boolean zA = a(context, f.d());
+            p = com.tencent.smtt.sdk.f.d();
+            boolean zA = a(context, com.tencent.smtt.sdk.f.d());
             z4 = ((Boolean) objA3).booleanValue() && !zA;
             if (!z4) {
                 TbsCoreLoadStat.getInstance().a(context, 318, new Throwable("isX5Disable:" + zA + "(Boolean) ret:" + objA3));
@@ -1742,7 +1742,7 @@ public class QbSdk {
                 TbsLog.e("QbSdk", "core version string to num error: " + q);
                 p = 0;
             }
-            f.a(p);
+            com.tencent.smtt.sdk.f.a(p);
             if (p == 0) {
                 TbsCoreLoadStat.getInstance().a(context, 307, new Throwable("sTbsVersion is 0, string is " + q));
                 TbsLog.e("QbSdk", "canLoadX5", "[LoadError] sTbsVersion is 0, version string is " + q);

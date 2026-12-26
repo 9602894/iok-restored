@@ -95,7 +95,7 @@ class FragmentAnim {
 
     @AnimRes
     private static int toActivityTransitResId(@NonNull Context context, int i) {
-        TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(android.R.style.Animation.Activity, new int[]{i});
+        TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(android.R.style.Animation_Activity, new int[]{i});
         int resourceId = typedArrayObtainStyledAttributes.getResourceId(0, -1);
         typedArrayObtainStyledAttributes.recycle();
         return resourceId;

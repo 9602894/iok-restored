@@ -70,6 +70,7 @@ final class TextEmphasis {
         int iHashCode2 = str2.hashCode();
         int i2 = -1;
         int i3 = 2;
+        int i4 = 1;
         if (iHashCode2 != -1392885889) {
             if (iHashCode2 != -1106037339) {
                 if (iHashCode2 == 92734940 && str2.equals(TtmlNode.ANNOTATION_POSITION_AFTER)) {
@@ -111,7 +112,7 @@ final class TextEmphasis {
         String str4 = (String) O_0039.O_0018(new O_0187(o_0201O00000o0ooOoO0oO0Oo0O0Oo00O00OOooooo0001), TtmlNode.TEXT_EMPHASIS_MARK_FILLED);
         int iHashCode4 = str4.hashCode();
         if (iHashCode4 != -1274499742) {
-            int i4 = (iHashCode4 == 3417674 && str4.equals(TtmlNode.TEXT_EMPHASIS_MARK_OPEN)) ? 2 : 1;
+            i4 = (iHashCode4 == 3417674 && str4.equals(TtmlNode.TEXT_EMPHASIS_MARK_OPEN)) ? 2 : 1;
             str = (String) O_0039.O_0018(new O_0187(o_0201O00000o0ooOoO0oO0Oo0O0Oo00O00OOooooo0002), TtmlNode.TEXT_EMPHASIS_MARK_CIRCLE);
             iHashCode = str.hashCode();
             if (iHashCode != -1360216880) {

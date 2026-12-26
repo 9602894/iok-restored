@@ -21,7 +21,17 @@ public final class O_0020 extends Thread {
     }
 
     @Override // java.lang.Thread, java.lang.Runnable
-    public final void run() throws Throwable {
+    public final void run() {
+        try {
+            runImpl();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void runImpl() throws Throwable {
         Exception e;
         Socket socketAccept;
         O_0025 o_0025 = this.f1947O_0001;

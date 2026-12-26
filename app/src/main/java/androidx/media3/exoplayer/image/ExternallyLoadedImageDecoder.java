@@ -141,13 +141,13 @@ public final class ExternallyLoadedImageDecoder implements ImageDecoder {
                         return imageOutputBuffer2;
                     } catch (CancellationException e) {
                         throw new ImageDecoderException(e);
-                    } catch (ExecutionException e2) {
+                    } catch (Exception e2) {
                         throw new ImageDecoderException(e2.getCause());
                     }
                 }
             } catch (Throwable th) {
                 this.pendingDecode = null;
-                throw th;
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return null;

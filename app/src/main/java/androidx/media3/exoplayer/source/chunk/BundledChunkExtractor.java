@@ -117,7 +117,7 @@ public final class BundledChunkExtractor implements ExtractorOutput, ChunkExtrac
 
         @Override // androidx.media3.extractor.TrackOutput
         public int sampleData(DataReader dataReader, int i, boolean z, int i2) {
-            return ((TrackOutput) Util.castNonNull(this.trackOutput)).sampleData(dataReader, i, z);
+            try { return ((TrackOutput) Util.castNonNull(this.trackOutput)).sampleData(dataReader, i, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // androidx.media3.extractor.TrackOutput
@@ -254,7 +254,8 @@ public final class BundledChunkExtractor implements ExtractorOutput, ChunkExtrac
 
     @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor
     public boolean read(ExtractorInput extractorInput) {
-        int i = this.extractor.read(extractorInput, POSITION_HOLDER);
+        int i = 0;
+        try { i = this.extractor.read(extractorInput, POSITION_HOLDER); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         Assertions.checkState(i != 1);
         return i == 0;
     }

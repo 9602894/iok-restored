@@ -38,7 +38,7 @@ class MediaBrowserServiceCompatApi21 {
         @Override // android.service.media.MediaBrowserService
         public MediaBrowserService.BrowserRoot onGetRoot(String str, int i, Bundle bundle) {
             MediaSessionCompat.ensureClassLoader(bundle);
-            BrowserRoot browserRootOnGetRoot = this.mServiceProxy.onGetRoot(str, i, bundle == null ? null : new Bundle(bundle));
+            MediaBrowserServiceCompatApi21.BrowserRoot browserRootOnGetRoot = this.mServiceProxy.onGetRoot(str, i, bundle == null ? null : new Bundle(bundle));
             if (browserRootOnGetRoot == null) {
                 return null;
             }
@@ -47,7 +47,7 @@ class MediaBrowserServiceCompatApi21 {
 
         @Override // android.service.media.MediaBrowserService
         public void onLoadChildren(String str, MediaBrowserService.Result<List<MediaBrowser.MediaItem>> result) {
-            this.mServiceProxy.onLoadChildren(str, new ResultWrapper<>(result));
+            try { this.mServiceProxy.onLoadChildren(str, new ResultWrapper<>(result)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -95,7 +95,7 @@ class MediaBrowserServiceCompatApi21 {
     public interface ServiceCompatProxy {
         BrowserRoot onGetRoot(String str, int i, Bundle bundle);
 
-        void onLoadChildren(String str, ResultWrapper<List<Parcel>> resultWrapper);
+        void onLoadChildren(String str, ResultWrapper<List<Parcel>> resultWrapper) throws android.os.RemoteException;
     }
 
     private MediaBrowserServiceCompatApi21() {

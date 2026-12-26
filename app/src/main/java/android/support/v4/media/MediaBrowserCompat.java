@@ -744,22 +744,16 @@ public final class MediaBrowserCompat {
                             MediaBrowserImplBase mediaBrowserImplBase2 = MediaBrowserImplBase.this;
                             mediaBrowserImplBase2.mHandler.setCallbacksMessenger(mediaBrowserImplBase2.mCallbacksMessenger);
                             MediaBrowserImplBase.this.mState = 2;
-                            if (z) {
-                                try {
+                            try {
+                                if (z) {
                                     Log.d(MediaBrowserCompat.TAG, "ServiceCallbacks.onConnect...");
                                     MediaBrowserImplBase.this.dump();
-                                } catch (RemoteException unused) {
-                                    Log.w(MediaBrowserCompat.TAG, "RemoteException during connect for " + MediaBrowserImplBase.this.mServiceComponent);
-                                    if (MediaBrowserCompat.DEBUG) {
-                                        Log.d(MediaBrowserCompat.TAG, "ServiceCallbacks.onConnect...");
-                                        MediaBrowserImplBase.this.dump();
-                                        return;
-                                    }
-                                    return;
                                 }
+                                MediaBrowserImplBase mediaBrowserImplBase3 = MediaBrowserImplBase.this;
+                                mediaBrowserImplBase3.mServiceBinderWrapper.connect(mediaBrowserImplBase3.mContext, mediaBrowserImplBase3.mCallbacksMessenger);
+                            } catch (RemoteException unused) {
+                                Log.w(MediaBrowserCompat.TAG, "RemoteException during connect for " + MediaBrowserImplBase.this.mServiceComponent);
                             }
-                            MediaBrowserImplBase mediaBrowserImplBase3 = MediaBrowserImplBase.this;
-                            mediaBrowserImplBase3.mServiceBinderWrapper.connect(mediaBrowserImplBase3.mContext, mediaBrowserImplBase3.mCallbacksMessenger);
                         }
                     }
                 });

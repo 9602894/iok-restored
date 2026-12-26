@@ -597,11 +597,11 @@ public class SortedList<T> {
 
     /* JADX WARN: Multi-variable type inference failed */
     public void replaceAll(@NonNull Collection<T> collection) {
-        replaceAll(collection.toArray((Object[]) Array.newInstance((Class<?>) this.mTClass, collection.size())), true);
+        replaceAll((T[]) collection.toArray((Object[]) Array.newInstance((Class<?>) this.mTClass, collection.size())), true);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public void addAll(@NonNull Collection<T> collection) {
-        addAll(collection.toArray((Object[]) Array.newInstance((Class<?>) this.mTClass, collection.size())), true);
+        addAll((T[]) collection.toArray((Object[]) Array.newInstance((Class<?>) this.mTClass, collection.size())), true);
     }
 }

@@ -24,8 +24,18 @@ public final class O_0002 implements PrivilegedAction {
     /* JADX WARN: Type inference failed for: r0v7, types: [java.io.InputStream] */
     /* JADX WARN: Type inference failed for: r0v9 */
     @Override // java.security.PrivilegedAction
-    public final Object run() throws Throwable {
-        InputStream inputStreamOpenStream;
+    public final Object run() {
+        try {
+            return runImpl();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private Object runImpl() throws Throwable {
+        InputStream inputStreamOpenStream = null;
         ClassLoader contextClassLoader = Thread.currentThread().getContextClassLoader();
         URL systemResource = null;
         while (systemResource == null && contextClassLoader != null) {
@@ -35,7 +45,7 @@ public final class O_0002 implements PrivilegedAction {
         var classLoader = O_0003.class.getClassLoader();
         while (systemResource == null && classLoader != null) {
             systemResource = classLoader.getResource("jetty-logging.properties");
-            classLoader = systemResource == null ? classLoader.getParent() : 0;
+            classLoader = systemResource == null ? classLoader.getParent() : null;
         }
         if (systemResource == null) {
             systemResource = ClassLoader.getSystemResource("jetty-logging.properties");
@@ -46,22 +56,18 @@ public final class O_0002 implements PrivilegedAction {
                     inputStreamOpenStream = systemResource.openStream();
                     try {
                         O_0003.f1983O_0001.load(inputStreamOpenStream);
-                        classLoader = inputStreamOpenStream;
                     } catch (IOException e) {
                         PrintStream printStream = System.err;
                         printStream.println("Unable to load " + systemResource);
                         e.printStackTrace(printStream);
-                        classLoader = inputStreamOpenStream;
                     }
                 } catch (IOException e2) {
                     inputStreamOpenStream = null;
                 } catch (Throwable th) {
-                    
-                    classLoader = 0;
-                    O_0008.O_0001(classLoader);
+                    O_0008.O_0001(inputStreamOpenStream);
                     throw th;
                 }
-                O_0008.O_0001(classLoader);
+                O_0008.O_0001(inputStreamOpenStream);
             }
             Enumeration<?> enumerationPropertyNames = System.getProperties().propertyNames();
             while (enumerationPropertyNames.hasMoreElements()) {
@@ -77,5 +83,6 @@ public final class O_0002 implements PrivilegedAction {
             return null;
         } catch (Throwable th2) {
         }
+        return null;
     }
 }

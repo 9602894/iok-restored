@@ -170,7 +170,7 @@ final class StreamVolumeManager {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ StreamVolumeState lambda$setMuted$9(boolean z, StreamVolumeState streamVolumeState) {
         int i;
-        int i2;
+        int i2 = 0;
         int i3 = streamVolumeState.streamType;
         if (streamVolumeState.muted != z) {
             if (z) {

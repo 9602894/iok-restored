@@ -10,6 +10,8 @@ import com.google.zxing.ResultPoint;
 import com.google.zxing.common.BitArray;
 import java.util.Arrays;
 import java.util.Map;
+import com.google.zxing.ChecksumException;
+import com.google.zxing.FormatException;
 
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class OneDReader implements Reader {
@@ -113,7 +115,7 @@ public abstract class OneDReader implements Reader {
 
     @Override // com.google.zxing.Reader
     public Result decode(BinaryBitmap binaryBitmap) {
-        return decode(binaryBitmap, null);
+        try { return decode(binaryBitmap, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public abstract Result decodeRow(int i, BitArray bitArray, Map<DecodeHintType, ?> map) throws NotFoundException, ChecksumException, FormatException;

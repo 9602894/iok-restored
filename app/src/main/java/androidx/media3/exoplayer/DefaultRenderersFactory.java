@@ -71,11 +71,11 @@ public class DefaultRenderersFactory implements RenderersFactory {
 
     public void buildAudioRenderers(Context context, int i, MediaCodecSelector mediaCodecSelector, boolean z, AudioSink audioSink, Handler handler, AudioRendererEventListener audioRendererEventListener, ArrayList<Renderer> arrayList) {
         String str;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        int i6 = 0;
         arrayList.add(new MediaCodecAudioRenderer(context, getCodecAdapterFactory(), mediaCodecSelector, z, handler, audioRendererEventListener, audioSink));
         if (i == 0) {
             return;
@@ -92,14 +92,14 @@ public class DefaultRenderersFactory implements RenderersFactory {
                     str = TAG;
                     try {
                         Log.i(str, "Loaded MidiRenderer.");
-                    } catch (ClassNotFoundException unused) {
+                    } catch (Exception unused) {
                         size = i2;
                         i2 = size;
                     }
                 } catch (ClassNotFoundException unused2) {
                     str = TAG;
                 }
-            } catch (ClassNotFoundException unused3) {
+            } catch (Exception unused3) {
                 str = TAG;
             }
             try {
@@ -112,7 +112,7 @@ public class DefaultRenderersFactory implements RenderersFactory {
                         i2 = i3;
                         i3 = i2;
                     }
-                } catch (ClassNotFoundException unused5) {
+                } catch (Exception unused5) {
                 }
                 try {
                     try {
@@ -127,7 +127,7 @@ public class DefaultRenderersFactory implements RenderersFactory {
                     } catch (Exception e) {
                         throw new IllegalStateException("Error instantiating FLAC extension", e);
                     }
-                } catch (ClassNotFoundException unused7) {
+                } catch (Exception unused7) {
                 }
                 try {
                     try {
@@ -135,14 +135,14 @@ public class DefaultRenderersFactory implements RenderersFactory {
                         try {
                             arrayList.add(i4, (Renderer) FfmpegAudioRenderer.class.getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
                             Log.i(str, "Loaded FfmpegAudioRenderer.");
-                        } catch (ClassNotFoundException unused8) {
+                        } catch (Exception unused8) {
                             i4 = i5;
                             i5 = i4;
                         }
                     } catch (Exception e2) {
                         throw new IllegalStateException("Error instantiating FFmpeg extension", e2);
                     }
-                } catch (ClassNotFoundException unused9) {
+                } catch (Exception unused9) {
                 }
                 try {
                     try {
@@ -157,7 +157,7 @@ public class DefaultRenderersFactory implements RenderersFactory {
                     } catch (Exception e3) {
                         throw new IllegalStateException("Error instantiating IAMF extension", e3);
                     }
-                } catch (ClassNotFoundException unused11) {
+                } catch (Exception unused11) {
                 }
                 try {
                     arrayList.add(i6, (Renderer) Class.forName("androidx.media3.decoder.mpegh.MpeghAudioRenderer").getConstructor(Handler.class, AudioRendererEventListener.class, AudioSink.class).newInstance(handler, audioRendererEventListener, audioSink));
@@ -214,7 +214,7 @@ public class DefaultRenderersFactory implements RenderersFactory {
 
     public void buildVideoRenderers(Context context, int i, MediaCodecSelector mediaCodecSelector, boolean z, Handler handler, VideoRendererEventListener videoRendererEventListener, long j, ArrayList<Renderer> arrayList) {
         String str;
-        int i2;
+        int i2 = 0;
         MediaCodecVideoRenderer.Builder builderExperimentalSetLateThresholdToDropDecoderInputUs = new MediaCodecVideoRenderer.Builder(context).setCodecAdapterFactory(getCodecAdapterFactory()).setMediaCodecSelector(mediaCodecSelector).setAllowedJoiningTimeMs(j).setEnableDecoderFallback(z).setEventHandler(handler).setEventListener(videoRendererEventListener).setMaxDroppedFramesToNotify(50).experimentalSetParseAv1SampleDependencies(this.parseAv1SampleDependencies).experimentalSetLateThresholdToDropDecoderInputUs(this.lateThresholdToDropDecoderInputUs);
         if (Build.VERSION.SDK_INT >= 34) {
             builderExperimentalSetLateThresholdToDropDecoderInputUs = builderExperimentalSetLateThresholdToDropDecoderInputUs.experimentalSetEnableMediaCodecBufferDecodeOnlyFlag(this.enableMediaCodecBufferDecodeOnlyFlag);
@@ -235,14 +235,14 @@ public class DefaultRenderersFactory implements RenderersFactory {
                     str = TAG;
                     try {
                         Log.i(str, "Loaded LibvpxVideoRenderer.");
-                    } catch (ClassNotFoundException unused) {
+                    } catch (Exception unused) {
                         size = i2;
                         i2 = size;
                     }
                 } catch (ClassNotFoundException unused2) {
                     str = TAG;
                 }
-            } catch (ClassNotFoundException unused3) {
+            } catch (Exception unused3) {
                 str = TAG;
             }
             try {
@@ -257,7 +257,7 @@ public class DefaultRenderersFactory implements RenderersFactory {
                 } catch (Exception e) {
                     throw new IllegalStateException("Error instantiating AV1 extension", e);
                 }
-            } catch (ClassNotFoundException unused5) {
+            } catch (Exception unused5) {
             }
             try {
                 arrayList.add(i2, (Renderer) Class.forName("androidx.media3.decoder.ffmpeg.ExperimentalFfmpegVideoRenderer").getConstructor(Long.TYPE, Handler.class, VideoRendererEventListener.class, Integer.TYPE).newInstance(Long.valueOf(j), handler, videoRendererEventListener, 50));

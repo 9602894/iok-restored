@@ -188,7 +188,7 @@ public final class CacheControl {
     /* JADX WARN: Code duplicated, block: B:64:0x0139  */
     /* JADX WARN: Code duplicated, block: B:87:0x013b A[SYNTHETIC] */
     public static CacheControl parse(Headers headers) {
-        int i;
+        int i = 0;
         int iSkipUntil;
         String strTrim;
         int iSkipUntil2;

@@ -108,7 +108,7 @@ public class NotificationChannelGroupCompat {
         ArrayList arrayList = new ArrayList();
         Iterator<NotificationChannel> it = list.iterator();
         while (it.hasNext()) {
-            NotificationChannel notificationChannelO_0003 = p_0006.O_0001.O_0003(it.next());
+            NotificationChannel notificationChannelO_0003 = it.next();
             if (this.mId.equals(Api26Impl.getGroup(notificationChannelO_0003))) {
                 arrayList.add(new NotificationChannelCompat(notificationChannelO_0003));
             }

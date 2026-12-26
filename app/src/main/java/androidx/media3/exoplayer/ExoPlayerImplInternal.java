@@ -482,7 +482,7 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
                 i3++;
             }
         } else {
-            playingPeriod.mediaPeriod.maybeThrowPrepareError();
+            try { playingPeriod.mediaPeriod.maybeThrowPrepareError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             z = true;
             z2 = true;
         }
@@ -989,7 +989,7 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
     public /* synthetic */ void lambda$sendMessageToTargetThread$2(PlayerMessage playerMessage) {
         try {
             deliverMessage(playerMessage);
-        } catch (ExoPlaybackException e) {
+        } catch (Exception e) {
             Log.e(TAG, "Unexpected error delivering message on external thread.", e);
             throw new RuntimeException(e);
         }
@@ -1062,7 +1062,7 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
         RendererHolder rendererHolder = this.renderers[i];
         try {
             rendererHolder.maybeThrowStreamError((MediaPeriodHolder) Assertions.checkNotNull(this.queue.getPlayingPeriod()));
-        } catch (IOException | RuntimeException e) {
+        } catch (Exception e) {
             int trackType = rendererHolder.getTrackType();
             if (trackType != 3 && trackType != 5) {
                 throw e;
@@ -1466,7 +1466,7 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
  binds: [B:31:0x00a6, B:33:0x00aa, B:35:0x00bb, B:37:0x00d2] A[DONT_GENERATE, DONT_INLINE]] */
     private void resetInternal(boolean z, boolean z2, boolean z3, boolean z4) {
         long j;
-        long j2;
+        long j2 = 0;
         Timeline timeline;
         MediaSource.MediaPeriodId mediaPeriodId;
         this.handler.removeMessages(2);
@@ -1479,7 +1479,7 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
         this.rendererPositionUs = MediaPeriodQueue.INITIAL_RENDERER_POSITION_OFFSET_US;
         try {
             disableRenderers();
-        } catch (ExoPlaybackException | RuntimeException e) {
+        } catch (Exception e) {
             Log.e(TAG, "Disable failed.", e);
         }
         if (z) {
@@ -1624,7 +1624,7 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
         boolean z2;
         boolean z3;
         boolean z4;
-        int firstWindowIndex;
+        int firstWindowIndex = 0;
         boolean z5;
         long j;
         int i4;
@@ -1768,6 +1768,7 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
             return null;
         } catch (IndexOutOfBoundsException unused) {
         }
+        return null;
     }
 
     public static int resolveSubsequentPeriod(Timeline.Window window, Timeline.Period period, int i, boolean z, Object obj, Timeline timeline, Timeline timeline2) {
@@ -1820,20 +1821,20 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
     /* JADX WARN: Code duplicated, block: B:65:0x0138  */
     /* JADX WARN: Code duplicated, block: B:66:0x013a  */
     private void seekToInternal(SeekPosition seekPosition, boolean z) throws Throwable {
-        long jLongValue;
-        long j;
+        long jLongValue = 0;
+        long j = 0;
         boolean z2;
         MediaSource.MediaPeriodId mediaPeriodId;
-        long adResumePositionUs;
-        long j2;
+        long adResumePositionUs = 0;
+        long j2 = 0;
         long j3;
         long adjustedSeekPositionUs;
         boolean z3;
         long jSeekToPeriodPosition;
         boolean z4;
-        long j4;
+        long j4 = 0;
         MediaPeriodHolder playingPeriod;
-        PlaybackInfo playbackInfo;
+        PlaybackInfo playbackInfo = null;
         int i;
         this.playbackInfoUpdate.incrementPendingOperationAcks(z ? 1 : 0);
         if (this.seekIsPendingWhileScrubbing) {
@@ -2460,7 +2461,7 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
     }
 
     @Override // android.os.Handler.Callback
-    public boolean handleMessage(Message message) throws Throwable {
+    public boolean handleMessage(Message message) {
         int i;
         MediaSource.MediaPeriodId mediaPeriodId;
         MediaPeriodHolder readingPeriod;
@@ -2661,6 +2662,11 @@ final class ExoPlayerImplInternal implements Handler.Callback, MediaPeriod.Callb
             Log.e(TAG, "Playback error", exoPlaybackExceptionCreateForUnexpected);
             stopInternal(true, false);
             this.playbackInfo = this.playbackInfo.copyWithPlaybackError(exoPlaybackExceptionCreateForUnexpected);
+        } catch (Throwable th) {
+            if (th instanceof Error) {
+                throw (Error) th;
+            }
+            throw new IllegalStateException(th);
         }
         maybeNotifyPlaybackInfoChanged();
         return true;

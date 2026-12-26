@@ -78,7 +78,7 @@ public class MediaPlayerAdapter extends PlayerAdapter {
     final MediaPlayer.OnInfoListener mOnInfoListener = new MediaPlayer.OnInfoListener() { // from class: androidx.leanback.media.MediaPlayerAdapter.8
         @Override // android.media.MediaPlayer.OnInfoListener
         public boolean onInfo(MediaPlayer mediaPlayer, int i, int i2) {
-            boolean z;
+            boolean z = false;
             if (i != 701) {
                 if (i != 702) {
                     z = false;
@@ -96,6 +96,7 @@ public class MediaPlayerAdapter extends PlayerAdapter {
             if (z) {
                 return true;
             }
+            return false;
         }
     };
 

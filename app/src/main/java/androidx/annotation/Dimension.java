@@ -11,7 +11,7 @@ import java.lang.annotation.Target;
 @Documented
 @Retention(RetentionPolicy.CLASS)
 public @interface Dimension {
-    public static final Companion Companion = Companion.$$INSTANCE;
+    public static final Companion Companion = androidx.annotation.Dimension.Companion.$$INSTANCE;
     public static final int DP = 0;
     public static final int PX = 1;
     public static final int SP = 2;

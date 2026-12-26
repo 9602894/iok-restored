@@ -62,7 +62,7 @@ class JdkWithJettyBootPlatform extends Platform {
                 }
             }
             if ((!name.equals("protocolSelected") && !name.equals("selected")) || objArr.length != 1) {
-                return method.invoke(this, objArr);
+                try { return method.invoke(this, objArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             this.selected = (String) objArr[0];
             return null;

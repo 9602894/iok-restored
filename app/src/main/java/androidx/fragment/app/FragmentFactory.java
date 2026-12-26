@@ -36,7 +36,7 @@ public class FragmentFactory {
     @NonNull
     public static Class<? extends Fragment> loadFragmentClass(@NonNull ClassLoader classLoader, @NonNull String str) {
         try {
-            return loadClass(classLoader, str);
+            return (Class) loadClass(classLoader, str);
         } catch (ClassCastException e) {
             throw new Fragment.InstantiationException(p_0008.O_0001.O_0014("Unable to instantiate fragment ", str, ": make sure class is a valid subclass of Fragment"), e);
         } catch (ClassNotFoundException e2) {

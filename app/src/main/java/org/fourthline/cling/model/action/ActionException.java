@@ -28,13 +28,8 @@ public class ActionException extends Exception {
         this(errorCode, str, true);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     public ActionException(ErrorCode errorCode, String str, boolean z) {
-        int code = errorCode.getCode();
-        if (z) {
-        this(code, str);
-            str = errorCode.getDescription() + ". " + str + ".";
-        }
+        this(errorCode.getCode(), z ? errorCode.getDescription() + ". " + str + "." : str);
     }
 
     public ActionException(ErrorCode errorCode, String str, Throwable th) {

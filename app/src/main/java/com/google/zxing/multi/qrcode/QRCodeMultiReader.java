@@ -77,7 +77,7 @@ public final class QRCodeMultiReader extends QRCodeReader implements MultipleBar
 
     @Override // com.google.zxing.multi.MultipleBarcodeReader
     public Result[] decodeMultiple(BinaryBitmap binaryBitmap) {
-        return decodeMultiple(binaryBitmap, null);
+        try { return decodeMultiple(binaryBitmap, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.multi.MultipleBarcodeReader

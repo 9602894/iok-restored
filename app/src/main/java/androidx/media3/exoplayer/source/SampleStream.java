@@ -8,6 +8,9 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
+import androidx.media3.exoplayer.hls.SampleQueueMappingException;
+import androidx.media3.exoplayer.rtsp.RtspMediaSource.RtspPlaybackException;
+import java.io.IOException;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi

@@ -147,16 +147,16 @@ public final class O_0091 extends O_0056 {
     }
 
     @Override // com.google.common.collect.O_0056, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public <T> T[] toArray(T[] tArr) {
+    public Object[] toArray(Object[] tArr) {
         int size = size();
         int i = 0;
         if (tArr.length < size) {
             if (tArr.length != 0) {
-                tArr = (T[]) Arrays.copyOf(tArr, 0);
+                tArr = (Object[]) Arrays.copyOf(tArr, 0);
             }
-            tArr = (T[]) Arrays.copyOf(tArr, size);
+            tArr = (Object[]) Arrays.copyOf(tArr, size);
         }
-        Iterator<E> it = iterator();
+        Iterator it = iterator();
         while (it.hasNext()) {
             tArr[i] = it.next();
             i++;
@@ -187,7 +187,7 @@ public final class O_0091 extends O_0056 {
     @Override // com.google.common.collect.O_0056, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public Object[] toArray() {
         Object[] objArr = new Object[size()];
-        Iterator<E> it = iterator();
+        Iterator it = iterator();
         int i = 0;
         while (it.hasNext()) {
             objArr[i] = it.next();

@@ -1,5 +1,7 @@
 package okio;
 
+import java.io.IOException;
+
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class ForwardingSource implements Source {
     private final Source delegate;
@@ -13,7 +15,7 @@ public abstract class ForwardingSource implements Source {
 
     @Override // okio.Source, java.io.Closeable, java.lang.AutoCloseable
     public void close() {
-        this.delegate.close();
+        try { this.delegate.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public final Source delegate() {
@@ -27,7 +29,7 @@ public abstract class ForwardingSource implements Source {
 
     @Override // okio.Source
     public Timeout timeout() {
-        return this.delegate.timeout();
+        try { return this.delegate.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public String toString() {

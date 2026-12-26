@@ -410,7 +410,7 @@ public class SwitchCompat extends CompoundButton implements EmojiCompatConfigura
     @Override // android.view.View
     public void draw(@NonNull Canvas canvas) {
         int i;
-        int i2;
+        int i2 = 0;
         Rect rect = this.mTempRect;
         int i3 = this.mSwitchLeft;
         int i4 = this.mSwitchTop;

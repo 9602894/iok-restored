@@ -208,7 +208,7 @@ public final class CacheDataSource implements DataSource {
     public @interface Flags {
     }
 
-    private void closeCurrentSource() {
+    private void closeCurrentSource() throws java.io.IOException {
         DataSource dataSource = this.currentDataSource;
         if (dataSource == null) {
             return;
@@ -280,7 +280,7 @@ public final class CacheDataSource implements DataSource {
         } else if (this.blockOnCache) {
             try {
                 cacheSpanStartReadWrite = this.cache.startReadWrite(str, this.readPosition, this.bytesRemaining);
-            } catch (InterruptedException unused) {
+            } catch (Exception unused) {
                 Thread.currentThread().interrupt();
                 throw new InterruptedIOException();
             }
@@ -329,10 +329,10 @@ public final class CacheDataSource implements DataSource {
                 closeCurrentSource();
             } catch (Throwable th) {
                 if (!((CacheSpan) Util.castNonNull(cacheSpanStartReadWrite)).isHoleSpan()) {
-                    throw th;
+                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
                 this.cache.releaseHoleSpan(cacheSpanStartReadWrite);
-                throw th;
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         if (cacheSpanStartReadWrite != null && cacheSpanStartReadWrite.isHoleSpan()) {
@@ -341,7 +341,8 @@ public final class CacheDataSource implements DataSource {
         this.currentDataSource = dataSource;
         this.currentDataSpec = dataSpecBuild;
         this.currentDataSourceBytesRead = 0L;
-        long jOpen = dataSource.open(dataSpecBuild);
+        long jOpen = 0;
+        try { jOpen = dataSource.open(dataSpecBuild); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         ContentMetadataMutations contentMetadataMutations = new ContentMetadataMutations();
         if (dataSpecBuild.length == -1 && jOpen != -1) {
             this.bytesRemaining = jOpen;
@@ -381,7 +382,7 @@ public final class CacheDataSource implements DataSource {
     }
 
     @Override // androidx.media3.datasource.DataSource
-    public void close() {
+    public void close() throws java.io.IOException {
         this.requestDataSpec = null;
         this.actualUri = null;
         this.readPosition = 0L;
@@ -456,7 +457,7 @@ public final class CacheDataSource implements DataSource {
             return j4 != -1 ? j4 : this.bytesRemaining;
         } catch (Throwable th) {
             handleBeforeThrow(th);
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -517,7 +518,7 @@ public final class CacheDataSource implements DataSource {
             return i3;
         } catch (Throwable th) {
             handleBeforeThrow(th);
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

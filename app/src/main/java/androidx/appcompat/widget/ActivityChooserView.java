@@ -469,7 +469,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
             return;
         }
         if (this.mIsSelectingDefaultActivity || r0 == null) {
-            this.mAdapter.setShowDefaultActivity(true, r0);
+            this.mAdapter.setShowDefaultActivity(true, (r0 != 0));
         } else {
             this.mAdapter.setShowDefaultActivity(false, false);
         }

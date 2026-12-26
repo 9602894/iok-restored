@@ -23,7 +23,7 @@ final class SystemHandlerWrapper implements HandlerWrapper {
         private SystemHandlerWrapper handler;
 
         @Nullable
-        private Message message;
+        private android.os.Message message;
 
         private SystemMessage() {
         }
@@ -40,19 +40,19 @@ final class SystemHandlerWrapper implements HandlerWrapper {
         }
 
         public boolean sendAtFrontOfQueue(Handler handler) {
-            boolean zSendMessageAtFrontOfQueue = handler.sendMessageAtFrontOfQueue((Message) Assertions.checkNotNull(this.message));
+            boolean zSendMessageAtFrontOfQueue = handler.sendMessageAtFrontOfQueue((android.os.Message) Assertions.checkNotNull(this.message));
             recycle();
             return zSendMessageAtFrontOfQueue;
         }
 
         @Override // androidx.media3.common.util.HandlerWrapper.Message
         public void sendToTarget() {
-            ((Message) Assertions.checkNotNull(this.message)).sendToTarget();
+            ((android.os.Message) Assertions.checkNotNull(this.message)).sendToTarget();
             recycle();
         }
 
         @CanIgnoreReturnValue
-        public SystemMessage setMessage(Message message, SystemHandlerWrapper systemHandlerWrapper) {
+        public SystemMessage setMessage(android.os.Message message, SystemHandlerWrapper systemHandlerWrapper) {
             this.message = message;
             this.handler = systemHandlerWrapper;
             return this;

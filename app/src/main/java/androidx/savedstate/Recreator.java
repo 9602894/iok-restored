@@ -57,7 +57,7 @@ public final class Recreator<U> implements LifecycleEventObserver {
 
     private final void reflectiveNew(String str) {
         try {
-            Class<? extends U> clsAsSubclass = Class.forName(str, false, Recreator.class.getClassLoader()).asSubclass(SavedStateRegistry.AutoRecreated.class);
+            Class<? extends SavedStateRegistry.AutoRecreated> clsAsSubclass = Class.forName(str, false, Recreator.class.getClassLoader()).asSubclass(SavedStateRegistry.AutoRecreated.class);
             O_0007.O_0006(clsAsSubclass, "{\n                Class.…class.java)\n            }");
             try {
                 Constructor declaredConstructor = clsAsSubclass.getDeclaredConstructor(null);

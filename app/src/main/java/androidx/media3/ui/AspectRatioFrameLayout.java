@@ -79,8 +79,8 @@ public final class AspectRatioFrameLayout extends FrameLayout {
 
     @Override // android.widget.FrameLayout, android.view.View
     public void onMeasure(int i, int i2) {
-        float f;
-        float f2;
+        float f = 0;
+        float f2 = 0;
         super.onMeasure(i, i2);
         if (this.videoAspectRatio <= 0.0f) {
             return;

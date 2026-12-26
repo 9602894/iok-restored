@@ -5,10 +5,13 @@ import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
 import android.os.Build;
+import com.github.tvbox.osc.ui.activity.LivePlayActivity;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0001 extends O_0003 {
-    public O_0001(LivePlayActivity arg0) {}
+    public O_0001(LivePlayActivity arg0) {
+        super(arg0);
+    }
 
     public static String O_0009(Context context) {
         ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService("connectivity");

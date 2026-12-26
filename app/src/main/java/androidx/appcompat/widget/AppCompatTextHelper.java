@@ -370,13 +370,13 @@ class AppCompatTextHelper {
         boolean z;
         boolean z2;
         ColorStateList colorStateList2;
-        ColorStateList colorStateList3;
+        ColorStateList colorStateList3 = null;
         String string2;
         boolean z3;
         int i2;
         int i3;
         float dimensionPixelSize;
-        int i4;
+        int i4 = 0;
         int i5;
         int i6;
         Context context = this.mView.getContext();

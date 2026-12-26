@@ -80,7 +80,19 @@ public final class O_0009 extends O_0002 implements p_0024.O_0005, p_0024.O_0011
     }
 
     @Override // p_0024.O_0016
-    public final int O_0002(p_0024.O_0008 o_0008) throws Throwable {
+    public final int O_0002(p_0024.O_0008 o_0008) throws IOException {
+        try {
+            return O_0002Impl(o_0008);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (IOException e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private int O_0002Impl(p_0024.O_0008 o_0008) throws Throwable {
         int i = -1;
         if (!this.f1763O_0008) {
             p_0024.O_0008 o_0008Buffer = o_0008.buffer();
@@ -137,7 +149,7 @@ public final class O_0009 extends O_0002 implements p_0024.O_0005, p_0024.O_0011
                     } catch (Throwable th3) {
                     }
                 }
-            } catch (IOException e3) {
+            } catch (Exception e3) {
             }
         }
         if (i > 0) {
@@ -151,7 +163,7 @@ public final class O_0009 extends O_0002 implements p_0024.O_0005, p_0024.O_0011
         p_0102.O_0008 o_0008;
         synchronized (this) {
             if (O_0012()) {
-                throw new O_0017();
+                try { throw new O_0017(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             long j2 = this.f1773O_0014.f1793O_0001.f2066O_0003;
             long j3 = j2 + j;
@@ -229,7 +241,7 @@ public final class O_0009 extends O_0002 implements p_0024.O_0005, p_0024.O_0011
         p_0102.O_0008 o_0008;
         synchronized (this) {
             if (O_0007()) {
-                throw new O_0017();
+                try { throw new O_0017(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             long j2 = this.f1773O_0014.f1793O_0001.f2066O_0003;
             long j3 = j2 + j;
@@ -277,7 +289,7 @@ public final class O_0009 extends O_0002 implements p_0024.O_0005, p_0024.O_0011
     @Override // p_0106.O_0002, p_0024.O_0016
     public final int O_0016(p_0024.O_0008 o_0008, p_0024.O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001) {
         int iO_0016 = super.O_0016(o_0008, o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001);
-        if (iO_0016 == 0 && ((o_0008 != 0 && ((p_0024.O_0001) o_0008).O_0021()) || (o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001 != 0 && ((p_0024.O_0001) o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001).O_0021()))) {
+        if (iO_0016 == 0 && ((o_0008 != null && ((p_0024.O_0001) o_0008).O_0021()) || (o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001 != null && ((p_0024.O_0001) o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001).O_0021()))) {
             synchronized (this) {
                 try {
                     this.f1781O_0018 = false;
@@ -330,7 +342,17 @@ public final class O_0009 extends O_0002 implements p_0024.O_0005, p_0024.O_0011
     }
 
     @Override // p_0024.O_0016
-    public final int O_0019(p_0024.O_0008 o_0008) throws IOException {
+    public final int O_0019(p_0024.O_0008 o_0008) {
+        try {
+            return O_0019Impl(o_0008);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private int O_0019Impl(p_0024.O_0008 o_0008) throws IOException {
         int iWrite;
         p_0024.O_0008 o_0008Buffer = o_0008.buffer();
         boolean z = o_0008Buffer instanceof O_0005;

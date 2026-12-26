@@ -437,7 +437,7 @@ final class EmojiProcessor {
     }
 
     public CharSequence process(@NonNull CharSequence charSequence, @IntRange(from = MediaDescriptionCompat.BT_FOLDER_TYPE_MIXED) int i, @IntRange(from = MediaDescriptionCompat.BT_FOLDER_TYPE_MIXED) int i2, @IntRange(from = MediaDescriptionCompat.BT_FOLDER_TYPE_MIXED) int i3, boolean z) {
-        UnprecomputeTextOnModificationSpannable unprecomputeTextOnModificationSpannable;
+        UnprecomputeTextOnModificationSpannable unprecomputeTextOnModificationSpannable = null;
         EmojiSpan[] emojiSpanArr;
         boolean z2 = charSequence instanceof SpannableBuilder;
         if (z2) {

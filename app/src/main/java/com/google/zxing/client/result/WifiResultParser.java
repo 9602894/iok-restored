@@ -9,7 +9,7 @@ public final class WifiResultParser extends ResultParser {
         String strSubstring;
         String strMatchSinglePrefixedField;
         String str;
-        boolean z;
+        boolean z = false;
         String massagedText = ResultParser.getMassagedText(result);
         if (!massagedText.startsWith("WIFI:") || (strMatchSinglePrefixedField = ResultParser.matchSinglePrefixedField("S:", (strSubstring = massagedText.substring(5)), ';', false)) == null || strMatchSinglePrefixedField.isEmpty()) {
             return null;

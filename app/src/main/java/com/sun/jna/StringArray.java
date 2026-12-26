@@ -26,28 +26,15 @@ public class StringArray extends Memory implements Function.PostCallRead {
     @Override // com.sun.jna.Function.PostCallRead
     public void read() {
         Object wString = null;
-        String string;
-        String wideString;
         boolean z = this.original instanceof WString[];
         boolean zEquals = "--WIDE-STRING--".equals(this.encoding);
         for (int i = 0; i < this.original.length; i++) {
             Pointer pointer = getPointer(Native.POINTER_SIZE * i);
             if (pointer != null) {
-                if (zEquals) {
-                    wideString = pointer.getWideString(0L);
-                } else {
-                    string = pointer.getString(0L, this.encoding);
-                }
-                if (z) {
-                    wString = string;
-                    wString = wideString;
-                    wString = (String) (new WString(wString));
-                } else {
-                    wString = string;
-                    wString = wideString;
-                }
+                String value = zEquals ? pointer.getWideString(0L) : pointer.getString(0L, this.encoding);
+                wString = z ? new WString(value) : value;
             } else {
-                wString = 0;
+                wString = null;
             }
             this.original[i] = wString;
         }

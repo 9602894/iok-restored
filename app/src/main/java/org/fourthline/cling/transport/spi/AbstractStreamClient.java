@@ -80,7 +80,7 @@ public abstract class AbstractStreamClient<C extends StreamClientConfiguration, 
             }
         } catch (Throwable th) {
             onFinally(requestCreateRequest);
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

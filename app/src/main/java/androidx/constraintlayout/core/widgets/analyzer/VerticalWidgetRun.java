@@ -307,9 +307,9 @@ public class VerticalWidgetRun extends WidgetRun {
 
     @Override // androidx.constraintlayout.core.widgets.analyzer.WidgetRun, androidx.constraintlayout.core.widgets.analyzer.Dependency
     public void update(Dependency dependency) {
-        float f;
-        float dimensionRatio;
-        int dimensionRatio2;
+        float f = 0;
+        float dimensionRatio = 0;
+        int dimensionRatio2 = 0;
         int i = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType[this.mRunType.ordinal()];
         if (i == 1) {
             updateRunStart(dependency);

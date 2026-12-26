@@ -226,12 +226,12 @@ public final class O_0022 {
         }
         options2.inTempStorage = bArr;
         p_0004.O_0002 o_0002 = (p_0004.O_0002) o_0013.O_0003(f604O_0009);
-        O_0004.O_0004 o_0004 = (O_0004.O_0004) o_0013.O_0003(f605O_0008);
+        p_0004.O_0004 o_0004 = (p_0004.O_0004) o_0013.O_0003(f605O_0008);
         O_0015 o_0015 = (O_0015) o_0013.O_0003(O_0015.f600O_0008);
         boolean zBooleanValue = ((Boolean) o_0013.O_0003(f606O_0010)).booleanValue();
         p_0004.O_0014 o_0014 = f607O_0007;
         try {
-            return O_0006.O_0002(this.f611O_0001, O_0002(o_0008, options2, o_0015, o_0002, o_0004, o_0013.O_0003(o_0014) != null && ((Boolean) o_0013.O_0003(o_0014)).booleanValue(), i, i2, zBooleanValue, o_0017));
+            try { return O_0006.O_0002(this.f611O_0001, O_0002(o_0008, options2, o_0015, o_0002, o_0004, o_0013.O_0003(o_0014) != null && ((Boolean) o_0013.O_0003(o_0014)).booleanValue(), i, i2, zBooleanValue, o_0017)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             O_0005(options2);
             this.f613O_0003.O_0010(bArr);
@@ -290,11 +290,11 @@ public final class O_0022 {
     /* JADX WARN: Code duplicated, block: B:254:0x03ea A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:264:? A[RETURN, SYNTHETIC] */
     /* JADX WARN: Instruction removed from duplicated block: B:227:0x0526, please report this as an issue */
-    public final Bitmap O_0002(p_0015.O_0008 o_0008, BitmapFactory.Options options, O_0015 o_0015, p_0004.O_0002 o_0002, O_0004.O_0004 o_0004, boolean z, int i, int i2, boolean z2, O_0017 o_0017) throws Throwable {
+    public final Bitmap O_0002(p_0015.O_0008 o_0008, BitmapFactory.Options options, O_0015 o_0015, p_0004.O_0002 o_0002, p_0004.O_0004 o_0004, boolean z, int i, int i2, boolean z2, O_0017 o_0017) throws Throwable {
         String str;
-        boolean z3;
+        boolean z3 = false;
         int iO_0003;
-        int iO_0013;
+        int iO_0013 = 0;
         int i3;
         boolean z4;
         String str2;
@@ -318,12 +318,12 @@ public final class O_0022 {
         Bitmap bitmap;
         boolean z6;
         ColorSpace.Named named;
-        Bitmap.Config config3;
+        Bitmap.Config config3 = null;
         int i9;
         int i10;
         String str4;
-        int iMax;
-        p_0016.O_0002 o_00023;
+        int iMax = 0;
+        p_0016.O_0002 o_00023 = null;
         int iFloor;
         int iFloor2;
         double dO_0002;
@@ -590,7 +590,7 @@ public final class O_0022 {
                             Log.v(str8, sbO_0016.toString());
                         } else {
                             str6 = str6;
-                            str2 = r4;
+                            str2 = ", target density: ";
                             str7 = "x";
                             i15 = i15;
                             i14 = i14;
@@ -652,7 +652,7 @@ public final class O_0022 {
                         Log.v(str8, sbO00000OOoOOO00O00o0ooooooooO000ooooO0001.toString());
                     } else {
                         str6 = str6;
-                        str2 = r4;
+                        str2 = ", target density: ";
                         str7 = "x";
                         i15 = i15;
                         i14 = i14;
@@ -741,7 +741,7 @@ public final class O_0022 {
                         Log.v(str8, sbO00000OOoOOO00O00o0ooooooooO000ooooO0002.toString());
                     } else {
                         str6 = str6;
-                        str2 = r4;
+                        str2 = ", target density: ";
                         str7 = "x";
                         i15 = i15;
                         i14 = i14;
@@ -803,7 +803,7 @@ public final class O_0022 {
                     Log.v(str8, sbO00000OOoOOO00O00o0ooooooooO000ooooO0003.toString());
                 } else {
                     str6 = str6;
-                    str2 = r4;
+                    str2 = ", target density: ";
                     str7 = "x";
                     i15 = i15;
                     i14 = i14;
@@ -818,7 +818,7 @@ public final class O_0022 {
                 if (o_0002 != p_0004.O_0002.PREFER_ARGB_8888) {
                     try {
                         zHasAlpha = o_0008.O_0016().hasAlpha();
-                    } catch (IOException e) {
+                    } catch (Exception e) {
                         if (Log.isLoggable(str8, 3)) {
                             Log.d(str8, "Cannot determine whether the image has alpha or not from header, format " + o_0002, e);
                         }
@@ -897,7 +897,7 @@ public final class O_0022 {
             }
             if (o_0004 != null) {
                 if (i5 >= 28) {
-                    if (o_0004 == O_0004.O_0004.DISPLAY_P3 || options.outColorSpace == null || !options.outColorSpace.isWideGamut()) {
+                    if (o_0004 == p_0004.O_0004.DISPLAY_P3 || options.outColorSpace == null || !options.outColorSpace.isWideGamut()) {
                         z6 = false;
                     } else {
                         z6 = true;
@@ -1086,7 +1086,7 @@ public final class O_0022 {
         }
         if (o_0004 != null) {
             if (i5 >= 28) {
-                if (o_0004 == O_0004.O_0004.DISPLAY_P3) {
+                if (o_0004 == p_0004.O_0004.DISPLAY_P3) {
                     z6 = false;
                 } else {
                     z6 = false;

@@ -170,9 +170,9 @@ public final class MultipartBody extends RequestBody {
         Buffer buffer;
         if (z) {
             bufferedSink = new Buffer();
-            buffer = bufferedSink;
+            buffer = (Buffer) bufferedSink;
         } else {
-            buffer = 0;
+            buffer = null;
         }
         int size = this.parts.size();
         long j = 0;
@@ -180,40 +180,40 @@ public final class MultipartBody extends RequestBody {
             Part part = this.parts.get(i);
             Headers headers = part.headers;
             RequestBody requestBody = part.body;
-            bufferedSink.write(DASHDASH);
-            bufferedSink.write(this.boundary);
-            bufferedSink.write(CRLF);
+            try { bufferedSink.write(DASHDASH); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { bufferedSink.write(this.boundary); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { bufferedSink.write(CRLF); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (headers != null) {
                 int size2 = headers.size();
                 for (int i2 = 0; i2 < size2; i2++) {
-                    bufferedSink.writeUtf8(headers.name(i2)).write(COLONSPACE).writeUtf8(headers.value(i2)).write(CRLF);
+                    try { bufferedSink.writeUtf8(headers.name(i2)).write(COLONSPACE).writeUtf8(headers.value(i2)).write(CRLF); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
             MediaType mediaTypeContentType = requestBody.contentType();
             if (mediaTypeContentType != null) {
-                bufferedSink.writeUtf8("Content-Type: ").writeUtf8(mediaTypeContentType.toString()).write(CRLF);
+                try { bufferedSink.writeUtf8("Content-Type: ").writeUtf8(mediaTypeContentType.toString()).write(CRLF); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             long jContentLength = requestBody.contentLength();
             if (jContentLength != -1) {
-                bufferedSink.writeUtf8("Content-Length: ").writeDecimalLong(jContentLength).write(CRLF);
+                try { bufferedSink.writeUtf8("Content-Length: ").writeDecimalLong(jContentLength).write(CRLF); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             } else if (z) {
                 buffer.clear();
                 return -1L;
             }
             byte[] bArr = CRLF;
-            bufferedSink.write(bArr);
+            try { bufferedSink.write(bArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (z) {
                 j += jContentLength;
             } else {
                 requestBody.writeTo(bufferedSink);
             }
-            bufferedSink.write(bArr);
+            try { bufferedSink.write(bArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         byte[] bArr2 = DASHDASH;
-        bufferedSink.write(bArr2);
-        bufferedSink.write(this.boundary);
-        bufferedSink.write(bArr2);
-        bufferedSink.write(CRLF);
+        try { bufferedSink.write(bArr2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { bufferedSink.write(this.boundary); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { bufferedSink.write(bArr2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { bufferedSink.write(CRLF); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (!z) {
             return j;
         }

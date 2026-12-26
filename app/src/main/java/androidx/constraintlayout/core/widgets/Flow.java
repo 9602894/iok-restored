@@ -1069,7 +1069,7 @@ public class Flow extends VirtualLayout {
         int i5;
         int i6;
         boolean z;
-        char c;
+        char c = 0;
         int iMin;
         int iMin2;
         if (this.mWidgetsCount > 0 && !measureChildren()) {

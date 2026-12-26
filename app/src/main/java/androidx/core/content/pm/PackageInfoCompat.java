@@ -84,10 +84,11 @@ public final class PackageInfoCompat {
     public static List<Signature> getSignatures(@NonNull PackageManager packageManager, @NonNull String str) {
         Signature[] apkContentsSigners;
         if (Build.VERSION.SDK_INT >= 28) {
-            SigningInfo signingInfo = packageManager.getPackageInfo(str, C.BUFFER_FLAG_FIRST_SAMPLE).signingInfo;
+            SigningInfo signingInfo = null;
+            try { signingInfo = packageManager.getPackageInfo(str, C.BUFFER_FLAG_FIRST_SAMPLE).signingInfo; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             apkContentsSigners = Api28Impl.hasMultipleSigners(signingInfo) ? Api28Impl.getApkContentsSigners(signingInfo) : Api28Impl.getSigningCertificateHistory(signingInfo);
         } else {
-            apkContentsSigners = packageManager.getPackageInfo(str, 64).signatures;
+            try { apkContentsSigners = packageManager.getPackageInfo(str, 64).signatures; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return apkContentsSigners == null ? Collections.emptyList() : Arrays.asList(apkContentsSigners);
     }

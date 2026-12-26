@@ -228,6 +228,7 @@ public class StreamClientImpl implements StreamClient {
             }
             throw th2;
         }
+        return null;
     }
 
     @Override // org.fourthline.cling.transport.spi.StreamClient

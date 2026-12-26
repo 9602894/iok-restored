@@ -52,11 +52,11 @@ public class ScaleFrameLayout extends FrameLayout {
         int paddingTop;
         int i6;
         int paddingBottom;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11;
+        int i7 = 0;
+        int i8 = 0;
+        int i9 = 0;
+        int i10 = 0;
+        int i11 = 0;
         int i12;
         ScaleFrameLayout scaleFrameLayout = this;
         int childCount = getChildCount();

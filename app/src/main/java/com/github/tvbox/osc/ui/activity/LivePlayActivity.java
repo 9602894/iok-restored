@@ -156,7 +156,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     public static SubtitleView f2960O_0092;
 
     /* JADX INFO: renamed from: O_0077, reason: collision with root package name */
-    public static final HashSet f2961O_0077;
+    public static HashSet f2961O_0077;
 
     /* JADX INFO: renamed from: O_0100, reason: collision with root package name */
     public static Bitmap f2962O_0100;
@@ -183,7 +183,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     public static boolean f2969O_0105;
 
     /* JADX INFO: renamed from: short, reason: not valid java name */
-    private static final short[] f4short;
+    private static short[] f4short;
 
     /* JADX INFO: renamed from: O_0003, reason: collision with root package name */
     public VideoView f2970O_0003;
@@ -192,7 +192,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     public O_0003 f2971O_0006;
 
     /* JADX INFO: renamed from: O_0005, reason: collision with root package name */
-    public final ArrayList f2972O_0005;
+    public ArrayList f2972O_0005;
 
     /* JADX INFO: renamed from: O_0009, reason: collision with root package name */
     public int f2973O_0009;
@@ -204,7 +204,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     public TextView f2975O_0010;
 
     /* JADX INFO: renamed from: O_0007, reason: collision with root package name */
-    public final O_0007 f2976O_0007;
+    public O_0007 f2976O_0007;
 
     /* JADX INFO: renamed from: O_0012, reason: collision with root package name */
     public int f2977O_0012;
@@ -299,13 +299,13 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     public DLNARendererService f3006O_0086;
 
     /* JADX INFO: renamed from: O_0057, reason: collision with root package name */
-    public final O_0008 f3007O_0057;
+    public O_0008 f3007O_0057;
 
     /* JADX INFO: renamed from: O_0070, reason: collision with root package name */
     public p_0015.O_0008 f3008O_0070;
 
     /* JADX INFO: renamed from: O_0084, reason: collision with root package name */
-    public final O_0010 f3009O_0084;
+    public O_0010 f3009O_0084;
 
     /* JADX INFO: renamed from: O_0075, reason: collision with root package name */
     public ObjectAnimator f3010O_0075;
@@ -314,16 +314,16 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     public long f3011O_0051;
 
     /* JADX INFO: renamed from: O_0071, reason: collision with root package name */
-    public final O_0010 f3012O_0071;
+    public O_0010 f3012O_0071;
 
     /* JADX INFO: renamed from: O_0033, reason: collision with root package name */
     public boolean f3013O_0033;
 
     /* JADX INFO: renamed from: O_0073, reason: collision with root package name */
-    public final O_0010 f3014O_0073;
+    public O_0010 f3014O_0073;
 
     /* JADX INFO: renamed from: O_0076, reason: collision with root package name */
-    public final O_0010 f3015O_0076;
+    public O_0010 f3015O_0076;
 
     /* JADX INFO: renamed from: O_0063, reason: collision with root package name */
     public Map f3016O_0063;
@@ -341,16 +341,16 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     public p_0023.O_0015 f3020O_0060;
 
     /* JADX INFO: renamed from: O_0037, reason: collision with root package name */
-    public final O_0010 f3021O_0037;
+    public O_0010 f3021O_0037;
 
     /* JADX INFO: renamed from: O_0044, reason: collision with root package name */
-    public final O_0010 f3022O_0044;
+    public O_0010 f3022O_0044;
 
     /* JADX INFO: renamed from: O_0023, reason: collision with root package name */
-    public final p_0060.O_0001 f3023O_0023;
+    public p_0060.O_0001 f3023O_0023;
 
     /* JADX INFO: renamed from: O_0056, reason: collision with root package name */
-    public final O_0009 f3024O_0056;
+    public O_0009 f3024O_0056;
 
     /* JADX INFO: renamed from: O_0089, reason: collision with root package name */
     public O_0014 f3025O_0089;
@@ -2071,7 +2071,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟۟۟۠ۦ, reason: not valid java name and contains not printable characters */
     public static ZLives m276() {
-        String str;
+        String str = null;
         ZLives zLives = null;
         ZLives zLives2 = null;
         int iM552 = C0015.m552("ۤ۟۠");
@@ -2702,7 +2702,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     public static int m284(Object obj) {
         int i;
         String str;
-        String str2;
+        String str2 = null;
         int i2 = 0;
         int iM552 = C0015.m552("ۤ۟ۦ");
         int i3 = 0;
@@ -4721,7 +4721,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX INFO: renamed from: ۣ۟ۡۡ, reason: not valid java name and contains not printable characters */
     public static HashMap m310() {
         String str;
-        String str2;
+        String str2 = null;
         int iM643 = C0016.m643("ۧۡۨ");
         HashMap map = null;
         HashMap map2 = null;
@@ -6293,6 +6293,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX INFO: renamed from: ۣۣ۟ۧۧ, reason: not valid java name and contains not printable characters */
     public static void m331() {
         String str;
+        String str2 = C0015.f6 < 0 ? "۠ۧۡ" : "۠ۦ";
         int iM643 = C0016.m643("ۨ۟");
         while (true) {
             switch (iM643) {
@@ -6303,7 +6304,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                         str = "ۣ۠۟";
                         iM643 = C0016.m643(str);
                     } else {
-                        String str2 = C0015.f6 < 0 ? "۠ۧۡ" : "۠ۦ";
+                        str2 = C0015.f6 < 0 ? "۠ۧۡ" : "۠ۦ";
                         iM643 = C0015.m552(str2);
                     }
                     break;
@@ -7532,7 +7533,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۤۡۡۥ, reason: not valid java name and contains not printable characters */
     public static String m348(int i) {
-        String str;
+        String str = null;
         int iM643 = C0016.m643("ۦۢ۠");
         String strStringForTimeVod = null;
         String str2 = null;
@@ -7604,7 +7605,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX INFO: renamed from: ۟ۤۡۦۣ, reason: not valid java name and contains not printable characters */
     public static ExecutorService m349() {
         String str;
-        String str2;
+        String str2 = null;
         String str3;
         ExecutorService executorService = null;
         ExecutorService executorService2 = null;
@@ -8619,7 +8620,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۥۣۡۤ, reason: not valid java name and contains not printable characters */
     public static O_0012 m360() {
-        String str;
+        String str = null;
         String str2;
         O_0012 o_0012 = null;
         O_0012 o_00122 = null;
@@ -9163,7 +9164,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۥۧۨ, reason: not valid java name and contains not printable characters */
     public static ExecutorService m367() {
-        String str;
+        String str = null;
         String str2;
         String str3;
         int iM221 = C0014.m221("۟ۧ۟");
@@ -9638,7 +9639,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۦۦۤ۟, reason: not valid java name and contains not printable characters */
     public static int m373(Object obj) {
-        String str;
+        String str = null;
         int iM152 = C0013.m152("ۢۤۡ");
         int i = 0;
         int i2 = 0;
@@ -10085,7 +10086,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     iM657 = C0013.m152(str2);
                     break;
                 case 1755615:
-                    p_0023.O_0009.O_0001((ArrayList) obj, (Date) obj2);
+                    try { p_0023.O_0009.O_0001((ArrayList) obj, (Date) obj2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     iM657 = (C0017.f10 * C0014.f3) + 1284496;
                     break;
                 default:
@@ -11321,7 +11322,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۠ۤۢۤ, reason: not valid java name and contains not printable characters */
     public static String m394(Object obj) {
-        String str;
+        String str = null;
         String str2;
         String str3;
         int iM657 = C0017.m657("ۣۧ۠");
@@ -11505,7 +11506,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     public static int m396() {
         String str;
         String str2;
-        String str3;
+        String str3 = null;
         int iM152 = C0013.m152("ۤۦۣ");
         int i = 0;
         int i2 = 0;
@@ -14490,7 +14491,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     public static Object m434(Object obj) {
         String str;
         String str2;
-        String str3;
+        String str3 = null;
         int iM552 = C0015.m552("ۥۨۢ");
         Object obj2 = null;
         Object obj3 = null;
@@ -17055,7 +17056,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0006. Please report as an issue. */
     /* JADX INFO: renamed from: ۧ۟ۡ۠, reason: not valid java name and contains not printable characters */
     public static void m464(Object obj) {
-        String str;
+        String str = null;
         int iM221 = C0014.m221("ۤۤۤ");
         while (true) {
             switch (iM221) {
@@ -18186,7 +18187,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000c. Please report as an issue. */
     /* JADX INFO: renamed from: ۣۨۢۧ, reason: not valid java name and contains not printable characters */
     public static int m478() {
-        String str;
+        String str = null;
         String str2;
         int i;
         int i2 = 0;
@@ -18456,7 +18457,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۨۦ۠ۥ, reason: not valid java name and contains not printable characters */
     public static BarcodeFormat m481() {
-        String str;
+        String str = null;
         String str2;
         int iM152 = C0013.m152("ۡۤۡ");
         BarcodeFormat barcodeFormat = null;
@@ -18716,7 +18717,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Code duplicated, block: B:9:0x0045  */
     public final void O_0011(p_0033.O_0009 o_0009, int i, Date date) {
         Date date2;
-        Date date3;
+        Date date3 = null;
         String strM104;
         ArrayList arrayList;
         ArrayList arrayList2;
@@ -18737,7 +18738,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         boolean zM584;
         String strM627;
         byte b;
-        String strM440;
+        String strM440 = null;
         Calendar calendarM692;
         Calendar calendarM693;
         JSONArray jSONArray;
@@ -19004,7 +19005,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                     try {
                                                         C0016.m589(m429(), C0016.m602(str5), strM201);
                                                         strM440 = strM201;
-                                                    } catch (JSONException e3) {
+                                                    } catch (Exception e3) {
                                                         str2 = strM201;
                                                         strM440 = str2;
                                                         if (!C0014.m254(arrayList2)) {
@@ -19041,7 +19042,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                                     }
                                                                     C0016.m616(jSONObject2, C0013.m171(m359(), 266, 8, 1382), jSONArray);
                                                                     m347(m451(C0016.m573()), str5, strM105, C0014.m264(jSONObject2));
-                                                                } catch (JSONException e4) {
+                                                                } catch (Exception e4) {
                                                                 }
                                                             }
                                                         }
@@ -19085,9 +19086,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                             }
                                                         }
                                                     }
-                                                } catch (JSONException e5) {
+                                                } catch (Exception e5) {
                                                 }
-                                            } catch (JSONException e6) {
+                                            } catch (Exception e6) {
                                                 strM201 = null;
                                             }
                                         } else {
@@ -19108,7 +19109,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                                 if (C0016.m584(strM606)) {
                                                                     try {
                                                                         strM606 = C0016.m627(m359(), TbsListener.ErrorCode.RENAME_FAIL, 6, 2070);
-                                                                    } catch (JSONException e7) {
+                                                                    } catch (Exception e7) {
                                                                         str2 = strM440;
                                                                         strM440 = str2;
                                                                         if (!C0014.m254(arrayList2)) {
@@ -19190,7 +19191,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                                 if (!C0016.m584(strM605) && !C0016.m584(strM372) && !C0016.m584(strM373)) {
                                                                     try {
                                                                         C0017.m693(arrayList2, new p_0033.O_0003(date3, strM605, strM372, strM373, strM606));
-                                                                    } catch (JSONException e8) {
+                                                                    } catch (Exception e8) {
                                                                         str2 = strM440;
                                                                         str5 = str5;
                                                                         strM173 = strM173;
@@ -19272,15 +19273,15 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                                         }
                                                                     }
                                                                 }
-                                                            } catch (JSONException e9) {
+                                                            } catch (Exception e9) {
                                                             }
-                                                        } catch (JSONException e10) {
+                                                        } catch (Exception e10) {
                                                         }
                                                     }
                                                 }
                                             }
                                             m378(arrayList2, date3);
-                                        } catch (JSONException e11) {
+                                        } catch (Exception e11) {
                                         }
                                     } catch (JSONException e12) {
                                         str2 = null;
@@ -21051,7 +21052,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0008. Please report as an issue. */
     public final void O_0031() {
         String str;
-        String str2;
+        String str2 = null;
         Integer[] numArrM215 = null;
         int iM657 = C0017.m657("ۥۢۢ");
         while (true) {
@@ -21607,7 +21608,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     }
 
     public final void O_0028(String str) {
-        String str2;
+        String str2 = null;
         int iM657 = C0017.m657("ۨۢۡ");
         while (true) {
             switch (iM657) {
@@ -22457,7 +22458,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                         str18 = "۠۠";
                         map5 = map3;
                         iM221 = C0014.m221(str18);
-                    } catch (JSONException e) {
+                    } catch (Exception e) {
                         if ((C0013.f2 | (C0016.f9 + 3204)) >= 0) {
                             C0016.f9 = 49;
                             
@@ -22471,7 +22472,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 56320:
-                    jSONObject = new JSONObject(str19);
+                    try { jSONObject = new JSONObject(str19); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     jSONObject2 = jSONObject6;
                     str15 = "ۧۥۨ";
                     jSONObject4 = jSONObject;
@@ -22700,7 +22701,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                             str15 = "۠ۡۤ";
                             iM221 = C0017.m657(str15);
                         }
-                    } catch (JSONException e2) {
+                    } catch (Exception e2) {
                         if (C0015.m553() >= 0) {
                             
                             iM221 = C0014.m221("ۧۤۤ");
@@ -22745,7 +22746,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                             iM221 = C0016.m643("ۢۤۥ");
                         }
                         break;
-                    } catch (JSONException e3) {
+                    } catch (Exception e3) {
                         if (C0014.f3 - (C0013.f2 % (-7071)) <= 0) {
                             C0013.f2 = 47;
                             
@@ -23130,7 +23131,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                         C0013.m182(o_0018);
                         str13 = "ۡۤ۟";
                         iM221 = C0017.m657(str13);
-                    } catch (JSONException e4) {
+                    } catch (Exception e4) {
                         map6 = null;
                         if (C0014.f3 / (C0017.f10 + 2919) != 0) {
                             C0013.m114();
@@ -25582,7 +25583,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     break;
                 case 1749795:
                     str25 = "ۨ۠۟";
-                    r8 = z2;
+                    r8 = z2 ? 1 : 0;
                     iM552 = C0013.m152(str25);
                     break;
                 case 1749826:
@@ -27612,7 +27613,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                                 continue;
                                                         }
                                                     }
-                                                    break;
+
                                                 case 47483:
                                                     break;
                                                 default:
@@ -27638,7 +27639,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                         break;
                                 }
                             }
-                            break;
+
                         } catch (Throwable th) {
                             int i7 = 49666;
                             while (true) {
@@ -28664,7 +28665,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                         } else {
                             iM221 = (C0016.f9 | C0014.f3) ^ 1755763;
                         }
-                    } catch (PackageManager.NameNotFoundException e) {
+                    } catch (Exception e) {
                         C0016.m597(e);
                         strM246 = C0014.m246();
                         if (C0015.f6 >= 0) {
@@ -29099,7 +29100,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                                                                                             case 14:
                                                                                                 break;
                                                                                             case 17:
-                                                                                                i15 = o_0003M447 == this ? 51805 : 51774;
+                                                                                                i15 = (Object) o_0003M447 == this ? 51805 : 51774;
                                                                                                 break;
                                                                                             case 47:
                                                                                                 i2 = i13;
@@ -29946,7 +29947,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     }
 
     public final void onStkbop() {
-        String str;
+        String str = null;
         int iM221 = C0014.m221("۟ۥۥ");
         while (true) {
             switch (iM221) {
@@ -29980,7 +29981,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
 
     @Override // com.nagasoft.player.UrlChanged
     public final void onUrlChanged(String str) {
-        String str2;
+        String str2 = null;
         int iM657 = C0017.m657("ۨۦۨ");
         while (true) {
             switch (iM657) {
@@ -30172,7 +30173,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
 
     public void onopenkubanclick(View view) {
         PackageManager packageManager = getPackageManager();
-        String str = "/storage/emulated/0/" + packageManager.getApplicationInfo(getPackageName(), 0).loadLabel(packageManager).toString() + "/backup/酷9伴侣.apk";
+        String str = null;
+        try { str = "/storage/emulated/0/" + packageManager.getApplicationInfo(getPackageName(), 0).loadLabel(packageManager).toString() + "/backup/酷9伴侣.apk"; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         try {
             getPackageManager().getPackageInfo("com.ku9banlu.myapp", 0);
             Intent intent = new Intent();

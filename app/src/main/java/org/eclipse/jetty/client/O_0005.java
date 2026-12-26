@@ -6,7 +6,7 @@ import java.util.Properties;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0005 extends O_0002 {
-    public O_0005(O_0003 arg0, O_0003 arg1, O_0001 arg2) {}
+    public O_0005(p_0024.O_0003 arg0, p_0024.O_0003 arg1, p_0024.O_0016 arg2) { super(arg0, arg1, arg2); }
 
 
     /* JADX INFO: renamed from: O_0016, reason: collision with root package name */
@@ -53,7 +53,7 @@ public final class O_0005 extends O_0002 {
                         } catch (InterruptedException unused) {
                             throw new InterruptedIOException();
                         }
-                        throw th;
+                        throw th = null;
                     }
                 }
                 p_0034.O_0006 o_00062 = f4220O_0016;
@@ -235,7 +235,7 @@ public final class O_0005 extends O_0002 {
             } catch (Throwable th9) {
                 this.f4208O_0009.O_0007();
                 this.f4207O_0005.O_0010();
-                throw th9;
+                try { throw th9; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         this.f4208O_0009.O_0007();
@@ -249,11 +249,11 @@ public final class O_0005 extends O_0002 {
             ((p_0034.O_0005) f4220O_0016).O_0006("onIdleExpired {}ms {} {}", Long.valueOf(j), this, this.f1726O_0002);
             this.f4223O_0015 = true;
             this.f1726O_0002.close();
-        } catch (IOException e) {
+        } catch (Exception e) {
             ((p_0034.O_0005) f4220O_0016).O_0014(e);
             try {
                 this.f1726O_0002.close();
-            } catch (IOException e2) {
+            } catch (Exception e2) {
                 ((p_0034.O_0005) f4220O_0016).O_0014(e2);
             }
         }

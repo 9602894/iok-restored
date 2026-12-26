@@ -65,7 +65,7 @@ public final class HttpHeaders {
                 String token3 = readToken(buffer);
                 if (token3 == null) {
                     if (buffer.exhausted()) {
-                        list.add(new Challenge(token2, (Map<String, String>) Collections.emptyMap()));
+                        list.add(new Challenge(token2, (Map) Collections.emptyMap()));
                         return;
                     }
                     return;
@@ -104,7 +104,7 @@ public final class HttpHeaders {
                         } else {
                             if (iSkipAll2 == 0) {
                                 break;
-                                break;
+
                             }
                             if (iSkipAll2 <= 1) {
                                 return;
@@ -127,7 +127,7 @@ public final class HttpHeaders {
                 } else {
                     StringBuilder sbO_0020 = O_0001.O_0020(token3);
                     sbO_0020.append(repeat('=', iSkipAll));
-                    list.add(new Challenge(token2, (Map<String, String>) Collections.singletonMap(null, sbO_0020.toString())));
+                    list.add(new Challenge(token2, (Map) Collections.singletonMap(null, sbO_0020.toString())));
                 }
             }
         }
@@ -192,7 +192,7 @@ public final class HttpHeaders {
                 return buffer.readUtf8(jIndexOfElement);
             }
             return null;
-        } catch (EOFException unused) {
+        } catch (Exception unused) {
             throw new AssertionError();
         }
     }

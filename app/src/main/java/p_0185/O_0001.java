@@ -7,7 +7,7 @@ public abstract class O_0001 {
     public static final Integer f1688O_0001;
 
     static {
-        Integer num;
+        Integer num = null;
         Integer num2 = null;
         try {
             Object obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);

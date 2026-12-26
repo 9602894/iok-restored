@@ -1111,7 +1111,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
 
         @Override // androidx.media3.common.TrackSelectionParameters
         public Builder buildUpon() {
-            return new Builder();
+            return new Builder(this);
         }
 
         private static boolean areSelectionOverridesEqual(Map<TrackGroupArray, SelectionOverride> map, Map<TrackGroupArray, SelectionOverride> map2) {
@@ -1699,15 +1699,15 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
             if (i2 != -1) {
                 channelMask.setSampleRate(i2);
             }
-            return androidx.core.view.accessibility.O_0001.O_0003(Assertions.checkNotNull(this.spatializer)).canBeSpatialized(audioAttributes.getAudioAttributesV21().audioAttributes, channelMask.build());
+            return Assertions.checkNotNull(this.spatializer).canBeSpatialized(audioAttributes.getAudioAttributesV21().audioAttributes, channelMask.build());
         }
 
         public boolean isAvailable() {
-            return androidx.core.view.accessibility.O_0001.O_0003(Assertions.checkNotNull(this.spatializer)).isAvailable();
+            return Assertions.checkNotNull(this.spatializer).isAvailable();
         }
 
         public boolean isEnabled() {
-            return androidx.core.view.accessibility.O_0001.O_0003(Assertions.checkNotNull(this.spatializer)).isEnabled();
+            return Assertions.checkNotNull(this.spatializer).isEnabled();
         }
 
         public boolean isSpatializationSupported() {
@@ -2162,7 +2162,7 @@ public class DefaultTrackSelector extends MappingTrackSelector implements Render
         return AudioTrackInfo.createForTrackGroup(i, trackGroup, parameters, iArr2, z, new O_0021() { // from class: androidx.media3.exoplayer.trackselection.O_0002
             @Override // com.google.common.base.O_0021
             public final boolean apply(Object obj) {
-                return DefaultTrackSelector.this.lambda$selectAudioTrack$2(parameters, (Format) obj);
+                return DefaultTrackSelector.this.lambda$selectAudioTrack$2((Format) obj, parameters);
             }
         }, iArr[i]);
     }

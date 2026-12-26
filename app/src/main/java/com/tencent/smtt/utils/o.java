@@ -103,6 +103,7 @@ public class o {
 
     private File g() {
         File file = null;
+        Throwable th = null;
         try {
             if (this.b == null) {
                 if (!TextUtils.isEmpty(this.a.getApplicationContext().getApplicationInfo().packageName)) {
@@ -122,14 +123,18 @@ public class o {
             try {
                 TbsLog.w("TbsCommonConfig", "pathc:" + file3.getCanonicalPath());
                 return file3;
-            } catch (Throwable th) {
+            } catch (Throwable th2) {
                 file = file3;
+                th = th2;
             }
-        } catch (Throwable th2) {
+        } catch (Throwable th3) {
+            th = th3;
         }
-        StringWriter stringWriter = new StringWriter();
-        th.printStackTrace(new PrintWriter(stringWriter));
-        TbsLog.e("TbsCommonConfig", "exceptions occurred2:" + stringWriter.toString());
+        if (th != null) {
+            StringWriter stringWriter = new StringWriter();
+            th.printStackTrace(new PrintWriter(stringWriter));
+            TbsLog.e("TbsCommonConfig", "exceptions occurred2:" + stringWriter.toString());
+        }
         return file;
     }
 

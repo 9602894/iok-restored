@@ -249,7 +249,7 @@ public final class O_0051 implements View.OnClickListener, TextWatcher {
         while (it.hasNext()) {
             Iterator it2 = ((p_0033.O_0006) it.next()).f910O_0002.iterator();
             while (it2.hasNext()) {
-                for (p_0033.O_0009 o_0009 : ((p_0033.O_0005) it2.next()).f914O_0006) {
+                for (p_0033.O_0009 o_0009 : (ArrayList<p_0033.O_0009>) ((p_0033.O_0005) it2.next()).f914O_0006) {
                     if (O_0001(o_0009.f942O_0006, str) >= 0) {
                         arrayList.add(o_0009);
                     }

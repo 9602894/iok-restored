@@ -196,7 +196,7 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
 
     @Override // androidx.media3.exoplayer.Renderer
     public final void maybeThrowStreamError() {
-        ((SampleStream) Assertions.checkNotNull(this.stream)).maybeThrowError();
+        try { ((SampleStream) Assertions.checkNotNull(this.stream)).maybeThrowError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void onDisabled() {
@@ -341,7 +341,7 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
         this.streamIsFinal = false;
         this.lastResetPositionUs = j;
         this.readingPositionUs = j;
-        onPositionReset(j, z);
+        try { onPositionReset(j, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public final ExoPlaybackException createRendererException(Throwable th, @Nullable Format format, boolean z, int i) {

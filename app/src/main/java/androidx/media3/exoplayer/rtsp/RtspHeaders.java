@@ -201,7 +201,7 @@ public final class RtspHeaders {
 
     public Builder buildUpon() {
         O_0095 o_0095 = new O_0095();
-        for (Map.Entry entry : this.namesAndValues.asMap().entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (this.namesAndValues.asMap().entrySet())) {
             o_0095.O_0009(entry.getKey(), (Iterable) entry.getValue());
         }
         return new Builder(o_0095);

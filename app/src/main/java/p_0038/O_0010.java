@@ -100,7 +100,7 @@ public final class O_0010 implements O_0003, p_0041.O_0008 {
 
     /* JADX INFO: renamed from: O_0028, reason: collision with root package name */
     public boolean f772O_0028;
-    public final RuntimeException O_0029;
+    public RuntimeException O_0029;
 
     public O_0010(Context context, com.bumptech.glide.O_0005 o_0005, Object obj, Object obj2, Class cls, O_0001 o_0001, int i, int i2, com.bumptech.glide.O_0008 o_0008, p_0041.O_0010 o_0010, ArrayList arrayList, O_0005 o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1, O_0025 o_0025, p_0055.O_0001 o_00012) {
         p_0032.O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001 = p_0032.O_0010.f817O_0001;
@@ -381,7 +381,7 @@ public final class O_0010 implements O_0003, p_0041.O_0008 {
                     O_0008("finished run method in " + O_0012.O_0001(this.f765O_0018));
                 }
             } catch (Throwable th) {
-                throw th;
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }

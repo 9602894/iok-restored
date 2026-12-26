@@ -221,7 +221,7 @@ public final class HlsMediaPlaylist extends HlsPlaylist {
                     StringBuilder sb = new StringBuilder("Can't change cue from ");
                     List<String> list2 = this.cue;
                     StringBuilder sb2 = new StringBuilder();
-                    Iterator<T> it = list2.iterator();
+                    Iterator<String> it = list2.iterator();
                     if (it.hasNext()) {
                         while (true) {
                             sb2.append((CharSequence) it.next());
@@ -234,7 +234,7 @@ public final class HlsMediaPlaylist extends HlsPlaylist {
                     sb.append(sb2.toString());
                     sb.append(" to ");
                     StringBuilder sb3 = new StringBuilder();
-                    Iterator<T> it2 = list.iterator();
+                    Iterator<String> it2 = list.iterator();
                     if (it2.hasNext()) {
                         while (true) {
                             sb3.append((CharSequence) it2.next());
@@ -322,7 +322,7 @@ public final class HlsMediaPlaylist extends HlsPlaylist {
                     StringBuilder sb = new StringBuilder("Can't change restrictions from ");
                     List<String> list2 = this.restrictions;
                     StringBuilder sb2 = new StringBuilder();
-                    Iterator<T> it = list2.iterator();
+                    Iterator<String> it = list2.iterator();
                     if (it.hasNext()) {
                         while (true) {
                             sb2.append((CharSequence) it.next());
@@ -335,7 +335,7 @@ public final class HlsMediaPlaylist extends HlsPlaylist {
                     sb.append(sb2.toString());
                     sb.append(" to ");
                     StringBuilder sb3 = new StringBuilder();
-                    Iterator<T> it2 = list.iterator();
+                    Iterator<String> it2 = list.iterator();
                     if (it2.hasNext()) {
                         while (true) {
                             sb3.append((CharSequence) it2.next());
@@ -375,7 +375,7 @@ public final class HlsMediaPlaylist extends HlsPlaylist {
                     StringBuilder sb = new StringBuilder("Can't change snapTypes from ");
                     List<String> list2 = this.snapTypes;
                     StringBuilder sb2 = new StringBuilder();
-                    Iterator<T> it = list2.iterator();
+                    Iterator<String> it = list2.iterator();
                     if (it.hasNext()) {
                         while (true) {
                             sb2.append((CharSequence) it.next());
@@ -388,7 +388,7 @@ public final class HlsMediaPlaylist extends HlsPlaylist {
                     sb.append(sb2.toString());
                     sb.append(" to ");
                     StringBuilder sb3 = new StringBuilder();
-                    Iterator<T> it2 = list.iterator();
+                    Iterator<String> it2 = list.iterator();
                     if (it2.hasNext()) {
                         while (true) {
                             sb3.append((CharSequence) it2.next());
@@ -708,9 +708,6 @@ public final class HlsMediaPlaylist extends HlsPlaylist {
             this.parts = O_0027.copyOf((Collection) list);
         }
     }
-
-    @Override // androidx.media3.exoplayer.offline.FilterableManifest
-    /* JADX INFO: renamed from: copy, reason: avoid collision after fix types in other method */
 
     public static class ClientDefinedAttribute {
         public static final int TYPE_DOUBLE = 2;

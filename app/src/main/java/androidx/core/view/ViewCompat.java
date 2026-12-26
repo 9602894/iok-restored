@@ -2284,7 +2284,7 @@ public class ViewCompat {
 
     public static void setPointerIcon(@NonNull View view, @Nullable PointerIconCompat pointerIconCompat) {
         if (Build.VERSION.SDK_INT >= 24) {
-            Api24Impl.setPointerIcon(view, androidx.core.location.O_0001.O_0007(pointerIconCompat != null ? pointerIconCompat.getPointerIcon() : null));
+            Api24Impl.setPointerIcon(view, (android.view.PointerIcon) (pointerIconCompat != null ? pointerIconCompat.getPointerIcon() : null));
         }
     }
 

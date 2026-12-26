@@ -44,7 +44,7 @@ public final class ScatterMap$MapWrapper$values$1<V, K> implements Collection<V>
         if (elements.isEmpty()) {
             return true;
         }
-        Iterator<T> it = elements.iterator();
+        Iterator<?> it = elements.iterator();
         while (it.hasNext()) {
             if (!scatterMap.containsValue((V) it.next())) {
                 return false;
@@ -55,6 +55,11 @@ public final class ScatterMap$MapWrapper$values$1<V, K> implements Collection<V>
 
     public int getSize() {
         return this.this$0._size;
+    }
+
+    @Override
+    public int size() {
+        return getSize();
     }
 
     @Override // java.util.Collection

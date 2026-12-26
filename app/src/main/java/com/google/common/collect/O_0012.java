@@ -116,11 +116,6 @@ public final class O_0012 extends O_0004 implements NavigableMap {
         return O_0006().higherKey(obj);
     }
 
-    @Override // com.google.common.collect.O_0004, com.google.common.collect.O_0010, java.util.AbstractMap, java.util.Map
-    public final Set keySet() {
-        return (NavigableSet) super.keySet();
-    }
-
     @Override // java.util.NavigableMap
     public final Map.Entry lastEntry() {
         Map.Entry entryLastEntry = O_0006().lastEntry();

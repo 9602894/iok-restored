@@ -58,7 +58,7 @@ public abstract class O_0002 implements O_0016 {
                 if (!o_0001.O_0012()) {
                     o_0001.O_0003();
                 }
-            } catch (IOException e) {
+            } catch (Exception e) {
                 ((O_0005) O_0001.f1747O_0007).O_0014(e);
                 o_0001.f1748O_0009.close();
             }
@@ -122,7 +122,7 @@ public abstract class O_0002 implements O_0016 {
         p_0024.O_0001 o_0001 = (p_0024.O_0001) o_0008;
         int iO_0020 = o_0001.O_0020();
         if (iO_0020 > 0) {
-            o_0001.O_0003(this.f1752O_0002);
+            try { o_0001.O_0003(this.f1752O_0002); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         if (!o_0001.O_0019()) {
             o_0001.clear();

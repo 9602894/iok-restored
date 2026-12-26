@@ -72,8 +72,8 @@ public final class DownloadNotificationHelper {
     /* JADX WARN: Code duplicated, block: B:49:0x0084  */
     /* JADX WARN: Code duplicated, block: B:50:0x008b  */
     public Notification buildProgressNotification(Context context, @DrawableRes int i, @Nullable PendingIntent pendingIntent, @Nullable String str, List<Download> list, int i2) {
-        boolean z;
-        int i3;
+        boolean z = false;
+        int i3 = 0;
         int i4;
         int i5;
         int i6;

@@ -8,12 +8,17 @@ import android.view.Window;
 import androidx.core.content.ContextCompat;
 import com.player.ku9pz.R;
 import xyz.doikki.videoplayer.util.CutoutUtil;
+import com.github.tvbox.osc.ui.activity.LivePlayActivity;
 
 /* JADX INFO: loaded from: classes.dex */
 public class O_0003 extends Dialog {
-    public O_0003(Context arg0, int arg1) {}
+    public O_0003(Context arg0, int arg1) {
+        super(arg0, arg1);
+    }
 
-    public O_0003(LivePlayActivity arg0, int arg1) {}
+    public O_0003(LivePlayActivity arg0, int arg1) {
+        super(arg0, arg1);
+    }
 
     public O_0003(Context context) {
         super(context, R.style.CustomDialogStyle);

@@ -370,8 +370,9 @@ public final class MetadataRetriever implements AutoCloseable {
                         o_0045.O_0011(th);
                     }
 
-                    // com.google.common.util.concurrent.O_0026
-                    public void onSuccess(Timeline timeline) {
+                    @Override // com.google.common.util.concurrent.O_0026
+                    public void onSuccess(Object obj) {
+                        Timeline timeline = (Timeline) obj;
                         if (timeline.isEmpty()) {
                             o_0045.O_0004(Long.valueOf(C.TIME_UNSET));
                         } else {
@@ -406,8 +407,9 @@ public final class MetadataRetriever implements AutoCloseable {
                         o_0045.O_0011(th);
                     }
 
-                    // com.google.common.util.concurrent.O_0026
-                    public void onSuccess(InternalResult internalResult) {
+                    @Override // com.google.common.util.concurrent.O_0026
+                    public void onSuccess(Object obj) {
+                        InternalResult internalResult = (InternalResult) obj;
                         o_0045.O_0004(internalResult.timeline);
                     }
                 };
@@ -438,8 +440,9 @@ public final class MetadataRetriever implements AutoCloseable {
                         o_0045.O_0011(th);
                     }
 
-                    // com.google.common.util.concurrent.O_0026
-                    public void onSuccess(InternalResult internalResult) {
+                    @Override // com.google.common.util.concurrent.O_0026
+                    public void onSuccess(Object obj) {
+                        InternalResult internalResult = (InternalResult) obj;
                         o_0045.O_0004(internalResult.trackGroups);
                     }
                 };

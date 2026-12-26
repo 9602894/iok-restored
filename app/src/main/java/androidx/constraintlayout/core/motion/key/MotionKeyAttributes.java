@@ -89,7 +89,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mRotationX);
                                 break;
                             }
-                            break;
+
                         case "rotationY":
                             if (Float.isNaN(this.mRotationY)) {
                                 break;
@@ -97,7 +97,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mRotationY);
                                 break;
                             }
-                            break;
+
                         case "rotationZ":
                             if (Float.isNaN(this.mRotation)) {
                                 break;
@@ -105,7 +105,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mRotation);
                                 break;
                             }
-                            break;
+
                         case "translationX":
                             if (Float.isNaN(this.mTranslationX)) {
                                 break;
@@ -113,7 +113,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mTranslationX);
                                 break;
                             }
-                            break;
+
                         case "translationY":
                             if (Float.isNaN(this.mTranslationY)) {
                                 break;
@@ -121,7 +121,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mTranslationY);
                                 break;
                             }
-                            break;
+
                         case "translationZ":
                             if (Float.isNaN(this.mTranslationZ)) {
                                 break;
@@ -129,7 +129,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mTranslationZ);
                                 break;
                             }
-                            break;
+
                         case "progress":
                             if (Float.isNaN(this.mProgress)) {
                                 break;
@@ -137,7 +137,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mProgress);
                                 break;
                             }
-                            break;
+
                         case "pivotX":
                             if (Float.isNaN(this.mRotationX)) {
                                 break;
@@ -145,7 +145,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mPivotX);
                                 break;
                             }
-                            break;
+
                         case "pivotY":
                             if (Float.isNaN(this.mRotationY)) {
                                 break;
@@ -153,7 +153,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mPivotY);
                                 break;
                             }
-                            break;
+
                         case "scaleX":
                             if (Float.isNaN(this.mScaleX)) {
                                 break;
@@ -161,7 +161,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mScaleX);
                                 break;
                             }
-                            break;
+
                         case "scaleY":
                             if (Float.isNaN(this.mScaleY)) {
                                 break;
@@ -169,7 +169,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mScaleY);
                                 break;
                             }
-                            break;
+
                         case "elevation":
                             if (Float.isNaN(this.mElevation)) {
                                 break;
@@ -177,7 +177,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mElevation);
                                 break;
                             }
-                            break;
+
                         case "alpha":
                             if (Float.isNaN(this.mAlpha)) {
                                 break;
@@ -185,7 +185,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mAlpha);
                                 break;
                             }
-                            break;
+
                         case "pathRotate":
                             if (Float.isNaN(this.mTransitionPathRotate)) {
                                 break;
@@ -193,7 +193,7 @@ public class MotionKeyAttributes extends MotionKey {
                                 splineSet.setPoint(this.mFramePosition, this.mTransitionPathRotate);
                                 break;
                             }
-                            break;
+
                         default:
                             System.err.println("not supported by KeyAttributes ".concat(str));
                             break;

@@ -24,7 +24,7 @@ public abstract class GridSampler {
             int i3 = i + 1;
             int i4 = (int) fArr[i3];
             if (i2 < -1 || i2 > width || i4 < -1 || i4 > height) {
-                throw NotFoundException.getNotFoundInstance();
+                try { throw NotFoundException.getNotFoundInstance(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             if (i2 == -1) {
                 fArr[i] = 0.0f;
@@ -59,7 +59,7 @@ public abstract class GridSampler {
             int i6 = length2 + 1;
             int i7 = (int) fArr[i6];
             if (i5 < -1 || i5 > width || i7 < -1 || i7 > height) {
-                throw NotFoundException.getNotFoundInstance();
+                try { throw NotFoundException.getNotFoundInstance(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             if (i5 == -1) {
                 fArr[length2] = 0.0f;

@@ -31,4 +31,9 @@ public final class O_0038 implements p_0004.O_0011 {
                 return new O_0030((File) obj);
         }
     }
+
+    @Override // p_0004.O_0011
+    public final boolean O_0001(Object obj, p_0004.O_0013 o_0013) {
+        return this.f638O_0001 == 0 ? obj instanceof Bitmap : this.f638O_0001 == 1 ? obj instanceof Drawable : obj instanceof File;
+    }
 }

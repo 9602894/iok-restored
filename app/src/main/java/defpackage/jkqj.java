@@ -94,7 +94,7 @@ public final class jkqj {
             new AsyncTask<Void, Void, Void>() { // from class: jkqj.100000000
 
                 /* JADX INFO: renamed from: doInBackground, reason: avoid collision after fix types in other method */
-                protected Void doInBackground2(Void... voidArr) {
+                protected Void doInBackground(Void... voidArr) {
                     try {
                         String oneUrl = jkqj.readOneUrl();
                         if (oneUrl == null || oneUrl.isEmpty()) {
@@ -118,6 +118,7 @@ public final class jkqj {
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
+                    return null;
                 }
             }.execute(new Void[0]);
         }

@@ -19,7 +19,7 @@ public final class SqlDateTypeAdapter extends TypeAdapter<Date> {
         @Override // com.google.gson.TypeAdapterFactory
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
             if (typeToken.getRawType() == Date.class) {
-                return new SqlDateTypeAdapter();
+                return (TypeAdapter) new SqlDateTypeAdapter();
             }
             return null;
         }
@@ -29,18 +29,18 @@ public final class SqlDateTypeAdapter extends TypeAdapter<Date> {
     @Override // com.google.gson.TypeAdapter
     public synchronized Date read(JsonReader jsonReader) {
         if (jsonReader.peek() == JsonToken.NULL) {
-            jsonReader.nextNull();
+            try { jsonReader.nextNull(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return null;
         }
         try {
-            return new Date(this.format.parse(jsonReader.nextString()).getTime());
-        } catch (ParseException e) {
+            try { return new Date(this.format.parse(jsonReader.nextString()).getTime()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        } catch (Exception e) {
             throw new JsonSyntaxException(e);
         }
     }
 
     @Override // com.google.gson.TypeAdapter
     public synchronized void write(JsonWriter jsonWriter, Date date) {
-        jsonWriter.value(date == null ? null : this.format.format((java.util.Date) date));
+        try { jsonWriter.value(date == null ? null : this.format.format((java.util.Date) date)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

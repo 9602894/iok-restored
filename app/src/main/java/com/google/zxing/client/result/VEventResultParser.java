@@ -69,7 +69,7 @@ public final class VEventResultParser extends ResultParser {
             try {
                 d = Double.parseDouble(strMatchSingleVCardPrefixedField7.substring(0, iIndexOf));
                 d2 = Double.parseDouble(strMatchSingleVCardPrefixedField7.substring(iIndexOf + 1));
-            } catch (NumberFormatException | IllegalArgumentException unused) {
+            } catch (IllegalArgumentException unused) {
                 return null;
             }
         }

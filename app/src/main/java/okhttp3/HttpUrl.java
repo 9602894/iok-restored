@@ -430,6 +430,7 @@ public final class HttpUrl {
                 return i3;
             } catch (NumberFormatException unused) {
             }
+            return 0;
         }
 
         private void pop() {
@@ -717,7 +718,7 @@ public final class HttpUrl {
                 boolean z2 = false;
                 while (true) {
                     iDelimiterOffset = Util.delimiterOffset(str, i2, iSkipTrailingAsciiWhitespace, "@/\\?#");
-                    byte bCharAt = iDelimiterOffset != iSkipTrailingAsciiWhitespace ? str.charAt(iDelimiterOffset) : (byte) -1;
+                    byte bCharAt = iDelimiterOffset != iSkipTrailingAsciiWhitespace ? (byte) str.charAt(iDelimiterOffset) : (byte) -1;
                     if (bCharAt == -1 || bCharAt == c2 || bCharAt == 47 || bCharAt == 92 || bCharAt == c) {
                         break;
                     }

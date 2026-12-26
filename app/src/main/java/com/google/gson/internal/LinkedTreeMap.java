@@ -154,7 +154,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
     }
 
     public LinkedTreeMap() {
-        this(NATURAL_ORDER);
+        this((Comparator) NATURAL_ORDER);
     }
 
     private boolean equal(Object obj, Object obj2) {
@@ -348,7 +348,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
             return null;
         }
         try {
-            return (K) (find(obj, false));
+            return find((K) obj, false);
         } catch (ClassCastException unused) {
             return null;
         }
@@ -459,7 +459,7 @@ public final class LinkedTreeMap<K, V> extends AbstractMap<K, V> implements Seri
         this.size = 0;
         this.modCount = 0;
         this.header = new Node<>();
-        this.comparator = comparator == null ? NATURAL_ORDER : comparator;
+        this.comparator = comparator == null ? (Comparator<? super K>) NATURAL_ORDER : comparator;
     }
 
     public static final class Node<K, V> implements Map.Entry<K, V> {

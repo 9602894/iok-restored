@@ -159,7 +159,7 @@ public final class MediaParserChunkExtractor implements ChunkExtractor {
         if (j == C.TIME_UNSET || dummySeekMap == null) {
             return;
         }
-        this.mediaParser.seek(O_0013.O_0012(dummySeekMap.getSeekPoints(j).first));
+        this.mediaParser.seek(dummySeekMap.getSeekPoints(j).first);
         this.pendingSeekUs = C.TIME_UNSET;
     }
 
@@ -187,7 +187,7 @@ public final class MediaParserChunkExtractor implements ChunkExtractor {
     public boolean read(ExtractorInput extractorInput) {
         maybeExecutePendingSeek();
         this.inputReaderAdapter.setDataReader(extractorInput, extractorInput.getLength());
-        return this.mediaParser.advance(this.inputReaderAdapter);
+        try { return this.mediaParser.advance(this.inputReaderAdapter); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.source.chunk.ChunkExtractor

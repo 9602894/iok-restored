@@ -50,7 +50,7 @@ public final class AztecWriter implements Writer {
     public BitMatrix encode(String str, BarcodeFormat barcodeFormat, int i, int i2, Map<EncodeHintType, ?> map) {
         Charset charset;
         int i3;
-        int i4;
+        int i4 = 0;
         if (map != null) {
             EncodeHintType encodeHintType = EncodeHintType.CHARACTER_SET;
             Charset charsetForName = map.containsKey(encodeHintType) ? Charset.forName(map.get(encodeHintType).toString()) : null;

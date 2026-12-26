@@ -22,7 +22,7 @@ import xyz.doikki.videoplayer.util.PlayerUtils;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0003 extends O_0001 {
-    public O_0003(LivePlayActivity arg0) {}
+    public O_0003(LivePlayActivity arg0) { super(arg0); }
 
 
     /* JADX INFO: renamed from: O_0018, reason: collision with root package name */

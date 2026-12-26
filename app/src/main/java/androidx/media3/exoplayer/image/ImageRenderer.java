@@ -491,7 +491,7 @@ public class ImageRenderer extends BaseRenderer {
                 while (feedInputBuffer(j)) {
                 }
                 TraceUtil.endSection();
-            } catch (ImageDecoderException e) {
+            } catch (Exception e) {
                 throw createRendererException(e, null, PlaybackException.ERROR_CODE_DECODING_FAILED);
             }
         }

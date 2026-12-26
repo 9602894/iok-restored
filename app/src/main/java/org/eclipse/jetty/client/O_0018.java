@@ -18,7 +18,7 @@ public final class O_0018 implements p_0024.O_0005 {
 
     @Override // p_0024.O_0016
     public final int O_0002(p_0024.O_0008 o_0008) {
-        return this.f4261O_0001.O_0002(o_0008);
+        try { return this.f4261O_0001.O_0002(o_0008); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0024.O_0016
@@ -123,7 +123,7 @@ public final class O_0018 implements p_0024.O_0005 {
 
     @Override // p_0024.O_0016
     public final void flush() {
-        this.f4261O_0001.flush();
+        try { this.f4261O_0001.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0024.O_0016

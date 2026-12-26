@@ -79,7 +79,7 @@ public final class O_0146 implements O_0204 {
                 O_0196 o_0196 = (O_0196) o_0096;
                 O_0158 o_0158 = (O_0158) o_0052;
                 O_0158 o000o0O0OOO0OO0O0oOOOOo00oOO000O000O0o01 = (O_0158) o000Oooo0oo00o0OOo0o0oOOO0o0oo0O0ooOo001;
-                T t = o_0158.get();
+                Object t = o_0158.get();
                 if (t == null) {
                     return null;
                 }
@@ -89,7 +89,7 @@ public final class O_0146 implements O_0204 {
                 O_0197 o_0197 = (O_0197) o_0096;
                 O_0150 o_0150 = (O_0150) o_0052;
                 O_0150 o_01502 = (O_0150) o000Oooo0oo00o0OOo0o0oOOO0o0oo0O0ooOo001;
-                T t2 = o_0150.get();
+                Object t2 = o_0150.get();
                 if (t2 == null) {
                     return null;
                 }
@@ -101,7 +101,7 @@ public final class O_0146 implements O_0204 {
                 O_0182 o_0182 = (O_0182) o_0096;
                 O_0142 o_0142 = (O_0142) o_0052;
                 O_0142 o_01422 = (O_0142) o000Oooo0oo00o0OOo0o0oOOO0o0oo0O0ooOo001;
-                T t3 = o_0142.get();
+                Object t3 = o_0142.get();
                 O_0142 o_01423 = null;
                 if (t3 != null && !O_0096.isCollected(o_0142)) {
                     int i6 = o_0142.f3597O_0001;

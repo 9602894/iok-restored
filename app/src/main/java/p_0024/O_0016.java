@@ -1,5 +1,7 @@
 package p_0024;
 
+import java.io.IOException;
+
 /* JADX INFO: loaded from: classes2.dex */
 public interface O_0016 {
     void O_0001(int i);

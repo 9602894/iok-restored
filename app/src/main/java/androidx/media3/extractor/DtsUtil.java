@@ -107,8 +107,8 @@ public final class DtsUtil {
         int i;
         byte b;
         int i2;
-        int i3;
-        byte b2;
+        int i3 = 0;
+        byte b2 = 0;
         boolean z = false;
         byte b3 = bArr[0];
         if (b3 != -2) {
@@ -186,7 +186,7 @@ public final class DtsUtil {
         int i;
         byte b;
         int i2;
-        byte b2;
+        byte b2 = 0;
         byte b3 = bArr[0];
         if (b3 != -2) {
             if (b3 == -1) {
@@ -399,7 +399,7 @@ public final class DtsUtil {
         int i;
         byte b;
         int i2;
-        byte b2;
+        byte b2 = 0;
         if (byteBuffer.getInt(0) == SYNC_VALUE_UHD_FTOC_SYNC_LE || byteBuffer.getInt(0) == SYNC_VALUE_UHD_FTOC_NONSYNC_LE) {
             return 1024;
         }

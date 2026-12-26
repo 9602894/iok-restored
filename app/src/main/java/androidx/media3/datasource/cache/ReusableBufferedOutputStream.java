@@ -14,19 +14,15 @@ final class ReusableBufferedOutputStream extends BufferedOutputStream {
     }
 
     @Override // java.io.FilterOutputStream, java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
-    public void close() throws Throwable {
+    public void close() throws java.io.IOException {
         this.closed = true;
         flush();
-        th = null;
         try {
             this.out.close();
+        } catch (java.io.IOException | RuntimeException | Error th) {
+            throw th;
         } catch (Throwable th) {
-            if (th == null) {
-                
-            }
-        }
-        if (th != null) {
-            Util.sneakyThrow(th);
+            throw new java.io.IOException(th);
         }
     }
 

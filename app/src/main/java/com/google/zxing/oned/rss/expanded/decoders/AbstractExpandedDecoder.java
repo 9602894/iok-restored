@@ -1,6 +1,7 @@
 package com.google.zxing.oned.rss.expanded.decoders;
 
 import com.google.zxing.common.BitArray;
+import com.google.zxing.NotFoundException;
 
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class AbstractExpandedDecoder {

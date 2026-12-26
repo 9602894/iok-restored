@@ -18,7 +18,7 @@ public final class O_0205 extends O_0059 implements Serializable {
     }
 
     // com.google.common.collect.O_0059
-    public <S extends Comparable<?>> O_0059 nullsFirst() {
+    public <S> O_0059 nullsFirst() {
         O_0059 o_0059 = this.f3643O_0001;
         if (o_0059 != null) {
             return o_0059;
@@ -29,7 +29,7 @@ public final class O_0205 extends O_0059 implements Serializable {
     }
 
     // com.google.common.collect.O_0059
-    public <S extends Comparable<?>> O_0059 nullsLast() {
+    public <S> O_0059 nullsLast() {
         O_0059 o_0059 = this.f3644O_0002;
         if (o_0059 != null) {
             return o_0059;
@@ -40,7 +40,7 @@ public final class O_0205 extends O_0059 implements Serializable {
     }
 
     // com.google.common.collect.O_0059
-    public <S extends Comparable<?>> O_0059 reverse() {
+    public <S> O_0059 reverse() {
         return O_0289.INSTANCE;
     }
 
@@ -49,7 +49,9 @@ public final class O_0205 extends O_0059 implements Serializable {
     }
 
     // java.util.Comparator
-    public int compare(Comparable<?> comparable, Comparable<?> comparable2) {
+    public int compare(Object obj, Object obj2) {
+        Comparable comparable = (Comparable) obj;
+        Comparable comparable2 = (Comparable) obj2;
         comparable.getClass();
         comparable2.getClass();
         return comparable.compareTo(comparable2);

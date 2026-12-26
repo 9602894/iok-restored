@@ -709,7 +709,7 @@ public abstract class Structure {
                     nativeSize = Native.POINTER_SIZE;
                 } else {
                     if (obj == null) {
-                        obj = newInstance(cls, PLACEHOLDER_MEMORY);
+                        obj = newInstance((Class<Structure>) cls, PLACEHOLDER_MEMORY);
                     }
                     nativeSize = ((Structure) obj).getStructAlignment();
                 }
@@ -1346,7 +1346,7 @@ public abstract class Structure {
                     }
                     if (Structure.class.isAssignableFrom(cls)) {
                         if (obj == null) {
-                            obj = Structure.newInstance(cls, Structure.PLACEHOLDER_MEMORY);
+                            obj = Structure.newInstance((Class<Structure>) cls, Structure.PLACEHOLDER_MEMORY);
                         }
                         if (ByReference.class.isAssignableFrom(cls)) {
                             map.put(cls, map.get(Pointer.class));

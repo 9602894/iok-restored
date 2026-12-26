@@ -65,7 +65,7 @@ public class Detector {
     }
 
     private static BitMatrix sampleGrid(BitMatrix bitMatrix, PerspectiveTransform perspectiveTransform, int i) {
-        return GridSampler.getInstance().sampleGrid(bitMatrix, i, i, perspectiveTransform);
+        try { return GridSampler.getInstance().sampleGrid(bitMatrix, i, i, perspectiveTransform); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private float sizeOfBlackWhiteBlackRun(int i, int i2, int i3, int i4) {
@@ -225,6 +225,6 @@ public class Detector {
 
     public final DetectorResult detect(Map<DecodeHintType, ?> map) {
         this.resultPointCallback = map == null ? null : (ResultPointCallback) map.get(DecodeHintType.NEED_RESULT_POINT_CALLBACK);
-        return processFinderPatternInfo(new FinderPatternFinder(this.image, this.resultPointCallback).find(map));
+        try { return processFinderPatternInfo(new FinderPatternFinder(this.image, this.resultPointCallback).find(map)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

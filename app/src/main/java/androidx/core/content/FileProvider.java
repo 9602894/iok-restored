@@ -358,13 +358,13 @@ public class FileProvider extends ContentProvider {
     @Override // android.content.ContentProvider
     @SuppressLint({"UnknownNullness"})
     public ParcelFileDescriptor openFile(@NonNull Uri uri, @NonNull String str) {
-        return ParcelFileDescriptor.open(getLocalPathStrategy().getFileForUri(uri), modeToMode(str));
+        try { return ParcelFileDescriptor.open(getLocalPathStrategy().getFileForUri(uri), modeToMode(str)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // android.content.ContentProvider
     @NonNull
     public Cursor query(@NonNull Uri uri, @Nullable String[] strArr, @Nullable String str, @Nullable String[] strArr2, @Nullable String str2) {
-        int i;
+        int i = 0;
         File fileForUri = getLocalPathStrategy().getFileForUri(uri);
         String queryParameter = uri.getQueryParameter(DISPLAYNAME_FIELD);
         if (strArr == null) {

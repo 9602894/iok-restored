@@ -121,4 +121,17 @@ public final class O_0213 extends O_0072 {
     public O_0072 tailSetImpl(Comparable comparable, boolean z) {
         return subSet(O_0036.downTo(comparable, O_0045.forBoolean(z)));
     }
+    @Override // com.google.common.collect.O_0072
+    public O_0072 headSetImpl(Object obj, boolean z) {
+        return headSetImpl((Comparable) obj, z);
+    }
+
+    @Override // com.google.common.collect.O_0072
+    public O_0072 tailSetImpl(Object obj, boolean z) {
+        return tailSetImpl((Comparable) obj, z);
+    }
+    @Override // com.google.common.collect.O_0072
+    public O_0072 subSetImpl(Object obj, boolean z, Object obj2, boolean z2) {
+        return subSetImpl((Comparable) obj, z, (Comparable) obj2, z2);
+    }
 }

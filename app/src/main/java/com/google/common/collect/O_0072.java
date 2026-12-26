@@ -50,8 +50,8 @@ public abstract class O_0072 extends O_0058 implements NavigableSet, O_0272 {
         Arrays.sort(eArr, 0, i, comparator);
         int i2 = 1;
         for (int i3 = 1; i3 < i; i3++) {
-            O_0001.O_0001 o_0001 = (Object) eArr[i3];
-            if (comparator.compare(o_0001, (Object) eArr[i2 - 1]) != 0) {
+            E o_0001 = eArr[i3];
+            if (comparator.compare(o_0001, eArr[i2 - 1]) != 0) {
                 eArr[i2] = o_0001;
                 i2++;
             }
@@ -60,7 +60,7 @@ public abstract class O_0072 extends O_0058 implements NavigableSet, O_0272 {
         if (i2 < eArr.length / 2) {
             eArr = (E[]) Arrays.copyOf(eArr, i2);
         }
-        return new O_0148(O_0027.asImmutableList(eArr, i2), comparator);
+        return new O_0148(O_0027.asImmutableList(eArr, i2), (Comparator<Object>) (Comparator) comparator);
     }
 
     public static <E extends Comparable<? super E>> O_0072 copyOf(E[] eArr) {
@@ -73,11 +73,11 @@ public abstract class O_0072 extends O_0058 implements NavigableSet, O_0272 {
             comparator = O_0059.natural();
         }
         O_0027 o_0027CopyOf = O_0027.copyOf((Collection) sortedSet);
-        return o_0027CopyOf.isEmpty() ? emptySet(comparator) : new O_0148(o_0027CopyOf, comparator);
+        return o_0027CopyOf.isEmpty() ? emptySet(comparator) : new O_0148(o_0027CopyOf, (Comparator<Object>) (Comparator) comparator);
     }
 
     public static <E> O_0148 emptySet(Comparator<? super E> comparator) {
-        return O_0059.natural().equals(comparator) ? O_0148.NATURAL_EMPTY_SET : new O_0148(O_0027.of(), comparator);
+        return O_0059.natural().equals(comparator) ? O_0148.NATURAL_EMPTY_SET : new O_0148(O_0027.of(), (Comparator<Object>) (Comparator) comparator);
     }
 
     public static <E extends Comparable<?>> O_0140 naturalOrder() {
@@ -197,7 +197,7 @@ public abstract class O_0072 extends O_0058 implements NavigableSet, O_0272 {
     }
 
     public static int unsafeCompare(Comparator<?> comparator, Object obj, @CheckForNull Object obj2) {
-        return comparator.compare(obj, obj2);
+        return ((Comparator) comparator).compare(obj, obj2);
     }
 
     @Override // java.util.NavigableSet
@@ -315,7 +315,7 @@ public abstract class O_0072 extends O_0058 implements NavigableSet, O_0272 {
             collection = arrayList;
         }
         Object[] array = collection.toArray();
-        return construct(comparator, array.length, array);
+        return construct((Comparator) comparator, array.length, array);
     }
 
     @DoNotCall("Pass a parameter of type Comparable")

@@ -52,7 +52,7 @@ public final class ColorStateListInflaterCompat {
     public static ColorStateList createFromXmlInner(@NonNull Resources resources, @NonNull XmlPullParser xmlPullParser, @NonNull AttributeSet attributeSet, @Nullable Resources.Theme theme) throws XmlPullParserException {
         String name = xmlPullParser.getName();
         if (name.equals("selector")) {
-            return inflate(resources, xmlPullParser, attributeSet, theme);
+            try { return inflate(resources, xmlPullParser, attributeSet, theme); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw new XmlPullParserException(xmlPullParser.getPositionDescription() + ": invalid color state list tag " + name);
     }

@@ -40,7 +40,7 @@ final class TsDurationReader {
         }
         this.packetBuffer.reset(iMin);
         extractorInput.resetPeekPosition();
-        extractorInput.peekFully(this.packetBuffer.getData(), 0, iMin);
+        try { extractorInput.peekFully(this.packetBuffer.getData(), 0, iMin); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.firstPcrValue = readFirstPcrValueFromBuffer(this.packetBuffer, i);
         this.isFirstPcrValueRead = true;
         return 0;
@@ -69,7 +69,7 @@ final class TsDurationReader {
         }
         this.packetBuffer.reset(iMin);
         extractorInput.resetPeekPosition();
-        extractorInput.peekFully(this.packetBuffer.getData(), 0, iMin);
+        try { extractorInput.peekFully(this.packetBuffer.getData(), 0, iMin); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.lastPcrValue = readLastPcrValueFromBuffer(this.packetBuffer, i);
         this.isLastPcrValueRead = true;
         return 0;

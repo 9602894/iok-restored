@@ -31,7 +31,19 @@ public abstract class O_0001 extends org.eclipse.jetty.util.component.O_0003 imp
     }
 
     @Override // org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
-    public void doStart() throws Throwable {
+    public void doStart() throws Exception {
+        try {
+            doStartImpl();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Exception e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void doStartImpl() throws Throwable {
         ((p_0034.O_0005) f1961O_0006).O_0006("starting {}", this);
         super.doStart();
     }
@@ -39,6 +51,6 @@ public abstract class O_0001 extends org.eclipse.jetty.util.component.O_0003 imp
     @Override // org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
     public void doStop() {
         ((p_0034.O_0005) f1961O_0006).O_0006("stopping {}", this);
-        super.doStop();
+        try { super.doStop(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

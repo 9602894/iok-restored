@@ -83,7 +83,7 @@ public class O_0121 extends O_0112 implements O_0269 {
                 size = abstractCollectionCopyOf.size() + size;
             }
         }
-        return new O_0121(o_0093.O_0001(), size, comparator);
+        return new O_0121(o_0093.O_0001(), size, (Comparator<Object>) (Comparator) comparator);
     }
 
     public static <K, V> O_0121 fromMapEntries(Collection<? extends Map.Entry<? extends K, ? extends Collection<? extends V>>> collection, @CheckForNull Comparator<? super V> comparator) {
@@ -101,7 +101,7 @@ public class O_0121 extends O_0112 implements O_0269 {
                 size = abstractCollectionCopyOf.size() + size;
             }
         }
-        return new O_0121(o_0093.O_0001(), size, comparator);
+        return new O_0121(o_0093.O_0001(), size, (Comparator<Object>) (Comparator) comparator);
     }
 
     public static <K, V> O_0121 of() {
@@ -212,18 +212,6 @@ public class O_0121 extends O_0112 implements O_0269 {
         this.f3562O_0008 = o_0121O_0008;
         return o_0121O_0008;
     }
-
-    @Override // com.google.common.collect.O_0112
-    @CanIgnoreReturnValue
-    @DoNotCall("Always throws UnsupportedOperationException")
-    @Deprecated
-    /* JADX INFO: renamed from: replaceValues */
-
-    @Override // com.google.common.collect.O_0112
-    @CanIgnoreReturnValue
-    @DoNotCall("Always throws UnsupportedOperationException")
-    @Deprecated
-    /* JADX INFO: renamed from: replaceValues */
 
     @Override // com.google.common.collect.O_0112, com.google.common.collect.O_0088
     public O_0058 entries() {

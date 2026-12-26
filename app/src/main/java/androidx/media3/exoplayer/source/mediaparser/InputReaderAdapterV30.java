@@ -36,7 +36,8 @@ public final class InputReaderAdapterV30 implements MediaParser.SeekableInputRea
 
     @Override // android.media.MediaParser.InputReader
     public int read(byte[] bArr, int i, int i2) {
-        int i3 = ((DataReader) Util.castNonNull(this.dataReader)).read(bArr, i, i2);
+        int i3 = 0;
+        try { i3 = ((DataReader) Util.castNonNull(this.dataReader)).read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.currentPosition += (long) i3;
         return i3;
     }

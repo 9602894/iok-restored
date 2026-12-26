@@ -23,7 +23,7 @@ public final class DataSourceInputStream extends InputStream {
         if (this.opened) {
             return;
         }
-        this.dataSource.open(this.dataSpec);
+        try { this.dataSource.open(this.dataSpec); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.opened = true;
     }
 
@@ -32,7 +32,7 @@ public final class DataSourceInputStream extends InputStream {
     }
 
     @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
-    public void close() {
+    public void close() throws java.io.IOException {
         if (this.closed) {
             return;
         }
@@ -61,7 +61,8 @@ public final class DataSourceInputStream extends InputStream {
     public int read(byte[] bArr, int i, int i2) {
         Assertions.checkState(!this.closed);
         checkOpened();
-        int i3 = this.dataSource.read(bArr, i, i2);
+        int i3 = 0;
+        try { i3 = this.dataSource.read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (i3 == -1) {
             return -1;
         }

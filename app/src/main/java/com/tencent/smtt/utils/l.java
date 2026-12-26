@@ -92,7 +92,7 @@ public class l {
                 if (TextUtils.isEmpty(str7)) {
                     str7 = packageInfo.versionName;
                 }
-            } catch (PackageManager.NameNotFoundException e2) {
+            } catch (Exception e2) {
                 e2.printStackTrace();
                 str7 = "";
             }

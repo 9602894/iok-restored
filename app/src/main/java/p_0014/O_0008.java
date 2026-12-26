@@ -93,7 +93,7 @@ public final class O_0008 implements Closeable {
                     }
                 }
             } catch (Throwable th) {
-                throw th;
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }
@@ -107,7 +107,7 @@ public final class O_0008 implements Closeable {
                     this.f134O_0001.close();
                 }
             } catch (Throwable th) {
-                throw th;
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }

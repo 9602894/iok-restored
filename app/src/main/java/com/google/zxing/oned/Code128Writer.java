@@ -142,7 +142,7 @@ public final class Code128Writer extends OneDimensionalCodeWriter {
         /* JADX WARN: Code duplicated, block: B:51:0x00e4  */
         /* JADX WARN: Code duplicated, block: B:69:0x00fd A[SYNTHETIC] */
         public boolean[] encode(String str) {
-            Charset charset;
+            Charset charset = null;
             int i;
             int i2 = 2;
             this.memoizedCost = (int[][]) Array.newInstance((Class<?>) Integer.TYPE, 4, str.length());

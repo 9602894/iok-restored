@@ -445,8 +445,8 @@ public final class BoxParser {
         int i9;
         String str2;
         String str3;
-        String strBuildIamfCodecString;
-        int i10;
+        String strBuildIamfCodecString = null;
+        int i10 = 0;
         int pcmEncoding;
         int i11;
         int i12;
@@ -1220,7 +1220,7 @@ public final class BoxParser {
         boolean z;
         int unsignedIntToInt;
         int unsignedIntToInt2;
-        int unsignedIntToInt3;
+        int unsignedIntToInt3 = 0;
         int fixedSampleSize;
         boolean z2;
         long[] jArr;
@@ -1839,7 +1839,7 @@ public final class BoxParser {
                     zMoveNext = chunkIterator.moveNext();
                     if (zMoveNext) {
                         break;
-                        break;
+
                     }
                     int i313 = unsignedIntToInt8;
                     long j111 = chunkIterator.offset;
@@ -2044,7 +2044,7 @@ public final class BoxParser {
             jArr8 = trackCopyWithFormat.editListDurations;
             if (i18 < jArr8.length) {
                 break;
-                break;
+
             }
             int i412 = i3;
             j10 = jArr7[i18];
@@ -2063,7 +2063,7 @@ public final class BoxParser {
                         break;
                     }
                     break;
-                    break;
+
                     iArr6[i18] = i31 - 1;
                     iArr5 = iArr12;
                 }
@@ -2075,7 +2075,7 @@ public final class BoxParser {
                             break;
                         }
                         break;
-                        break;
+
                         iArr6[i18] = i34 + 1;
                     }
                 }
@@ -2086,7 +2086,7 @@ public final class BoxParser {
                             break;
                         }
                         break;
-                        break;
+
                         iArr7[i18] = i33 + 1;
                     }
                 }
@@ -2388,7 +2388,7 @@ public final class BoxParser {
         for (int i = 0; i < containerBox.containerChildren.size(); i++) {
             Mp4Box.ContainerBox containerBox2 = containerBox.containerChildren.get(i);
             if (containerBox2.type == 1953653099 && (track = (Track) o_0004.apply(parseTrak(containerBox2, (Mp4Box.LeafBox) Assertions.checkNotNull(containerBox.getLeafBoxOfType(Mp4Box.TYPE_mvhd)), j, drmInitData, z, z2))) != null) {
-                arrayList.add(parseStbl(track, (Mp4Box.ContainerBox) Assertions.checkNotNull(((Mp4Box.ContainerBox) Assertions.checkNotNull(((Mp4Box.ContainerBox) Assertions.checkNotNull(containerBox2.getContainerBoxOfType(Mp4Box.TYPE_mdia))).getContainerBoxOfType(Mp4Box.TYPE_minf))).getContainerBoxOfType(Mp4Box.TYPE_stbl)), gaplessInfoHolder));
+                try { arrayList.add(parseStbl(track, (Mp4Box.ContainerBox) Assertions.checkNotNull(((Mp4Box.ContainerBox) Assertions.checkNotNull(((Mp4Box.ContainerBox) Assertions.checkNotNull(containerBox2.getContainerBoxOfType(Mp4Box.TYPE_mdia))).getContainerBoxOfType(Mp4Box.TYPE_minf))).getContainerBoxOfType(Mp4Box.TYPE_stbl)), gaplessInfoHolder)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return arrayList;
@@ -2457,8 +2457,8 @@ public final class BoxParser {
         String str2;
         DrmInitData drmInitData2;
         int i7;
-        int i8;
-        int iIsoTransferCharacteristicsToColorTransfer;
+        int i8 = 0;
+        int iIsoTransferCharacteristicsToColorTransfer = 0;
         int i9;
         int i10;
         int i11;

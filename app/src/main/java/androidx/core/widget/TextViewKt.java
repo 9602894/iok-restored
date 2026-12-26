@@ -22,6 +22,12 @@ public final class TextViewKt {
         public final void invoke(CharSequence charSequence, int i, int i2, int i3) {
         }
 
+        @Override // kotlin.jvm.functions.Function4
+        public final O_0013 invoke(CharSequence charSequence, Integer num, Integer num2, Integer num3) {
+            invoke(charSequence, num.intValue(), num2.intValue(), num3.intValue());
+            return O_0013.f1681O_0001;
+        }
+
     }
 
     /* JADX INFO: renamed from: androidx.core.widget.TextViewKt$addTextChangedListener$2, reason: invalid class name */
@@ -35,6 +41,12 @@ public final class TextViewKt {
         public final void invoke(CharSequence charSequence, int i, int i2, int i3) {
         }
 
+        @Override // kotlin.jvm.functions.Function4
+        public final O_0013 invoke(CharSequence charSequence, Integer num, Integer num2, Integer num3) {
+            invoke(charSequence, num.intValue(), num2.intValue(), num3.intValue());
+            return O_0013.f1681O_0001;
+        }
+
     }
 
     /* JADX INFO: renamed from: androidx.core.widget.TextViewKt$addTextChangedListener$3, reason: invalid class name */
@@ -46,7 +58,8 @@ public final class TextViewKt {
         }
 
         /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-        public final void invoke2(Editable editable) {
+        public final O_0013 invoke(Editable editable) {
+                    return O_0013.f1681O_0001;
         }
 
     }

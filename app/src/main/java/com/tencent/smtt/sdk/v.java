@@ -508,7 +508,7 @@ class v {
             return bool.booleanValue();
         } catch (Throwable th) {
             this.b = "Throwable";
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

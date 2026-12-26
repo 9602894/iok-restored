@@ -75,7 +75,7 @@ final class TreeTypeAdapter<T> extends TypeAdapter<T> {
     @Override // com.google.gson.TypeAdapter
     public T read(JsonReader jsonReader) {
         if (this.deserializer == null) {
-            return delegate().read(jsonReader);
+            try { return delegate().read(jsonReader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         JsonElement jsonElement = Streams.parse(jsonReader);
         if (jsonElement.isJsonNull()) {
@@ -88,7 +88,7 @@ final class TreeTypeAdapter<T> extends TypeAdapter<T> {
     public void write(JsonWriter jsonWriter, T t) throws IOException {
         JsonSerializer<T> jsonSerializer = this.serializer;
         if (jsonSerializer == null) {
-            delegate().write(jsonWriter, t);
+            try { delegate().write(jsonWriter, t); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } else if (t == null) {
             jsonWriter.nullValue();
         } else {

@@ -14,6 +14,8 @@ import androidx.media3.exoplayer.upstream.CmcdConfiguration;
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy;
 import androidx.media3.extractor.text.SubtitleParser;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import androidx.media3.exoplayer.source.ClippingMediaSource.IllegalClippingException;
+import androidx.media3.exoplayer.source.MergingMediaSource.IllegalMergeException;
 
 /* JADX INFO: loaded from: classes.dex */
 public interface MediaSource {

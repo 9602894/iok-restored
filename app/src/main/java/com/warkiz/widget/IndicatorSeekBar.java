@@ -47,16 +47,16 @@ public class IndicatorSeekBar extends View {
     public final Context f3874O_0001;
 
     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-    public final Paint f3875O_0002;
+    public Paint f3875O_0002;
 
     /* JADX INFO: renamed from: O_0003, reason: collision with root package name */
-    public final TextPaint f3876O_0003;
+    public TextPaint f3876O_0003;
 
     /* JADX INFO: renamed from: O_0006, reason: collision with root package name */
     public O_0005 f3877O_0006;
 
     /* JADX INFO: renamed from: O_0005, reason: collision with root package name */
-    public final Rect f3878O_0005;
+    public Rect f3878O_0005;
 
     /* JADX INFO: renamed from: O_0009, reason: collision with root package name */
     public float f3879O_0009;
@@ -127,7 +127,7 @@ public class IndicatorSeekBar extends View {
     public final boolean f3900O_0030;
 
     /* JADX INFO: renamed from: O_0038, reason: collision with root package name */
-    public final int f3901O_0038;
+    public int f3901O_0038;
 
     /* JADX INFO: renamed from: O_0041, reason: collision with root package name */
     public String[] f3902O_0041;
@@ -160,7 +160,7 @@ public class IndicatorSeekBar extends View {
     public final CharSequence[] f3911O_0045;
 
     /* JADX INFO: renamed from: O_0086, reason: collision with root package name */
-    public final O_0003 f3912O_0086;
+    public O_0003 f3912O_0086;
 
     /* JADX INFO: renamed from: O_0057, reason: collision with root package name */
     public final int f3913O_0057;
@@ -175,10 +175,10 @@ public class IndicatorSeekBar extends View {
     public final int f3916O_0075;
 
     /* JADX INFO: renamed from: O_0051, reason: collision with root package name */
-    public final View f3917O_0051;
+    public View f3917O_0051;
 
     /* JADX INFO: renamed from: O_0071, reason: collision with root package name */
-    public final View f3918O_0071;
+    public View f3918O_0071;
 
     /* JADX INFO: renamed from: O_0033, reason: collision with root package name */
     public final int f3919O_0033;
@@ -230,10 +230,10 @@ public class IndicatorSeekBar extends View {
     public final RectF O_0082;
 
     /* JADX INFO: renamed from: O_0064, reason: collision with root package name */
-    public final int f3935O_0064;
+    public int f3935O_0064;
 
     /* JADX INFO: renamed from: O_0092, reason: collision with root package name */
-    public final int f3936O_0092;
+    public int f3936O_0092;
 
     /* JADX INFO: renamed from: O_0077, reason: collision with root package name */
     public final int f3937O_0077;
@@ -1365,7 +1365,7 @@ public class IndicatorSeekBar extends View {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         O_0005 o_0005;
         O_0003 o_0003;
-        PopupWindow popupWindow;
+        PopupWindow popupWindow = null;
         RectF rectF = this.f3934O_0069;
         if (!this.f3897O_0031 || !isEnabled()) {
             return false;

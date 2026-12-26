@@ -446,7 +446,7 @@ public final class WindowInsetsAnimationCompat {
                     arrayList.clear();
                 }
                 for (int size = list.size() - 1; size >= 0; size--) {
-                    WindowInsetsAnimation windowInsetsAnimationO_0014 = O_0002.O_0002.O_0014(list.get(size));
+                    WindowInsetsAnimation windowInsetsAnimationO_0014 = list.get(size);
                     WindowInsetsAnimationCompat windowInsetsAnimationCompat = getWindowInsetsAnimationCompat(windowInsetsAnimationO_0014);
                     windowInsetsAnimationCompat.setFraction(windowInsetsAnimationO_0014.getFraction());
                     this.mTmpRunningAnimations.add(windowInsetsAnimationCompat);
@@ -468,8 +468,7 @@ public final class WindowInsetsAnimationCompat {
 
         @NonNull
         public static WindowInsetsAnimation.Bounds createPlatformBounds(@NonNull BoundsCompat boundsCompat) {
-            O_0002.O_0002.O_0015();
-            return O_0002.O_0002.O_0007(boundsCompat.getLowerBound().toPlatformInsets(), boundsCompat.getUpperBound().toPlatformInsets());
+            return new WindowInsetsAnimation.Bounds(boundsCompat.getLowerBound().toPlatformInsets(), boundsCompat.getUpperBound().toPlatformInsets());
         }
 
         @NonNull
@@ -518,7 +517,7 @@ public final class WindowInsetsAnimationCompat {
         }
 
         public Impl30(int i, Interpolator interpolator, long j) {
-            this(O_0002.O_0002.O_0012(i, interpolator, j));
+            this(new WindowInsetsAnimation(i, interpolator, j));
         }
     }
 

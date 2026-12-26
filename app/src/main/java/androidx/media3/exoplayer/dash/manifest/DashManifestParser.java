@@ -245,7 +245,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
 
     public static long parseDateTime(XmlPullParser xmlPullParser, String str, long j) {
         String attributeValue = xmlPullParser.getAttributeValue(null, str);
-        return attributeValue == null ? j : Util.parseXsDateTime(attributeValue);
+        try { return attributeValue == null ? j : Util.parseXsDateTime(attributeValue); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static Descriptor parseDescriptor(XmlPullParser xmlPullParser, String str) throws XmlPullParserException, IOException {
@@ -545,12 +545,12 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
         Object obj;
         String str;
         ArrayList arrayList2;
-        ArrayList<Descriptor> arrayList3;
+        ArrayList<Descriptor> arrayList3 = null;
         long j6;
         long j7;
         int i;
         ArrayList<Descriptor> arrayList4;
-        long availabilityTimeOffsetUs;
+        long availabilityTimeOffsetUs = 0;
         XmlPullParser xmlPullParser2 = xmlPullParser;
         long j8 = parseLong(xmlPullParser2, TtmlNode.ATTR_ID, -1L);
         int contentType = parseContentType(xmlPullParser);
@@ -769,7 +769,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
             availabilityTimeOffsetUs = j9;
             if (XmlPullParserUtil.isEndTag(xmlPullParser2, "AdaptationSet")) {
                 break;
-                break;
+
             }
             arrayList7 = arrayList4;
             arrayList12 = arrayList;
@@ -936,7 +936,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
                         BuildPsshAtom = str;
                         break;
                     }
-                    break;
+
                 default:
                     uuid = null;
                     attributeValue = null;
@@ -989,7 +989,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
                 text = text;
             }
         } while (!XmlPullParserUtil.isEndTag(xmlPullParser, "ContentProtection"));
-        return Pair.create(attributeValue, uuid != null ? new DrmInitData.SchemeData(uuid, text, "video/mp4", BuildPsshAtom) : null);
+        return Pair.create(attributeValue, uuid != null ? new DrmInitData.SchemeData(uuid, text, "video/mp4", (byte[]) BuildPsshAtom) : null);
     }
 
     public int parseContentType(XmlPullParser xmlPullParser) {
@@ -1117,7 +1117,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
     }
 
     public Label parseLabel(XmlPullParser xmlPullParser) {
-        return new Label(xmlPullParser.getAttributeValue(null, "lang"), parseText(xmlPullParser, "Label"));
+        try { return new Label(xmlPullParser.getAttributeValue(null, "lang"), parseText(xmlPullParser, "Label")); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     /* JADX WARN: Code duplicated, block: B:66:0x0198  */
@@ -1131,11 +1131,11 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
     /* JADX WARN: Code duplicated, block: B:82:0x0194 A[SYNTHETIC] */
     public DashManifest parseMediaPresentationDescription(XmlPullParser xmlPullParser, Uri uri) throws XmlPullParserException, IOException {
         long j;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        long j2;
-        Throwable th;
-        ArrayList arrayList3;
+        ArrayList arrayList = null;
+        ArrayList arrayList2 = null;
+        long j2 = 0;
+        Throwable th = null;
+        ArrayList arrayList3 = null;
         long j3;
         DashManifestParser dashManifestParser = this;
         boolean zIsDvbProfileDeclared = dashManifestParser.isDvbProfileDeclared(dashManifestParser.parseProfiles(xmlPullParser, "profiles", new String[0]));
@@ -1269,7 +1269,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
         ArrayList arrayList3;
         Object obj;
         long j5;
-        SegmentBase segmentTemplate;
+        SegmentBase segmentTemplate = null;
         XmlPullParser xmlPullParser2 = xmlPullParser;
         Object obj2 = null;
         String attributeValue = xmlPullParser2.getAttributeValue(null, TtmlNode.ATTR_ID);
@@ -1396,7 +1396,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
 
     public RangedUri parseRangedUrl(XmlPullParser xmlPullParser, String str, String str2) {
         long j;
-        long j2;
+        long j2 = 0;
         String attributeValue = xmlPullParser.getAttributeValue(null, str);
         String attributeValue2 = xmlPullParser.getAttributeValue(null, str2);
         if (attributeValue2 != null) {
@@ -1420,14 +1420,14 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
         ArrayList arrayList2;
         ArrayList arrayList3;
         ArrayList arrayList4;
-        ArrayList arrayList5;
-        ArrayList arrayList6;
-        long availabilityTimeOffsetUs;
-        ArrayList arrayList7;
-        SegmentBase singleSegmentBase;
+        ArrayList arrayList5 = null;
+        ArrayList arrayList6 = null;
+        long availabilityTimeOffsetUs = 0;
+        ArrayList arrayList7 = null;
+        SegmentBase singleSegmentBase = null;
         ArrayList arrayList8;
-        ArrayList arrayList9;
-        ArrayList arrayList10;
+        ArrayList arrayList9 = null;
+        ArrayList arrayList10 = null;
         String attributeValue = xmlPullParser.getAttributeValue(null, TtmlNode.ATTR_ID);
         int i5 = parseInt(xmlPullParser, "bandwidth", -1);
         String string = parseString(xmlPullParser, "mimeType", str);
@@ -1571,7 +1571,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
             arrayList10 = arrayList15;
             if (XmlPullParserUtil.isEndTag(xmlPullParser, "Representation")) {
                 break;
-                break;
+
             }
             arrayList13 = arrayList6;
             arrayList11 = arrayList5;
@@ -1597,7 +1597,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
     }
 
     public int parseRoleFlagsFromAccessibilityDescriptors(List<Descriptor> list) {
-        int tvaAudioPurposeCsValue;
+        int tvaAudioPurposeCsValue = 0;
         int i = 0;
         for (int i2 = 0; i2 < list.size(); i2++) {
             Descriptor descriptor = list.get(i2);
@@ -1936,7 +1936,7 @@ public class DashManifestParser extends DefaultHandler implements ParsingLoadabl
             XmlPullParser xmlPullParserNewPullParser = this.xmlParserFactory.newPullParser();
             xmlPullParserNewPullParser.setInput(inputStream, null);
             if (xmlPullParserNewPullParser.next() == 2 && "MPD".equals(xmlPullParserNewPullParser.getName())) {
-                return parseMediaPresentationDescription(xmlPullParserNewPullParser, uri);
+                try { return parseMediaPresentationDescription(xmlPullParserNewPullParser, uri); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             throw ParserException.createForMalformedManifest("inputStream does not contain a valid media presentation description", null);
         } catch (XmlPullParserException e) {

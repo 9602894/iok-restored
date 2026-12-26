@@ -42,22 +42,20 @@ final class AsynchronousMediaCodecAdapter implements MediaCodecAdapter {
 
         /* JADX WARN: Illegal instructions before constructor call */
         public Factory(final int i) {
-            final int i2 = 0;
-            final int i3 = 1;
-            this(new O_0026() { // from class: androidx.media3.exoplayer.mediacodec.O_0002
+            this(new O_0026() {
                 @Override // com.google.common.base.O_0026
                 public final Object get() {
-                    switch (i2) {
+                    switch (0) {
                         case 0:
                             return AsynchronousMediaCodecAdapter.Factory.lambda$new$0(i);
                         default:
                             return AsynchronousMediaCodecAdapter.Factory.lambda$new$1(i);
                     }
                 }
-            }, new O_0026() { // from class: androidx.media3.exoplayer.mediacodec.O_0002
+            }, new O_0026() {
                 @Override // com.google.common.base.O_0026
                 public final Object get() {
-                    switch (i3) {
+                    switch (1) {
                         case 0:
                             return AsynchronousMediaCodecAdapter.Factory.lambda$new$0(i);
                         default:
@@ -137,6 +135,7 @@ final class AsynchronousMediaCodecAdapter implements MediaCodecAdapter {
             } catch (Exception e3) {
                 mediaCodecCreateByCodecName = null;
             }
+            return null;
         }
     }
 

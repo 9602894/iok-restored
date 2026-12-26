@@ -359,7 +359,7 @@ public final class DefaultAudioSink implements AudioSink {
         private AudioRouting.OnRoutingChangedListener listener = new AudioRouting.OnRoutingChangedListener() { // from class: androidx.media3.exoplayer.audio.O_0015
             @Override // android.media.AudioRouting.OnRoutingChangedListener
             public final void onRoutingChanged(AudioRouting audioRouting) {
-                DefaultAudioSink.this.onRoutingChanged(audioRouting);
+                OnRoutingChangedListenerApi24.this.onRoutingChanged(audioRouting);
             }
         };
 
@@ -379,7 +379,7 @@ public final class DefaultAudioSink implements AudioSink {
         }
 
         public void release() {
-            this.audioTrack.removeOnRoutingChangedListener(androidx.media3.decoder.O_0001.O_0005(Assertions.checkNotNull(this.listener)));
+            this.audioTrack.removeOnRoutingChangedListener(Assertions.checkNotNull(this.listener));
             this.listener = null;
         }
     }
@@ -413,7 +413,7 @@ public final class DefaultAudioSink implements AudioSink {
         }
 
         /* JADX INFO: Thrown type has an unknown type hierarchy: T extends java.lang.Exception */
-        public <T extends Throwable> void throwExceptionIfDeadlineIsReached(T t) throws T {
+        public void throwExceptionIfDeadlineIsReached(T t) throws T {
             long jElapsedRealtime = SystemClock.elapsedRealtime();
             if (this.pendingException == null) {
                 this.pendingException = t;
@@ -1231,7 +1231,7 @@ public final class DefaultAudioSink implements AudioSink {
                 i4 = 0;
                 z2 = false;
                 i3 = i5;
-            } catch (AudioProcessor.UnhandledAudioFormatException e) {
+            } catch (Exception e) {
                 throw new AudioSink.ConfigurationException(e, format);
             }
         } else {

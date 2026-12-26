@@ -406,7 +406,7 @@ public class ActivityCompat extends ContextCompat {
         activity.startActivityForResult(intent, i, bundle);
     }
 
-    public static void startIntentSenderForResult(@NonNull Activity activity, @NonNull IntentSender intentSender, int i, @Nullable Intent intent, int i2, int i3, int i4, @Nullable Bundle bundle) {
+    public static void startIntentSenderForResult(@NonNull Activity activity, @NonNull IntentSender intentSender, int i, @Nullable Intent intent, int i2, int i3, int i4, @Nullable Bundle bundle) throws IntentSender.SendIntentException {
         activity.startIntentSenderForResult(intentSender, i, intent, i2, i3, i4, bundle);
     }
 

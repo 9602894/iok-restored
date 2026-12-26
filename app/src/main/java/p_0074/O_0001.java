@@ -99,7 +99,7 @@ public final class O_0001 implements Serializable {
     public static long getDate(String str) {
         try {
             return parseGMTToMillis(str);
-        } catch (ParseException unused) {
+        } catch (Exception unused) {
             return 0L;
         }
     }
@@ -107,7 +107,7 @@ public final class O_0001 implements Serializable {
     public static long getExpiration(String str) {
         try {
             return parseGMTToMillis(str);
-        } catch (ParseException unused) {
+        } catch (Exception unused) {
             return -1L;
         }
     }
@@ -115,7 +115,7 @@ public final class O_0001 implements Serializable {
     public static long getLastModified(String str) {
         try {
             return parseGMTToMillis(str);
-        } catch (ParseException unused) {
+        } catch (Exception unused) {
             return 0L;
         }
     }
@@ -174,7 +174,7 @@ public final class O_0001 implements Serializable {
         }
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(FORMAT_HTTP_DATA, Locale.US);
         simpleDateFormat.setTimeZone(GMT_TIME_ZONE);
-        return simpleDateFormat.parse(str).getTime();
+        try { return simpleDateFormat.parse(str).getTime(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static void setAcceptLanguage(String str) {

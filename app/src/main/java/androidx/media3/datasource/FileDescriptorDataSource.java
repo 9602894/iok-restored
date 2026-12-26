@@ -50,7 +50,7 @@ public class FileDescriptorDataSource extends BaseDataSource {
     }
 
     @Override // androidx.media3.datasource.DataSource
-    public void close() {
+    public void close() throws DataSourceException {
         this.uri = null;
         inUseFileDescriptors.remove(this.fileDescriptor);
         try {

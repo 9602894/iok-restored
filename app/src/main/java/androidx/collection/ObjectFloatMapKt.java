@@ -9,7 +9,7 @@ public final class ObjectFloatMapKt {
     public static final <K> ObjectFloatMap<K> emptyObjectFloatMap() {
         MutableObjectFloatMap<Object> mutableObjectFloatMap = EmptyObjectFloatMap;
         O_0007.O_0003(mutableObjectFloatMap, "null cannot be cast to non-null type androidx.collection.ObjectFloatMap<K of androidx.collection.ObjectFloatMapKt.emptyObjectFloatMap>");
-        return mutableObjectFloatMap;
+        return (ObjectFloatMap) mutableObjectFloatMap;
     }
 
     public static final <K> MutableObjectFloatMap<K> mutableObjectFloatMapOf() {
@@ -19,7 +19,7 @@ public final class ObjectFloatMapKt {
     public static final <K> ObjectFloatMap<K> objectFloatMap() {
         MutableObjectFloatMap<Object> mutableObjectFloatMap = EmptyObjectFloatMap;
         O_0007.O_0003(mutableObjectFloatMap, "null cannot be cast to non-null type androidx.collection.ObjectFloatMap<K of androidx.collection.ObjectFloatMapKt.objectFloatMap>");
-        return mutableObjectFloatMap;
+        return (ObjectFloatMap) mutableObjectFloatMap;
     }
 
     public static final <K> ObjectFloatMap<K> objectFloatMapOf(K k, float f) {

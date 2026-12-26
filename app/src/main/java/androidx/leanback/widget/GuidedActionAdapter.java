@@ -236,7 +236,7 @@ public class GuidedActionAdapter extends RecyclerView.Adapter {
             if (parent == recyclerView || parent == null) {
                 break;
             }
-            view = parent;
+            view = (View) parent;
             parent = parent.getParent();
         }
         if (parent != null) {

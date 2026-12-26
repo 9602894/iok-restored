@@ -42,7 +42,8 @@ public final class Loader implements LoaderErrorThrower {
 
         LoadErrorAction onLoadError(T t, long j, long j2, IOException iOException, int i);
 
-        void onLoadStarted(T t, long j, long j2, int i);
+        default void onLoadStarted(T t, long j, long j2, int i) {
+        }
     }
 
     public static final class LoadErrorAction {
@@ -153,7 +154,7 @@ public final class Loader implements LoaderErrorThrower {
             finish();
             long jElapsedRealtime = SystemClock.elapsedRealtime();
             long j = jElapsedRealtime - this.startTimeMs;
-            Callback callback = (Callback) Assertions.checkNotNull(this.callback);
+            Loader.Callback<T> callback = Assertions.checkNotNull(this.callback);
             if (this.canceled) {
                 callback.onLoadCanceled(this.loadable, jElapsedRealtime, j, false);
                 return;
@@ -282,16 +283,7 @@ public final class Loader implements LoaderErrorThrower {
 
     public static final class UnexpectedLoaderException extends IOException {
         public UnexpectedLoaderException(Throwable th) {
-            String str;
-            StringBuilder sb = new StringBuilder("Unexpected ");
-            sb.append(th.getClass().getSimpleName());
-            if (th.getMessage() != null) {
-            super(sb.toString(), th);
-                str = ": " + th.getMessage();
-            } else {
-                str = "";
-            }
-            sb.append(str);
+            super("Unexpected " + th.getClass().getSimpleName() + (th.getMessage() != null ? ": " + th.getMessage() : ""), th);
         }
     }
 
@@ -348,14 +340,14 @@ public final class Loader implements LoaderErrorThrower {
     public void maybeThrowError(int i) {
         IOException iOException = this.fatalError;
         if (iOException != null) {
-            throw iOException;
+            try { throw iOException; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         LoadTask<? extends Loadable> loadTask = this.currentTask;
         if (loadTask != null) {
             if (i == Integer.MIN_VALUE) {
                 i = loadTask.defaultMinRetryCount;
             }
-            loadTask.maybeThrowError(i);
+            try { loadTask.maybeThrowError(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

@@ -422,13 +422,13 @@ class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuilder.Cal
                     appCompatDelegateImpl.onBackPressed();
                 }
             };
-            p_0002.O_0001.O_0010(obj).registerOnBackInvokedCallback(PlaybackException.CUSTOM_ERROR_CODE_BASE, r0);
+            ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(PlaybackException.CUSTOM_ERROR_CODE_BASE, r0);
             return r0;
         }
 
         @DoNotInline
         public static void unregisterOnBackInvokedCallback(Object obj, Object obj2) {
-            p_0002.O_0001.O_0010(obj).unregisterOnBackInvokedCallback(p_0002.O_0001.O_0005(obj2));
+            ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
         }
     }
 
@@ -1306,7 +1306,7 @@ class AppCompatDelegateImpl extends AppCompatDelegate implements MenuBuilder.Cal
     /* JADX WARN: Code duplicated, block: B:64:0x00ee  */
     /* JADX WARN: Code duplicated, block: B:69:? A[RETURN, SYNTHETIC] */
     private void openPanel(PanelFeatureState panelFeatureState, KeyEvent keyEvent) {
-        int i;
+        int i = 0;
         ViewGroup.LayoutParams layoutParams;
         if (panelFeatureState.isOpen || this.mDestroyed) {
             return;

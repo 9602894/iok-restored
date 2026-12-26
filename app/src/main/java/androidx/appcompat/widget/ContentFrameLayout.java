@@ -108,14 +108,14 @@ public class ContentFrameLayout extends FrameLayout {
     public void onMeasure(int i, int i2) {
         boolean z;
         int i3;
-        int i4;
-        float fraction;
+        int i4 = 0;
+        float fraction = 0;
         int i5;
-        int i6;
-        float fraction2;
+        int i6 = 0;
+        float fraction2 = 0;
         int i7;
-        int i8;
-        float fraction3;
+        int i8 = 0;
+        float fraction3 = 0;
         DisplayMetrics displayMetrics = getContext().getResources().getDisplayMetrics();
         boolean z2 = true;
         boolean z3 = displayMetrics.widthPixels < displayMetrics.heightPixels;

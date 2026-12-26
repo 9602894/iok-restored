@@ -1,5 +1,6 @@
 package okhttp3;
 
+import java.io.IOException;
 import okio.Timeout;
 
 /* JADX INFO: loaded from: classes2.dex */
@@ -15,7 +16,7 @@ public interface Call extends Cloneable {
 
     void enqueue(Callback callback);
 
-    Response execute();
+    Response execute() throws IOException;
 
     boolean isCanceled();
 

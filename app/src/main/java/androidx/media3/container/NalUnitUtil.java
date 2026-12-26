@@ -516,11 +516,11 @@ public final class NalUnitUtil {
     /* JADX WARN: Code duplicated, block: B:30:0x0076  */
     /* JADX WARN: Code duplicated, block: B:39:0x006e A[SYNTHETIC] */
     private static H265ProfileTierLevel parseH265ProfileTierLevel(ParsableNalUnitBitArray parsableNalUnitBitArray, boolean z, int i, @Nullable H265ProfileTierLevel h265ProfileTierLevel) {
-        int[] iArr;
+        int[] iArr = null;
         int i2;
-        boolean z2;
-        int i3;
-        int i4;
+        boolean z2 = false;
+        int i3 = 0;
+        int i4 = 0;
         boolean bit;
         int bits;
         int i5;
@@ -576,7 +576,7 @@ public final class NalUnitUtil {
         i4 = i5;
         int bits4 = parsableNalUnitBitArray.readBits(8);
         i6 = 0;
-        while (i8 < i) {
+        for (int i8 = 0; i8 < i; i8++) {
             if (parsableNalUnitBitArray.readBit()) {
                 i6 += 88;
             }
@@ -1477,11 +1477,11 @@ public final class NalUnitUtil {
         int unsignedExpGolombCodedInt2;
         int unsignedExpGolombCodedInt3;
         int unsignedExpGolombCodedInt4;
-        boolean z;
+        boolean z = false;
         boolean bit2;
         int i3;
         int i4;
-        int unsignedExpGolombCodedInt5;
+        int unsignedExpGolombCodedInt5 = 0;
         int iIsoColorPrimariesToColorSpace;
         float f;
         int i5;
@@ -1489,7 +1489,7 @@ public final class NalUnitUtil {
         int i6;
         int i7;
         int iIsoTransferCharacteristicsToColorTransfer;
-        int i8;
+        int i8 = 0;
         boolean bit3;
         boolean bit4;
         int bits;
@@ -1821,16 +1821,16 @@ public final class NalUnitUtil {
     private static void skipH265HrdParameters(ParsableNalUnitBitArray parsableNalUnitBitArray, boolean z, int i) {
         boolean z2;
         boolean z3;
-        int i2;
-        boolean bit;
-        int i3;
-        int i4;
+        int i2 = 0;
+        boolean bit = false;
+        int i3 = 0;
+        int i4 = 0;
         boolean bit2;
         boolean bit3;
         int unsignedExpGolombCodedInt;
         int i5;
-        int i6;
-        int i7;
+        int i6 = 0;
+        int i7 = 0;
         if (z) {
             boolean bit4 = parsableNalUnitBitArray.readBit();
             boolean bit5 = parsableNalUnitBitArray.readBit();
@@ -1846,8 +1846,8 @@ public final class NalUnitUtil {
                     parsableNalUnitBitArray.skipBits(4);
                 }
                 parsableNalUnitBitArray.skipBits(15);
-                i3 = bit5;
-                i2 = bit4;
+                i3 = (bit5 ? 1 : 0);
+                i2 = (bit4 ? 1 : 0);
             }
             for (i4 = 0; i4 <= i; i4++) {
                 bit2 = parsableNalUnitBitArray.readBit();
@@ -1882,8 +1882,8 @@ public final class NalUnitUtil {
         z2 = false;
         z3 = false;
         bit = false;
-        i3 = z3;
-        i2 = z2;
+        i3 = (z3 ? 1 : 0);
+        i2 = (z2 ? 1 : 0);
         while (i4 <= i) {
             bit2 = parsableNalUnitBitArray.readBit();
             if (!bit2) {

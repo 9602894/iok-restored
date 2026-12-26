@@ -657,7 +657,7 @@ public class OkHttpClient implements Cloneable, Call.Factory, WebSocket.Factory 
     }
 
     public OkHttpClient(Builder builder) {
-        boolean z;
+        boolean z = false;
         this.dispatcher = builder.dispatcher;
         this.proxy = builder.proxy;
         this.protocols = builder.protocols;

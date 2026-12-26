@@ -12,6 +12,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class XMLUtil {
@@ -82,7 +83,7 @@ public class XMLUtil {
                 sb.append(str);
                 sb.append("\"");
             }
-            for (Map.Entry entry : (Entry) map.entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map.entrySet())) {
                 sb.append(" xmlns:");
                 sb.append((String) entry.getKey());
                 sb.append("=\"");

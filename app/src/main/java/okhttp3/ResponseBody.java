@@ -78,7 +78,7 @@ public abstract class ResponseBody implements Closeable {
     }
 
     public final InputStream byteStream() {
-        return source().inputStream();
+        try { return source().inputStream(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public final byte[] bytes() throws IOException {
@@ -125,7 +125,7 @@ public abstract class ResponseBody implements Closeable {
     public final String string() {
         BufferedSource bufferedSourceSource = source();
         try {
-            return bufferedSourceSource.readString(Util.bomAwareCharset(bufferedSourceSource, charset()));
+            try { return bufferedSourceSource.readString(Util.bomAwareCharset(bufferedSourceSource, charset())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             Util.closeQuietly(bufferedSourceSource);
         }

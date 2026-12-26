@@ -7,6 +7,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.RunnableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.io.InterruptedIOException;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi
@@ -77,7 +78,7 @@ public abstract class RunnableFutureTask<R, E extends Exception> implements Runn
     @UnknownNull
     public final R get() {
         this.finished.block();
-        return getResult();
+        try { return getResult(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.util.concurrent.Future
@@ -133,7 +134,7 @@ public abstract class RunnableFutureTask<R, E extends Exception> implements Runn
     @UnknownNull
     public final R get(long j, TimeUnit timeUnit) throws TimeoutException {
         if (this.finished.block(TimeUnit.MILLISECONDS.convert(j, timeUnit))) {
-            return getResult();
+            try { return getResult(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw new TimeoutException();
     }

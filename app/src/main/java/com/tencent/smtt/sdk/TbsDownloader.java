@@ -482,7 +482,7 @@ public class TbsDownloader {
         stringBuffer.append(lowerCase);
         if ("REL".equals(Build.VERSION.CODENAME)) {
             strA = com.tencent.smtt.utils.s.a(context);
-            strA = new String(strA.getBytes("UTF-8"), "ISO8859-1");
+            try { strA = new String(strA.getBytes("UTF-8"), "ISO8859-1"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (strA == null) {
                 stringBuffer.append("; ");
             } else if (strA.length() > 0) {
@@ -557,12 +557,12 @@ public class TbsDownloader {
         TbsDownloadConfig tbsDownloadConfig = TbsDownloadConfig.getInstance(c);
         tbsDownloadConfig.setDownloadInterruptCode(-200);
         TbsLog.i(LOGTAG, "[TbsDownloader.startDownload] sAppContext=" + c);
-        if (m.a) {
+        if (com.tencent.smtt.sdk.m.a) {
             tbsDownloadConfig.setDownloadInterruptCode(-130);
             QbSdk.n.onDownloadFinish(TbsListener.ErrorCode.NEEDDOWNLOAD_STATIC_INSTALLING);
             return;
         }
-        com.tencent.smtt.sdk.m.a().b(context, com.tencent.smtt.sdk.f.a == null);
+        com.tencent.smtt.sdk.m.a().b(context, com.tencent.smtt.sdk.f.a == 0);
         int iB = com.tencent.smtt.sdk.m.a().b(context);
         TbsLog.i(LOGTAG, "[TbsDownloader.needDownload],renameRet=" + iB);
         if (iB < 0) {
@@ -728,7 +728,8 @@ public class TbsDownloader {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static boolean b(final boolean z, boolean z2, boolean z3, boolean z4) {
-        String str;
+        String str = LOGTAG;
+        Throwable th = null;
         final TbsDownloadConfig tbsDownloadConfig = TbsDownloadConfig.getInstance(c);
         Map<String, Object> map = QbSdk.o;
         String str2 = LOGTAG;
@@ -744,7 +745,8 @@ public class TbsDownloader {
             return false;
         }
         if (e == null) {
-            String strA = com.tencent.smtt.utils.b.a();
+            String strA = null;
+            try { strA = com.tencent.smtt.utils.b.a(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             e = strA;
             tbsDownloadConfig.mSyncMap.put(TbsDownloadConfig.TbsConfigKey.KEY_DEVICE_CPUABI, strA);
             tbsDownloadConfig.commit();
@@ -821,15 +823,20 @@ public class TbsDownloader {
                             TbsLogReport.getInstance(c).eventReport(TbsLogReport.EventType.TYPE_DOWNLOAD, tbsLogInfo);
                         }
                         return a(strA2, iOptInt, z, z2, z4);
-                    } catch (Throwable th) {
+                    } catch (Throwable th4) {
+                        th = th4;
                     }
                 } catch (Throwable th2) {
+                    th = th2;
                 }
             } catch (Throwable th3) {
                 str = str2;
+                th = th3;
             }
             TbsLog.i(str, "sendrequest return false " + Log.getStackTraceString(th));
-            th.printStackTrace();
+            if (th != null) {
+                th.printStackTrace();
+            }
             tbsDownloadConfig.setDownloadInterruptCode(PlaybackException.ERROR_CODE_NOT_AVAILABLE_IN_REGION);
         } else {
             tbsDownloadConfig.setDownloadInterruptCode(-113);
@@ -846,7 +853,7 @@ public class TbsDownloader {
         tbsDownloadConfig.setDownloadInterruptCode(-100);
         TbsLog.initIfNeed(context);
         TbsLog.i(LOGTAG, "needDownload,process=" + QbSdk.getCurrentProcessName(context) + "stack=" + Log.getStackTraceString(new Throwable()));
-        com.tencent.smtt.sdk.m.a().b(context, com.tencent.smtt.sdk.f.a == null);
+        com.tencent.smtt.sdk.m.a().b(context, com.tencent.smtt.sdk.f.a == 0);
         int iB = com.tencent.smtt.sdk.m.a().b(context);
         TbsLog.i(LOGTAG, "[TbsDownloader.needDownload],renameRet=" + iB);
         if (iB != 0) {
@@ -863,7 +870,7 @@ public class TbsDownloader {
             return false;
         }
         TbsLog.i(LOGTAG, "[TbsDownloader.needDownload] oversea=" + z + ",isDownloadForeground=" + z2);
-        if (m.a) {
+        if (com.tencent.smtt.sdk.m.a) {
             TbsLog.i(LOGTAG, "[TbsDownloader.needDownload]#1 Static Installing, return false");
             tbsDownloadConfig.setDownloadInterruptCode(-130);
             if (tbsDownloaderCallback != null) {
@@ -939,9 +946,9 @@ public class TbsDownloader {
     public static void a(final Context context, final Runnable runnable) {
         Thread thread = new Thread() { // from class: com.tencent.smtt.sdk.TbsDownloader.3
             @Override // java.lang.Thread, java.lang.Runnable
-            public void run() throws Throwable {
-                FileOutputStream fileOutputStreamB;
-                final FileChannel channel;
+            public void run() {
+                FileOutputStream fileOutputStreamB = null;
+                FileChannel channel = null;
                 FileLock fileLockLock = null;
                 try {
                     final Timer timerC = QbSdk.c();
@@ -951,17 +958,18 @@ public class TbsDownloader {
                     } else {
                         try {
                             channel = fileOutputStreamB.getChannel();
+                            final FileChannel channelForTimer = channel;
                             try {
                                 try {
                                     new java.util.Timer().schedule(new TimerTask() { // from class: com.tencent.smtt.sdk.TbsDownloader.3.1
                                         @Override // java.util.TimerTask, java.lang.Runnable
                                         public void run() {
-                                            FileChannel fileChannel = channel;
+                                            FileChannel fileChannel = channelForTimer;
                                             if (fileChannel == null || !fileChannel.isOpen()) {
                                                 return;
                                             }
                                             try {
-                                                channel.close();
+                                                channelForTimer.close();
                                                 timerC.onTimeOut();
                                                 TbsLog.i(TbsDownloader.LOGTAG, "wait download process lock timeout");
                                             } catch (IOException e2) {
@@ -977,7 +985,6 @@ public class TbsDownloader {
                                     TbsLog.i(TbsDownloader.LOGTAG, "release wait download lock");
                                     FileUtil.a(channel);
                                     FileUtil.a(fileOutputStreamB);
-                                    throw th;
                                 }
                             } catch (Exception e2) {
                                 TbsLog.w(TbsDownloader.LOGTAG, "MultiProcessSyncInit exception: " + Log.getStackTraceString(e2));
@@ -991,7 +998,6 @@ public class TbsDownloader {
                             TbsLog.i(TbsDownloader.LOGTAG, "release wait download lock");
                             FileUtil.a(channel);
                             FileUtil.a(fileOutputStreamB);
-                            throw th2;
                         }
                     }
                 } catch (Exception e4) {
@@ -1052,8 +1058,8 @@ public class TbsDownloader {
     private static boolean a(Context context, boolean z, boolean z2) {
         StringBuilder sb;
         String string;
-        String string2;
-        boolean z3;
+        String string2 = null;
+        boolean z3 = false;
         TbsDownloadConfig tbsDownloadConfig = TbsDownloadConfig.getInstance(context);
         if (!z) {
             String string3 = tbsDownloadConfig.mPreferences.getString(TbsDownloadConfig.TbsConfigKey.KEY_APP_VERSIONNAME, null);
@@ -1130,7 +1136,7 @@ public class TbsDownloader {
                     tbsLogInfo.setFailDetail(string2);
                     TbsLogReport.getInstance(c).eventReport(TbsLogReport.EventType.TYPE_DOWNLOAD, tbsLogInfo);
                 }
-                return z3;
+                return z3 = null;
             }
             string = "needSendRequest  true  #1";
             TbsLog.i(LOGTAG, string);

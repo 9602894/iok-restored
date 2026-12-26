@@ -47,7 +47,7 @@ public abstract class AbstractContentDirectoryService {
         try {
             try {
                 return browse(str, BrowseFlag.valueOrNullOf(str2), str3, unsignedIntegerFourBytes.getValue().longValue(), unsignedIntegerFourBytes2.getValue().longValue(), SortCriterion.valueOf(str4));
-            } catch (ContentDirectoryException e) {
+            } catch (Exception e) {
                 throw e;
             } catch (Exception e2) {
                 throw new ContentDirectoryException(ErrorCode.ACTION_FAILED, e2.toString());

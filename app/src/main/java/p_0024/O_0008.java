@@ -2,6 +2,7 @@ package p_0024;
 
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.IOException;
 
 /* JADX INFO: loaded from: classes2.dex */
 public interface O_0008 extends Cloneable {

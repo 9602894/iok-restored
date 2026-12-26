@@ -60,7 +60,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
     private ForwardingListener mForwardingListener;
     private SpinnerPopup mPopup;
     private final Context mPopupContext;
-    private final boolean mPopupSet;
+    private boolean mPopupSet;
     private SpinnerAdapter mTempAdapter;
     final Rect mTempRect;
 
@@ -200,8 +200,8 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
                 this.mListAdapter = (ListAdapter) spinnerAdapter;
             }
             if (theme != null) {
-                if (Build.VERSION.SDK_INT >= 23 && p_0021.O_0003.O_0038(spinnerAdapter)) {
-                    Api23Impl.setDropDownViewTheme(p_0021.O_0003.O_0020(spinnerAdapter), theme);
+                if (Build.VERSION.SDK_INT >= 23 && (spinnerAdapter instanceof android.widget.ThemedSpinnerAdapter)) {
+                    Api23Impl.setDropDownViewTheme((android.widget.ThemedSpinnerAdapter) spinnerAdapter, theme);
                 } else if (spinnerAdapter instanceof ThemedSpinnerAdapter) {
                     ThemedSpinnerAdapter themedSpinnerAdapter = (ThemedSpinnerAdapter) spinnerAdapter;
                     if (themedSpinnerAdapter.getDropDownViewTheme() == null) {
@@ -864,8 +864,8 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
                 this.mPopupContext = context;
             }
         }
-        var r11 = -1;
-        var r2 = 0;
+        TypedArray r11 = null;
+        TypedArray r2 = null;
         try {
             if (i2 == -1) {
                 try {
@@ -930,12 +930,14 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
                     typedArrayObtainStyledAttributes = null;
                 } catch (Throwable th) {
                     
-                    if (r2 != 0) {
+                    if (r2 != null) {
                         r2.recycle();
                     }
                     throw th;
                 }
-                r11.recycle();
+                if (r11 != null) {
+                    r11.recycle();
+                }
             }
             if (i2 != 0) {
                 DialogPopup dialogPopup2 = new DialogPopup();

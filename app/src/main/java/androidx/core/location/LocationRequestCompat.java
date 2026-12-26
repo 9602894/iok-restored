@@ -225,7 +225,7 @@ public final class LocationRequestCompat {
     @Nullable
     @SuppressLint({"NewApi"})
     public LocationRequest toLocationRequest(@NonNull String str) {
-        return Build.VERSION.SDK_INT >= 31 ? toLocationRequest() : androidx.core.app.O_0003.O_0006(Api19Impl.toLocationRequest(this, str));
+        return Build.VERSION.SDK_INT >= 31 ? toLocationRequest() : (LocationRequest) Api19Impl.toLocationRequest(this, str);
     }
 
     public static final class Builder {

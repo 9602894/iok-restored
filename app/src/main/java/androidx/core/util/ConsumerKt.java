@@ -8,6 +8,6 @@ import kotlin.coroutines.O_0008;
 public final class ConsumerKt {
     @RequiresApi(24)
     public static final <T> java.util.function.Consumer<T> asConsumer(O_0008 o_0008) {
-        return androidx.core.location.O_0001.O_0017(new ContinuationConsumer(o_0008));
+        return new ContinuationConsumer<>(o_0008);
     }
 }

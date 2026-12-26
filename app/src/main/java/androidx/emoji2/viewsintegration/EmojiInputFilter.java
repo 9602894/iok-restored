@@ -45,7 +45,7 @@ final class EmojiInputFilter implements InputFilter {
 
         @Override // androidx.emoji2.text.EmojiCompat.InitCallback
         public void onInitialized() {
-            CharSequence text;
+            CharSequence text = null;
             CharSequence charSequenceProcess;
             super.onInitialized();
             TextView textView = this.mViewRef.get();

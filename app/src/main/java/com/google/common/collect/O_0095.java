@@ -4,7 +4,9 @@ import java.util.AbstractMap;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0095 extends O_0173 {
-    public O_0095(int arg0) {}
+    public O_0095() { super(); }
+
+    public O_0095(int arg0) { super(arg0); }
 
     @Override // com.google.common.collect.O_0173
     public final O_0173 O_0006(Object obj, Object obj2) {

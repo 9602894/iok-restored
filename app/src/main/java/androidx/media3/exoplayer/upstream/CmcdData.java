@@ -741,7 +741,7 @@ public final class CmcdData {
             return dataSpec.buildUpon().setUri(dataSpec.uri.buildUpon().appendQueryParameter(CmcdConfiguration.CMCD_QUERY_PARAMETER_KEY, COMMA_JOINER.O_0002(arrayList)).build()).build();
         }
         O_0093 o_0093Builder = O_0049.builder();
-        for (String str : (String) o_0050Create.keySet()) {
+        for (String str : (Iterable<String>) (Iterable) (o_0050Create.keySet())) {
             List list = o_0050Create.get((Object) str);
             Collections.sort(list);
             o_0093Builder.O_0003(str, COMMA_JOINER.O_0002(list));

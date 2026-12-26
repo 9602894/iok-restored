@@ -124,7 +124,7 @@ public final class AutoSizeCompat {
     }
 
     public static void cancelAdapt(Resources resources) {
-        float f;
+        float f = 0;
         Preconditions.checkMainThread();
         float initXdpi = AutoSizeConfig.getInstance().getInitXdpi();
         int i = AnonymousClass1.$SwitchMap$me$jessyan$autosize$unit$Subunits[AutoSizeConfig.getInstance().getUnitsManager().getSupportSubunits().ordinal()];

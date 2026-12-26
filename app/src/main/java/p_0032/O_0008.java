@@ -8,7 +8,7 @@ public final class O_0008 implements Executor {
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
-    public final /* synthetic */ int f816O_0001;
+    public /* synthetic */ int f816O_0001;
 
     @Override // java.util.concurrent.Executor
     public final void execute(Runnable runnable) {

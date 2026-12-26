@@ -202,7 +202,7 @@ public class MotionScene {
                                 this.mTransitionList.remove(transition);
                                 break;
                             }
-                            break;
+
                         case "OnSwipe":
                             if (transition == null) {
                                 Log.v(TypedValues.MotionScene.NAME, " OnSwipe (" + context.getResources().getResourceEntryName(i) + ".xml:" + xml.getLineNumber() + ")");
@@ -213,7 +213,7 @@ public class MotionScene {
                                 transition.mTouchResponse = new TouchResponse(context, this.mMotionLayout, xml);
                                 break;
                             }
-                            break;
+
                         case "OnClick":
                             if (transition == null) {
                                 break;
@@ -221,7 +221,7 @@ public class MotionScene {
                                 transition.addOnClick(context, xml);
                                 break;
                             }
-                            break;
+
                         case "StateSet":
                             this.mStateSet = new StateSet(context, xml);
                             break;
@@ -240,7 +240,7 @@ public class MotionScene {
                                 transition.mKeyFramesList.add(keyFrames);
                                 break;
                             }
-                            break;
+
                         case "ViewTransition":
                             this.mViewTransitionController.add(new ViewTransition(context, xml));
                             break;
@@ -300,7 +300,7 @@ public class MotionScene {
                         }
                         break;
                     }
-                    break;
+
                 case "id":
                     id = getId(context, attributeValue);
                     this.mConstraintSetIdMap.put(stripID(attributeValue), Integer.valueOf(id));
@@ -1027,7 +1027,7 @@ public class MotionScene {
         while (true) {
             if (it.hasNext()) {
                 transition2 = this.mDefaultTransition;
-                while (r3.hasNext()) {
+                for (Transition transition4 : this.mAbstractTransitionList) {
                     if (transition4.mConstraintSetEnd == i2) {
                         transition2 = transition4;
                     }
@@ -1398,7 +1398,7 @@ public class MotionScene {
 
             public void addOnClickListeners(MotionLayout motionLayout, int i, Transition transition) {
                 boolean z;
-                View viewFindViewById;
+                View viewFindViewById = null;
                 int i2 = this.mTargetId;
                 View view = motionLayout;
                 if (i2 != -1) {

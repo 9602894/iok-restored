@@ -75,31 +75,31 @@ public final class ExpandedProductResultParser extends ResultParser {
                 case "00":
                     str2 = strFindValue;
                     continue;
-                    break;
+
                 case "01":
                     str = strFindValue;
                     continue;
-                    break;
+
                 case "10":
                     str3 = strFindValue;
                     continue;
-                    break;
+
                 case "11":
                     str4 = strFindValue;
                     continue;
-                    break;
+
                 case "13":
                     str5 = strFindValue;
                     continue;
-                    break;
+
                 case "15":
                     str6 = strFindValue;
                     continue;
-                    break;
+
                 case "17":
                     str7 = strFindValue;
                     continue;
-                    break;
+
                 case "3100":
                 case "3101":
                 case "3102":
@@ -133,7 +133,7 @@ public final class ExpandedProductResultParser extends ResultParser {
                     strSubstring3 = strFindAIvalue.substring(3);
                     strSubstring2 = strFindValue;
                     continue;
-                    break;
+
                 case "3930":
                 case "3931":
                 case "3932":
@@ -143,15 +143,15 @@ public final class ExpandedProductResultParser extends ResultParser {
                         strSubstring4 = strFindValue.substring(0, 3);
                         strSubstring3 = strFindAIvalue.substring(3);
                         continue;
-                        break;
+
                     } else {
                         return null;
                     }
-                    break;
+
                 default:
                     map.put(strFindAIvalue, strFindValue);
                     continue;
-                    break;
+
             }
             str8 = strFindValue;
         }

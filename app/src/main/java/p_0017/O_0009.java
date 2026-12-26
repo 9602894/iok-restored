@@ -20,7 +20,7 @@ public final class O_0009 {
     public final p_0050.O_0001 f457O_0003;
 
     /* JADX INFO: renamed from: O_0006, reason: collision with root package name */
-    public final float f458O_0006;
+    public float f458O_0006;
 
     static {
         f454O_0005 = Build.VERSION.SDK_INT < 26 ? 4 : 1;

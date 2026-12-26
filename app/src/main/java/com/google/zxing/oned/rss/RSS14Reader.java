@@ -97,7 +97,7 @@ public final class RSS14Reader extends AbstractRSSReader {
             }
         }
         int i2 = (iSum + iSum2) - i;
-        boolean z6 = (iSum & 1) == z;
+        boolean z6 = ((iSum & 1) == 1) == z;
         boolean z7 = (iSum2 & 1) == 1;
         if (i2 != -1) {
             if (i2 != 0) {

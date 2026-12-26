@@ -41,7 +41,7 @@ public abstract class AbstractActionExecutor implements ActionExecutor {
                     return "Action invocation: " + actionInvocation.getAction();
                 }
             });
-        } catch (InterruptedException e) {
+        } catch (Exception e) {
             Logger logger = log;
             Level level = Level.FINE;
             if (logger.isLoggable(level)) {
@@ -49,13 +49,7 @@ public abstract class AbstractActionExecutor implements ActionExecutor {
                 log.log(level, "Exception root cause: ", O_0003.O_0018(e));
             }
             actionInvocation.setFailure(new ActionCancelledException(e));
-        } catch (ActionException e2) {
-            Logger logger2 = log;
-            Level level2 = Level.FINE;
-            if (logger2.isLoggable(level2)) {
-                log.fine("ActionException thrown by service, wrapping in invocation and returning: " + e2);
-                log.log(level2, "Exception root cause: ", O_0003.O_0018(e2));
-            }
+        }
             actionInvocation.setFailure(e2);
         } catch (Throwable th) {
             Throwable thO_0018 = O_0003.O_0018(th);
@@ -119,7 +113,7 @@ public abstract class AbstractActionExecutor implements ActionExecutor {
                 actionInvocation.setOutput(new ActionArgumentValue<>(actionArgument, obj));
             }
         } catch (InvalidValueException e) {
-            throw new ActionException(ErrorCode.ARGUMENT_VALUE_INVALID, "Wrong type or invalid value for '" + actionArgument.getName() + "': " + e.getMessage(), e);
+            try { throw new ActionException(ErrorCode.ARGUMENT_VALUE_INVALID, "Wrong type or invalid value for '" + actionArgument.getName() + "': " + e.getMessage(), e); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

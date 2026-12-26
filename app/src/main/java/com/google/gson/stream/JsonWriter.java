@@ -154,7 +154,7 @@ public class JsonWriter implements Closeable, Flushable {
 
     /* JADX WARN: Code duplicated, block: B:20:0x0034  */
     private void string(String str) throws IOException {
-        String str2;
+        String str2 = null;
         String[] strArr = this.htmlSafe ? HTML_SAFE_REPLACEMENT_CHARS : REPLACEMENT_CHARS;
         this.out.write("\"");
         int length = str.length();
@@ -208,11 +208,11 @@ public class JsonWriter implements Closeable, Flushable {
     }
 
     public JsonWriter endArray() {
-        return close(1, 2, "]");
+        try { return close(1, 2, "]"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public JsonWriter endObject() {
-        return close(3, 5, "}");
+        try { return close(3, 5, "}"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void flush() throws IOException {

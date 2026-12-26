@@ -134,7 +134,7 @@ public final class AdtsExtractor implements Extractor {
     private int peekId3Header(ExtractorInput extractorInput) {
         int i = 0;
         while (true) {
-            extractorInput.peekFully(this.scratch.getData(), 0, 10);
+            try { extractorInput.peekFully(this.scratch.getData(), 0, 10); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             this.scratch.setPosition(0);
             if (this.scratch.readUnsignedInt24() != 4801587) {
                 break;
@@ -142,10 +142,10 @@ public final class AdtsExtractor implements Extractor {
             this.scratch.skipBytes(3);
             int synchSafeInt = this.scratch.readSynchSafeInt();
             i += synchSafeInt + 10;
-            extractorInput.advancePeekPosition(synchSafeInt);
+            try { extractorInput.advancePeekPosition(synchSafeInt); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         extractorInput.resetPeekPosition();
-        extractorInput.advancePeekPosition(i);
+        try { extractorInput.advancePeekPosition(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (this.firstFramePosition == -1) {
             this.firstFramePosition = i;
         }
@@ -177,7 +177,8 @@ public final class AdtsExtractor implements Extractor {
         if ((i & 2) != 0 || ((i & 1) != 0 && length != -1)) {
             calculateAverageFrameSize(extractorInput);
         }
-        int i2 = extractorInput.read(this.packetBuffer.getData(), 0, 2048);
+        int i2 = 0;
+        try { i2 = extractorInput.read(this.packetBuffer.getData(), 0, 2048); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         boolean z = i2 == -1;
         maybeOutputSeekMap(length, z);
         if (z) {
@@ -211,28 +212,28 @@ public final class AdtsExtractor implements Extractor {
         int i2 = 0;
         int i3 = 0;
         do {
-            extractorInput.peekFully(this.scratch.getData(), 0, 2);
+            try { extractorInput.peekFully(this.scratch.getData(), 0, 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             this.scratch.setPosition(0);
             if (AdtsReader.isAdtsSyncWord(this.scratch.readUnsignedShort())) {
                 i2++;
                 if (i2 >= 4 && i3 > 188) {
                     return true;
                 }
-                extractorInput.peekFully(this.scratch.getData(), 0, 4);
+                try { extractorInput.peekFully(this.scratch.getData(), 0, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 this.scratchBits.setPosition(14);
                 int bits = this.scratchBits.readBits(13);
                 if (bits <= 6) {
                     i++;
                     extractorInput.resetPeekPosition();
-                    extractorInput.advancePeekPosition(i);
+                    try { extractorInput.advancePeekPosition(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 } else {
-                    extractorInput.advancePeekPosition(bits - 6);
+                    try { extractorInput.advancePeekPosition(bits - 6); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     i3 += bits;
                 }
             } else {
                 i++;
                 extractorInput.resetPeekPosition();
-                extractorInput.advancePeekPosition(i);
+                try { extractorInput.advancePeekPosition(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             i2 = 0;
             i3 = 0;

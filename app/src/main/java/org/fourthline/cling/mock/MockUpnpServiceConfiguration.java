@@ -33,7 +33,7 @@ public class MockUpnpServiceConfiguration extends DefaultUpnpServiceConfiguratio
 
             @Override // org.fourthline.cling.transport.impl.NetworkAddressFactoryImpl
             public boolean isUsableNetworkInterface(NetworkInterface networkInterface) {
-                return networkInterface.isLoopback();
+                try { return networkInterface.isLoopback(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         };
     }

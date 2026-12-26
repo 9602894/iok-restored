@@ -48,11 +48,11 @@ public final class O_0002 implements O_0021 {
         switch (this.f475O_0001) {
             case 0:
                 Uri uri2 = (Uri) obj;
-                return new O_0018(new p_0043.O_0002(uri2), this.f476O_0002.O_0001((AssetManager) this.f477O_0003, uri2.toString().substring(22)));
+                return new O_0018(new p_0043.O_0002(uri2), ((O_0001) this.f476O_0002).O_0001((AssetManager) this.f477O_0003, uri2.toString().substring(22)));
             case 1:
                 Integer num = (Integer) obj;
                 Resources.Theme theme = (Resources.Theme) o_0013.O_0003(p_0031.O_0003.f652O_0002);
-                return (O_0010) (new O_0018(new p_0043.O_0002(num), new O_0008(theme, theme != null ? theme.getResources() : ((Context) this.f477O_0003).getResources(), (O_0010) this.f476O_0002, num.intValue())));
+                return new O_0018(new p_0043.O_0002(num), new O_0008(theme, theme != null ? theme.getResources() : ((Context) this.f477O_0003).getResources(), (O_0010) this.f476O_0002, num.intValue()));
             case 2:
                 Integer num2 = (Integer) obj;
                 Resources resources = (Resources) this.f476O_0002;
@@ -113,6 +113,7 @@ public final class O_0002 implements O_0021 {
                 Log.w("ResourceUriLoader", "Failed to find resource id for: " + uri3);
                 return null;
         }
+        return null;
     }
 
     public O_0002(Resources resources, O_0021 o_0021) {

@@ -4541,7 +4541,7 @@ public class ConstraintSet {
                             } else {
                                 throw new RuntimeException(ERROR_MESSAGE + xmlPullParser.getLineNumber());
                             }
-                            break;
+
                         case "Transform":
                             if (constraintFillFromAttributeList != null) {
                                 constraintFillFromAttributeList.transform.fillFromAttributeList(context, Xml.asAttributeSet(xmlPullParser));
@@ -4549,7 +4549,7 @@ public class ConstraintSet {
                             } else {
                                 throw new RuntimeException(ERROR_MESSAGE + xmlPullParser.getLineNumber());
                             }
-                            break;
+
                         case "Layout":
                             if (constraintFillFromAttributeList != null) {
                                 constraintFillFromAttributeList.layout.fillFromAttributeList(context, Xml.asAttributeSet(xmlPullParser));
@@ -4557,7 +4557,7 @@ public class ConstraintSet {
                             } else {
                                 throw new RuntimeException(ERROR_MESSAGE + xmlPullParser.getLineNumber());
                             }
-                            break;
+
                         case "Motion":
                             if (constraintFillFromAttributeList != null) {
                                 constraintFillFromAttributeList.motion.fillFromAttributeList(context, Xml.asAttributeSet(xmlPullParser));
@@ -4565,7 +4565,7 @@ public class ConstraintSet {
                             } else {
                                 throw new RuntimeException(ERROR_MESSAGE + xmlPullParser.getLineNumber());
                             }
-                            break;
+
                         case "CustomAttribute":
                         case "CustomMethod":
                             if (constraintFillFromAttributeList != null) {
@@ -4574,25 +4574,30 @@ public class ConstraintSet {
                             } else {
                                 throw new RuntimeException(ERROR_MESSAGE + xmlPullParser.getLineNumber());
                             }
-                            break;
+
                     }
                 } else if (eventType == 3) {
                     String lowerCase = xmlPullParser.getName().toLowerCase(Locale.ROOT);
+                    int r4 = -1;
                     switch (lowerCase.hashCode()) {
                         case -2075718416:
                             if (lowerCase.equals("guideline")) {
+                                r4 = 1;
                             }
                             break;
                         case -190376483:
                             if (lowerCase.equals("constraint")) {
+                                r4 = 2;
                             }
                             break;
                         case 426575017:
                             if (lowerCase.equals("constraintoverride")) {
+                                r4 = 3;
                             }
                             break;
                         case 2146106725:
                             if (lowerCase.equals("constraintset")) {
+                                r4 = 0;
                             }
                             break;
                     }

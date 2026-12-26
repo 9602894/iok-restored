@@ -4,14 +4,14 @@ import java.util.Collection;
 import java.util.Iterator;
 
 /* JADX INFO: loaded from: classes2.dex */
-public abstract class O_0002 implements Collection, p_0119.O_0001 {
+public abstract class O_0002<E> implements Collection<E>, p_0119.O_0001 {
     @Override // java.util.Collection
-    public boolean add(Object obj) {
+    public boolean add(E obj) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     // java.util.Collection
-    public boolean addAll(Collection<Object> collection) {
+    public boolean addAll(Collection<? extends E> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
@@ -35,12 +35,12 @@ public abstract class O_0002 implements Collection, p_0119.O_0001 {
     }
 
     // java.util.Collection
-    public boolean containsAll(Collection<? extends Object> elements) {
+    public boolean containsAll(Collection<?> elements) {
         kotlin.jvm.internal.O_0007.O_0005(elements, "elements");
         if (elements.isEmpty()) {
             return true;
         }
-        Iterator<T> it = elements.iterator();
+        Iterator<?> it = elements.iterator();
         while (it.hasNext()) {
             if (!contains(it.next())) {
                 return false;
@@ -50,6 +50,11 @@ public abstract class O_0002 implements Collection, p_0119.O_0001 {
     }
 
     public abstract int getSize();
+
+    @Override // java.util.Collection
+    public final int size() {
+        return getSize();
+    }
 
     @Override // java.util.Collection
     public boolean isEmpty() {
@@ -62,12 +67,12 @@ public abstract class O_0002 implements Collection, p_0119.O_0001 {
     }
 
     // java.util.Collection
-    public boolean removeAll(Collection<? extends Object> collection) {
+    public boolean removeAll(Collection<?> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     // java.util.Collection
-    public boolean retainAll(Collection<? extends Object> collection) {
+    public boolean retainAll(Collection<?> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
@@ -82,7 +87,7 @@ public abstract class O_0002 implements Collection, p_0119.O_0001 {
         StringBuilder sb = new StringBuilder();
         sb.append((CharSequence) "[");
         int i = 0;
-        for (Object obj : this) {
+        for (E obj : this) {
             i++;
             if (i > 1) {
                 sb.append((CharSequence) ", ");

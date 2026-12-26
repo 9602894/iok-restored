@@ -164,7 +164,7 @@ public class AndroidPlatform extends Python.Platform {
         System.loadLibrary("crypto_chaquopy");
         System.loadLibrary("ssl_chaquopy");
         System.loadLibrary("sqlite3_chaquopy");
-        System.loadLibrary("python" + this.buildJson.getString("python_version"));
+        try { System.loadLibrary("python" + this.buildJson.getString("python_version")); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         System.loadLibrary("chaquopy_java");
     }
 

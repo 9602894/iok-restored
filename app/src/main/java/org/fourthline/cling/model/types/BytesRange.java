@@ -40,8 +40,8 @@ public class BytesRange {
     /* JADX WARN: Code duplicated, block: B:25:0x0050  */
     /* JADX WARN: Code duplicated, block: B:26:0x005b  */
     public static BytesRange valueOf(String str, String str2) {
-        Long lValueOf;
-        Long lValueOf2;
+        Long lValueOf = null;
+        Long lValueOf2 = null;
         if (str.startsWith(str2 != null ? str2 : PREFIX)) {
             if (str2 == null) {
                 str2 = PREFIX;

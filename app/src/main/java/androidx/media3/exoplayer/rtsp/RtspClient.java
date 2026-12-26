@@ -299,7 +299,7 @@ final class RtspClient implements Closeable {
             this.messageHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.rtsp.O_0006
                 @Override // java.lang.Runnable
                 public final void run() {
-                    RtspClient.this.lambda$onRtspMessageReceived$0(list);
+                    MessageListener.this.lambda$onRtspMessageReceived$0(list);
                 }
             });
         }
@@ -354,7 +354,7 @@ final class RtspClient implements Closeable {
             Assertions.checkStateNotNull(this.lastRequest);
             O_0034 o_0034AsMultiMap = this.lastRequest.headers.asMultiMap();
             HashMap map = new HashMap();
-            for (String str : (String) o_0034AsMultiMap.keySet()) {
+            for (String str : (Iterable<String>) (Iterable) (o_0034AsMultiMap.keySet())) {
                 if (!str.equals(RtspHeaders.CSEQ) && !str.equals("User-Agent") && !str.equals(RtspHeaders.SESSION) && !str.equals(RtspHeaders.AUTHORIZATION)) {
                     map.put(str, (String) O_0039.O_0017(o_0034AsMultiMap.get((Object) str)));
                 }
@@ -473,7 +473,7 @@ final class RtspClient implements Closeable {
 
     private Socket getSocket(Uri uri) {
         Assertions.checkArgument(uri.getHost() != null);
-        return this.socketFactory.createSocket((String) Assertions.checkNotNull(uri.getHost()), uri.getPort() > 0 ? uri.getPort() : RtspMessageChannel.DEFAULT_RTSP_PORT);
+        try { return this.socketFactory.createSocket((String) Assertions.checkNotNull(uri.getHost()), uri.getPort() > 0 ? uri.getPort() : RtspMessageChannel.DEFAULT_RTSP_PORT); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -516,7 +516,7 @@ final class RtspClient implements Closeable {
             this.sessionId = null;
             this.receivedAuthorizationRequest = false;
             this.rtspAuthenticationInfo = null;
-        } catch (IOException e) {
+        } catch (Exception e) {
             this.playbackEventListener.onPlaybackError(new RtspMediaSource.RtspPlaybackException(e));
         }
     }
@@ -541,7 +541,7 @@ final class RtspClient implements Closeable {
         try {
             this.messageChannel.open(getSocket(this.uri));
             this.messageSender.sendOptionsRequest(this.uri, this.sessionId);
-        } catch (IOException e) {
+        } catch (Exception e) {
             Util.closeQuietly(this.messageChannel);
             throw e;
         }

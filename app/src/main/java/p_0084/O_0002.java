@@ -17,16 +17,16 @@ import javax.net.ssl.X509TrustManager;
 public final class O_0002 extends SSLSocketFactory {
 
     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-    public static final String[] f873O_0002;
+    public static String[] f873O_0002;
 
     /* JADX INFO: renamed from: O_0003, reason: collision with root package name */
-    public static final String[] f874O_0003;
+    public static String[] f874O_0003;
 
     /* JADX INFO: renamed from: O_0006, reason: collision with root package name */
     public static final O_0001 f875O_0006;
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
-    public final SSLSocketFactory f876O_0001;
+    public SSLSocketFactory f876O_0001;
 
     static {
         try {

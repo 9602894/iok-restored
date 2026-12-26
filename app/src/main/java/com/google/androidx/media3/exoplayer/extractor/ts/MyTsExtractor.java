@@ -326,7 +326,8 @@ public final class MyTsExtractor implements Extractor {
         }
         while (this.tsPacketBuffer.bytesLeft() < 188) {
             int iLimit = this.tsPacketBuffer.limit();
-            int i = extractorInput.read(data, iLimit, 9400 - iLimit);
+            int i = 0;
+            try { i = extractorInput.read(data, iLimit, 9400 - iLimit); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (i == -1) {
                 return false;
             }
@@ -509,22 +510,22 @@ public final class MyTsExtractor implements Extractor {
     @Override // androidx.media3.extractor.Extractor
     public boolean sniff(ExtractorInput extractorInput) {
         byte[] data = this.tsPacketBuffer.getData();
-        extractorInput.peekFully(data, 0, 376);
+        try { extractorInput.peekFully(data, 0, 376); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         for (int i = 0; i < 376; i++) {
             if (data[i] == 71 && data[i + 1] == 64) {
                 if (i <= 0) {
                     break;
                 }
-                extractorInput.skipFully(i);
+                try { extractorInput.skipFully(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 break;
             }
         }
-        extractorInput.peekFully(data, 0, 940);
+        try { extractorInput.peekFully(data, 0, 940); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         for (int i2 = 0; i2 < 188; i2++) {
             int i3 = 0;
             while (true) {
                 if (i3 >= 5) {
-                    extractorInput.skipFully(i2);
+                    try { extractorInput.skipFully(i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     return true;
                 }
                 if (data[(i3 * 188) + i2] != 71) {

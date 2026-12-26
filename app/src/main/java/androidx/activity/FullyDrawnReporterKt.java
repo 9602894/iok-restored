@@ -19,7 +19,7 @@ public final class FullyDrawnReporterKt {
         }
 
         @Override // p_0081.O_0001
-        public final Object invokeSuspend(Object obj) {
+        public final Object invokeSuspend(Object obj) throws Throwable {
             this.result = obj;
             this.label |= Integer.MIN_VALUE;
             return FullyDrawnReporterKt.reportWhenComplete(null, null, this);

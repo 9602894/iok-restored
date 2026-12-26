@@ -17,7 +17,8 @@ public final class TransitionKt {
         }
 
         /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-        public final void invoke2(Transition transition) {
+        public final O_0013 invoke(Transition transition) {
+                    return O_0013.f1681O_0001;
         }
 
     }
@@ -31,7 +32,8 @@ public final class TransitionKt {
         }
 
         /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-        public final void invoke2(Transition transition) {
+        public final O_0013 invoke(Transition transition) {
+                    return O_0013.f1681O_0001;
         }
 
     }
@@ -45,7 +47,8 @@ public final class TransitionKt {
         }
 
         /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-        public final void invoke2(Transition transition) {
+        public final O_0013 invoke(Transition transition) {
+                    return O_0013.f1681O_0001;
         }
 
     }
@@ -59,7 +62,8 @@ public final class TransitionKt {
         }
 
         /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-        public final void invoke2(Transition transition) {
+        public final O_0013 invoke(Transition transition) {
+                    return O_0013.f1681O_0001;
         }
 
     }
@@ -73,7 +77,8 @@ public final class TransitionKt {
         }
 
         /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-        public final void invoke2(Transition transition) {
+        public final O_0013 invoke(Transition transition) {
+                    return O_0013.f1681O_0001;
         }
 
     }

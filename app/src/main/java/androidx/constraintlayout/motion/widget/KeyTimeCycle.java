@@ -206,7 +206,7 @@ public class KeyTimeCycle extends Key {
                                 viewTimeCycle.setPoint(this.mFramePosition, this.mRotationX, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
                                 break;
                             }
-                            break;
+
                         case "rotationY":
                             if (Float.isNaN(this.mRotationY)) {
                                 break;
@@ -214,7 +214,7 @@ public class KeyTimeCycle extends Key {
                                 viewTimeCycle.setPoint(this.mFramePosition, this.mRotationY, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
                                 break;
                             }
-                            break;
+
                         case "translationX":
                             if (Float.isNaN(this.mTranslationX)) {
                                 break;
@@ -222,7 +222,7 @@ public class KeyTimeCycle extends Key {
                                 viewTimeCycle.setPoint(this.mFramePosition, this.mTranslationX, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
                                 break;
                             }
-                            break;
+
                         case "translationY":
                             if (Float.isNaN(this.mTranslationY)) {
                                 break;
@@ -230,7 +230,7 @@ public class KeyTimeCycle extends Key {
                                 viewTimeCycle.setPoint(this.mFramePosition, this.mTranslationY, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
                                 break;
                             }
-                            break;
+
                         case "translationZ":
                             if (Float.isNaN(this.mTranslationZ)) {
                                 break;
@@ -238,7 +238,7 @@ public class KeyTimeCycle extends Key {
                                 viewTimeCycle.setPoint(this.mFramePosition, this.mTranslationZ, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
                                 break;
                             }
-                            break;
+
                         case "progress":
                             if (Float.isNaN(this.mProgress)) {
                                 break;
@@ -246,7 +246,7 @@ public class KeyTimeCycle extends Key {
                                 viewTimeCycle.setPoint(this.mFramePosition, this.mProgress, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
                                 break;
                             }
-                            break;
+
                         case "scaleX":
                             if (Float.isNaN(this.mScaleX)) {
                                 break;
@@ -254,7 +254,7 @@ public class KeyTimeCycle extends Key {
                                 viewTimeCycle.setPoint(this.mFramePosition, this.mScaleX, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
                                 break;
                             }
-                            break;
+
                         case "scaleY":
                             if (Float.isNaN(this.mScaleY)) {
                                 break;
@@ -262,7 +262,7 @@ public class KeyTimeCycle extends Key {
                                 viewTimeCycle.setPoint(this.mFramePosition, this.mScaleY, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
                                 break;
                             }
-                            break;
+
                         case "rotation":
                             if (Float.isNaN(this.mRotation)) {
                                 break;
@@ -270,7 +270,7 @@ public class KeyTimeCycle extends Key {
                                 viewTimeCycle.setPoint(this.mFramePosition, this.mRotation, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
                                 break;
                             }
-                            break;
+
                         case "elevation":
                             if (Float.isNaN(this.mElevation)) {
                                 break;
@@ -278,7 +278,7 @@ public class KeyTimeCycle extends Key {
                                 viewTimeCycle.setPoint(this.mFramePosition, this.mElevation, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
                                 break;
                             }
-                            break;
+
                         case "transitionPathRotate":
                             if (Float.isNaN(this.mTransitionPathRotate)) {
                                 break;
@@ -286,7 +286,7 @@ public class KeyTimeCycle extends Key {
                                 viewTimeCycle.setPoint(this.mFramePosition, this.mTransitionPathRotate, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
                                 break;
                             }
-                            break;
+
                         case "alpha":
                             if (Float.isNaN(this.mAlpha)) {
                                 break;
@@ -294,7 +294,7 @@ public class KeyTimeCycle extends Key {
                                 viewTimeCycle.setPoint(this.mFramePosition, this.mAlpha, this.mWavePeriod, this.mWaveShape, this.mWaveOffset);
                                 break;
                             }
-                            break;
+
                         default:
                             Log.e("KeyTimeCycles", "UNKNOWN addValues \"" + str + "\"");
                             break;
@@ -499,7 +499,7 @@ public class KeyTimeCycle extends Key {
                     this.mWaveShape = toInt(obj);
                     break;
                 }
-                break;
+
         }
     }
 

@@ -453,7 +453,7 @@ public class ChunkSampleStream<T extends ChunkSource> implements SampleStream, S
         if (this.loader.isLoading()) {
             return;
         }
-        this.chunkSource.maybeThrowError();
+        try { this.chunkSource.maybeThrowError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.upstream.Loader.ReleaseCallback

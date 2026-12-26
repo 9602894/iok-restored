@@ -133,7 +133,7 @@ public class SelfDestructiveThread {
                 handlerCreate.post(new Runnable() { // from class: androidx.core.provider.SelfDestructiveThread.2.1
                     @Override // java.lang.Runnable
                     public void run() {
-                        replyCallback.onReply(objCall);
+                        replyCallback.onReply((T) objCall);
                     }
                 });
             }
@@ -183,7 +183,7 @@ public class SelfDestructiveThread {
             throw new InterruptedException("timeout");
         } catch (Throwable th) {
             reentrantLock.unlock();
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

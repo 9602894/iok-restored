@@ -9,7 +9,7 @@ public final class O_0020 implements O_0021, Serializable {
     private static final long serialVersionUID = 0;
     private final List<? extends O_0021> components;
 
-    public O_0020(List list, O_0019 o_0019) {
+    public O_0020(List list, Object o_0019) {
         this.components = list;
     }
 

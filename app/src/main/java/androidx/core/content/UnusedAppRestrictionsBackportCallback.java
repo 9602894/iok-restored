@@ -14,6 +14,6 @@ public class UnusedAppRestrictionsBackportCallback {
     }
 
     public void onResult(boolean z, boolean z2) {
-        this.mCallback.onIsPermissionRevocationEnabledForAppResult(z, z2);
+        try { this.mCallback.onIsPermissionRevocationEnabledForAppResult(z, z2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

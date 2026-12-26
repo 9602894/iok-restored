@@ -11,7 +11,7 @@ final class Base64 {
     }
 
     public static byte[] decode(String str) {
-        int i;
+        int i = 0;
         char cCharAt;
         int length = str.length();
         while (length > 0 && ((cCharAt = str.charAt(length - 1)) == '=' || cCharAt == '\n' || cCharAt == '\r' || cCharAt == ' ' || cCharAt == '\t')) {

@@ -275,11 +275,12 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
 
     static {
         AtomicHelper synchronizedHelper;
+        Throwable th = null;
         try {
             synchronizedHelper = new SafeAtomicHelper(AtomicReferenceFieldUpdater.newUpdater(Waiter.class, Thread.class, "thread"), AtomicReferenceFieldUpdater.newUpdater(Waiter.class, Waiter.class, "next"), AtomicReferenceFieldUpdater.newUpdater(AbstractResolvableFuture.class, Waiter.class, "waiters"), AtomicReferenceFieldUpdater.newUpdater(AbstractResolvableFuture.class, Listener.class, "listeners"), AtomicReferenceFieldUpdater.newUpdater(AbstractResolvableFuture.class, Object.class, "value"));
-            th = null;
-        } catch (Throwable th) {
+        } catch (Throwable th2) {
             synchronizedHelper = new SynchronizedHelper();
+            th = th2;
         }
         ATOMIC_HELPER = synchronizedHelper;
         if (th != null) {
@@ -300,7 +301,7 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
             sb.append("UNKNOWN, cause=[");
             sb.append(e.getClass());
             sb.append(" thrown from get()]");
-        } catch (ExecutionException e2) {
+        } catch (Exception e2) {
             sb.append("FAILURE, cause=[");
             sb.append(e2.getCause());
             sb.append("]");
@@ -418,7 +419,7 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
                 return new Cancellation(false, e);
             }
             return new Failure(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: " + o_0032, e));
-        } catch (ExecutionException e2) {
+        } catch (Exception e2) {
             return new Failure(e2.getCause());
         } catch (Throwable th) {
             return new Failure(th);
@@ -439,7 +440,7 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
                 if (z) {
                     Thread.currentThread().interrupt();
                 }
-                throw th;
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         if (z) {
@@ -560,7 +561,7 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
         }
         Object obj = this.value;
         if ((obj != null) && (!(obj instanceof SetFuture))) {
-            return getDoneValue(obj);
+            try { return getDoneValue(obj); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         long jNanoTime = nanos > 0 ? System.nanoTime() + nanos : 0L;
         if (nanos >= 1000) {
@@ -578,7 +579,7 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
                             }
                             Object obj2 = this.value;
                             if ((obj2 != null) && (!(obj2 instanceof SetFuture))) {
-                                return getDoneValue(obj2);
+                                try { return getDoneValue(obj2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                             }
                             nanos = jNanoTime - System.nanoTime();
                         } while (nanos >= 1000);
@@ -590,12 +591,12 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
                     }
                 }
             }
-            return getDoneValue(this.value);
+            try { return getDoneValue(this.value); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         while (nanos > 0) {
             Object obj3 = this.value;
             if ((obj3 != null) && (!(obj3 instanceof SetFuture))) {
-                return getDoneValue(obj3);
+                try { return getDoneValue(obj3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             if (Thread.interrupted()) {
                 throw new InterruptedException();
@@ -663,7 +664,7 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
         if (!(this instanceof ScheduledFuture)) {
             return null;
         }
-        return "remaining delay=[" + this.getDelay(TimeUnit.MILLISECONDS) + " ms]";
+        return "remaining delay=[" + ((ScheduledFuture<?>) this).getDelay(TimeUnit.MILLISECONDS) + " ms]";
     }
 
     /* JADX WARN: Type inference fix 'apply assigned field type' failed
@@ -769,7 +770,7 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
         if (!Thread.interrupted()) {
             Object obj2 = this.value;
             if ((obj2 != null) & (!(obj2 instanceof SetFuture))) {
-                return getDoneValue(obj2);
+                try { return getDoneValue(obj2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             Waiter waiter = this.waiters;
             if (waiter != Waiter.TOMBSTONE) {
@@ -786,12 +787,12 @@ public abstract class AbstractResolvableFuture<V> implements O_0032 {
                                 throw new InterruptedException();
                             }
                         } while (!((obj != null) & (!(obj instanceof SetFuture))));
-                        return getDoneValue(obj);
+                        try { return getDoneValue(obj); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                     waiter = this.waiters;
                 } while (waiter != Waiter.TOMBSTONE);
             }
-            return getDoneValue(this.value);
+            try { return getDoneValue(this.value); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw new InterruptedException();
     }

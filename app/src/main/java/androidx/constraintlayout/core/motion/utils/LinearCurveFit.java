@@ -281,9 +281,9 @@ public class LinearCurveFit extends CurveFit {
 
     @Override // androidx.constraintlayout.core.motion.utils.CurveFit
     public double getPos(double d, int i) {
-        double d2;
-        double d3;
-        double slope;
+        double d2 = 0;
+        double d3 = 0;
+        double slope = 0;
         double[] dArr = this.mT;
         int length = dArr.length;
         int i2 = 0;

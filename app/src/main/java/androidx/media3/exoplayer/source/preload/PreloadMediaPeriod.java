@@ -189,7 +189,7 @@ final class PreloadMediaPeriod implements MediaPeriod {
 
     @Override // androidx.media3.exoplayer.source.MediaPeriod
     public void maybeThrowPrepareError() {
-        this.mediaPeriod.maybeThrowPrepareError();
+        try { this.mediaPeriod.maybeThrowPrepareError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void maybeThrowStreamError() {
@@ -198,7 +198,7 @@ final class PreloadMediaPeriod implements MediaPeriod {
         if (preloadTrackSelectionHolder != null) {
             for (SampleStream sampleStream : preloadTrackSelectionHolder.streams) {
                 if (sampleStream != null) {
-                    sampleStream.maybeThrowError();
+                    try { sampleStream.maybeThrowError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
         }

@@ -9,7 +9,7 @@ public final class O_0006 implements Comparator {
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
-    public final /* synthetic */ int f1061O_0001;
+    public /* synthetic */ int f1061O_0001;
 
     @Override // java.util.Comparator
     public final int compare(Object obj, Object obj2) {

@@ -42,14 +42,14 @@ public abstract class ScatterSet<E> {
 
         @Override // java.util.Set, java.util.Collection
         public boolean contains(Object obj) {
-            return ScatterSet.this.contains(obj);
+            return ScatterSet.this.contains((E) obj);
         }
 
         @Override // java.util.Set, java.util.Collection
         public boolean containsAll(Collection<? extends Object> elements) {
             O_0007.O_0005(elements, "elements");
             ScatterSet<E> scatterSet = ScatterSet.this;
-            Iterator<T> it = elements.iterator();
+            Iterator<?> it = elements.iterator();
             while (it.hasNext()) {
                 if (!scatterSet.contains((E) it.next())) {
                     return false;
@@ -60,6 +60,11 @@ public abstract class ScatterSet<E> {
 
         public int getSize() {
             return ScatterSet.this._size;
+        }
+
+        @Override
+        public int size() {
+            return getSize();
         }
 
         @Override // java.util.Set, java.util.Collection

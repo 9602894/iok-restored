@@ -263,7 +263,7 @@ final class CascadingMenuPopup extends MenuPopup implements MenuPresenter, View.
         View viewFindParentViewForSubmenu;
         int i;
         int i2;
-        int width;
+        int width = 0;
         LayoutInflater layoutInflaterFrom = LayoutInflater.from(this.mContext);
         MenuAdapter menuAdapter = new MenuAdapter(menuBuilder, layoutInflaterFrom, this.mOverflowOnly, ITEM_LAYOUT);
         if (!isShowing() && this.mForceShowIcon) {

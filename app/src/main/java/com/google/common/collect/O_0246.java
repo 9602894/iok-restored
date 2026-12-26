@@ -4,14 +4,11 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.SortedSet;
+import java.util.Set;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0246 extends O_0189 implements SortedSet {
-    public O_0246(SortedSet arg0, O_0021 arg1) {}
-
-    public O_0246(SortedSet arg0, O_0020 arg1) {}
-
-    public O_0246(Set arg0, O_0021 arg1) {}
+    public O_0246(SortedSet arg0, com.google.common.base.O_0021 arg1) { super(arg0, arg1); }
 
     @Override // java.util.SortedSet
     public final Comparator comparator() {

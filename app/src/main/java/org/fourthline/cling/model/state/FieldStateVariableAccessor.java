@@ -35,7 +35,7 @@ public class FieldStateVariableAccessor extends StateVariableAccessor {
             }
         } catch (Throwable th) {
             field.setAccessible(zIsAccessible);
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

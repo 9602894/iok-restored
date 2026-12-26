@@ -81,7 +81,7 @@ public final class O_0009 implements O_0017, com.bumptech.glide.load.data.O_0006
         }
         O_0045 o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1 = (O_0045) this.f83O_0003;
         O_0018 o_00183 = (O_0018) this.f82O_0002;
-        O_0015.O_0015 o_0015 = o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1.f400O_0002;
+        p_0015.O_0015 o_0015 = o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1.f400O_0002;
         p_0015.O_0009 o_0009 = o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1.f405O_0008;
         com.bumptech.glide.load.data.O_0005 o_0005 = o_00183.f514O_0003;
         o_0015.O_0001(o_0009, exc, o_0005, o_0005.getDataSource());
@@ -121,7 +121,7 @@ public final class O_0009 implements O_0017, com.bumptech.glide.load.data.O_0006
             o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1.f403O_0005 = obj;
             o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1.f400O_0002.O_0015(p_0015.O_0004.SWITCH_TO_SOURCE_SERVICE);
         } else {
-            O_0015.O_0015 o_0015 = o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1.f400O_0002;
+            p_0015.O_0015 o_0015 = o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1.f400O_0002;
             p_0004.O_0010 o_0010 = o_00183.f512O_0001;
             com.bumptech.glide.load.data.O_0005 o_0005 = o_00183.f514O_0003;
             o_0015.O_0003(o_0010, obj, o_0005, o_0005.getDataSource(), o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1.f405O_0008);
@@ -147,11 +147,21 @@ public final class O_0009 implements O_0017, com.bumptech.glide.load.data.O_0006
 
     @Override // p_0004.O_0006
     public boolean O_0012(Object obj, File file, p_0004.O_0013 o_0013) {
-        return ((p_0020.O_0002) this.f83O_0003).O_0012(new p_0020.O_0006((p_0016.O_0002) this.f82O_0002, ((BitmapDrawable) ((O_0035) obj).get()).getBitmap()), file, o_0013);
+        try { return ((p_0020.O_0002) this.f83O_0003).O_0012(new p_0020.O_0006((p_0016.O_0002) this.f82O_0002, ((BitmapDrawable) ((O_0035) obj).get()).getBitmap()), file, o_0013); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0020.O_0017
-    public void O_0014(p_0016.O_0002 o_0002, Bitmap bitmap) throws IOException {
+    public void O_0014(p_0016.O_0002 o_0002, Bitmap bitmap) {
+        try {
+            O_0014Impl(o_0002, bitmap);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void O_0014Impl(p_0016.O_0002 o_0002, Bitmap bitmap) throws IOException {
         IOException iOException = ((p_0032.O_0009) this.f83O_0003).f815O_0002;
         if (iOException != null) {
             if (bitmap == null) {
@@ -303,7 +313,7 @@ public final class O_0009 implements O_0017, com.bumptech.glide.load.data.O_0006
                 wait(1000);
             }
         } catch (Throwable th) {
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return O_0018();
     }
@@ -391,7 +401,7 @@ public final class O_0009 implements O_0017, com.bumptech.glide.load.data.O_0006
             case 13:
                 return new O_0009((com.lzy.okgo.request.base.O_0005) this.f83O_0003);
             default:
-                return super.clone();
+                try { return super.clone(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

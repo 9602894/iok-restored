@@ -53,7 +53,17 @@ public final class O_0005 extends p_0047.O_0001 {
     }
 
     @Override // p_0047.O_0001
-    public final void O_0015() throws Throwable {
+    public final void O_0015() {
+        try {
+            O_0015Impl();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void O_0015Impl() throws Throwable {
         switch (this.f1864O_0005) {
             case 0:
                 O_0009 o_0009 = (O_0009) this.f1865O_0009;
@@ -131,7 +141,17 @@ public final class O_0005 extends p_0047.O_0001 {
     }
 
     @Override // p_0047.O_0001
-    public final void O_0021() throws Throwable {
+    public final void O_0021() {
+        try {
+            O_0021Impl();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void O_0021Impl() throws Throwable {
         switch (this.f1864O_0005) {
             case 0:
                 O_0009 o_0009 = (O_0009) this.f1865O_0009;
@@ -575,7 +595,17 @@ public final class O_0005 extends p_0047.O_0001 {
     }
 
     @Override // p_0047.O_0001
-    public final void O_0040(p_0024.O_0008 o_0008, p_0024.O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001, p_0024.O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo002) throws org.eclipse.jetty.http.O_0005 {
+    public final void O_0040(p_0024.O_0008 o_0008, p_0024.O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001, p_0024.O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo002) {
+        try {
+            O_0040Impl(o_0008, o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001, o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo002);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void O_0040Impl(p_0024.O_0008 o_0008, p_0024.O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001, p_0024.O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo002) throws org.eclipse.jetty.http.O_0005 {
         switch (this.f1864O_0005) {
             case 0:
                 O_0009 o_0009 = (O_0009) this.f1865O_0009;
@@ -674,5 +704,10 @@ public final class O_0005 extends p_0047.O_0001 {
     }
 
     private final void O_0043(p_0024.O_0008 o_0008, p_0024.O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001, p_0024.O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo002) {
+    }
+
+    @Override // p_0047.O_0001
+    public final int O_0005(com.google.common.util.concurrent.O_0031 o_0031) {
+        return 0;
     }
 }

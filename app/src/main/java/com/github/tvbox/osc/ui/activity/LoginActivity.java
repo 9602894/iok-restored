@@ -69,10 +69,10 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
     public static String f3027O_0010;
 
     /* JADX INFO: renamed from: O_0007, reason: collision with root package name */
-    public static final Pattern f3028O_0007;
+    public static Pattern f3028O_0007;
 
     /* JADX INFO: renamed from: short, reason: not valid java name */
-    private static final short[] f5short;
+    private static short[] f5short;
 
     /* JADX INFO: renamed from: O_0003, reason: collision with root package name */
     public TextView f3029O_0003;
@@ -81,7 +81,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
     public ProgressBar f3030O_0006;
 
     /* JADX INFO: renamed from: O_0005, reason: collision with root package name */
-    public final Handler f3031O_0005;
+    public Handler f3031O_0005;
 
     /* JADX INFO: renamed from: O_0009, reason: collision with root package name */
     public RelativeLayout f3032O_0009;
@@ -7034,7 +7034,17 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
     /* JADX WARN: Code duplicated, block: B:824:0x0be3 A[SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:828:0x0e4c A[SYNTHETIC] */
     @Override // java.lang.Runnable
-    public final void run() throws Throwable {
+    public final void run() {
+        try {
+            runImpl();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void runImpl() throws Throwable {
         String str;
         String str2;
         String str3;
@@ -7635,7 +7645,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                     try {
                         file5 = new File(m521(), C0017.m697(m501(), 190, 8, 1331));
                         iM643 = (C0016.f9 | C0014.f3) + 1749671;
-                    } catch (IOException e2) {
+                    } catch (Exception e2) {
                         iM643 = (C0014.f3 / C0016.f9) + 1747711;
                     }
                     break;

@@ -55,7 +55,8 @@ public final class MediaParserHlsMediaChunkExtractor implements HlsMediaChunkExt
 
         @Override // android.media.MediaParser.InputReader
         public int read(byte[] bArr, int i, int i2) {
-            int iPeek = this.extractorInput.peek(bArr, i, i2);
+            int iPeek = 0;
+            try { iPeek = this.extractorInput.peek(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             this.totalPeekedBytes += iPeek;
             return iPeek;
         }
@@ -158,10 +159,10 @@ public final class MediaParserHlsMediaChunkExtractor implements HlsMediaChunkExt
 
     @Override // androidx.media3.exoplayer.hls.HlsMediaChunkExtractor
     public boolean read(ExtractorInput extractorInput) {
-        extractorInput.skipFully(this.pendingSkipBytes);
+        try { extractorInput.skipFully(this.pendingSkipBytes); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.pendingSkipBytes = 0;
         this.inputReaderAdapter.setDataReader(extractorInput, extractorInput.getLength());
-        return this.mediaParser.advance(this.inputReaderAdapter);
+        try { return this.mediaParser.advance(this.inputReaderAdapter); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.hls.HlsMediaChunkExtractor

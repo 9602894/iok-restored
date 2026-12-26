@@ -1,6 +1,7 @@
 package org.seamless.swing;
 
 import java.awt.Container;
+import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.awt.event.WindowEvent;
 import java.util.ArrayList;
@@ -111,7 +112,9 @@ public abstract class O_0001 implements O_0003 {
 
     public void windowClosing(WindowEvent windowEvent) {
         dispose();
-        getView().dispose();
+        if (getView() instanceof Window) {
+            ((Window) getView()).dispose();
+        }
     }
 
     public void windowDeactivated(WindowEvent windowEvent) {

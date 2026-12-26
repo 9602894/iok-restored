@@ -15,8 +15,9 @@ public final class Transformations$switchMap$2$onChanged$1 extends O_0012 implem
     }
 
 
-    /* JADX INFO: renamed from: invoke, reason: collision with other method in class */
-    public final void m45invoke(Object obj) {
+    @Override // kotlin.jvm.functions.Function1
+    public final O_0013 invoke(Object obj) {
         this.$result.setValue(obj);
+        return O_0013.f1681O_0001;
     }
 }

@@ -125,7 +125,7 @@ public class ShortcutManagerCompat {
 
     @VisibleForTesting
     public static void convertUriIconsToBitmapIcons(@NonNull Context context, @NonNull List<ShortcutInfoCompat> list) {
-        for (ShortcutInfoCompat shortcutInfoCompat : new ArrayList(list)) {
+        for (ShortcutInfoCompat shortcutInfoCompat : (Iterable<ShortcutInfoCompat>) (Iterable) (new ArrayList(list))) {
             if (!convertUriIconToBitmapIcon(context, shortcutInfoCompat)) {
                 list.remove(shortcutInfoCompat);
             }
@@ -182,7 +182,7 @@ public class ShortcutManagerCompat {
         ArrayList arrayList = new ArrayList(dynamicShortcuts.size());
         Iterator it = dynamicShortcuts.iterator();
         while (it.hasNext()) {
-            arrayList.add(new ShortcutInfoCompat.Builder(context, O_0001.O_0010(it.next())).build());
+            arrayList.add(new ShortcutInfoCompat.Builder(context, (ShortcutInfo) it.next()).build());
         }
         return arrayList;
     }

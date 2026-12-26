@@ -56,7 +56,7 @@ public final class O_0009 extends InputStream {
     public final int read() throws IOException {
         try {
             return this.f814O_0001.read();
-        } catch (IOException e) {
+        } catch (Exception e) {
             this.f815O_0002 = e;
             throw e;
         }
@@ -71,7 +71,7 @@ public final class O_0009 extends InputStream {
     public final long skip(long j) throws IOException {
         try {
             return this.f814O_0001.skip(j);
-        } catch (IOException e) {
+        } catch (Exception e) {
             this.f815O_0002 = e;
             throw e;
         }
@@ -91,7 +91,7 @@ public final class O_0009 extends InputStream {
     public final int read(byte[] bArr, int i, int i2) throws IOException {
         try {
             return this.f814O_0001.read(bArr, i, i2);
-        } catch (IOException e) {
+        } catch (Exception e) {
             this.f815O_0002 = e;
             throw e;
         }

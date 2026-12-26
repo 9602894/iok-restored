@@ -16,7 +16,7 @@ final class AndroidXContinuationConsumer<T> extends AtomicBoolean implements Con
     @Override // androidx.core.util.Consumer
     public void accept(T t) {
         if (compareAndSet(false, true)) {
-            this.continuation.resumeWith(O_0010.m1constructorimpl(t));
+            try { this.continuation.resumeWith(O_0010.m1constructorimpl(t)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

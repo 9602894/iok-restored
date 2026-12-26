@@ -98,7 +98,8 @@ public final class PathParser {
         boolean z = false;
         boolean z2 = false;
         boolean z3 = false;
-        for (int i2 = i; i2 < str.length(); i2++) {
+        int i2;
+        for (i2 = i; i2 < str.length(); i2++) {
             char cCharAt = str.charAt(i2);
             if (cCharAt == ' ') {
                 z = false;
@@ -210,8 +211,8 @@ public final class PathParser {
     }
 
     public static class PathDataNode {
-        private final float[] mParams;
-        private char mType;
+        public final float[] mParams;
+        public char mType;
 
         public PathDataNode(char c, float[] fArr) {
             this.mType = c;
@@ -223,10 +224,10 @@ public final class PathParser {
         public static void addCommand(Path path, float[] fArr, char c, char c2, float[] fArr2) {
             int i;
             int i2;
-            float f;
-            float f2;
-            float f3;
-            float f4;
+            float f = 0;
+            float f2 = 0;
+            float f3 = 0;
+            float f4 = 0;
             float f5;
             float f6;
             float f7;

@@ -5,10 +5,11 @@ import com.github.tvbox.osc.ui.tv.CustomView.CustomRecyclerView;
 import com.orhanobut.hawk.Hawk;
 import com.player.ku9pz.R;
 import java.util.ArrayList;
+import androidx.recyclerview.widget.RecyclerView;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0014 extends p_0044.O_0003 {
-    public O_0014(LivePlayActivity arg0, ArrayList arg1) {}
+    public O_0014(LivePlayActivity arg0, ArrayList arg1) { super(arg0, arg1); }
 
 
     /* JADX INFO: renamed from: O_0005, reason: collision with root package name */
@@ -84,5 +85,10 @@ public final class O_0014 extends p_0044.O_0003 {
             customRecyclerView2.O_0006(iO_0015);
             customRecyclerView2.setSelection(iO_0015);
         }
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
+    public final void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
+        onBindViewHolder((p_0044.O_0001) viewHolder, i);
     }
 }

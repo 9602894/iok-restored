@@ -40,7 +40,7 @@ public abstract class O_0014 extends org.eclipse.jetty.util.component.O_0001 {
 
     public abstract void O_0014(SocketChannel socketChannel, Exception exc, Object obj);
 
-    public final void O_0013(SocketChannel socketChannel, org.eclipse.jetty.client.O_0013 o_0013) {
+    public final void O_0013(SocketChannel socketChannel, Object o_0013) {
         int i = this.f1811O_0003;
         this.f1811O_0003 = i + 1;
         if (i < 0) {
@@ -79,7 +79,7 @@ public abstract class O_0014 extends org.eclipse.jetty.util.component.O_0001 {
             o_0012Arr[i2] = new O_0012(this, i2);
             i2++;
         }
-        super.doStart();
+        try { super.doStart(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         for (int i3 = 0; i3 < i; i3++) {
             if (!dispatch(new O_0008(this, i3, 0))) {
                 throw new IllegalStateException("!Selecting");
@@ -112,7 +112,7 @@ public abstract class O_0014 extends org.eclipse.jetty.util.component.O_0001 {
                                 if (objAttachment instanceof O_0016) {
                                     try {
                                         ((O_0016) objAttachment).close();
-                                    } catch (IOException e2) {
+                                    } catch (Exception e2) {
                                         ((p_0034.O_0005) f1804O_0005).O_0014(e2);
                                     }
                                 }

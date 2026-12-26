@@ -61,6 +61,7 @@ public abstract class O_0003 {
         } catch (Throwable th2) {
             randomAccessFile = null;
         }
+        return null;
     }
 
     public static ByteBuffer O_0002(InputStream inputStream) throws IOException {

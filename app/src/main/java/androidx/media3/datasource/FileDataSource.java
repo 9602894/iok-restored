@@ -92,7 +92,7 @@ public final class FileDataSource extends BaseDataSource {
     }
 
     @Override // androidx.media3.datasource.DataSource
-    public void close() {
+    public void close() throws FileDataSourceException {
         this.uri = null;
         try {
             try {

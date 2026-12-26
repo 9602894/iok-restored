@@ -599,9 +599,9 @@ final class DecodedBitStreamParser {
                     }
                 }
             }
-            eCIStringBuilder.append(decodeBase900toBase10(iArr2, i2));
+            try { eCIStringBuilder.append(decodeBase900toBase10(iArr2, i2)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
-        return i;
+
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:16:0x003a. Please report as an issue. */

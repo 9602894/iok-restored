@@ -333,7 +333,7 @@ public final class O_0001 {
 
     public static void O_0013() {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
-        for (AddressItem addressItem : f1340O_0016) {
+        for (AddressItem addressItem : (Iterable<AddressItem>) (Iterable) (f1340O_0016)) {
             String liveUrlName = addressItem.getLiveUrlName();
             if (!linkedHashMap.containsKey(liveUrlName)) {
                 linkedHashMap.put(liveUrlName, new JsonArray());
@@ -346,7 +346,7 @@ public final class O_0001 {
         jsonObject.addProperty("isLocalData", Boolean.TRUE);
         JsonArray jsonArray2 = new JsonArray();
         JsonArray jsonArray3 = new JsonArray();
-        for (String str : (String) linkedHashMap.keySet()) {
+        for (String str : (Iterable<String>) (Iterable) (linkedHashMap.keySet())) {
             JsonArray jsonArray4 = (JsonArray) linkedHashMap.get(str);
             JsonObject jsonObject2 = new JsonObject();
             jsonObject2.addProperty("channelName", str);

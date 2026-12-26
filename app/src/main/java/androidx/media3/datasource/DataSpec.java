@@ -187,7 +187,7 @@ public final class DataSpec {
     }
 
     public Builder buildUpon() {
-        return new Builder();
+        return new Builder(this);
     }
 
     public final String getHttpMethodString() {

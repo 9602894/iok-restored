@@ -418,7 +418,7 @@ public class UDA10DeviceDescriptorBinderImpl implements DeviceDescriptorBinder, 
             MutableDevice mutableDevice = new MutableDevice();
             hydrateRoot(mutableDevice, document.getDocumentElement());
             return (D) buildInstance(d, mutableDevice);
-        } catch (ValidationException e) {
+        } catch (Exception e) {
             throw e;
         } catch (Exception e2) {
             throw new DescriptorBindingException("Could not parse device DOM: " + e2.toString(), e2);

@@ -158,7 +158,7 @@ public abstract class OnboardingSupportFragment extends Fragment {
         if (j > 0) {
             animatorSet.setStartDelay(j);
         }
-        return animatorSet;
+        return animatorSet = null;
     }
 
     private LayoutInflater getThemeInflater(LayoutInflater layoutInflater) {
@@ -591,9 +591,9 @@ public abstract class OnboardingSupportFragment extends Fragment {
     }
 
     public boolean startLogoAnimation() {
-        Animator animatorOnCreateLogoAnimation;
-        Animator animator;
-        AnimatorSet animatorSet;
+        Animator animatorOnCreateLogoAnimation = null;
+        Animator animator = null;
+        AnimatorSet animatorSet = null;
         final Context context = getContext();
         if (context == null) {
             return false;

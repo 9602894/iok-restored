@@ -1373,8 +1373,8 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
     /* JADX WARN: Code duplicated, block: B:44:0x0061  */
     /* JADX WARN: Code duplicated, block: B:49:0x0083 A[ADDED_TO_REGION] */
     public boolean overScrollByCompat(int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z) {
-        boolean z2;
-        boolean z3;
+        boolean z2 = false;
+        boolean z3 = false;
         int overScrollMode = getOverScrollMode();
         boolean z4 = computeHorizontalScrollRange() > computeHorizontalScrollExtent();
         boolean z5 = computeVerticalScrollRange() > computeVerticalScrollExtent();
@@ -1436,8 +1436,7 @@ public class NestedScrollView extends FrameLayout implements NestedScrollingPare
             this.mScroller.springBack(i9, i11, 0, 0, 0, getScrollRange());
         }
         onOverScrolled(i9, i11, z2, z3);
-        if (z2) {
-        }
+        return z2 || z3;
     }
 
     public boolean pageScroll(int i) {

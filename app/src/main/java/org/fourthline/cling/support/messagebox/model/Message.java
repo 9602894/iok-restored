@@ -73,7 +73,7 @@ public abstract class Message implements ElementAppender {
             ((MessageElement) messageElementCreateRoot.createChild("DisplayType")).setContent(getDisplayType().text);
             appendMessageElements(messageElementCreateRoot);
             return messageDOMParser.print((O_0003) messageDOM, 0, false).replaceAll("<Message xmlns=\"urn:samsung-com:messagebox-1-0\">", "").replaceAll("</Message>", "");
-        } catch (O_0013 e) {
+        } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }

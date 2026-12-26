@@ -430,7 +430,7 @@ public abstract class IntFloatMap {
                 if ((((~j) << 7) & j & (-9187201950435737472L)) == -9187201950435737472L) {
                     if (i != length) {
                         break;
-                        break;
+
                     }
                     i++;
                 } else {

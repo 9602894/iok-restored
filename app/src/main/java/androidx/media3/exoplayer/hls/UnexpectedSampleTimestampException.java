@@ -11,11 +11,7 @@ final class UnexpectedSampleTimestampException extends IOException {
     public final long rejectedSampleTimeUs;
 
     public UnexpectedSampleTimestampException(MediaChunk mediaChunk, long j, long j2) {
-        super(p_0008.O_0001.O_0004(new StringBuilder("Unexpected sample timestamp: "), mediaChunk.endTimeUs, "]"));
-        sb.append(Util.usToMs(j2));
-        sb.append(" in chunk [");
-        sb.append(mediaChunk.startTimeUs);
-        sb.append(", ");
+        super("Unexpected sample timestamp: " + Util.usToMs(j2) + " in chunk [" + mediaChunk.startTimeUs + ", " + mediaChunk.endTimeUs + "]");
         this.mediaChunk = mediaChunk;
         this.lastAcceptedSampleTimeUs = j;
         this.rejectedSampleTimeUs = j2;

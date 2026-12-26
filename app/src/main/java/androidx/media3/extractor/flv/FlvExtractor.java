@@ -80,7 +80,7 @@ public final class FlvExtractor implements Extractor {
             this.tagData.setPosition(0);
         }
         this.tagData.setLimit(this.tagDataSize);
-        extractorInput.readFully(this.tagData.getData(), 0, this.tagDataSize);
+        try { extractorInput.readFully(this.tagData.getData(), 0, this.tagDataSize); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return this.tagData;
     }
 
@@ -143,7 +143,7 @@ public final class FlvExtractor implements Extractor {
                 }
                 this.bytesToNextTagHeader = 4;
                 this.state = 2;
-                return z;
+                return z = null;
             }
             ensureReadyForMediaOutput();
             zConsume = this.videoReader.consume(prepareTagData(extractorInput), currentTimestampUs);
@@ -178,7 +178,7 @@ public final class FlvExtractor implements Extractor {
     }
 
     private void skipToTagHeader(ExtractorInput extractorInput) {
-        extractorInput.skipFully(this.bytesToNextTagHeader);
+        try { extractorInput.skipFully(this.bytesToNextTagHeader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.bytesToNextTagHeader = 0;
         this.state = 3;
     }
@@ -239,22 +239,22 @@ public final class FlvExtractor implements Extractor {
 
     @Override // androidx.media3.extractor.Extractor
     public boolean sniff(ExtractorInput extractorInput) {
-        extractorInput.peekFully(this.scratch.getData(), 0, 3);
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.scratch.setPosition(0);
         if (this.scratch.readUnsignedInt24() != FLV_TAG) {
             return false;
         }
-        extractorInput.peekFully(this.scratch.getData(), 0, 2);
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.scratch.setPosition(0);
         if ((this.scratch.readUnsignedShort() & ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION) != 0) {
             return false;
         }
-        extractorInput.peekFully(this.scratch.getData(), 0, 4);
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.scratch.setPosition(0);
         int i = this.scratch.readInt();
         extractorInput.resetPeekPosition();
-        extractorInput.advancePeekPosition(i);
-        extractorInput.peekFully(this.scratch.getData(), 0, 4);
+        try { extractorInput.advancePeekPosition(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.scratch.setPosition(0);
         return this.scratch.readInt() == 0;
     }

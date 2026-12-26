@@ -232,7 +232,7 @@ public final class O_0001 {
                         o_0005.f932O_0020 = asBoolean;
                         o_0005.f933O_0025 = o_0006;
                         String[] strArrSplit = ((JsonObject) next2).get("groupName").getAsString().trim().split("_", i2);
-                        o_0005.f912O_0002 = strArrSplit[r4];
+                        o_0005.f912O_0002 = strArrSplit[(r4 ? 1 : 0)];
                         if (strArrSplit.length > 1) {
                             o_0005.f913O_0003 = strArrSplit[1];
                         } else {
@@ -358,7 +358,7 @@ public final class O_0001 {
                         it = it3;
                         it2 = it9;
                         size = i6;
-                        r4 = 0;
+                        r4 = false;
                         i2 = 2;
                     }
                     Iterator<JsonElement> it10 = it;

@@ -4,7 +4,7 @@ import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.O_0091;
 
 /* JADX INFO: loaded from: classes2.dex */
-public final class O_0016 extends kotlin.jvm.internal.O_0012 implements Function2 {
+public final class O_0016 extends kotlin.jvm.internal.O_0012 implements Function2<Object, kotlin.coroutines.O_0012, Object> {
     public static final O_0016 INSTANCE = new O_0016();
 
     public O_0016() {

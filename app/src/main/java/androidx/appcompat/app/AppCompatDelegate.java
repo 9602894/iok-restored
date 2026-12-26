@@ -130,7 +130,7 @@ public abstract class AppCompatDelegate {
                     this.mTasks.add(new Runnable() { // from class: androidx.appcompat.app.O_0002
                         @Override // java.lang.Runnable
                         public final void run() {
-                            AppCompatDelegate.this.lambda$execute$0(runnable);
+                            SerialExecutor.this.lambda$execute$0(runnable);
                         }
                     });
                     if (this.mActive == null) {

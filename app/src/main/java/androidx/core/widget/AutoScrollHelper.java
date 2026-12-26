@@ -312,6 +312,7 @@ public abstract class AutoScrollHelper implements View.OnTouchListener {
         if (this.mExclusive) {
             return false;
         }
+        return false;
     }
 
     public abstract void scrollTargetBy(int i, int i2);

@@ -270,7 +270,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             }
             long j2 = j + this.inputBufferTimestampAdjustmentUs;
             this.lastFramePresentationTimeUs = j2;
-            videoFrameHandler.render(j2 * 1000);
+            try { videoFrameHandler.render(j2 * 1000); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return true;
         }
 
@@ -517,6 +517,7 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
                 }
             } catch (Exception e2) {
             }
+            return null;
         }
 
         @Override // androidx.media3.common.VideoGraph.Factory
@@ -695,10 +696,10 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
                         }
                     });
                     this.state = 1;
-                } catch (VideoFrameProcessingException e) {
+                } catch (Exception e) {
                     throw new VideoSink.VideoSinkException(e, format);
                 }
-            } catch (GlUtil.GlException e2) {
+            } catch (Exception e2) {
                 throw new VideoSink.VideoSinkException(e2, format);
             }
         } else if (!isInitialized()) {
@@ -708,14 +709,14 @@ public final class PlaybackVideoGraphWrapper implements VideoGraph.Listener {
             ((VideoGraph) Assertions.checkNotNull(this.videoGraph)).registerInput(i);
             this.registeredVideoInputCount++;
             return true;
-        } catch (VideoFrameProcessingException e3) {
+        } catch (Exception e3) {
             throw new VideoSink.VideoSinkException(e3, format);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void render(long j, long j2) {
-        this.defaultVideoSink.render(j, j2);
+        try { this.defaultVideoSink.render(j, j2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     /* JADX INFO: Access modifiers changed from: private */

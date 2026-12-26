@@ -6,7 +6,7 @@ import com.google.zxing.NotFoundException;
 public final class DefaultGridSampler extends GridSampler {
     @Override // com.google.zxing.common.GridSampler
     public BitMatrix sampleGrid(BitMatrix bitMatrix, int i, int i2, float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9, float f10, float f11, float f12, float f13, float f14, float f15, float f16) {
-        return sampleGrid(bitMatrix, i, i2, PerspectiveTransform.quadrilateralToQuadrilateral(f, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16));
+        try { return sampleGrid(bitMatrix, i, i2, PerspectiveTransform.quadrilateralToQuadrilateral(f, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.common.GridSampler

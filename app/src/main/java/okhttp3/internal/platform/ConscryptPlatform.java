@@ -42,7 +42,7 @@ public class ConscryptPlatform extends Platform {
     @Override // okhttp3.internal.platform.Platform
     public void configureTlsExtensions(SSLSocket sSLSocket, String str, List<Protocol> list) {
         if (!Conscrypt.isConscrypt(sSLSocket)) {
-            super.configureTlsExtensions(sSLSocket, str, list);
+            try { super.configureTlsExtensions(sSLSocket, str, list); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return;
         }
         if (str != null) {

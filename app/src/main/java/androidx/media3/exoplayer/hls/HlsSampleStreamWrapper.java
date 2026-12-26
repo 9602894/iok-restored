@@ -224,7 +224,8 @@ final class HlsSampleStreamWrapper implements Loader.Callback<Chunk>, Loader.Rel
         @Override // androidx.media3.extractor.TrackOutput
         public int sampleData(DataReader dataReader, int i, boolean z, int i2) throws EOFException {
             ensureBufferCapacity(this.bufferPosition + i);
-            int i3 = dataReader.read(this.buffer, this.bufferPosition, i);
+            int i3 = 0;
+            try { i3 = dataReader.read(this.buffer, this.bufferPosition, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (i3 != -1) {
                 this.bufferPosition += i3;
                 return i3;
@@ -1087,7 +1088,7 @@ final class HlsSampleStreamWrapper implements Loader.Callback<Chunk>, Loader.Rel
         }
         if (!this.chunkSource.hasIndependentSegments()) {
             hlsMediaChunk = null;
-            return null;
+            return false;
         }
         int i = 0;
         while (true) {

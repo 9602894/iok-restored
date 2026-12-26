@@ -17,4 +17,9 @@ public final class O_0004 implements PrivilegedExceptionAction {
         throw new NoSuchFieldError("the Unsafe");
     }
 
+
+    @Override // java.security.PrivilegedExceptionAction
+    public Object run() throws Exception {
+        return O_0001();
+    }
 }

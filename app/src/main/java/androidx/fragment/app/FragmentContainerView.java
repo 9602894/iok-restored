@@ -95,7 +95,7 @@ public final class FragmentContainerView extends FrameLayout {
     public void dispatchDraw(Canvas canvas) {
         O_0007.O_0005(canvas, "canvas");
         if (this.drawDisappearingViewsFirst) {
-            Iterator<T> it = this.disappearingFragmentChildren.iterator();
+            Iterator<View> it = this.disappearingFragmentChildren.iterator();
             while (it.hasNext()) {
                 super.drawChild(canvas, (View) it.next(), getDrawingTime());
             }

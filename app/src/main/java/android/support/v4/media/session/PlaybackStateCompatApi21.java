@@ -53,7 +53,7 @@ class PlaybackStateCompatApi21 {
     }
 
     public static List<Object> getCustomActions(Object obj) {
-        return ((PlaybackState) obj).getCustomActions();
+        return (List) ((PlaybackState) obj).getCustomActions();
     }
 
     public static CharSequence getErrorMessage(Object obj) {

@@ -328,26 +328,22 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mOnConfigurationChangedListener = new Consumer() { // from class: androidx.fragment.app.O_0006
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ FragmentManager f2242O_0002;
 
-            {
-                this.f2242O_0002 = this;
-            }
 
             @Override // androidx.core.util.Consumer
             public final void accept(Object obj) {
                 switch (b) {
                     case 0:
-                        this.f2242O_0002.lambda$new$0((Configuration) obj);
+                        FragmentManager.this.lambda$new$0((Configuration) obj);
                         break;
                     case 1:
-                        this.f2242O_0002.lambda$new$1((Integer) obj);
+                        FragmentManager.this.lambda$new$1((Integer) obj);
                         break;
                     case 2:
-                        this.f2242O_0002.lambda$new$2((MultiWindowModeChangedInfo) obj);
+                        FragmentManager.this.lambda$new$2((MultiWindowModeChangedInfo) obj);
                         break;
                     default:
-                        this.f2242O_0002.lambda$new$3((PictureInPictureModeChangedInfo) obj);
+                        FragmentManager.this.lambda$new$3((PictureInPictureModeChangedInfo) obj);
                         break;
                 }
             }
@@ -356,26 +352,22 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mOnTrimMemoryListener = new Consumer() { // from class: androidx.fragment.app.O_0006
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ FragmentManager f2242O_0002;
 
-            {
-                this.f2242O_0002 = this;
-            }
 
             @Override // androidx.core.util.Consumer
             public final void accept(Object obj) {
                 switch (i) {
                     case 0:
-                        this.f2242O_0002.lambda$new$0((Configuration) obj);
+                        FragmentManager.this.lambda$new$0((Configuration) obj);
                         break;
                     case 1:
-                        this.f2242O_0002.lambda$new$1((Integer) obj);
+                        FragmentManager.this.lambda$new$1((Integer) obj);
                         break;
                     case 2:
-                        this.f2242O_0002.lambda$new$2((MultiWindowModeChangedInfo) obj);
+                        FragmentManager.this.lambda$new$2((MultiWindowModeChangedInfo) obj);
                         break;
                     default:
-                        this.f2242O_0002.lambda$new$3((PictureInPictureModeChangedInfo) obj);
+                        FragmentManager.this.lambda$new$3((PictureInPictureModeChangedInfo) obj);
                         break;
                 }
             }
@@ -384,26 +376,22 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mOnMultiWindowModeChangedListener = new Consumer() { // from class: androidx.fragment.app.O_0006
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ FragmentManager f2242O_0002;
 
-            {
-                this.f2242O_0002 = this;
-            }
 
             @Override // androidx.core.util.Consumer
             public final void accept(Object obj) {
                 switch (i2) {
                     case 0:
-                        this.f2242O_0002.lambda$new$0((Configuration) obj);
+                        FragmentManager.this.lambda$new$0((Configuration) obj);
                         break;
                     case 1:
-                        this.f2242O_0002.lambda$new$1((Integer) obj);
+                        FragmentManager.this.lambda$new$1((Integer) obj);
                         break;
                     case 2:
-                        this.f2242O_0002.lambda$new$2((MultiWindowModeChangedInfo) obj);
+                        FragmentManager.this.lambda$new$2((MultiWindowModeChangedInfo) obj);
                         break;
                     default:
-                        this.f2242O_0002.lambda$new$3((PictureInPictureModeChangedInfo) obj);
+                        FragmentManager.this.lambda$new$3((PictureInPictureModeChangedInfo) obj);
                         break;
                 }
             }
@@ -412,26 +400,22 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mOnPictureInPictureModeChangedListener = new Consumer() { // from class: androidx.fragment.app.O_0006
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ FragmentManager f2242O_0002;
 
-            {
-                this.f2242O_0002 = this;
-            }
 
             @Override // androidx.core.util.Consumer
             public final void accept(Object obj) {
                 switch (i3) {
                     case 0:
-                        this.f2242O_0002.lambda$new$0((Configuration) obj);
+                        FragmentManager.this.lambda$new$0((Configuration) obj);
                         break;
                     case 1:
-                        this.f2242O_0002.lambda$new$1((Integer) obj);
+                        FragmentManager.this.lambda$new$1((Integer) obj);
                         break;
                     case 2:
-                        this.f2242O_0002.lambda$new$2((MultiWindowModeChangedInfo) obj);
+                        FragmentManager.this.lambda$new$2((MultiWindowModeChangedInfo) obj);
                         break;
                     default:
-                        this.f2242O_0002.lambda$new$3((PictureInPictureModeChangedInfo) obj);
+                        FragmentManager.this.lambda$new$3((PictureInPictureModeChangedInfo) obj);
                         break;
                 }
             }
@@ -1890,7 +1874,7 @@ public abstract class FragmentManager implements FragmentResultOwner {
         this.mStartActivityForResult.launch(intent);
     }
 
-    public void launchStartIntentSenderForResult(@NonNull Fragment fragment, @SuppressLint({"UnknownNullness"}) IntentSender intentSender, int i, @Nullable Intent intent, int i2, int i3, int i4, @Nullable Bundle bundle) {
+    public void launchStartIntentSenderForResult(@NonNull Fragment fragment, @SuppressLint({"UnknownNullness"}) IntentSender intentSender, int i, @Nullable Intent intent, int i2, int i3, int i4, @Nullable Bundle bundle) throws IntentSender.SendIntentException {
         Intent intent2;
         if (this.mStartIntentSenderForResult == null) {
             this.mHost.onStartIntentSenderFromFragment(fragment, intentSender, i, intent, i2, i3, i4, bundle);

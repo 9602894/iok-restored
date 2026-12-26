@@ -247,7 +247,7 @@ final class DecodedBitStreamParser {
                         }
                         i2 = 1;
                         break;
-                        break;
+
                     case 9:
                         modeForBits = modeForBits;
                         characterSetECIByValue = CharacterSetECI.getCharacterSetECIByValue(parseECIValue(bitSource));
@@ -285,7 +285,7 @@ final class DecodedBitStreamParser {
                         }
                         i2 = 1;
                         break;
-                        break;
+
                     case 10:
                         modeForBits = modeForBits;
                         int bits3 = bitSource.readBits(4);

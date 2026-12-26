@@ -35,20 +35,16 @@ class TooltipCompatHandler implements View.OnLongClickListener, View.OnHoverList
         this.mShowRunnable = new Runnable() { // from class: androidx.appcompat.widget.O_0009
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ TooltipCompatHandler f2156O_0002;
 
-            {
-                this.f2156O_0002 = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 switch (i) {
                     case 0:
-                        this.f2156O_0002.lambda$new$0();
+                        TooltipCompatHandler.this.lambda$new$0();
                         break;
                     default:
-                        this.f2156O_0002.hide();
+                        TooltipCompatHandler.this.hide();
                         break;
                 }
             }
@@ -57,20 +53,16 @@ class TooltipCompatHandler implements View.OnLongClickListener, View.OnHoverList
         this.mHideRunnable = new Runnable() { // from class: androidx.appcompat.widget.O_0009
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ TooltipCompatHandler f2156O_0002;
 
-            {
-                this.f2156O_0002 = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 switch (i2) {
                     case 0:
-                        this.f2156O_0002.lambda$new$0();
+                        TooltipCompatHandler.this.lambda$new$0();
                         break;
                     default:
-                        this.f2156O_0002.hide();
+                        TooltipCompatHandler.this.hide();
                         break;
                 }
             }

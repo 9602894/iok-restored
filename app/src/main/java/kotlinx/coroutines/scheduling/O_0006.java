@@ -283,7 +283,7 @@ public final class O_0006 implements Executor, Closeable {
 
     /* JADX WARN: Code duplicated, block: B:39:0x0085  */
     @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() throws InterruptedException {
+    public final void close() {
         int i;
         O_0012 o_0012O_0001;
         if (f4174O_0007.compareAndSet(this, 0, 1)) {
@@ -304,7 +304,11 @@ public final class O_0006 implements Executor, Closeable {
                     if (o_00022 != o_0002) {
                         while (o_00022.isAlive()) {
                             LockSupport.unpark(o_00022);
-                            o_00022.join(Renderer.DEFAULT_DURATION_TO_PROGRESS_US);
+                            try {
+                                o_00022.join(Renderer.DEFAULT_DURATION_TO_PROGRESS_US);
+                            } catch (InterruptedException e) {
+                                throw throwUnchecked(e);
+                            }
                         }
                         O_0015 o_0015 = o_00022.f4164O_0001;
                         O_0008 o_0008 = this.f4180O_0005;
@@ -338,7 +342,7 @@ public final class O_0006 implements Executor, Closeable {
                         o_0012O_0001 = (O_0012) this.f4179O_0006.O_0006();
                         if (o_0012O_0001 == null) {
                             break;
-                            break;
+
                         }
                     }
                 } else {
@@ -369,7 +373,7 @@ public final class O_0006 implements Executor, Closeable {
 
     /* JADX WARN: Type inference failed for: r0v0, types: [boolean, int] */
     public final boolean isTerminated() {
-        return this._isTerminated;
+        return this._isTerminated != 0;
     }
 
     public final String toString() {
@@ -414,5 +418,9 @@ public final class O_0006 implements Executor, Closeable {
         }
         long j = this.controlState;
         return "DefaultDispatcher@" + O_0026.O_0003(this) + "[Pool Size {core = " + this.f4176O_0001 + ", max = " + this.f4177O_0002 + "}, Worker States {CPU = " + i + ", blocking = " + i2 + ", parked = " + i3 + ", dormant = " + i4 + ", terminated = " + i5 + "}, running workers queues = " + arrayList + ", global CPU queue size = " + this.f4179O_0006.O_0003() + ", global blocking queue size = " + this.f4180O_0005.O_0003() + ", Control State {created workers= " + ((int) (2097151 & j)) + ", blocking tasks = " + ((int) ((4398044413952L & j) >> 21)) + ", CPUs acquired = " + (this.f4176O_0001 - ((int) ((9223367638808264704L & j) >> 42))) + "}]";
+    }
+
+    private static <E extends Throwable> RuntimeException throwUnchecked(Throwable th) throws E {
+        throw (E) th;
     }
 }

@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
 /* JADX INFO: loaded from: classes2.dex */
-public class O_0013 implements ConcurrentMap, Serializable {
+public class O_0013 implements ConcurrentMap<Object, Object>, Serializable {
     private static final long serialVersionUID = -6878723138353851005L;
     ConcurrentMap<Object, Object> _cmap;
     Map<Object, Object> _map;
@@ -129,8 +129,8 @@ public class O_0013 implements ConcurrentMap, Serializable {
         return this._map.put(obj, O_0010.add(null, obj2));
     }
 
-    // java.util.Map
-    public void putAll(Map<Object, ? extends Object> map) {
+    @Override // java.util.Map
+    public void putAll(Map<? extends Object, ? extends Object> map) {
         if (!(map instanceof O_0013)) {
             this._map.putAll(map);
             return;

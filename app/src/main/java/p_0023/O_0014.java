@@ -81,5 +81,6 @@ public final class O_0014 {
         } catch (Throwable th3) {
             quickJSO_0001 = null;
         }
+        return null;
     }
 }

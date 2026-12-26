@@ -91,8 +91,9 @@ public class TypefaceCompatUtil {
                 }
             } catch (Throwable th2) {
             }
-        } catch (IOException e2) {
+        } catch (Exception e2) {
         }
+        return false;
     }
 
     @Nullable
@@ -205,5 +206,6 @@ public class TypefaceCompatUtil {
         } catch (Throwable th2) {
             inputStreamOpenRawResource = null;
         }
+        return false;
     }
 }

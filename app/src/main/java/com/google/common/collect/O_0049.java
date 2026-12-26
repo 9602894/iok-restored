@@ -179,7 +179,7 @@ public abstract class O_0049 implements Map, Serializable {
     // java.util.Map
     @DoNotCall("Always throws UnsupportedOperationException")
     @Deprecated
-    public final void putAll(Map<Object, Object> map) {
+    public final void putAll(Map map) {
         throw new UnsupportedOperationException();
     }
 

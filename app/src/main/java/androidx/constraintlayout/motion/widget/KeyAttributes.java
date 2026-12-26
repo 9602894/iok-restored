@@ -182,7 +182,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mRotationX);
                                 break;
                             }
-                            break;
+
                         case "rotationY":
                             if (Float.isNaN(this.mRotationY)) {
                                 break;
@@ -190,7 +190,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mRotationY);
                                 break;
                             }
-                            break;
+
                         case "translationX":
                             if (Float.isNaN(this.mTranslationX)) {
                                 break;
@@ -198,7 +198,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mTranslationX);
                                 break;
                             }
-                            break;
+
                         case "translationY":
                             if (Float.isNaN(this.mTranslationY)) {
                                 break;
@@ -206,7 +206,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mTranslationY);
                                 break;
                             }
-                            break;
+
                         case "translationZ":
                             if (Float.isNaN(this.mTranslationZ)) {
                                 break;
@@ -214,7 +214,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mTranslationZ);
                                 break;
                             }
-                            break;
+
                         case "progress":
                             if (Float.isNaN(this.mProgress)) {
                                 break;
@@ -222,7 +222,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mProgress);
                                 break;
                             }
-                            break;
+
                         case "scaleX":
                             if (Float.isNaN(this.mScaleX)) {
                                 break;
@@ -230,7 +230,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mScaleX);
                                 break;
                             }
-                            break;
+
                         case "scaleY":
                             if (Float.isNaN(this.mScaleY)) {
                                 break;
@@ -238,7 +238,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mScaleY);
                                 break;
                             }
-                            break;
+
                         case "transformPivotX":
                             if (Float.isNaN(this.mRotationX)) {
                                 break;
@@ -246,7 +246,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mPivotX);
                                 break;
                             }
-                            break;
+
                         case "transformPivotY":
                             if (Float.isNaN(this.mRotationY)) {
                                 break;
@@ -254,7 +254,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mPivotY);
                                 break;
                             }
-                            break;
+
                         case "rotation":
                             if (Float.isNaN(this.mRotation)) {
                                 break;
@@ -262,7 +262,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mRotation);
                                 break;
                             }
-                            break;
+
                         case "elevation":
                             if (Float.isNaN(this.mElevation)) {
                                 break;
@@ -270,7 +270,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mElevation);
                                 break;
                             }
-                            break;
+
                         case "transitionPathRotate":
                             if (Float.isNaN(this.mTransitionPathRotate)) {
                                 break;
@@ -278,7 +278,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mTransitionPathRotate);
                                 break;
                             }
-                            break;
+
                         case "alpha":
                             if (Float.isNaN(this.mAlpha)) {
                                 break;
@@ -286,7 +286,7 @@ public class KeyAttributes extends Key {
                                 viewSpline.setPoint(this.mFramePosition, this.mAlpha);
                                 break;
                             }
-                            break;
+
                     }
                 } else {
                     ConstraintAttribute constraintAttribute = this.mCustomConstraints.get(str.substring(7));

@@ -57,7 +57,7 @@ public final class DefaultTsPayloadReaderFactory implements TsPayloadReader.Fact
             return this.closedCaptionFormats;
         }
         ParsableByteArray parsableByteArray = new ParsableByteArray(esInfo.descriptorBytes);
-        ArrayList arrayList = this.closedCaptionFormats;
+        ArrayList arrayList = (ArrayList) this.closedCaptionFormats;
         while (parsableByteArray.bytesLeft() > 0) {
             int unsignedByte = parsableByteArray.readUnsignedByte();
             int position = parsableByteArray.getPosition() + parsableByteArray.readUnsignedByte();

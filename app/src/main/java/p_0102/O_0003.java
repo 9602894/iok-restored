@@ -4,6 +4,7 @@ import java.util.AbstractCollection;
 import java.util.Iterator;
 import java.util.Properties;
 import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -17,7 +18,7 @@ public class O_0003 extends org.eclipse.jetty.util.component.O_0001 implements O
     public static final p_0034.O_0006 f2040O_0016;
 
     /* JADX INFO: renamed from: O_0009, reason: collision with root package name */
-    public AbstractCollection f2046O_0009;
+    public BlockingQueue f2046O_0009;
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public final AtomicInteger f2041O_0001 = new AtomicInteger();
@@ -103,8 +104,8 @@ public class O_0003 extends org.eclipse.jetty.util.component.O_0001 implements O
 
     @Override // org.eclipse.jetty.util.component.O_0001
     public final void doStart() {
-        AbstractCollection o_0001;
-        super.doStart();
+        BlockingQueue o_0001;
+        try { super.doStart(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         AtomicInteger atomicInteger = this.f2041O_0001;
         atomicInteger.set(0);
         if (this.f2046O_0009 == null) {
@@ -156,7 +157,7 @@ public class O_0003 extends org.eclipse.jetty.util.component.O_0001 implements O
             p_0034.O_0005 o_0005 = (p_0034.O_0005) f2040O_0016;
             o_0005.O_0015(size + " threads could not be stopped", new Object[0]);
             if (size == 1 || o_0005.O_0004()) {
-                for (Thread thread : (Thread) this.f2044O_0006.f4465O_0002) {
+                for (Thread thread : (Iterable<Thread>) (Iterable) (this.f2044O_0006.f4465O_0002)) {
                     ((p_0034.O_0005) f2040O_0016).O_0013("Couldn't stop " + thread, new Object[0]);
                     for (StackTraceElement stackTraceElement : thread.getStackTrace()) {
                         ((p_0034.O_0005) f2040O_0016).O_0013(" at " + stackTraceElement, new Object[0]);
@@ -193,7 +194,7 @@ public class O_0003 extends org.eclipse.jetty.util.component.O_0001 implements O
         sb.append(ServiceReference.DELIMITER);
         sb.append(this.f2049O_0007);
         sb.append(",");
-        AbstractCollection abstractCollection = this.f2046O_0009;
+        java.util.Collection abstractCollection = this.f2046O_0009;
         return p_0008.O_0001.O_0011(sb, "}", abstractCollection == null ? -1 : abstractCollection.size());
     }
 }

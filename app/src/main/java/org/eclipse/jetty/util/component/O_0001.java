@@ -3,6 +3,7 @@ package org.eclipse.jetty.util.component;
 import java.util.Iterator;
 import java.util.Properties;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.security.KeyStoreException;
 
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class O_0001 implements O_0008 {
@@ -81,10 +82,10 @@ public abstract class O_0001 implements O_0008 {
         this._listeners.add(o_0009);
     }
 
-    public void doStart() throws KeyStoreException {
+    public void doStart() throws Exception {
     }
 
-    public void doStop() {
+    public void doStop() throws Exception {
     }
 
     public String getState() {
@@ -142,7 +143,7 @@ public abstract class O_0001 implements O_0008 {
     }
 
     @Override // org.eclipse.jetty.util.component.O_0008
-    public final void start() {
+    public final void start() throws Exception {
         synchronized (this._lock) {
             try {
                 try {
@@ -165,7 +166,7 @@ public abstract class O_0001 implements O_0008 {
     }
 
     @Override // org.eclipse.jetty.util.component.O_0008
-    public final void stop() {
+    public final void stop() throws Exception {
         synchronized (this._lock) {
             try {
                 try {

@@ -11,7 +11,7 @@ public class O_0002 {
         O_0007.O_0005(exception, "exception");
         Method method = O_0001.f1685O_0001;
         if (method != null) {
-            method.invoke(cause, exception);
+            try { method.invoke(cause, exception); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

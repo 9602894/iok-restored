@@ -92,4 +92,9 @@ public final class O_0117 extends O_0046 {
         Comparable next = o_0067.next(this.endpoint);
         return next == null ? O_0046.aboveAll() : O_0046.belowValue(next);
     }
+
+    @Override // java.lang.Comparable
+    public int compareTo(Object obj) {
+        return compareTo((O_0046) obj);
+    }
 }

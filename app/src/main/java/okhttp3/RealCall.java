@@ -68,7 +68,7 @@ final class RealCall implements Call {
                         }
                         throw th;
                     }
-                } catch (IOException e2) {
+                } catch (Exception e2) {
                 } catch (Throwable th2) {
                     
                 }
@@ -153,7 +153,7 @@ final class RealCall implements Call {
     }
 
     @Override // okhttp3.Call
-    public Response execute() {
+    public Response execute() throws IOException {
         synchronized (this) {
             if (this.executed) {
                 throw new IllegalStateException("Already Executed");
@@ -181,8 +181,6 @@ final class RealCall implements Call {
             this.client.dispatcher().finished(this);
             throw th;
         }
-        this.client.dispatcher().finished(this);
-        throw th;
     }
 
     public Response getResponseWithInterceptorChain() throws IOException {

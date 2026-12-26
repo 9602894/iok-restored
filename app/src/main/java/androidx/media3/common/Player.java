@@ -249,7 +249,7 @@ public interface Player {
 
         @UnstableApi
         public Builder buildUpon() {
-            return new Builder();
+            return new Builder(this);
         }
 
         public boolean contains(int i) {

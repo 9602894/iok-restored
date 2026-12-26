@@ -1443,18 +1443,10 @@ final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             updatePriorityTaskManagerForIsLoadingChange(z6);
         }
         if (!zEquals) {
-            final int i4 = 0;
-            this.listeners.queueEvent(0, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.O_0021
+            this.listeners.queueEvent(0, new ListenerSet.Event() {
                 @Override // androidx.media3.common.util.ListenerSet.Event
                 public final void invoke(Object obj) {
-                    switch (i4) {
-                        case 0:
-                            ExoPlayerImpl.lambda$updatePlaybackInfo$14((PlaybackInfo) playbackInfo, i, (Player.Listener) obj);
-                            break;
-                        default:
-                            ((Player.Listener) obj).onMediaItemTransition((MediaItem) playbackInfo, i);
-                            break;
-                    }
+                    ExoPlayerImpl.lambda$updatePlaybackInfo$14(playbackInfo, i, (Player.Listener) obj);
                 }
             });
         }
@@ -1469,18 +1461,10 @@ final class ExoPlayerImpl extends BasePlayer implements ExoPlayer {
             });
         }
         if (zBooleanValue) {
-            final int i5 = 1;
-            this.listeners.queueEvent(1, new ListenerSet.Event() { // from class: androidx.media3.exoplayer.O_0021
+            this.listeners.queueEvent(1, new ListenerSet.Event() {
                 @Override // androidx.media3.common.util.ListenerSet.Event
                 public final void invoke(Object obj) {
-                    switch (i5) {
-                        case 0:
-                            ExoPlayerImpl.lambda$updatePlaybackInfo$14((PlaybackInfo) mediaItem, iIntValue, (Player.Listener) obj);
-                            break;
-                        default:
-                            ((Player.Listener) obj).onMediaItemTransition((MediaItem) mediaItem, iIntValue);
-                            break;
-                    }
+                    ((Player.Listener) obj).onMediaItemTransition(mediaItem, iIntValue);
                 }
             });
         }

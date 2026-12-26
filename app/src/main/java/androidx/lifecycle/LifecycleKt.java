@@ -22,7 +22,7 @@ public final class LifecycleKt {
             kotlinx.coroutines.scheduling.O_0009 o_0009 = O_0043.f4096O_0001;
             p_0147.O_0003 context = O_0012.f4152O_0001.f1704O_0006;
             O_0007.O_0005(context, "context");
-            if (context != O_0011.INSTANCE) {
+            if ((Object) context != O_0011.INSTANCE) {
                 o_0089 = (O_0004) context.fold(o_0089, O_0013.INSTANCE);
             }
             LifecycleCoroutineScopeImpl lifecycleCoroutineScopeImpl2 = new LifecycleCoroutineScopeImpl(lifecycle, o_0089);

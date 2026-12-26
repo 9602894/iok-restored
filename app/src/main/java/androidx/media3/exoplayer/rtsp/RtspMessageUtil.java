@@ -128,7 +128,7 @@ final class RtspMessageUtil {
             }
             return -1L;
         } catch (NumberFormatException e) {
-            throw ParserException.createForMalformedManifest(str, e);
+            try { throw ParserException.createForMalformedManifest(str, e); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

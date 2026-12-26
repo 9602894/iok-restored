@@ -88,7 +88,7 @@ public final class O_0075 extends RecyclerView.Adapter {
     /* JADX WARN: Instruction removed from duplicated block: B:25:0x00c5, please report this as an issue */
     @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public final void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
-        int i2;
+        int i2 = 0;
         O_0070 o_0070 = (O_0070) viewHolder;
         int layoutPosition = o_0070.getLayoutPosition();
         ArrayList arrayList = f1210O_0003;

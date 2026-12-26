@@ -53,8 +53,8 @@ public final class Code93Reader extends OneDReader {
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     /* JADX WARN: Code duplicated, block: B:12:0x002c  */
     private static String decodeExtended(CharSequence charSequence) throws FormatException {
-        int i;
-        char c;
+        int i = 0;
+        char c = 0;
         int length = charSequence.length();
         StringBuilder sb = new StringBuilder(length);
         int i2 = 0;
@@ -243,7 +243,8 @@ public final class Code93Reader extends OneDReader {
                 checkChecksums(sb);
                 sb.setLength(sb.length() - 2);
                 float f = i;
-                Result result = new Result(decodeExtended(sb), null, new ResultPoint[]{new ResultPoint((iArrFindAsteriskPattern[1] + iArrFindAsteriskPattern[0]) / 2.0f, f), new ResultPoint((i4 / 2.0f) + nextSet, f)}, BarcodeFormat.CODE_93);
+                Result result = null;
+                try { result = new Result(decodeExtended(sb), null, new ResultPoint[]{new ResultPoint((iArrFindAsteriskPattern[1] + iArrFindAsteriskPattern[0]) / 2.0f, f), new ResultPoint((i4 / 2.0f) + nextSet, f)}, BarcodeFormat.CODE_93); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 result.putMetadata(ResultMetadataType.SYMBOLOGY_IDENTIFIER, "]G0");
                 return result;
             }

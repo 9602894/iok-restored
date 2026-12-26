@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 import org.json.JSONException;
 import org.json.JSONObject;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 public final /* synthetic */ class O_0004 implements com.quickjs.O_0019, Interpolator, DebugViewProvider, ListenerSet.Event, DefaultGainProvider.FadeProvider, CacheKeyFactory, ListenerSet.IterationFinishedEvent, DefaultExtractorsFactory.ExtensionLoader.ConstructorSupplier, ExtractorsFactory, Id3Decoder.FramePredicate {
@@ -65,11 +66,19 @@ public final /* synthetic */ class O_0004 implements com.quickjs.O_0019, Interpo
     /* JADX WARN: Type inference failed for: r4v11, types: [java.lang.Object] */
     /* JADX WARN: Type inference failed for: r4v12, types: [java.lang.Object] */
     @Override // com.quickjs.O_0019
-    public Object O_0001(JSObject jSObject, JSArray jSArray) throws Throwable {
-        HttpURLConnection httpURLConnection;
+    public Object O_0001(JSObject jSObject, JSArray jSArray) {
+        try {
+            return O_0001Impl(jSObject, jSArray);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private Object O_0001Impl(JSObject jSObject, JSArray jSArray) throws Throwable {
+        HttpURLConnection httpURLConnection = null;
         String strO_0004 = jSArray.O_0004(0);
-        var r2 = 0;
-        string = null;
         String string = null;
         String string2 = jSArray.O_0011() > 1 ? jSArray.O_0013(1) != null ? jSArray.O_0013(1).O_0008().toString() : jSArray.O_0004(1) : null;
         boolean z = jSArray.O_0011() <= 2 || jSArray.O_0007(2);
@@ -98,7 +107,7 @@ public final /* synthetic */ class O_0004 implements com.quickjs.O_0019, Interpo
                             map = null;
                         }
                         if (map != null) {
-                            for (Map.Entry entry : (Entry) map.entrySet()) {
+                            for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map.entrySet())) {
                                 httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
                             }
                         }
@@ -154,7 +163,7 @@ public final /* synthetic */ class O_0004 implements com.quickjs.O_0019, Interpo
                     httpURLConnection.disconnect();
                 }
                 return string;
-            } catch (JSONException e5) {
+            } catch (Exception e5) {
                 
                 httpURLConnection = null;
                 e5.printStackTrace();
@@ -163,17 +172,16 @@ public final /* synthetic */ class O_0004 implements com.quickjs.O_0019, Interpo
                 }
                 return string;
             } catch (Throwable th3) {
-                if (r2 != 0) {
-                    r2.disconnect();
+                if (httpURLConnection != null) {
+                    httpURLConnection.disconnect();
                 }
                 throw th3;
             }
             httpURLConnection.disconnect();
             return string;
         } catch (Throwable th4) {
-            r2 = strO_0004;
-            if (r2 != 0) {
-                r2.disconnect();
+            if (httpURLConnection != null) {
+                httpURLConnection.disconnect();
             }
             throw th4;
         }

@@ -114,7 +114,7 @@ public final class MediaParserExtractorAdapter implements ProgressiveMediaExtrac
     public void seek(long j, long j2) {
         this.inputReaderAdapter.setCurrentPosition(j);
         Pair<MediaParser.SeekPoint, MediaParser.SeekPoint> seekPoints = this.outputConsumerAdapter.getSeekPoints(j2);
-        this.mediaParser.seek(androidx.media3.exoplayer.hls.O_0013.O_0012(androidx.media3.exoplayer.hls.O_0013.O_0012(seekPoints.second).position == j ? seekPoints.second : seekPoints.first));
+        this.mediaParser.seek(seekPoints.second.position == j ? seekPoints.second : seekPoints.first);
     }
 
     @Deprecated

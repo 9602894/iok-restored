@@ -209,7 +209,7 @@ public final class DownloadHelper {
             if (i == 1) {
                 try {
                     this.downloadHelper.onMediaPrepared();
-                } catch (ExoPlaybackException e) {
+                } catch (Exception e) {
                     this.downloadHelperHandler.obtainMessage(2, new IOException(e)).sendToTarget();
                 }
                 return true;
@@ -405,7 +405,7 @@ public final class DownloadHelper {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static MediaSource createMediaSourceInternal(MediaItem mediaItem, DataSource.Factory factory, @Nullable final DrmSessionManager drmSessionManager, @Nullable O_0026 o_0026) {
-        MediaSource.Factory defaultMediaSourceFactory;
+        MediaSource.Factory defaultMediaSourceFactory = null;
         ProgressiveMediaSource.Factory factory2;
         if (isProgressive((MediaItem.LocalConfiguration) Assertions.checkNotNull(mediaItem.localConfiguration))) {
             factory2 = new ProgressiveMediaSource.Factory(factory);
@@ -668,7 +668,7 @@ public final class DownloadHelper {
                     addTrackSelectionInternal(i, trackSelectionParametersBuild);
                 }
             }
-        } catch (ExoPlaybackException e) {
+        } catch (Exception e) {
             throw new IllegalStateException(e);
         }
     }
@@ -690,7 +690,7 @@ public final class DownloadHelper {
                     addTrackSelectionInternal(i, trackSelectionParametersBuild);
                 }
             }
-        } catch (ExoPlaybackException e) {
+        } catch (Exception e) {
             throw new IllegalStateException(e);
         }
     }
@@ -699,7 +699,7 @@ public final class DownloadHelper {
         try {
             assertPreparedWithNonProgressiveSourceAndTracksSelected();
             addTrackSelectionInternal(i, trackSelectionParameters);
-        } catch (ExoPlaybackException e) {
+        } catch (Exception e) {
             throw new IllegalStateException(e);
         }
     }
@@ -722,7 +722,7 @@ public final class DownloadHelper {
                 builderBuildUpon.setSelectionOverride(i2, trackGroups, list.get(i4));
                 addTrackSelectionInternal(i, builderBuildUpon.build());
             }
-        } catch (ExoPlaybackException e) {
+        } catch (Exception e) {
             throw new IllegalStateException(e);
         }
     }
@@ -802,7 +802,7 @@ public final class DownloadHelper {
             assertPreparedWithNonProgressiveSourceAndTracksSelected();
             clearTrackSelections(i);
             addTrackSelectionInternal(i, trackSelectionParameters);
-        } catch (ExoPlaybackException e) {
+        } catch (Exception e) {
             throw new IllegalStateException(e);
         }
     }

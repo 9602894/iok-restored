@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0011 implements O_0014 {
@@ -17,7 +18,7 @@ public final class O_0011 implements O_0014 {
 
     public final HashMap O_0001() {
         HashMap map = new HashMap();
-        for (Map.Entry entry : (Entry) this.f502O_0002.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (this.f502O_0002.entrySet())) {
             List list = (List) entry.getValue();
             StringBuilder sb = new StringBuilder();
             int size = list.size();

@@ -1290,7 +1290,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
         boolean z;
         if (!(view instanceof ViewGroup)) {
             z = false;
-            return null;
+            return false;
         }
         ViewGroup viewGroup = (ViewGroup) view;
         int childCount = viewGroup.getChildCount() - 1;
@@ -1700,16 +1700,16 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
     /* JADX WARN: Code duplicated, block: B:98:0x0185  */
     public void evaluate(boolean z) {
         boolean z2;
-        char c;
+        char c = 0;
         int childCount;
         long nanoTime;
         Interpolator interpolator;
         float interpolation;
         Interpolator interpolator2;
-        int i;
+        int i = 0;
         int i2;
         int i3;
-        int i4;
+        int i4 = 0;
         View childAt;
         MotionController motionController;
         boolean z3;
@@ -1902,6 +1902,7 @@ public class MotionLayout extends ConstraintLayout implements NestedScrollingPar
             if (this.mMeasureDuringTransition) {
                 requestLayout();
             }
+            boolean z5 = (fSignum <= 0.0f && f3 >= this.mTransitionGoalPosition) || (fSignum <= 0.0f && f3 <= this.mTransitionGoalPosition);
             this.mKeepAnimating = (!z5) | this.mKeepAnimating;
             if (f3 <= 0.0f) {
                 this.mCurrentState = i4;

@@ -46,7 +46,7 @@ public final class Sniffer {
     /* JADX WARN: Code duplicated, block: B:83:0x012b A[RETURN] */
     @Nullable
     private static SniffFailure sniffInternal(ExtractorInput extractorInput, boolean z, boolean z2) {
-        boolean z3;
+        boolean z3 = false;
         long j;
         int i;
         boolean z4;
@@ -69,7 +69,7 @@ public final class Sniffer {
                     long unsignedInt = parsableByteArray.readUnsignedInt();
                     int i5 = parsableByteArray.readInt();
                     if (unsignedInt == 1) {
-                        extractorInput.peekFully(parsableByteArray.getData(), 8, 8);
+                        try { extractorInput.peekFully(parsableByteArray.getData(), 8, 8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                         i = 16;
                         parsableByteArray.setLimit(16);
                         j = parsableByteArray.readLong();
@@ -111,7 +111,7 @@ public final class Sniffer {
                                     return new AtomSizeTooSmallSniffFailure(i5, i6, 8);
                                 }
                                 parsableByteArray.reset(i6);
-                                extractorInput.peekFully(parsableByteArray.getData(), 0, i6);
+                                try { extractorInput.peekFully(parsableByteArray.getData(), 0, i6); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                                 int i7 = parsableByteArray.readInt();
                                 if (isCompatibleBrand(i7, z2)) {
                                     z5 = true;
@@ -143,7 +143,7 @@ public final class Sniffer {
                                 }
                                 z5 = z4;
                             } else if (i6 != 0) {
-                                extractorInput.advancePeekPosition(i6);
+                                try { extractorInput.advancePeekPosition(i6); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                             }
                             length = j5;
                             j3 = -1;

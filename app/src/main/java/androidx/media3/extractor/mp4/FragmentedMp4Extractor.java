@@ -469,9 +469,9 @@ public class FragmentedMp4Extractor implements Extractor {
 
     private void maybeSkipRemainingMetaAtomHeaderBytes(ExtractorInput extractorInput) {
         this.scratch.reset(8);
-        extractorInput.peekFully(this.scratch.getData(), 0, 8);
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         BoxParser.maybeSkipRemainingMetaBoxHeaderBytes(this.scratch);
-        extractorInput.skipFully(this.scratch.getPosition());
+        try { extractorInput.skipFully(this.scratch.getPosition()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         extractorInput.resetPeekPosition();
     }
 
@@ -1070,7 +1070,7 @@ public class FragmentedMp4Extractor implements Extractor {
         }
         long j = this.atomSize;
         if (j == 1) {
-            extractorInput.readFully(this.atomHeader.getData(), 8, 8);
+            try { extractorInput.readFully(this.atomHeader.getData(), 8, 8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             this.atomHeaderBytesRead += 8;
             this.atomSize = this.atomHeader.readUnsignedLongToLong();
         } else if (j == 0) {
@@ -1091,10 +1091,10 @@ public class FragmentedMp4Extractor implements Extractor {
             if (this.atomType == 1936286840) {
                 this.scratch.reset((int) j2);
                 System.arraycopy(this.atomHeader.getData(), 0, this.scratch.getData(), 0, 8);
-                extractorInput.readFully(this.scratch.getData(), 8, (int) (this.atomSize - ((long) this.atomHeaderBytesRead)));
+                try { extractorInput.readFully(this.scratch.getData(), 8, (int) (this.atomSize - ((long) this.atomHeaderBytesRead))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 this.chunkIndexMerger.add((ChunkIndex) parseSidx(new Mp4Box.LeafBox(Mp4Box.TYPE_sidx, this.scratch).data, extractorInput.getPeekPosition()).second);
             } else {
-                extractorInput.skipFully((int) (j2 - ((long) i)), true);
+                try { extractorInput.skipFully((int) (j2 - ((long) i)), true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             enterReadingAtomHeaderState();
             return true;
@@ -1159,10 +1159,10 @@ public class FragmentedMp4Extractor implements Extractor {
         int i = (int) (this.atomSize - ((long) this.atomHeaderBytesRead));
         ParsableByteArray parsableByteArray = this.atomData;
         if (parsableByteArray != null) {
-            extractorInput.readFully(parsableByteArray.getData(), 8, i);
+            try { extractorInput.readFully(parsableByteArray.getData(), 8, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             onLeafAtomRead(new Mp4Box.LeafBox(this.atomType, parsableByteArray), extractorInput);
         } else {
-            extractorInput.skipFully(i);
+            try { extractorInput.skipFully(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         processAtomEnded(extractorInput.getPosition());
     }
@@ -1189,7 +1189,7 @@ public class FragmentedMp4Extractor implements Extractor {
         if (position < 0) {
             throw ParserException.createForMalformedContainer("Offset to encryption data was negative.", null);
         }
-        extractorInput.skipFully(position);
+        try { extractorInput.skipFully(position); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         trackBundleValueAt.fragment.fillEncryptionData(extractorInput);
     }
 
@@ -1205,7 +1205,7 @@ public class FragmentedMp4Extractor implements Extractor {
                 if (position < 0) {
                     throw ParserException.createForMalformedContainer("Offset to end of mdat was negative.", null);
                 }
-                extractorInput.skipFully(position);
+                try { extractorInput.skipFully(position); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 enterReadingAtomHeaderState();
                 return false;
             }
@@ -1214,14 +1214,14 @@ public class FragmentedMp4Extractor implements Extractor {
                 Log.w(TAG, "Ignoring negative offset to sample data.");
                 currentSampleOffset = 0;
             }
-            extractorInput.skipFully(currentSampleOffset);
+            try { extractorInput.skipFully(currentSampleOffset); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             this.currentTrackBundle = nextTrackBundle;
         }
         if (this.parserState == 3) {
             this.sampleSize = nextTrackBundle.getCurrentSampleSize();
             this.isSampleDependedOn = !canReadWithinGopSampleDependencies(nextTrackBundle.moovSampleTable.track.format);
             if (nextTrackBundle.currentSampleIndex < nextTrackBundle.firstSampleToOutputIndex) {
-                extractorInput.skipFully(this.sampleSize);
+                try { extractorInput.skipFully(this.sampleSize); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 nextTrackBundle.skipSampleEncryptionData();
                 if (!nextTrackBundle.next()) {
                     this.currentTrackBundle = null;
@@ -1231,7 +1231,7 @@ public class FragmentedMp4Extractor implements Extractor {
             }
             if (nextTrackBundle.moovSampleTable.track.sampleTransformation == 1) {
                 this.sampleSize -= 8;
-                extractorInput.skipFully(8);
+                try { extractorInput.skipFully(8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             if (MimeTypes.AUDIO_AC4.equals(nextTrackBundle.moovSampleTable.track.format.sampleMimeType)) {
                 this.sampleBytesWritten = nextTrackBundle.outputSampleEncryptionData(this.sampleSize, 7);
@@ -1260,7 +1260,7 @@ public class FragmentedMp4Extractor implements Extractor {
                 if (i >= i2) {
                     break;
                 }
-                this.sampleBytesWritten += trackOutput.sampleData((DataReader) extractorInput, i2 - i, false);
+                try { this.sampleBytesWritten += trackOutput.sampleData((DataReader) extractorInput, i2 - i, false); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         } else {
             byte[] data = this.nalPrefix.getData();
@@ -1279,7 +1279,7 @@ public class FragmentedMp4Extractor implements Extractor {
                     } else {
                         iNumberOfBytesInNalUnitHeader = 0;
                     }
-                    extractorInput.readFully(data, i3, track.nalUnitLengthFieldLength + iNumberOfBytesInNalUnitHeader);
+                    try { extractorInput.readFully(data, i3, track.nalUnitLengthFieldLength + iNumberOfBytesInNalUnitHeader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     this.nalPrefix.setPosition(0);
                     int i5 = this.nalPrefix.readInt();
                     if (i5 < 0) {
@@ -1299,7 +1299,7 @@ public class FragmentedMp4Extractor implements Extractor {
                 } else {
                     if (this.processSeiNalUnitPayload) {
                         this.nalUnitWithoutHeaderBuffer.reset(i4);
-                        extractorInput.readFully(this.nalUnitWithoutHeaderBuffer.getData(), 0, this.sampleCurrentNalBytesRemaining);
+                        try { extractorInput.readFully(this.nalUnitWithoutHeaderBuffer.getData(), 0, this.sampleCurrentNalBytesRemaining); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                         trackOutput.sampleData(this.nalUnitWithoutHeaderBuffer, this.sampleCurrentNalBytesRemaining);
                         iSampleData = this.sampleCurrentNalBytesRemaining;
                         int iUnescapeStream = NalUnitUtil.unescapeStream(this.nalUnitWithoutHeaderBuffer.getData(), this.nalUnitWithoutHeaderBuffer.limit());
@@ -1319,7 +1319,7 @@ public class FragmentedMp4Extractor implements Extractor {
                             this.reorderingBufferQueue.flush();
                         }
                     } else {
-                        iSampleData = trackOutput.sampleData((DataReader) extractorInput, i4, false);
+                        try { iSampleData = trackOutput.sampleData((DataReader) extractorInput, i4, false); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                     this.sampleBytesWritten += iSampleData;
                     this.sampleCurrentNalBytesRemaining -= iSampleData;

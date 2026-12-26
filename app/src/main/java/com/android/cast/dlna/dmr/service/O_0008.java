@@ -7,7 +7,7 @@ import kotlin.jvm.internal.O_0007;
 import kotlin.jvm.internal.O_0012;
 
 /* JADX INFO: loaded from: classes.dex */
-public final class O_0008 extends O_0012 implements Function1 {
+public final class O_0008 extends O_0012 implements Function1<CastAction, O_0013> {
     final /* synthetic */ String $nextURI;
     final /* synthetic */ String $nextURIMetaData;
 
@@ -19,9 +19,10 @@ public final class O_0008 extends O_0012 implements Function1 {
     }
 
 
-    public final void invoke(CastAction startCastActivity) {
+    public final O_0013 invoke(CastAction startCastActivity) {
         O_0007.O_0005(startCastActivity, "$this$startCastActivity");
         startCastActivity.f2803O_0003 = this.$nextURI;
         startCastActivity.f2804O_0006 = this.$nextURIMetaData;
+        return O_0013.f1681O_0001;
     }
 }

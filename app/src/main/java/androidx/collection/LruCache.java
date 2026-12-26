@@ -209,7 +209,7 @@ public class LruCache<K, V> {
     public final Map<K, V> snapshot() {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         synchronized (this.lock) {
-            Iterator<T> it = this.map.getEntries().iterator();
+            Iterator<Map.Entry<K, V>> it = this.map.getEntries().iterator();
             while (it.hasNext()) {
                 Map.Entry entry = (Map.Entry) it.next();
                 linkedHashMap.put(entry.getKey(), entry.getValue());
@@ -234,7 +234,7 @@ public class LruCache<K, V> {
 
     /* JADX WARN: Multi-variable type inference failed */
     public void trimToSize(int i) {
-        Object next;
+        Object next = null;
         Object key;
         Object value;
         while (true) {
@@ -250,7 +250,7 @@ public class LruCache<K, V> {
                             List list = (List) entries;
                             next = list.isEmpty() ? null : list.get(0);
                         } else {
-                            Iterator<T> it = entries.iterator();
+                            Iterator<Map.Entry<K, V>> it = entries.iterator();
                             if (it.hasNext()) {
                                 next = it.next();
                             }
@@ -262,15 +262,16 @@ public class LruCache<K, V> {
                         key = entry.getKey();
                         value = entry.getValue();
                         this.map.remove((K) key);
-                        this.size -= safeSizeOf(key, value);
+                        this.size -= safeSizeOf((K) key, (V) value);
                         this.evictionCount++;
+                    } else {
+                        return;
                     }
-                    return;
                 } catch (Throwable th) {
                     throw th;
                 }
             }
-            entryRemoved(true, key, value, null);
+            entryRemoved(true, (K) key, (V) value, null);
         }
         throw new IllegalStateException("LruCache.sizeOf() is reporting inconsistent results!");
     }

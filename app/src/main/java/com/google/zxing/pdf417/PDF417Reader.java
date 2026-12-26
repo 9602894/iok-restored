@@ -46,12 +46,12 @@ public final class PDF417Reader implements Reader, MultipleBarcodeReader {
 
     @Override // com.google.zxing.Reader
     public Result decode(BinaryBitmap binaryBitmap) {
-        return decode(binaryBitmap, null);
+        try { return decode(binaryBitmap, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.multi.MultipleBarcodeReader
     public Result[] decodeMultiple(BinaryBitmap binaryBitmap) {
-        return decodeMultiple(binaryBitmap, null);
+        try { return decodeMultiple(binaryBitmap, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.Reader
@@ -72,7 +72,7 @@ public final class PDF417Reader implements Reader, MultipleBarcodeReader {
     public Result[] decodeMultiple(BinaryBitmap binaryBitmap, Map<DecodeHintType, ?> map) throws NotFoundException {
         try {
             return decode(binaryBitmap, map, true);
-        } catch (ChecksumException | FormatException unused) {
+        } catch (Exception unused) {
             throw NotFoundException.getNotFoundInstance();
         }
     }

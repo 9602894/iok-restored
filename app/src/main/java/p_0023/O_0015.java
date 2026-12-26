@@ -76,7 +76,7 @@ public final class O_0015 {
                 return "远程调试未开启";
             }
             if (str2 != null) {
-                return O_0014.f1388O_0002.O_0001(O_0001(str2, str), "main", true);
+                try { return O_0014.f1388O_0002.O_0001(O_0001(str2, str), "main", true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             String str3 = str.split("/ku9/js/|ku9/py/")[1];
             int iIndexOf = str3.indexOf(".");
@@ -87,7 +87,7 @@ public final class O_0015 {
                     return "未找到该js文件";
                 }
             }
-            return O_0014.f1388O_0002.O_0001(O_0001(p_0047.O_0001.O_0016("file:///" + O_0001.f1329O_0005 + ServiceReference.DELIMITER + strSubstring + ".js", null), str), strSubstring, true);
+            try { return O_0014.f1388O_0002.O_0001(O_0001(p_0047.O_0001.O_0016("file:///" + O_0001.f1329O_0005 + ServiceReference.DELIMITER + strSubstring + ".js", null), str), strSubstring, true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception e) {
             return String.format("脚本文件运行出错:\n" + e.getMessage(), new Object[0]);
         }
@@ -108,7 +108,7 @@ public final class O_0015 {
             } else {
                 strO_0016 = p_0047.O_0001.O_0016(this.f1426O_0002, null);
             }
-            return O_0014.f1388O_0002.O_0001(O_0001(strO_0016, str), O_0075.O_0009("JsName"), false);
+            try { return O_0014.f1388O_0002.O_0001(O_0001(strO_0016, str), O_0075.O_0009("JsName"), false); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (Exception e) {
             p_0008.O_0001.O_0026(e, new StringBuilder("JS脚本文件运行出错: "), 1);
             return null;

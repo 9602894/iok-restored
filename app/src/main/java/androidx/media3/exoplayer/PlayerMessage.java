@@ -56,7 +56,7 @@ public final class PlayerMessage {
                 wait();
             }
         } catch (Throwable th) {
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this.isDelivered;
     }
@@ -189,7 +189,7 @@ public final class PlayerMessage {
                 throw new TimeoutException("Message delivery timed out.");
             }
         } catch (Throwable th) {
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this.isDelivered;
     }

@@ -18,7 +18,7 @@ public final class O_0020 extends O_0025 {
 
     @Override // com.google.common.util.concurrent.O_0055
     public Object runInterruptibly() {
-        return this.callable.call();
+        try { return this.callable.call(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.common.util.concurrent.O_0025

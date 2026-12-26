@@ -59,7 +59,9 @@ public final class PoolingContainer {
 
     public static final boolean isWithinPoolingContainer(View view) {
         O_0007.O_0005(view, "<this>");
-        for (Object obj : ViewKt.getAncestors(view)) {
+        Iterator it = ViewKt.getAncestors(view).iterator();
+        while (it.hasNext()) {
+            Object obj = it.next();
             if ((obj instanceof View) && isPoolingContainer((View) obj)) {
                 return true;
             }

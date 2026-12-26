@@ -143,9 +143,6 @@ public final class HlsMultivariantPlaylist extends HlsPlaylist {
     }
 
     @Override // androidx.media3.exoplayer.offline.FilterableManifest
-    /* JADX INFO: renamed from: copy, reason: avoid collision after fix types in other method */
-
-    @Override // androidx.media3.exoplayer.offline.FilterableManifest
     public HlsPlaylist copy(List<StreamKey> list) {
         return new HlsMultivariantPlaylist(this.baseUri, this.tags, copyStreams(this.variants, 0, list), Collections.emptyList(), copyStreams(this.audios, 1, list), copyStreams(this.subtitles, 2, list), Collections.emptyList(), this.muxedAudioFormat, this.muxedCaptionFormats, this.hasIndependentSegments, this.variableDefinitions, this.sessionKeyDrmInitData);
     }

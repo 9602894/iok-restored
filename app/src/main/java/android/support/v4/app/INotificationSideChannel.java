@@ -6,6 +6,7 @@ import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.os.RemoteException;
 import androidx.annotation.RestrictTo;
 
 /* JADX INFO: loaded from: classes.dex */
@@ -50,7 +51,7 @@ public interface INotificationSideChannel extends IInterface {
             }
 
             @Override // android.support.v4.app.INotificationSideChannel
-            public void cancel(String str, int i, String str2) {
+            public void cancel(String str, int i, String str2) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(INotificationSideChannel.DESCRIPTOR);
@@ -64,7 +65,7 @@ public interface INotificationSideChannel extends IInterface {
             }
 
             @Override // android.support.v4.app.INotificationSideChannel
-            public void cancelAll(String str) {
+            public void cancelAll(String str) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(INotificationSideChannel.DESCRIPTOR);
@@ -80,7 +81,7 @@ public interface INotificationSideChannel extends IInterface {
             }
 
             @Override // android.support.v4.app.INotificationSideChannel
-            public void notify(String str, int i, String str2, Notification notification) {
+            public void notify(String str, int i, String str2, Notification notification) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(INotificationSideChannel.DESCRIPTOR);
@@ -113,7 +114,7 @@ public interface INotificationSideChannel extends IInterface {
         }
 
         @Override // android.os.Binder
-        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             String str = INotificationSideChannel.DESCRIPTOR;
             if (i >= 1 && i <= 16777215) {
                 parcel.enforceInterface(str);
@@ -156,9 +157,9 @@ public interface INotificationSideChannel extends IInterface {
         }
     }
 
-    void cancel(String str, int i, String str2);
+    void cancel(String str, int i, String str2) throws RemoteException;
 
-    void cancelAll(String str);
+    void cancelAll(String str) throws RemoteException;
 
-    void notify(String str, int i, String str2, Notification notification);
+    void notify(String str, int i, String str2, Notification notification) throws RemoteException;
 }

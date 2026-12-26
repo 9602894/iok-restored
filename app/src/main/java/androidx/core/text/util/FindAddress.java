@@ -56,7 +56,7 @@ class FindAddress {
     }
 
     private static int attemptMatch(String str, MatchResult matchResult) {
-        int length;
+        int length = 0;
         MatchResult matchResultMatchState;
         int iEnd = matchResult.end();
         Matcher matcher = sWordRe.matcher(str);

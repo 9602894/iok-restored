@@ -13,11 +13,6 @@ public final class O_0183 extends O_0208 implements Set {
         this.f3704O_0001 = collection;
     }
 
-    @Override // com.google.common.collect.O_0160
-    public final Object delegate() {
-        return this.f3704O_0001;
-    }
-
     @Override // java.util.Collection, java.util.Set
     public final boolean equals(Object obj) {
         return O_0039.O_0011(this, obj);

@@ -24,7 +24,8 @@ public final class DataSourceUtil {
         byte[] bArr = new byte[i];
         int i2 = 0;
         while (i2 < i) {
-            int i3 = dataSource.read(bArr, i2, i - i2);
+            int i3 = 0;
+            try { i3 = dataSource.read(bArr, i2, i - i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (i3 == -1) {
                 throw new IllegalStateException("Not enough data could be read: " + i2 + " < " + i);
             }
@@ -41,7 +42,7 @@ public final class DataSourceUtil {
             if (i2 == bArrCopyOf.length) {
                 bArrCopyOf = Arrays.copyOf(bArrCopyOf, bArrCopyOf.length * 2);
             }
-            i = dataSource.read(bArrCopyOf, i2, bArrCopyOf.length - i2);
+            try { i = dataSource.read(bArrCopyOf, i2, bArrCopyOf.length - i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (i != -1) {
                 i2 += i;
             }

@@ -8,7 +8,7 @@ import java.util.Properties;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class O_0005 extends O_0008 {
-    public O_0005(URL arg0, boolean arg1) {}
+    public O_0005(URL arg0, boolean arg1) { super(arg0, arg1); }
 
 
     /* JADX INFO: renamed from: O_0012, reason: collision with root package name */
@@ -25,7 +25,7 @@ public class O_0005 extends O_0008 {
     @Override // p_0120.O_0008, p_0120.O_0009
     public final InputStream O_0001() {
         O_0005();
-        return !this.f2018O_0006.endsWith("!/") ? new O_0006(this, super.O_0001()) : new URL(p_0008.O_0001.O_0006(2, 4, this.f2018O_0006)).openStream();
+        try { return !this.f2018O_0006.endsWith("!/") ? new O_0006(this, super.O_0001()) : new URL(p_0008.O_0001.O_0006(2, 4, this.f2018O_0006)).openStream(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0120.O_0008, p_0120.O_0009
@@ -41,7 +41,7 @@ public class O_0005 extends O_0008 {
             if (this.f2013O_0007 != this.f2019O_0005) {
                 O_0008();
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             ((p_0034.O_0005) f2012O_0012).O_0014(e);
             this.f2013O_0007 = null;
         }

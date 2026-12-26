@@ -349,14 +349,14 @@ public final class SimpleCache implements Cache {
         try {
             this.contentIndex.store();
         } catch (IOException e) {
-            throw new Cache.CacheException(e);
+            try { throw new Cache.CacheException(e); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     public synchronized void checkInitialization() {
         Cache.CacheException cacheException = this.initializationException;
         if (cacheException != null) {
-            throw cacheException;
+            try { throw cacheException; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -377,7 +377,11 @@ public final class SimpleCache implements Cache {
             }
             if (this.fileIndex == null) {
                 addSpan(simpleCacheSpan);
-                this.contentIndex.store();
+                try {
+                    this.contentIndex.store();
+                } catch (IOException e) {
+                    try { throw new Cache.CacheException(e); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                }
                 notifyAll();
                 return;
             }
@@ -392,9 +396,8 @@ public final class SimpleCache implements Cache {
                     throw new Cache.CacheException(e);
                 }
             } catch (IOException e2) {
-                throw new Cache.CacheException(e2);
+                try { throw new Cache.CacheException(e2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
-            throw th;
         }
     }
 
@@ -555,7 +558,7 @@ public final class SimpleCache implements Cache {
                 createCacheDirectories(file);
             }
         } catch (Throwable th) {
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return SimpleCacheSpan.getCacheFile(file, cachedContent.id, j, System.currentTimeMillis());
     }
@@ -568,10 +571,10 @@ public final class SimpleCache implements Cache {
         while (true) {
             cacheSpanStartReadWriteNonBlocking = startReadWriteNonBlocking(str, j, j2);
             if (cacheSpanStartReadWriteNonBlocking == null) {
-                wait();
+                try { wait(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
-        return cacheSpanStartReadWriteNonBlocking;
+
     }
 
     @Override // androidx.media3.datasource.cache.Cache

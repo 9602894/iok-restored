@@ -88,11 +88,11 @@ public class SOAPActionProcessorImpl implements SOAPActionProcessor, ErrorHandle
     }
 
     public void readActionInputArguments(Element element, ActionInvocation actionInvocation) {
-        actionInvocation.setInput(readArgumentValues(element.getChildNodes(), actionInvocation.getAction().getInputArguments()));
+        try { actionInvocation.setInput(readArgumentValues(element.getChildNodes(), actionInvocation.getAction().getInputArguments())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void readActionOutputArguments(Element element, ActionInvocation actionInvocation) {
-        actionInvocation.setOutput(readArgumentValues(element.getChildNodes(), actionInvocation.getAction().getOutputArguments()));
+        try { actionInvocation.setOutput(readArgumentValues(element.getChildNodes(), actionInvocation.getAction().getOutputArguments())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Element readActionRequestElement(Element element, ActionRequestMessage actionRequestMessage, ActionInvocation actionInvocation) {

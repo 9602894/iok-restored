@@ -69,7 +69,7 @@ public final class InputConnectionCompat {
     public static boolean commitContent(@NonNull InputConnection inputConnection, @NonNull EditorInfo editorInfo, @NonNull InputContentInfoCompat inputContentInfoCompat, int i, @Nullable Bundle bundle) {
         boolean z;
         if (Build.VERSION.SDK_INT >= 25) {
-            return Api25Impl.commitContent(inputConnection, O_0002.O_0003(inputContentInfoCompat.unwrap()), i, bundle);
+            return Api25Impl.commitContent(inputConnection, (android.view.inputmethod.InputContentInfo) inputContentInfoCompat.unwrap(), i, bundle);
         }
         int protocol = EditorInfoCompat.getProtocol(editorInfo);
         if (protocol != 2) {
@@ -132,7 +132,7 @@ public final class InputConnectionCompat {
     public static boolean handlePerformPrivateCommand(@Nullable String str, @Nullable Bundle bundle, @NonNull OnCommitContentListener onCommitContentListener) throws Throwable {
         boolean z;
         ResultReceiver resultReceiver;
-        boolean zOnCommitContent;
+        boolean zOnCommitContent = false;
         var r0 = 0;
         r0 = 0;
         if (bundle == null) {
@@ -158,11 +158,11 @@ public final class InputConnectionCompat {
                     zOnCommitContent = onCommitContentListener.onCommitContent(new InputContentInfoCompat(uri, clipDescription, uri2), i, bundle2);
                 }
                 if (resultReceiver2 != null) {
-                    r0 = zOnCommitContent;
+                    r0 = (zOnCommitContent ? 1 : 0);
                     resultReceiver2.send(r0, null);
                 }
-                r0 = zOnCommitContent;
-                return r0;
+                r0 = (zOnCommitContent ? 1 : 0);
+                return (r0 != 0);
             } catch (Throwable th) {
                 resultReceiver = resultReceiver2;
                 if (resultReceiver != null) {
@@ -173,6 +173,7 @@ public final class InputConnectionCompat {
         } catch (Throwable th2) {
             resultReceiver = null;
         }
+        return false;
     }
 
     /* JADX INFO: Access modifiers changed from: private */

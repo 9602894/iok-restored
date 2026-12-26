@@ -7,7 +7,7 @@ public final class O_0002 implements O_0005, O_0003 {
     public final Object f738O_0001;
 
     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-    public final Object f739O_0002;
+    public final O_0005 f739O_0002;
 
     /* JADX INFO: renamed from: O_0003, reason: collision with root package name */
     public volatile O_0003 f740O_0003;

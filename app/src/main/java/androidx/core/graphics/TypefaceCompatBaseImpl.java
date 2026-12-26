@@ -99,7 +99,7 @@ class TypefaceCompatBaseImpl {
                 Typeface typefaceCreateFromInputStream = createFromInputStream(context, inputStreamOpenInputStream);
                 TypefaceCompatUtil.closeQuietly(inputStreamOpenInputStream);
                 return typefaceCreateFromInputStream;
-            } catch (IOException unused) {
+            } catch (Exception unused) {
                 TypefaceCompatUtil.closeQuietly(inputStreamOpenInputStream);
                 return null;
             } catch (Throwable th) {
@@ -113,6 +113,7 @@ class TypefaceCompatBaseImpl {
         } catch (Throwable th2) {
             
         }
+        return null;
     }
 
     public Typeface createFromInputStream(Context context, InputStream inputStream) {

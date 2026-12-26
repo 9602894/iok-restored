@@ -118,7 +118,7 @@ public abstract class LiveData<T> {
                     obj = LiveData.this.mPendingData;
                     LiveData.this.mPendingData = LiveData.NOT_SET;
                 }
-                LiveData.this.setValue(obj);
+                LiveData.this.setValue((T) obj);
             }
         };
         this.mData = t;
@@ -318,7 +318,7 @@ public abstract class LiveData<T> {
                     obj2 = LiveData.this.mPendingData;
                     LiveData.this.mPendingData = LiveData.NOT_SET;
                 }
-                LiveData.this.setValue(obj2);
+                LiveData.this.setValue((T) obj2);
             }
         };
         this.mData = obj;

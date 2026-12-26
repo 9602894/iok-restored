@@ -43,9 +43,9 @@ public final class O_0012 extends O_0002 {
     public final Object O_0008(AssetManager assetManager, String str) {
         switch (this.f2906O_0005) {
             case 0:
-                return assetManager.openFd(str);
+                try { return assetManager.openFd(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             default:
-                return assetManager.open(str);
+                try { return assetManager.open(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

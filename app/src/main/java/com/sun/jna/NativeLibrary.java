@@ -78,7 +78,8 @@ public class NativeLibrary {
                 strArr = new String[]{O_0001.O_0029("/usr/lib/", multiArchPath), O_0001.O_0029("/lib/", multiArchPath), O_0001.O_0029("/usr/lib", string), O_0001.O_0029("/lib", string), "/usr/lib", "/lib"};
             }
             if (Platform.isLinux()) {
-                ArrayList<String> linuxLdPaths = getLinuxLdPaths();
+                ArrayList<String> linuxLdPaths = null;
+                try { linuxLdPaths = getLinuxLdPaths(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 for (int length = strArr.length - 1; length >= 0; length--) {
                     int iIndexOf = linuxLdPaths.indexOf(strArr[length]);
                     if (iIndexOf != -1) {
@@ -211,7 +212,7 @@ public class NativeLibrary {
     }
 
     public static final NativeLibrary getInstance(String str) {
-        return getInstance(str, (Map<String, ?>) Collections.emptyMap());
+        return getInstance(str, (Map) Collections.emptyMap());
     }
 
     private String getLibraryName(String str) {
@@ -249,7 +250,7 @@ public class NativeLibrary {
                         } else {
                             try {
                                 break;
-                            } catch (IOException unused) {
+                            } catch (Exception unused) {
                             }
                         }
                     } catch (Exception unused2) {
@@ -765,7 +766,7 @@ public class NativeLibrary {
                     }
                 }
             } catch (Throwable th) {
-                throw th;
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return nativeLibrary;

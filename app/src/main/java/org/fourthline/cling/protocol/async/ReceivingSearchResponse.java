@@ -51,7 +51,7 @@ public class ReceivingSearchResponse extends ReceivingAsync<IncomingSearchRespon
                 }
                 logger.finer("Ignoring message without max-age header: " + getInputMessage());
             }
-        } catch (ValidationException e) {
+        } catch (Exception e) {
             log.warning("Validation errors of device during discovery: " + remoteDeviceIdentity);
             Iterator<ValidationError> it = e.getErrors().iterator();
             while (it.hasNext()) {

@@ -472,17 +472,19 @@ class AlertController {
         if (viewFindViewById == null && viewFindViewById2 == null) {
             return;
         }
+        final View viewFindViewById3 = viewFindViewById;
+        final View viewFindViewById4 = viewFindViewById2;
         if (this.mMessage != null) {
             this.mScrollView.setOnScrollChangeListener(new NestedScrollView.OnScrollChangeListener() { // from class: androidx.appcompat.app.AlertController.2
                 @Override // androidx.core.widget.NestedScrollView.OnScrollChangeListener
                 public void onScrollChange(NestedScrollView nestedScrollView, int i3, int i4, int i5, int i6) {
-                    AlertController.manageScrollIndicators(nestedScrollView, viewFindViewById, viewFindViewById2);
+                    AlertController.manageScrollIndicators(nestedScrollView, viewFindViewById3, viewFindViewById4);
                 }
             });
             this.mScrollView.post(new Runnable() { // from class: androidx.appcompat.app.AlertController.3
                 @Override // java.lang.Runnable
                 public void run() {
-                    AlertController.manageScrollIndicators(AlertController.this.mScrollView, viewFindViewById, viewFindViewById2);
+                    AlertController.manageScrollIndicators(AlertController.this.mScrollView, viewFindViewById3, viewFindViewById4);
                 }
             });
             return;
@@ -492,7 +494,7 @@ class AlertController {
             listView.setOnScrollListener(new AbsListView.OnScrollListener() { // from class: androidx.appcompat.app.AlertController.4
                 @Override // android.widget.AbsListView.OnScrollListener
                 public void onScroll(AbsListView absListView, int i3, int i4, int i5) {
-                    AlertController.manageScrollIndicators(absListView, viewFindViewById, viewFindViewById2);
+                    AlertController.manageScrollIndicators(absListView, viewFindViewById3, viewFindViewById4);
                 }
 
                 @Override // android.widget.AbsListView.OnScrollListener
@@ -502,7 +504,7 @@ class AlertController {
             this.mListView.post(new Runnable() { // from class: androidx.appcompat.app.AlertController.5
                 @Override // java.lang.Runnable
                 public void run() {
-                    AlertController.manageScrollIndicators(AlertController.this.mListView, viewFindViewById, viewFindViewById2);
+                    AlertController.manageScrollIndicators(AlertController.this.mListView, viewFindViewById3, viewFindViewById4);
                 }
             });
             return;
@@ -685,12 +687,12 @@ class AlertController {
         setupButtons(viewGroupResolvePanel3);
         setupTitle(viewGroupResolvePanel);
         boolean z = viewGroup.getVisibility() != 8;
-        boolean z2 = (viewGroupResolvePanel == null || viewGroupResolvePanel.getVisibility() == 8) ? 0 : 1;
+        boolean z2 = (viewGroupResolvePanel == null || viewGroupResolvePanel.getVisibility() == 8) ? false : true;
         boolean z3 = (viewGroupResolvePanel3 == null || viewGroupResolvePanel3.getVisibility() == 8) ? false : true;
         if (!z3 && viewGroupResolvePanel2 != null && (viewFindViewById2 = viewGroupResolvePanel2.findViewById(androidx.appcompat.R.id.textSpacerNoButtons)) != null) {
             viewFindViewById2.setVisibility(0);
         }
-        if (z2 != 0) {
+        if (z2) {
             NestedScrollView nestedScrollView = this.mScrollView;
             if (nestedScrollView != null) {
                 nestedScrollView.setClipToPadding(true);
@@ -712,7 +714,7 @@ class AlertController {
                 view = this.mScrollView;
             }
             if (view != null) {
-                setScrollIndicators(viewGroupResolvePanel2, view, z2 | (z3 ? 2 : 0), 3);
+                setScrollIndicators(viewGroupResolvePanel2, view, (z2 ? 1 : 0) | (z3 ? 2 : 0), 3);
             }
         }
         ListView listView2 = this.mListView;

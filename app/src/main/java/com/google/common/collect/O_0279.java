@@ -18,4 +18,9 @@ public final class O_0279 implements O_0122 {
     public final Object get() {
         return null;
     }
+
+    @Override // com.google.common.collect.O_0122
+    public final O_0052 O_0002() {
+        return null;
+    }
 }

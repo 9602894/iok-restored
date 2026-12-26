@@ -29,6 +29,9 @@ public class O_0079 {
     /* JADX INFO: renamed from: O_0010, reason: collision with root package name */
     public transient int f3655O_0010;
 
+    public O_0079() {
+    }
+
     public O_0079(int i) {
         O_0008(i);
     }

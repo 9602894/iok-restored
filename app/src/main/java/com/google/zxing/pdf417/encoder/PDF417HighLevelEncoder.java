@@ -293,7 +293,7 @@ final class PDF417HighLevelEncoder {
                                 iDetermineConsecutiveBinaryCount = 1;
                             }
                             byte[] bytes = z ? null : noECIInput.subSequence(i3, i3 + iDetermineConsecutiveBinaryCount).toString().getBytes(charset);
-                            if ((!(bytes == 0 && iDetermineConsecutiveBinaryCount == 1) && (bytes == 0 || bytes.length != 1)) || i4 != 0) {
+                            if ((!(bytes == null && iDetermineConsecutiveBinaryCount == 1) && (bytes == null || bytes.length != 1)) || i4 != 0) {
                                 if (z) {
                                     encodeMultiECIBinary(noECIInput, i3, i3 + iDetermineConsecutiveBinaryCount, i4, sb);
                                 } else {
@@ -398,7 +398,7 @@ final class PDF417HighLevelEncoder {
                     i5++;
                     if (i5 >= i2) {
                         break;
-                        break;
+
                     }
                 } else {
                     if (i4 != 1) {

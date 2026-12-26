@@ -86,4 +86,9 @@ public final class O_0113 extends O_0046 {
         }
         throw new AssertionError();
     }
+
+    @Override // java.lang.Comparable
+    public int compareTo(Object obj) {
+        return compareTo((O_0046) obj);
+    }
 }

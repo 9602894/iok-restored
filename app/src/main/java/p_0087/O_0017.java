@@ -241,7 +241,7 @@ public final class O_0017 implements p_0104.O_0002 {
                 try {
                     try {
                         this.f1920O_0011 = p_0024.O_0012.O_0006(o_0008.O_0005(i, (((p_0024.O_0001) o_0008).f1711O_0006 - i2) - 1));
-                    } catch (IOException e2) {
+                    } catch (Exception e2) {
                         throw new RuntimeException(e2);
                     }
                 } catch (NumberFormatException unused) {
@@ -286,7 +286,7 @@ public final class O_0017 implements p_0104.O_0002 {
             } else if ("org.eclipse.jetty.server.sendContent".equals(str)) {
                 try {
                     ((O_0003) this.f1910O_0006.f1877O_0011.O_0006()).O_0006(obj);
-                } catch (IOException e) {
+                } catch (Exception e) {
                     throw new RuntimeException(e);
                 }
             } else if ("org.eclipse.jetty.server.ResponseBuffer".equals(str)) {
@@ -299,13 +299,13 @@ public final class O_0017 implements p_0104.O_0002 {
                             throw th;
                         }
                     }
-                } catch (IOException e2) {
+                } catch (Exception e2) {
                     throw new RuntimeException(e2);
                 }
             } else if ("org.eclipse.jetty.io.EndPoint.maxIdleTime".equalsIgnoreCase(str)) {
                 try {
                     this.f1910O_0006.f1726O_0002.O_0001(Integer.valueOf(obj.toString()).intValue());
-                } catch (IOException e3) {
+                } catch (Exception e3) {
                     throw new RuntimeException(e3);
                 }
             }

@@ -151,13 +151,14 @@ public abstract class O_0006 {
                 O_0006(byteArrayOutputStream);
                 throw th2;
             }
-        } catch (IOException e3) {
+        } catch (Exception e3) {
             byteArrayOutputStream = null;
             objectOutputStream = null;
         } catch (Throwable th3) {
             
             byteArrayOutputStream = null;
         }
+        return null;
     }
 
     public static Object O_0011(byte[] bArr) throws Throwable {
@@ -205,5 +206,6 @@ public abstract class O_0006 {
             
             objectInputStream = null;
         }
+        return null;
     }
 }

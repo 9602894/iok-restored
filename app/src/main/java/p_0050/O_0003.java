@@ -365,7 +365,7 @@ public abstract class O_0003 {
         try {
             kotlinx.coroutines.internal.O_0001.O_0002(com.bumptech.glide.O_0006.O_0012(com.bumptech.glide.O_0006.O_0008(function2, obj, o_0008)), p_0048.O_0010.m1constructorimpl(p_0048.O_0013.f1681O_0001), null);
         } catch (Throwable th) {
-            o_0008.resumeWith(p_0048.O_0010.m1constructorimpl(p_0047.O_0001.O_0006(th)));
+            try { o_0008.resumeWith(p_0048.O_0010.m1constructorimpl(p_0047.O_0001.O_0006(th))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             throw th;
         }
     }

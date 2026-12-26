@@ -168,7 +168,7 @@ final class MediaSourceList {
                 MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.O_0084
                     @Override // java.lang.Runnable
                     public final void run() {
-                        MediaSourceList.this.lambda$onDrmSessionAcquired$6(eventParameters, i2);
+                        ForwardingEventListener.this.lambda$onDrmSessionAcquired$6(eventParameters, i2);
                     }
                 });
             }
@@ -213,7 +213,7 @@ final class MediaSourceList {
                 MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.O_0086
                     @Override // java.lang.Runnable
                     public final void run() {
-                        MediaSourceList.this.lambda$onLoadError$3(eventParameters, loadEventInfo, mediaLoadData, iOException, z);
+                        ForwardingEventListener.this.lambda$onLoadError$3(eventParameters, loadEventInfo, mediaLoadData, iOException, z);
                     }
                 });
             }
@@ -226,7 +226,7 @@ final class MediaSourceList {
                 MediaSourceList.this.eventHandler.post(new Runnable() { // from class: androidx.media3.exoplayer.O_0045
                     @Override // java.lang.Runnable
                     public final void run() {
-                        MediaSourceList.this.lambda$onLoadStarted$0(eventParameters, loadEventInfo, mediaLoadData, i2);
+                        ForwardingEventListener.this.lambda$onLoadStarted$0(eventParameters, loadEventInfo, mediaLoadData, i2);
                     }
                 });
             }

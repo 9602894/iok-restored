@@ -579,7 +579,7 @@ public final class GridLayoutManager extends RecyclerView.LayoutManager {
     private int getAdjustedPrimaryAlignedScrollDistance(int i, View view, View view2) {
         int subPositionByView = getSubPositionByView(view, view2);
         if (subPositionByView == 0) {
-            return i;
+            return i = null;
         }
         LayoutParams layoutParams = (LayoutParams) view.getLayoutParams();
         return i + (layoutParams.getAlignMultiple()[subPositionByView] - layoutParams.getAlignMultiple()[0]);
@@ -654,7 +654,7 @@ public final class GridLayoutManager extends RecyclerView.LayoutManager {
     /* JADX WARN: Code duplicated, block: B:41:0x00bc  */
     private boolean getNoneAlignedPosition(View view, int[] iArr) {
         View viewFindViewByPosition;
-        int i;
+        int i = 0;
         int viewMax;
         int secondaryScrollDistance;
         int adapterPositionByView = getAdapterPositionByView(view);
@@ -1631,7 +1631,7 @@ public final class GridLayoutManager extends RecyclerView.LayoutManager {
     }
 
     public void layoutChild(int i, View view, int i2, int i3, int i4) {
-        int rowSizeSecondary;
+        int rowSizeSecondary = 0;
         int i5;
         int decoratedMeasuredHeightWithMargin = this.mOrientation == 0 ? getDecoratedMeasuredHeightWithMargin(view) : getDecoratedMeasuredWidthWithMargin(view);
         int i6 = this.mFixedRowSizeSecondary;

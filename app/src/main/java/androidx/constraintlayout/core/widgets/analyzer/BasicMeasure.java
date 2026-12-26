@@ -85,7 +85,7 @@ public class BasicMeasure {
     /* JADX WARN: Code duplicated, block: B:56:0x0098 A[PHI: r10
   0x0098: PHI (r10v2 boolean) = (r10v1 boolean), (r10v1 boolean), (r10v1 boolean), (r10v4 boolean), (r10v4 boolean) binds: [B:32:0x0062, B:34:0x0068, B:36:0x006c, B:54:0x0095, B:52:0x008e] A[DONT_GENERATE, DONT_INLINE]] */
     private void measureChildren(ConstraintWidgetContainer constraintWidgetContainer) {
-        boolean z;
+        boolean z = false;
         HorizontalWidgetRun horizontalWidgetRun;
         VerticalWidgetRun verticalWidgetRun;
         int size = constraintWidgetContainer.mChildren.size();

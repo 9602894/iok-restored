@@ -25,21 +25,25 @@ final class RealBufferedSink implements BufferedSink {
     }
 
     @Override // okio.Sink, java.io.Closeable, java.lang.AutoCloseable
-    public void close() throws Throwable {
+    public void close() throws IOException {
         if (this.closed) {
             return;
         }
-        Buffer buffer = this.buffer;
-        long j = buffer.size;
-        if (j > 0) {
-            this.sink.write(buffer, j);
+        Throwable th = null;
+        try {
+            Buffer buffer = this.buffer;
+            long j = buffer.size;
+            if (j > 0) {
+                this.sink.write(buffer, j);
+            }
+        } catch (Throwable th0) {
+            th = th0;
         }
-        th = null;
         try {
             this.sink.close();
-        } catch (Throwable th) {
+        } catch (Throwable th1) {
             if (th == null) {
-                
+                th = th1;
             }
         }
         this.closed = true;
@@ -55,7 +59,7 @@ final class RealBufferedSink implements BufferedSink {
         }
         long size = this.buffer.size();
         if (size > 0) {
-            this.sink.write(this.buffer, size);
+            try { this.sink.write(this.buffer, size); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this;
     }
@@ -67,7 +71,7 @@ final class RealBufferedSink implements BufferedSink {
         }
         long jCompleteSegmentByteCount = this.buffer.completeSegmentByteCount();
         if (jCompleteSegmentByteCount > 0) {
-            this.sink.write(this.buffer, jCompleteSegmentByteCount);
+            try { this.sink.write(this.buffer, jCompleteSegmentByteCount); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this;
     }
@@ -80,9 +84,9 @@ final class RealBufferedSink implements BufferedSink {
         Buffer buffer = this.buffer;
         long j = buffer.size;
         if (j > 0) {
-            this.sink.write(buffer, j);
+            try { this.sink.write(buffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
-        this.sink.flush();
+        try { this.sink.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.nio.channels.Channel
@@ -94,7 +98,7 @@ final class RealBufferedSink implements BufferedSink {
     public OutputStream outputStream() {
         return new OutputStream() { // from class: okio.RealBufferedSink.1
             @Override // java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
-            public void close() throws Throwable {
+            public void close() throws IOException {
                 RealBufferedSink.this.close();
             }
 
@@ -136,7 +140,7 @@ final class RealBufferedSink implements BufferedSink {
 
     @Override // okio.Sink
     public Timeout timeout() {
-        return this.sink.timeout();
+        try { return this.sink.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public String toString() {
@@ -159,7 +163,8 @@ final class RealBufferedSink implements BufferedSink {
         }
         long j = 0;
         while (true) {
-            long j2 = source.read(this.buffer, 8192L);
+            long j2 = 0;
+            try { j2 = source.read(this.buffer, 8192L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (j2 == -1) {
                 return j;
             }
@@ -334,7 +339,8 @@ final class RealBufferedSink implements BufferedSink {
     @Override // okio.BufferedSink
     public BufferedSink write(Source source, long j) throws EOFException {
         while (j > 0) {
-            long j2 = source.read(this.buffer, j);
+            long j2 = 0;
+            try { j2 = source.read(this.buffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (j2 != -1) {
                 j -= j2;
                 emitCompleteSegments();

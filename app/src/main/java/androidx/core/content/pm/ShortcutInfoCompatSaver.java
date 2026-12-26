@@ -14,7 +14,7 @@ public abstract class ShortcutInfoCompatSaver<T> {
     public static class NoopImpl extends ShortcutInfoCompatSaver<Void> {
         // androidx.core.content.pm.ShortcutInfoCompatSaver
         /* JADX INFO: renamed from: addShortcuts, reason: avoid collision after fix types in other method */
-        public Void addShortcuts2(List<ShortcutInfoCompat> list) {
+        public Void addShortcuts(List<ShortcutInfoCompat> list) {
             return null;
         }
 
@@ -25,7 +25,7 @@ public abstract class ShortcutInfoCompatSaver<T> {
 
         // androidx.core.content.pm.ShortcutInfoCompatSaver
         /* JADX INFO: renamed from: removeShortcuts, reason: avoid collision after fix types in other method */
-        public Void removeShortcuts2(List<String> list) {
+        public Void removeShortcuts(List<String> list) {
             return null;
         }
 

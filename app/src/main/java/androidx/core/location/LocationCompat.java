@@ -431,7 +431,7 @@ public final class LocationCompat {
         if (sHasBearingAccuracyMask == null) {
             Field declaredField = Location.class.getDeclaredField("HAS_BEARING_ACCURACY_MASK");
             declaredField.setAccessible(true);
-            sHasBearingAccuracyMask = Integer.valueOf(declaredField.getInt(null));
+            try { sHasBearingAccuracyMask = Integer.valueOf(declaredField.getInt(null)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return sHasBearingAccuracyMask.intValue();
     }
@@ -441,7 +441,7 @@ public final class LocationCompat {
         if (sHasSpeedAccuracyMask == null) {
             Field declaredField = Location.class.getDeclaredField("HAS_SPEED_ACCURACY_MASK");
             declaredField.setAccessible(true);
-            sHasSpeedAccuracyMask = Integer.valueOf(declaredField.getInt(null));
+            try { sHasSpeedAccuracyMask = Integer.valueOf(declaredField.getInt(null)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return sHasSpeedAccuracyMask.intValue();
     }
@@ -451,7 +451,7 @@ public final class LocationCompat {
         if (sHasVerticalAccuracyMask == null) {
             Field declaredField = Location.class.getDeclaredField("HAS_VERTICAL_ACCURACY_MASK");
             declaredField.setAccessible(true);
-            sHasVerticalAccuracyMask = Integer.valueOf(declaredField.getInt(null));
+            try { sHasVerticalAccuracyMask = Integer.valueOf(declaredField.getInt(null)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return sHasVerticalAccuracyMask.intValue();
     }

@@ -737,7 +737,7 @@ public class WebSettings {
             if (z2 || (webSettings = this.b) == null) {
                 return;
             }
-            webSettings.setAppCacheEnabled(z);
+            com.tencent.smtt.utils.j.a(webSettings, "setAppCacheEnabled", (Class<?>[]) new Class[]{Boolean.TYPE}, Boolean.valueOf(z));
         }
     }
 
@@ -753,7 +753,7 @@ public class WebSettings {
             if (z || (webSettings = this.b) == null) {
                 return;
             }
-            webSettings.setAppCacheMaxSize(j);
+            com.tencent.smtt.utils.j.a(webSettings, "setAppCacheMaxSize", (Class<?>[]) new Class[]{Long.TYPE}, Long.valueOf(j));
         }
     }
 
@@ -768,7 +768,7 @@ public class WebSettings {
             if (z || (webSettings = this.b) == null) {
                 return;
             }
-            webSettings.setAppCachePath(str);
+            com.tencent.smtt.utils.j.a(webSettings, "setAppCachePath", (Class<?>[]) new Class[]{String.class}, str);
         }
     }
 

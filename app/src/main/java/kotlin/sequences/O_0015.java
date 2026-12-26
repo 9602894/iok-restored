@@ -24,7 +24,7 @@ public final class O_0015 implements Iterator, p_0119.O_0001 {
     /* JADX WARN: Type inference failed for: r0v2, types: [kotlin.jvm.functions.Function1, kotlin.jvm.internal.O_0012] */
     @Override // java.util.Iterator
     public final Object next() {
-        return ((kotlin.jvm.internal.O_0012) this.f4044O_0002.f4032O_0003).invoke(this.f4043O_0001.next());
+        return ((kotlin.jvm.functions.Function1) this.f4044O_0002.f4032O_0003).invoke(this.f4043O_0001.next());
     }
 
     @Override // java.util.Iterator

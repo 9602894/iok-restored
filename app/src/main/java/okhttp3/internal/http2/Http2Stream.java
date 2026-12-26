@@ -191,7 +191,7 @@ public final class Http2Stream {
         @Override // okio.Source
         public long read(Buffer buffer, long j) throws StreamResetException {
             long j2;
-            Headers headers;
+            Headers headers = null;
             Header.Listener listener;
             if (j < 0) {
                 throw new IllegalArgumentException(O_0001.O_0010("byteCount < 0: ", j));
@@ -261,7 +261,7 @@ public final class Http2Stream {
                             throw th;
                         }
                     } catch (Throwable th2) {
-                        throw th2;
+                        try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 }
             }
@@ -277,15 +277,16 @@ public final class Http2Stream {
                     z2 = this.readBuffer.size() + j > this.maxByteCount;
                 }
                 if (z2) {
-                    bufferedSource.skip(j);
+                    try { bufferedSource.skip(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     Http2Stream.this.closeLater(ErrorCode.FLOW_CONTROL_ERROR);
                     return;
                 }
                 if (z) {
-                    bufferedSource.skip(j);
+                    try { bufferedSource.skip(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     return;
                 }
-                long j2 = bufferedSource.read(this.receiveBuffer, j);
+                long j2 = 0;
+                try { j2 = bufferedSource.read(this.receiveBuffer, j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 if (j2 == -1) {
                     throw new EOFException();
                 }
@@ -563,13 +564,13 @@ public final class Http2Stream {
             try {
                 waitForIo();
             } catch (Throwable th) {
-                this.readTimeout.exitAndThrowIfTimedOut();
-                throw th;
+                try { this.readTimeout.exitAndThrowIfTimedOut(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
-        this.readTimeout.exitAndThrowIfTimedOut();
+        try { this.readTimeout.exitAndThrowIfTimedOut(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (this.headersQueue.isEmpty()) {
-            throw new StreamResetException(this.errorCode);
+            try { throw new StreamResetException(this.errorCode); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this.headersQueue.removeFirst();
     }

@@ -77,7 +77,7 @@ public final class BundleCompat {
     @Nullable
     @SuppressLint({"ConcreteCollection", "NullableCollection"})
     public static <T> ArrayList<T> getParcelableArrayList(@NonNull Bundle bundle, @Nullable String str, @NonNull Class<? extends T> cls) {
-        return Build.VERSION.SDK_INT >= 34 ? Api33Impl.getParcelableArrayList(bundle, str, cls) : bundle.getParcelableArrayList(str);
+        return Build.VERSION.SDK_INT >= 34 ? Api33Impl.getParcelableArrayList(bundle, str, cls) : (ArrayList<T>) bundle.getParcelableArrayList(str);
     }
 
     @Nullable
@@ -94,7 +94,7 @@ public final class BundleCompat {
 
     @Nullable
     public static <T> SparseArray<T> getSparseParcelableArray(@NonNull Bundle bundle, @Nullable String str, @NonNull Class<? extends T> cls) {
-        return Build.VERSION.SDK_INT >= 34 ? Api33Impl.getSparseParcelableArray(bundle, str, cls) : bundle.getSparseParcelableArray(str);
+        return Build.VERSION.SDK_INT >= 34 ? Api33Impl.getSparseParcelableArray(bundle, str, cls) : (SparseArray<T>) bundle.getSparseParcelableArray(str);
     }
 
     @Deprecated

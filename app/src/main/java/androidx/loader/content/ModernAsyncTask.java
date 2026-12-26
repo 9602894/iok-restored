@@ -236,7 +236,7 @@ abstract class ModernAsyncTask<Params, Progress, Result> {
     }
 
     public final Result get() {
-        return this.mFuture.get();
+        try { return this.mFuture.get(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public final Status getStatus() {
@@ -283,7 +283,7 @@ abstract class ModernAsyncTask<Params, Progress, Result> {
     }
 
     public final Result get(long j, TimeUnit timeUnit) {
-        return this.mFuture.get(j, timeUnit);
+        try { return this.mFuture.get(j, timeUnit); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void onCancelled(Result result) {

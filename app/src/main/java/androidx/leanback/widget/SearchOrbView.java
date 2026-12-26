@@ -233,20 +233,16 @@ public class SearchOrbView extends FrameLayout implements View.OnClickListener {
         this.mUpdateListener = new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.leanback.widget.O_0001
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ SearchOrbView f2244O_0002;
 
-            {
-                this.f2244O_0002 = this;
-            }
 
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 switch (i2) {
                     case 0:
-                        this.f2244O_0002.lambda$new$0(valueAnimator);
+                        SearchOrbView.this.lambda$new$0(valueAnimator);
                         break;
                     default:
-                        this.f2244O_0002.lambda$new$1(valueAnimator);
+                        SearchOrbView.this.lambda$new$1(valueAnimator);
                         break;
                 }
             }
@@ -255,20 +251,16 @@ public class SearchOrbView extends FrameLayout implements View.OnClickListener {
         this.mFocusUpdateListener = new ValueAnimator.AnimatorUpdateListener() { // from class: androidx.leanback.widget.O_0001
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ SearchOrbView f2244O_0002;
 
-            {
-                this.f2244O_0002 = this;
-            }
 
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public final void onAnimationUpdate(ValueAnimator valueAnimator) {
                 switch (i3) {
                     case 0:
-                        this.f2244O_0002.lambda$new$0(valueAnimator);
+                        SearchOrbView.this.lambda$new$0(valueAnimator);
                         break;
                     default:
-                        this.f2244O_0002.lambda$new$1(valueAnimator);
+                        SearchOrbView.this.lambda$new$1(valueAnimator);
                         break;
                 }
             }

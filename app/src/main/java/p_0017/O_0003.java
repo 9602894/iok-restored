@@ -34,7 +34,7 @@ public final class O_0003 implements O_0001 {
                 this.f450O_0005 = p_0014.O_0005.O_0010(this.f447O_0002, this.f448O_0003);
             }
         } catch (Throwable th) {
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this.f450O_0005;
     }
@@ -51,7 +51,7 @@ public final class O_0003 implements O_0001 {
                 return ((File[]) o_0001O_0009.f1055O_0002)[0];
             }
             return null;
-        } catch (IOException e) {
+        } catch (Exception e) {
             if (!Log.isLoggable("DiskLruCacheWrapper", 5)) {
                 return null;
             }
@@ -100,7 +100,7 @@ public final class O_0003 implements O_0001 {
                     if (!o_0003O_0006.f108O_0001) {
                         try {
                             o_0003O_0006.O_0003();
-                        } catch (IOException unused) {
+                        } catch (Exception unused) {
                         }
                     }
                     this.f449O_0006.O_0025(strO_0002);
@@ -108,7 +108,7 @@ public final class O_0003 implements O_0001 {
                     if (!o_0003O_0006.f108O_0001) {
                         try {
                             o_0003O_0006.O_0003();
-                        } catch (IOException unused2) {
+                        } catch (Exception unused2) {
                         }
                     }
                     throw th2;
@@ -120,7 +120,7 @@ public final class O_0003 implements O_0001 {
             }
         } catch (Throwable th3) {
             this.f449O_0006.O_0025(strO_0002);
-            throw th3;
+            try { throw th3; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

@@ -89,10 +89,10 @@ public final class O_0026 extends FilterInputStream {
         InputStream inputStream;
         inputStream = this.in;
         if (this.f628O_0001 == null || inputStream == null) {
-            O_0003();
+            try { O_0003(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             throw null;
         }
-        return (this.f629O_0002 - this.f632O_0005) + inputStream.available();
+        try { return (this.f629O_0002 - this.f632O_0005) + inputStream.available(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.io.FilterInputStream, java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
@@ -124,14 +124,14 @@ public final class O_0026 extends FilterInputStream {
         byte[] bArr = this.f628O_0001;
         InputStream inputStream = this.in;
         if (bArr == null || inputStream == null) {
-            O_0003();
+            try { O_0003(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             throw null;
         }
         if (this.f632O_0005 >= this.f629O_0002 && O_0001(inputStream, bArr) == -1) {
             return -1;
         }
         if (bArr != this.f628O_0001 && (bArr = this.f628O_0001) == null) {
-            O_0003();
+            try { O_0003(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             throw null;
         }
         int i = this.f629O_0002;
@@ -146,11 +146,11 @@ public final class O_0026 extends FilterInputStream {
     @Override // java.io.FilterInputStream, java.io.InputStream
     public final synchronized void reset() {
         if (this.f628O_0001 == null) {
-            throw new IOException("Stream is closed");
+            try { throw new IOException("Stream is closed"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         int i = this.f631O_0006;
         if (-1 == i) {
-            throw new O_0040("Mark has been invalidated, pos: " + this.f632O_0005 + " markLimit: " + this.f630O_0003);
+            try { throw new O_0040("Mark has been invalidated, pos: " + this.f632O_0005 + " markLimit: " + this.f630O_0003); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         this.f632O_0005 = i;
     }
@@ -162,12 +162,12 @@ public final class O_0026 extends FilterInputStream {
         }
         byte[] bArr = this.f628O_0001;
         if (bArr == null) {
-            O_0003();
+            try { O_0003(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             throw null;
         }
         InputStream inputStream = this.in;
         if (inputStream == null) {
-            O_0003();
+            try { O_0003(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             throw null;
         }
         int i = this.f629O_0002;
@@ -179,7 +179,8 @@ public final class O_0026 extends FilterInputStream {
         long j2 = ((long) i) - ((long) i2);
         this.f632O_0005 = i;
         if (this.f631O_0006 == -1 || j > this.f630O_0003) {
-            long jSkip = inputStream.skip(j - j2);
+            long jSkip = 0;
+            try { jSkip = inputStream.skip(j - j2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (jSkip > 0) {
                 this.f631O_0006 = -1;
             }
@@ -205,7 +206,7 @@ public final class O_0026 extends FilterInputStream {
         int i4;
         byte[] bArr2 = this.f628O_0001;
         if (bArr2 == null) {
-            O_0003();
+            try { O_0003(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             throw null;
         }
         if (i2 == 0) {
@@ -232,7 +233,7 @@ public final class O_0026 extends FilterInputStream {
             }
             while (true) {
                 if (this.f631O_0006 == -1 && i3 >= bArr2.length) {
-                    i4 = inputStream.read(bArr, i, i3);
+                    try { i4 = inputStream.read(bArr, i, i3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     if (i4 == -1) {
                         return i3 != i2 ? i2 - i3 : -1;
                     }
@@ -241,7 +242,7 @@ public final class O_0026 extends FilterInputStream {
                         return i3 != i2 ? i2 - i3 : -1;
                     }
                     if (bArr2 != this.f628O_0001 && (bArr2 = this.f628O_0001) == null) {
-                        O_0003();
+                        try { O_0003(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                         throw null;
                     }
                     int i8 = this.f629O_0002;
@@ -263,7 +264,7 @@ public final class O_0026 extends FilterInputStream {
                 i += i4;
             }
         } else {
-            O_0003();
+            try { O_0003(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             throw null;
         }
     }

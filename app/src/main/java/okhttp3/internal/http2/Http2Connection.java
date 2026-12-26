@@ -163,7 +163,7 @@ public final class Http2Connection implements Closeable {
                 try {
                     Http2Connection http2Connection = Http2Connection.this;
                     http2Connection.writer.applyAndAckSettings(http2Connection.peerSettings);
-                } catch (IOException unused) {
+                } catch (Exception unused) {
                     Http2Connection.this.failConnection();
                 }
             }
@@ -216,7 +216,7 @@ public final class Http2Connection implements Closeable {
          */
         @Override // okhttp3.internal.NamedRunnable
         public void execute() throws Throwable {
-            ErrorCode errorCode;
+            ErrorCode errorCode = null;
             ErrorCode errorCode2 = ErrorCode.INTERNAL_ERROR;
             try {
                 try {
@@ -233,7 +233,7 @@ public final class Http2Connection implements Closeable {
                             errorCode2 = ErrorCode.PROTOCOL_ERROR;
                             Http2Connection http2Connection = Http2Connection.this;
                             http2Connection.close(errorCode2, errorCode2);
-                            errorCode = http2Connection;
+                            errorCode = errorCode2;
                         }
                     } catch (IOException unused2) {
                     } catch (Throwable th) {
@@ -308,11 +308,11 @@ public final class Http2Connection implements Closeable {
                         public void execute() {
                             try {
                                 Http2Connection.this.listener.onStream(http2Stream);
-                            } catch (IOException e) {
+                            } catch (Exception e) {
                                 Platform.get().log(4, "Http2Connection.Listener failure for " + Http2Connection.this.hostname, e);
                                 try {
                                     http2Stream.close(ErrorCode.PROTOCOL_ERROR);
-                                } catch (IOException unused) {
+                                } catch (Exception unused) {
                                 }
                             }
                         }
@@ -477,7 +477,7 @@ public final class Http2Connection implements Closeable {
 
     public synchronized void awaitPong() {
         while (this.awaitPongsReceived < this.awaitPingsSent) {
-            wait();
+            try { wait(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -536,7 +536,7 @@ public final class Http2Connection implements Closeable {
                                 Http2Connection.this.currentPushRequests.remove(Integer.valueOf(i));
                             }
                         }
-                    } catch (IOException unused) {
+                    } catch (Exception unused) {
                     }
                 }
             });
@@ -554,7 +554,7 @@ public final class Http2Connection implements Closeable {
                     if (zOnHeaders) {
                         try {
                             Http2Connection.this.writer.rstStream(i, ErrorCode.CANCEL);
-                        } catch (IOException unused) {
+                        } catch (Exception unused) {
                             return;
                         }
                     }
@@ -595,7 +595,7 @@ public final class Http2Connection implements Closeable {
                                             throw th;
                                         }
                                     }
-                                } catch (IOException unused) {
+                                } catch (Exception unused) {
                                 }
                             }
                         }
@@ -667,7 +667,7 @@ public final class Http2Connection implements Closeable {
         synchronized (this.writer) {
             synchronized (this) {
                 if (this.shutdown) {
-                    throw new ConnectionShutdownException();
+                    try { throw new ConnectionShutdownException(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
                 this.okHttpSettings.merge(settings);
             }
@@ -725,7 +725,7 @@ public final class Http2Connection implements Closeable {
                             throw new InterruptedIOException();
                         }
                     } catch (Throwable th) {
-                        throw th;
+                        try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 }
                 iMin = Math.min((int) Math.min(j, j2), this.writer.maxDataLength());
@@ -740,7 +740,7 @@ public final class Http2Connection implements Closeable {
     public void writePing(boolean z, int i, int i2) {
         try {
             this.writer.ping(z, i, i2);
-        } catch (IOException unused) {
+        } catch (Exception unused) {
             failConnection();
         }
     }
@@ -765,7 +765,7 @@ public final class Http2Connection implements Closeable {
                 public void execute() {
                     try {
                         Http2Connection.this.writeSynReset(i, errorCode);
-                    } catch (IOException unused) {
+                    } catch (Exception unused) {
                         Http2Connection.this.failConnection();
                     }
                 }
@@ -781,7 +781,7 @@ public final class Http2Connection implements Closeable {
                 public void execute() {
                     try {
                         Http2Connection.this.writer.windowUpdate(i, j);
-                    } catch (IOException unused) {
+                    } catch (Exception unused) {
                         Http2Connection.this.failConnection();
                     }
                 }
@@ -825,7 +825,7 @@ public final class Http2Connection implements Closeable {
                     this.writer.pushPromise(i, i2, list);
                 }
             } catch (Throwable th2) {
-                throw th2;
+                try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         if (z2) {
@@ -836,10 +836,11 @@ public final class Http2Connection implements Closeable {
 
     public void close(ErrorCode errorCode, ErrorCode errorCode2) throws IOException {
         Http2Stream[] http2StreamArr = null;
+        IOException e = null;
         try {
             shutdown(errorCode);
-            e = null;
-        } catch (IOException e) {
+        } catch (Exception e1) {
+            e = e1;
         }
         synchronized (this) {
             try {
@@ -855,7 +856,7 @@ public final class Http2Connection implements Closeable {
             for (Http2Stream http2Stream : http2StreamArr) {
                 try {
                     http2Stream.close(errorCode2);
-                } catch (IOException e2) {
+                } catch (Exception e2) {
                     if (e2 != null) {
                         
                     }
@@ -864,7 +865,7 @@ public final class Http2Connection implements Closeable {
         }
         try {
             this.writer.close();
-        } catch (IOException e3) {
+        } catch (Exception e3) {
             if (e3 == null) {
                 
             }
@@ -926,7 +927,7 @@ public final class Http2Connection implements Closeable {
         }
 
         public Builder socket(Socket socket) {
-            return socket(socket, ((InetSocketAddress) socket.getRemoteSocketAddress()).getHostName(), Okio.buffer(Okio.source(socket)), Okio.buffer(Okio.sink(socket)));
+            try { return socket(socket, ((InetSocketAddress) socket.getRemoteSocketAddress()).getHostName(), Okio.buffer(Okio.source(socket)), Okio.buffer(Okio.sink(socket))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         public Builder socket(Socket socket, String str, BufferedSource bufferedSource, BufferedSink bufferedSink) {

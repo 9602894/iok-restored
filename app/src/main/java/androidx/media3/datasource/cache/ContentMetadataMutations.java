@@ -11,6 +11,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi
@@ -35,7 +36,7 @@ public class ContentMetadataMutations {
 
     public Map<String, Object> getEditedValues() {
         HashMap map = new HashMap(this.editedValues);
-        for (Map.Entry entry : (Entry) map.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map.entrySet())) {
             Object value = entry.getValue();
             if (value instanceof byte[]) {
                 byte[] bArr = (byte[]) value;

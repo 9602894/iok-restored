@@ -29,8 +29,8 @@ public final class Code39Reader extends OneDReader {
 
     /* JADX WARN: Code duplicated, block: B:17:0x003b  */
     private static String decodeExtended(CharSequence charSequence) throws FormatException {
-        int i;
-        char c;
+        int i = 0;
+        char c = 0;
         int length = charSequence.length();
         StringBuilder sb = new StringBuilder(length);
         int i2 = 0;
@@ -231,7 +231,8 @@ public final class Code39Reader extends OneDReader {
                     throw NotFoundException.getNotFoundInstance();
                 }
                 float f = i;
-                Result result = new Result(this.extendedMode ? decodeExtended(sb) : sb.toString(), null, new ResultPoint[]{new ResultPoint((iArrFindAsteriskPattern[1] + iArrFindAsteriskPattern[0]) / 2.0f, f), new ResultPoint((i4 / 2.0f) + nextSet, f)}, BarcodeFormat.CODE_39);
+                Result result = null;
+                try { result = new Result(this.extendedMode ? decodeExtended(sb) : sb.toString(), null, new ResultPoint[]{new ResultPoint((iArrFindAsteriskPattern[1] + iArrFindAsteriskPattern[0]) / 2.0f, f), new ResultPoint((i4 / 2.0f) + nextSet, f)}, BarcodeFormat.CODE_39); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 result.putMetadata(ResultMetadataType.SYMBOLOGY_IDENTIFIER, "]A0");
                 return result;
             }

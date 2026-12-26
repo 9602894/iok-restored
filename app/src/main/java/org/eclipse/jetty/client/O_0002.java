@@ -190,7 +190,7 @@ public abstract class O_0002 extends p_0024.O_0006 {
             if (this.f4210O_0010 == o_0016) {
                 try {
                     this.f4206O_0006.O_0006(this, true);
-                } catch (IOException e) {
+                } catch (Exception e) {
                     ((p_0034.O_0005) f4205O_0013).O_0014(e);
                 }
             }

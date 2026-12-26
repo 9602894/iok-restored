@@ -15,7 +15,7 @@ final class UPCEANExtensionSupport {
         try {
             return this.fiveSupport.decodeRow(i, bitArray, iArrFindGuardPattern);
         } catch (ReaderException unused) {
-            return this.twoSupport.decodeRow(i, bitArray, iArrFindGuardPattern);
+            try { return this.twoSupport.decodeRow(i, bitArray, iArrFindGuardPattern); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

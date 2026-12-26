@@ -25,26 +25,25 @@ final class HawkConverter implements Converter {
         if (cls == null) {
             return (T) new ArrayList();
         }
-        var r5 = (T) ((List) this.parser.fromJson(str, new TypeToken<List<T>>() { // from class: com.orhanobut.hawk.HawkConverter.1
-        }.getType()));
+        List r5 = (List) this.parser.fromJson(str, new TypeToken<List<T>>() {}.getType());
         int size = r5.size();
         for (int i = 0; i < size; i++) {
             Parser parser = this.parser;
             r5.set(i, parser.fromJson(parser.toJson(r5.get(i)), cls));
         }
-        return r5;
+        return (T) r5;
     }
 
     /* JADX WARN: Type inference failed for: r0v0, types: [T, java.util.HashMap] */
     private <K, V, T> T toMap(String str, Class<?> cls, Class<?> cls2) {
-        var r0 = (T) new HashMap();
+        HashMap r0 = new HashMap();
         if (cls != null && cls2 != null) {
-            for (Map.Entry<K, V> entry : ((Map) this.parser.fromJson(str, new TypeToken<Map<K, V>>() { // from class: com.orhanobut.hawk.HawkConverter.3
+            for (Map.Entry<K, V> entry : ((Map<K, V>) this.parser.fromJson(str, new TypeToken<Map<K, V>>() { // from class: com.orhanobut.hawk.HawkConverter.3
             }.getType())).entrySet()) {
                 r0.put(this.parser.fromJson(this.parser.toJson(entry.getKey()), cls), this.parser.fromJson(this.parser.toJson(entry.getValue()), cls2));
             }
         }
-        return r0;
+        return (T) r0;
     }
 
     private <T> T toObject(String str, Class<?> cls) {
@@ -53,16 +52,16 @@ final class HawkConverter implements Converter {
 
     /* JADX WARN: Type inference failed for: r0v0, types: [T, java.util.HashSet] */
     private <T> T toSet(String str, Class<?> cls) {
-        var r0 = (T) new HashSet();
+        HashSet r0 = new HashSet();
         if (cls == null) {
-            return r0;
+            return (T) r0;
         }
         Iterator it = ((Set) this.parser.fromJson(str, new TypeToken<Set<T>>() { // from class: com.orhanobut.hawk.HawkConverter.2
         }.getType())).iterator();
         while (it.hasNext()) {
             r0.add(this.parser.fromJson(this.parser.toJson(it.next()), cls));
         }
-        return r0;
+        return (T) r0;
     }
 
     @Override // com.orhanobut.hawk.Converter

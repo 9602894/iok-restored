@@ -72,7 +72,7 @@ public class ParcelUtils {
 
     public static void putVersionedParcelableList(@NonNull Bundle bundle, @NonNull String str, @NonNull List<? extends VersionedParcelable> list) {
         Bundle bundle2 = new Bundle();
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+        ArrayList<Parcelable> arrayList = new ArrayList<>();
         Iterator<? extends VersionedParcelable> it = list.iterator();
         while (it.hasNext()) {
             arrayList.add(toParcelable(it.next()));

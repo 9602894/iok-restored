@@ -38,9 +38,9 @@ public class SubscriptionManagerCompat {
         try {
             if (sGetSlotIndexMethod == null) {
                 if (i2 >= 26) {
-                    sGetSlotIndexMethod = O_0001.O_0003().getDeclaredMethod("getSlotIndex", Integer.TYPE);
+                    sGetSlotIndexMethod = android.telephony.SubscriptionManager.class.getDeclaredMethod("getSlotIndex", Integer.TYPE);
                 } else {
-                    sGetSlotIndexMethod = O_0001.O_0003().getDeclaredMethod("getSlotId", Integer.TYPE);
+                    sGetSlotIndexMethod = android.telephony.SubscriptionManager.class.getDeclaredMethod("getSlotId", Integer.TYPE);
                 }
                 sGetSlotIndexMethod.setAccessible(true);
             }

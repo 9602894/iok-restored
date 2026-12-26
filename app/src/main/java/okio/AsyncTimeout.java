@@ -135,7 +135,7 @@ public class AsyncTimeout extends Timeout {
                 AsyncTimeout asyncTimeout3 = asyncTimeout2.next;
                 if (asyncTimeout3 == null || jRemainingNanos < asyncTimeout3.remainingNanos(jNanoTime)) {
                     break;
-                    break;
+
                 }
                 asyncTimeout2 = asyncTimeout2.next;
             }

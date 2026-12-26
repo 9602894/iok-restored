@@ -599,7 +599,7 @@ public final class AdPlaybackState {
 
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+        ArrayList<Bundle> arrayList = new ArrayList<>();
         for (AdGroup adGroup : this.adGroups) {
             arrayList.add(adGroup.toBundle());
         }

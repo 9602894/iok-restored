@@ -222,7 +222,7 @@ final class SubtitlePainter {
         int iMax;
         int iMin;
         int iRound;
-        int i3;
+        int i3 = 0;
         CharSequence charSequence = this.cueText;
         SpannableStringBuilder spannableStringBuilder = charSequence instanceof SpannableStringBuilder ? (SpannableStringBuilder) charSequence : new SpannableStringBuilder(this.cueText);
         int i4 = this.parentRight - this.parentLeft;

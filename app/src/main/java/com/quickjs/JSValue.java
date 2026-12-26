@@ -100,6 +100,10 @@ public class JSValue {
         close(false);
     }
 
+    final void closeDirect() {
+        close(false);
+    }
+
     public boolean equals(Object obj) {
         if (this == obj) {
             return true;

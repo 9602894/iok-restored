@@ -19,7 +19,7 @@ public final class O_0010 extends p_0095.O_0003 {
     }
 
     @Override // p_0095.O_0003
-    public final void O_0019() throws Exception {
+    public final void O_0019() {
         p_0095.O_0009 o_0009;
         if (this.f4420O_0026 == null && !isStarted()) {
             this.f4420O_0026 = new O_0012();
@@ -66,7 +66,11 @@ public final class O_0010 extends p_0095.O_0003 {
                 throw null;
             }
         }
-        this.f4420O_0026.O_0021();
+        try {
+            this.f4420O_0026.O_0021();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public final void O_0020(O_0004 o_0004) {

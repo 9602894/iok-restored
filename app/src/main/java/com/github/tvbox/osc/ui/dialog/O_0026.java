@@ -12,7 +12,9 @@ import com.warkiz.widget.IndicatorSeekBar;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0026 extends O_0003 implements p_0067.O_0005, View.OnKeyListener {
-    public O_0026(LivePlayActivity arg0) {}
+    public O_0026(LivePlayActivity arg0) {
+        super(arg0);
+    }
 
 
     /* JADX INFO: renamed from: O_0004, reason: collision with root package name */

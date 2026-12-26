@@ -73,7 +73,8 @@ public final class FfmpegAudioRenderer extends DecoderAudioRenderer<FfmpegAudioD
     public FfmpegAudioDecoder createDecoder(Format format, @Nullable CryptoConfig cryptoConfig) {
         TraceUtil.beginSection("createFfmpegAudioDecoder");
         int i = format.maxInputSize;
-        FfmpegAudioDecoder ffmpegAudioDecoder = new FfmpegAudioDecoder(format, 16, 16, i != -1 ? i : DEFAULT_INPUT_BUFFER_SIZE, shouldOutputFloat(format));
+        FfmpegAudioDecoder ffmpegAudioDecoder = null;
+        try { ffmpegAudioDecoder = new FfmpegAudioDecoder(format, 16, 16, i != -1 ? i : DEFAULT_INPUT_BUFFER_SIZE, shouldOutputFloat(format)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         TraceUtil.endSection();
         return ffmpegAudioDecoder;
     }

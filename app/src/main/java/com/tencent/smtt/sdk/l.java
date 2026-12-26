@@ -54,121 +54,28 @@ class l {
     /* JADX WARN: Type inference failed for: r2v2, types: [java.util.Properties] */
     /* JADX WARN: Type inference failed for: r2v3, types: [java.util.Properties] */
     /* JADX WARN: Type inference failed for: r2v4 */
-    private Properties e() throws Throwable {
-        FileInputStream fileInputStream;
-        Throwable th;
-        BufferedInputStream bufferedInputStream = null;
-        Properties properties = null;
-        Exception e;
-        var r0 = 0;
-        try {
-            try {
-                File fileA = a();
-                properties = new Properties();
-                if (fileA != null) {
-                    try {
-                        fileInputStream = new FileInputStream(fileA);
-                        try {
-                            bufferedInputStream = new BufferedInputStream(fileInputStream);
-                            try {
-                                try {
-                                    properties.load(bufferedInputStream);
-                                    r0 = bufferedInputStream;
-                                } catch (Throwable th2) {
-                                    
-                                    if (bufferedInputStream != null) {
-                                        try {
-                                            bufferedInputStream.close();
-                                        } catch (IOException e2) {
-                                            e2.printStackTrace();
-                                        }
-                                    }
-                                    if (fileInputStream != null) {
-                                        throw th2;
-                                    }
-                                    try {
-                                        fileInputStream.close();
-                                        throw th2;
-                                    } catch (IOException e3) {
-                                        e3.printStackTrace();
-                                        throw th2;
-                                    }
-                                }
-                            } catch (Exception e4) {
-                                
-                                e4.printStackTrace();
-                                if (bufferedInputStream != null) {
-                                    try {
-                                        bufferedInputStream.close();
-                                    } catch (IOException e5) {
-                                        e5.printStackTrace();
-                                    }
-                                }
-                                if (fileInputStream != null) {
-                                    try {
-                                        fileInputStream.close();
-                                    } catch (IOException e6) {
-                                        e6.printStackTrace();
-                                    }
-                                }
-                                return properties;
-                            }
-                        } catch (Exception e7) {
-                            bufferedInputStream = 0;
-                            
-                        } catch (Throwable th3) {
-                            bufferedInputStream = 0;
-                            
-                            if (bufferedInputStream != null) {
-                                bufferedInputStream.close();
-                            }
-                            if (fileInputStream != null) {
-                                throw th3;
-                            }
-                            fileInputStream.close();
-                            throw th3;
-                        }
-                    } catch (Exception e8) {
-                        fileInputStream = null;
-                        properties = properties;
-                        
-                        bufferedInputStream = fileInputStream;
-                        e8.printStackTrace();
-                        if (bufferedInputStream != null) {
-                            bufferedInputStream.close();
-                        }
-                        if (fileInputStream != null) {
-                            fileInputStream.close();
-                        }
-                        return properties;
-                    }
-                } else {
-                    fileInputStream = null;
-                }
-                if (r0 != 0) {
-                    try {
-                        r0.close();
-                    } catch (IOException e9) {
-                        e9.printStackTrace();
-                    }
-                }
-                if (fileInputStream != null) {
-                    try {
-                        fileInputStream.close();
-                    } catch (IOException e10) {
-                        e10.printStackTrace();
-                    }
-                }
-                return properties;
-            } catch (Throwable th4) {
-                fileInputStream = null;
-                
-                bufferedInputStream = 0;
-            }
-        } catch (Exception e11) {
-            properties = 0;
-            fileInputStream = null;
+    private Properties e() {
+        Properties properties = new Properties();
+        File fileA = a();
+        if (fileA == null) {
+            return properties;
         }
+        BufferedInputStream bufferedInputStream = null;
+        try {
+            bufferedInputStream = new BufferedInputStream(new FileInputStream(fileA));
+            properties.load(bufferedInputStream);
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            if (bufferedInputStream != null) {
+                try {
+                    bufferedInputStream.close();
+                } catch (IOException e2) {
+                    e2.printStackTrace();
+                }
+            }
+        }
+        return properties;
     }
 
     public int b() {
@@ -196,7 +103,7 @@ class l {
         return file;
     }
 
-    public int b(String str) throws Throwable {
+    public int b(String str) {
         Properties propertiesE = e();
         if (propertiesE != null && propertiesE.getProperty(str) != null) {
             try {
@@ -207,7 +114,7 @@ class l {
         return -1;
     }
 
-    public int c(String str) throws Throwable {
+    public int c(String str) {
         Properties propertiesE = e();
         if (propertiesE != null && propertiesE.getProperty(str) != null) {
             try {
@@ -218,7 +125,7 @@ class l {
         return 0;
     }
 
-    public String d(String str) throws Throwable {
+    public String d(String str) {
         Properties propertiesE = e();
         if (propertiesE == null || propertiesE.getProperty(str) == null) {
             return null;
@@ -257,7 +164,7 @@ class l {
         a("install_status", i2);
     }
 
-    public void a(String str) throws Throwable {
+    public void a(String str) {
         a("install_apk_path", str);
     }
 
@@ -265,7 +172,7 @@ class l {
         a(str, String.valueOf(i));
     }
 
-    public void a(String str, String str2) throws Throwable {
+    public void a(String str, String str2) {
         FileOutputStream fileOutputStream = null;
         try {
             try {
@@ -308,7 +215,7 @@ class l {
                 }
             } catch (Throwable th2) {
             }
-        } catch (IOException e4) {
+        } catch (Exception e4) {
             e4.printStackTrace();
         }
     }

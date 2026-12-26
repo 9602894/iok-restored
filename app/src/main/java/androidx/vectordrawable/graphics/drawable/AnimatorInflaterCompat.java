@@ -75,7 +75,7 @@ public class AnimatorInflaterCompat {
     }
 
     private static Animator createAnimatorFromXml(Context context, Resources resources, Resources.Theme theme, XmlPullParser xmlPullParser, float f) {
-        return createAnimatorFromXml(context, resources, theme, xmlPullParser, Xml.asAttributeSet(xmlPullParser), null, 0, f);
+        try { return createAnimatorFromXml(context, resources, theme, xmlPullParser, Xml.asAttributeSet(xmlPullParser), null, 0, f); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static Keyframe createNewKeyframe(Keyframe keyframe, float f) {
@@ -540,12 +540,12 @@ public class AnimatorInflaterCompat {
                         animation.close();
                     }
                     return animatorCreateAnimatorFromXml;
-                } catch (XmlPullParserException e) {
+                } catch (Exception e) {
                     Resources.NotFoundException notFoundException = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(i));
                     notFoundException.initCause(e);
                     throw notFoundException;
                 }
-            } catch (IOException e2) {
+            } catch (Exception e2) {
                 Resources.NotFoundException notFoundException2 = new Resources.NotFoundException("Can't load animation resource ID #0x" + Integer.toHexString(i));
                 notFoundException2.initCause(e2);
                 throw notFoundException2;

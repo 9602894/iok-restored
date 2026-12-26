@@ -123,7 +123,7 @@ public final class MyHlsExtractorFactory implements HlsExtractorFactory {
     private static boolean sniffQuietly(Extractor extractor, ExtractorInput extractorInput) {
         try {
             return extractor.sniff(extractorInput);
-        } catch (EOFException unused) {
+        } catch (Exception unused) {
             return false;
         } finally {
             extractorInput.resetPeekPosition();

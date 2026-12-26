@@ -88,4 +88,34 @@ public final class O_0019 implements Map, Serializable, p_0119.O_0001 {
     public Void put(Object obj, Void r2) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
+
+    @Override // java.util.Map
+    public int size() {
+        return 0;
+    }
+
+    @Override // java.util.Map
+    public boolean containsValue(Object value) {
+        return false;
+    }
+
+    @Override // java.util.Map
+    public Void put(Object obj, Object r2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.Map
+    public Set keySet() {
+        return getKeys();
+    }
+
+    @Override // java.util.Map
+    public Collection values() {
+        return getValues();
+    }
+
+    @Override // java.util.Map
+    public Set entrySet() {
+        return getEntries();
+    }
 }

@@ -172,7 +172,7 @@ public final /* synthetic */ class O_0012 implements Runnable {
                     objArr.notifyAll();
                     break;
                 }
-                return;
+
         }
     }
 }

@@ -85,7 +85,7 @@ public final class MediaPeriodQueue {
         long j2;
         long j3;
         Object obj;
-        long j4;
+        long j4 = 0;
         long j5;
         long jResolvePeriodUidToWindowSequenceNumberInPreloadPeriods;
         MediaPeriodInfo mediaPeriodInfo = mediaPeriodHolder.info;
@@ -199,8 +199,8 @@ public final class MediaPeriodQueue {
 
     /* JADX WARN: Code duplicated, block: B:47:0x00b5  */
     private MediaPeriodInfo getMediaPeriodInfoForContent(Timeline timeline, Object obj, long j, long j2, long j3, boolean z) {
-        boolean z2;
-        long j4;
+        boolean z2 = false;
+        long j4 = 0;
         long adGroupTimeUs;
         long j5;
         long jMax = j;
@@ -548,7 +548,7 @@ public final class MediaPeriodQueue {
     /* JADX WARN: Code duplicated, block: B:28:0x007b  */
     public MediaPeriodInfo getUpdatedMediaPeriodInfo(Timeline timeline, MediaPeriodInfo mediaPeriodInfo) {
         long durationUs;
-        long j;
+        long j = 0;
         int i;
         boolean zIsServerSideInsertedAdGroup;
         int i2;

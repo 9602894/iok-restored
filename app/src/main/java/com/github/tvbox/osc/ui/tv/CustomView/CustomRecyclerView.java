@@ -29,7 +29,7 @@ public class CustomRecyclerView extends RecyclerView implements View.OnFocusChan
     public O_0009 f3337O_0006;
 
     /* JADX INFO: renamed from: O_0005, reason: collision with root package name */
-    public final int f3338O_0005;
+    public int f3338O_0005;
 
     public CustomRecyclerView(Context context, @Nullable AttributeSet attributeSet) {
         super(context, attributeSet);

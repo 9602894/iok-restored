@@ -4,7 +4,7 @@ import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import kotlin.jvm.functions.Function1;
 
 /* JADX INFO: loaded from: classes2.dex */
-public abstract class O_0073 extends kotlinx.coroutines.internal.O_0009 implements O_0032, O_0057, Function1 {
+public abstract class O_0073 extends kotlinx.coroutines.internal.O_0009 implements O_0032, O_0057, Function1<Throwable, p_0048.O_0013> {
 
     /* JADX INFO: renamed from: O_0006, reason: collision with root package name */
     public O_0042 f4108O_0006;
@@ -24,6 +24,12 @@ public abstract class O_0073 extends kotlinx.coroutines.internal.O_0009 implemen
     }
 
     public abstract void O_0014(Throwable th);
+
+    @Override // kotlin.jvm.functions.Function1
+    public final p_0048.O_0013 invoke(Throwable th) {
+        O_0014(th);
+        return p_0048.O_0013.f1681O_0001;
+    }
 
     @Override // kotlinx.coroutines.O_0032
     public final void dispose() {

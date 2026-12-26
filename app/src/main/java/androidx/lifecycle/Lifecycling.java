@@ -152,7 +152,7 @@ public final class Lifecycling {
         if (ClassesInfoCache.sInstance.hasLifecycleMethods(cls)) {
             return 1;
         }
-        Class<? super Object> superclass = cls.getSuperclass();
+        Class<? super Object> superclass = (Class) cls.getSuperclass();
         if (isLifecycleParent(superclass)) {
             O_0007.O_0006(superclass, "superclass");
             if (getObserverConstructorType(superclass) == 1) {

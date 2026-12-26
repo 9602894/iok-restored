@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
 import org.fourthline.cling.model.ServiceReference;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0002 {
@@ -26,7 +27,7 @@ public final class O_0002 {
             return;
         }
         TreeMap treeMap = new TreeMap(new p_0042.O_0006(4));
-        for (Map.Entry entry : (Entry) map.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map.entrySet())) {
             treeMap.put(entry.getKey(), entry.getValue());
         }
         this.f4532O_0003 = Collections.unmodifiableMap(treeMap);
@@ -140,7 +141,7 @@ public final class O_0002 {
         sb.append(this.f4530O_0001 + ServiceReference.DELIMITER + this.f4531O_0002);
         Map map = this.f4532O_0003;
         if (map != null || map.size() > 0) {
-            for (String str : (String) map.keySet()) {
+            for (String str : (Iterable<String>) (Iterable) (map.keySet())) {
                 sb.append(";");
                 sb.append(str);
                 sb.append("=\"");

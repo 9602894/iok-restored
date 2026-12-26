@@ -29,4 +29,9 @@ public final class O_0020 extends O_0025 {
                 return new O_0270(o_00792, i);
         }
     }
+
+    @Override // com.google.common.collect.O_0025
+    public final Object O_0001(int i) {
+        return O_0002(i);
+    }
 }

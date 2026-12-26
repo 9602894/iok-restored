@@ -15,6 +15,7 @@ import java.lang.annotation.Target;
 public @interface RequiresExtension {
 
     @Target({ElementType.TYPE, ElementType.FIELD, ElementType.METHOD, ElementType.CONSTRUCTOR, ElementType.ANNOTATION_TYPE})
+    @Documented
     @Retention(RetentionPolicy.CLASS)
     public @interface Container {
         RequiresExtension[] value();

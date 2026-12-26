@@ -2,10 +2,12 @@ package p_0120;
 
 import java.io.FileNotFoundException;
 import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0001 extends O_0008 {
-    public O_0001(URL arg0, Object arg1) {}
+    public O_0001(URL arg0, Object arg1) { super(arg0, (URLConnection) arg1); }
 
 
     /* JADX INFO: renamed from: O_0007, reason: collision with root package name */

@@ -67,7 +67,7 @@ public final class O_0002 extends p_0087.O_0001 {
 
     /* JADX WARN: Type inference failed for: r2v2, types: [p_0102.O_0005, org.eclipse.jetty.util.component.O_0001] */
     @Override // p_0087.O_0001
-    public final void O_0011() throws IOException {
+    public final void O_0011() throws IOException, InterruptedException {
         Socket socketAccept = this.f1958O_0018.accept();
         try {
             socketAccept.setTcpNoDelay(true);
@@ -82,7 +82,7 @@ public final class O_0002 extends p_0087.O_0001 {
         }
         O_0001 o_0001 = new O_0001(this, socketAccept);
         var r2 = this.f1839O_0006;
-        if (r2 == null || !r2.dispatch(o_0001)) {
+        if (r2 == null || !((p_0102.O_0005) r2).dispatch(o_0001)) {
             ((O_0005) f1957O_0020).O_0015("dispatch failed for {}", o_0001.f1954O_0012);
             o_0001.close();
         }
@@ -93,7 +93,7 @@ public final class O_0002 extends p_0087.O_0001 {
     public final void O_0017(O_0016 o_0016) throws SocketException {
         O_0001 o_0001 = (O_0001) o_0016;
         var r0 = this.f1839O_0006;
-        o_0001.O_0001(r0 != null ? r0.isLowOnThreads() : this.f1838O_0003.f1942O_0008.isLowOnThreads() ? this.f1845O_0012 : this.f1844O_0007);
+        o_0001.O_0001((r0 != null ? ((p_0102.O_0005) r0).isLowOnThreads() : ((p_0102.O_0005) this.f1838O_0003.f1942O_0008).isLowOnThreads()) ? this.f1845O_0012 : this.f1844O_0007);
     }
 
     public final void O_0022() throws SocketException {
@@ -101,7 +101,7 @@ public final class O_0002 extends p_0087.O_0001 {
         if (serverSocket == null || serverSocket.isClosed()) {
             String str = this.f1840O_0005;
             int i = this.f1841O_0009;
-            this.f1958O_0018 = str == null ? new ServerSocket(i, 0) : new ServerSocket(i, 0, InetAddress.getByName(str));
+            try { this.f1958O_0018 = str == null ? new ServerSocket(i, 0) : new ServerSocket(i, 0, InetAddress.getByName(str)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         this.f1958O_0018.setReuseAddress(this.f1843O_0010);
         this.f1960O_0019 = this.f1958O_0018.getLocalPort();
@@ -114,7 +114,7 @@ public final class O_0002 extends p_0087.O_0001 {
     @Override // p_0087.O_0001, org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
     public final void doStart() {
         this.f1959O_0021.clear();
-        super.doStart();
+        try { super.doStart(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0087.O_0001, org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001

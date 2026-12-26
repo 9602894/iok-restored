@@ -121,16 +121,16 @@ public abstract class O_0010 implements Cloneable, Serializable {
 
     public static <E> Iterator<E> iterator(Object obj) {
         if (obj == null) {
-            return Collections.emptyList().iterator();
+            return Collections.<E>emptyList().iterator();
         }
-        return obj instanceof List ? ((List) obj).iterator() : getList(obj).iterator();
+        return obj instanceof List ? (Iterator<E>) ((List) obj).iterator() : (Iterator<E>) getList(obj).iterator();
     }
 
     public static <E> ListIterator<E> listIterator(Object obj) {
         if (obj == null) {
-            return Collections.emptyList().listIterator();
+            return Collections.<E>emptyList().listIterator();
         }
-        return obj instanceof List ? ((List) obj).listIterator() : getList(obj).listIterator();
+        return obj instanceof List ? (ListIterator<E>) ((List) obj).listIterator() : (ListIterator<E>) getList(obj).listIterator();
     }
 
     public static Object remove(Object obj, Object obj2) {
@@ -240,7 +240,7 @@ public abstract class O_0010 implements Cloneable, Serializable {
 
     public static <E> List<E> getList(Object obj, boolean z) {
         if (obj != null) {
-            return obj instanceof List ? (List) obj : Collections.singletonList(obj);
+            return obj instanceof List ? (List<E>) obj : Collections.singletonList((E) obj);
         }
         if (z) {
             return null;

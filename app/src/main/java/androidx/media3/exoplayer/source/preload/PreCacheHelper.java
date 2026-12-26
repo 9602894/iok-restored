@@ -377,7 +377,7 @@ public final class PreCacheHelper {
                             try {
                                 this.downloader.download(this);
                                 break;
-                            } catch (IOException e) {
+                            } catch (Exception e) {
                                 if (!this.isCanceled) {
                                     if (this.bytesDownloaded != j) {
                                         j = this.bytesDownloaded;
@@ -396,7 +396,7 @@ public final class PreCacheHelper {
                     Thread.currentThread().interrupt();
                 } catch (CancellationException unused2) {
                 }
-            } catch (IOException e2) {
+            } catch (Exception e2) {
                 this.finalException = e2;
             }
             DownloadCallback downloadCallback = this.downloadCallback;

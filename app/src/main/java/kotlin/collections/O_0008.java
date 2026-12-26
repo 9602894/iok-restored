@@ -6,16 +6,16 @@ import java.util.List;
 import java.util.ListIterator;
 
 /* JADX INFO: loaded from: classes2.dex */
-public abstract class O_0008 extends O_0002 implements List {
+public abstract class O_0008<E> extends O_0002<E> implements List<E> {
     public static final O_0003 Companion = new O_0003();
 
     @Override // java.util.List
-    public void add(int i, Object obj) {
+    public void add(int i, E obj) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     // java.util.List
-    public boolean addAll(int i, Collection<Object> collection) {
+    public boolean addAll(int i, Collection<? extends E> collection) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
@@ -68,7 +68,7 @@ public abstract class O_0008 extends O_0002 implements List {
     }
 
     @Override // java.util.Collection, java.lang.Iterable, java.util.List
-    public Iterator<Object> iterator() {
+    public Iterator<E> iterator() {
         return new O_0006(this);
     }
 
@@ -84,27 +84,27 @@ public abstract class O_0008 extends O_0002 implements List {
     }
 
     @Override // java.util.List
-    public ListIterator<Object> listIterator() {
+    public ListIterator<E> listIterator() {
         return new O_0005(this, 0);
     }
 
     @Override // java.util.List
-    public Object remove(int i) {
+    public E remove(int i) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     @Override // java.util.List
-    public Object set(int i, Object obj) {
+    public E set(int i, E obj) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
     @Override // java.util.List
-    public List<Object> subList(int i, int i2) {
+    public List<E> subList(int i, int i2) {
         return new O_0009(this, i, i2);
     }
 
     @Override // java.util.List
-    public ListIterator<Object> listIterator(int i) {
+    public ListIterator<E> listIterator(int i) {
         return new O_0005(this, i);
     }
 }

@@ -45,8 +45,8 @@ class f {
     }
 
     private void b(int i) {
-        FileOutputStream fileOutputStream;
-        Throwable e2;
+        FileOutputStream fileOutputStream = null;
+        Throwable e2 = null;
         String strValueOf = String.valueOf(i);
         Properties properties = new Properties();
         properties.setProperty(l, strValueOf);
@@ -60,7 +60,7 @@ class f {
                 
                 e4.printStackTrace();
             }
-        } catch (FileNotFoundException | IOException e5) {
+        } catch (IOException e5) {
             fileOutputStream = null;
             e2 = e5;
         }
@@ -80,7 +80,7 @@ class f {
     /* JADX WARN: Code duplicated, block: B:41:0x0058 A[EXC_TOP_SPLITTER, SYNTHETIC] */
     private int j() throws Throwable {
         BufferedInputStream bufferedInputStream;
-        Exception e2;
+        Exception e2 = null;
         BufferedInputStream bufferedInputStream2 = null;
         try {
             File file = new File(this.k, "count.prop");

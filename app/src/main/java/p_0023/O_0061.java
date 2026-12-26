@@ -48,7 +48,7 @@ public final class O_0061 {
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
-                    throw th;
+                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             } catch (Exception e2) {
                 O_0011.O_0016(1, "XmlTv EPG解析出错: " + e2.getMessage());

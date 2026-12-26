@@ -25,8 +25,13 @@ public final class O_0001 implements Runnable {
         this.f3952O_0002 = socket;
     }
 
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> RuntimeException sneakyThrow(Throwable th) throws T {
+        throw (T) th;
+    }
+
     @Override // java.lang.Runnable
-    public final void run() throws Throwable {
+    public final void run() {
         OutputStream outputStream;
         Throwable th;
         Exception e;
@@ -49,7 +54,7 @@ public final class O_0001 implements Runnable {
                     O_0004.O_0006(inputStream);
                     O_0004.O_0006(socket);
                     o_0005.f4001O_0006.f3962O_0002.remove(this);
-                    throw th2;
+                    throw O_0001.<RuntimeException>sneakyThrow(th2);
                 }
             } catch (Exception e2) {
                 if ((!(e2 instanceof SocketException) || !"NanoHttpd Shutdown".equals(e2.getMessage())) && !(e2 instanceof SocketTimeoutException)) {
@@ -69,7 +74,7 @@ public final class O_0001 implements Runnable {
             O_0004.O_0006(inputStream);
             O_0004.O_0006(socket);
             o_0005.f4001O_0006.f3962O_0002.remove(this);
-            throw th3;
+            throw O_0001.<RuntimeException>sneakyThrow(th3);
         }
         o_0005.f4001O_0006.f3962O_0002.remove(this);
     }

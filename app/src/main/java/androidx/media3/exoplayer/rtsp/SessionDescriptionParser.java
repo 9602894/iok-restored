@@ -185,7 +185,7 @@ final class SessionDescriptionParser {
                                 throw ParserException.createForMalformedManifest("SDP version " + str4 + " is not supported.", null);
                             }
                             break;
-                            break;
+
                         case 1:
                             builder.setOrigin(str4);
                             break;

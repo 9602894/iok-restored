@@ -12,11 +12,11 @@ public abstract class ActivityResultLauncher<I> {
     @NonNull
     public abstract ActivityResultContract<I, ?> getContract();
 
-    public void launch(@SuppressLint({"UnknownNullness"}) I i) throws Exception {
+    public void launch(@SuppressLint({"UnknownNullness"}) I i) {
         launch(i, null);
     }
 
-    public abstract void launch(@SuppressLint({"UnknownNullness"}) I i, @Nullable ActivityOptionsCompat activityOptionsCompat) throws Exception;
+    public abstract void launch(@SuppressLint({"UnknownNullness"}) I i, @Nullable ActivityOptionsCompat activityOptionsCompat);
 
     @MainThread
     public abstract void unregister();

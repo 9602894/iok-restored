@@ -111,7 +111,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
     }
 
     private BoundField createBoundField(Gson gson, Field field, String str, TypeToken<?> typeToken, boolean z, boolean z2) {
-        return new BoundField(str, z, z2, gson, field, typeToken, Primitives.isPrimitive(typeToken.getRawType())) { // from class: com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.1
+        return new BoundField(str, z, z2) { // from class: com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.1
             final TypeAdapter<?> typeAdapter;
             final /* synthetic */ Gson val$context;
             final /* synthetic */ Field val$field;
@@ -122,13 +122,14 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
                 this.val$context = gson;
                 this.val$field = field;
                 this.val$fieldType = typeToken;
-                this.val$isPrimitive = z;
+                this.val$isPrimitive = Primitives.isPrimitive(typeToken.getRawType());
                 this.typeAdapter = ReflectiveTypeAdapterFactory.this.getFieldAdapter(gson, field, typeToken);
             }
 
             @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.BoundField
             public void read(JsonReader jsonReader, Object obj) throws IllegalAccessException {
-                Object obj2 = this.typeAdapter.read(jsonReader);
+                Object obj2 = null;
+                try { obj2 = this.typeAdapter.read(jsonReader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 if (obj2 == null && this.val$isPrimitive) {
                     return;
                 }
@@ -142,7 +143,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
 
             @Override // com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.BoundField
             public boolean writeField(Object obj) {
-                return this.serialized && this.val$field.get(obj) != obj;
+                try { return this.serialized && this.val$field.get(obj) != obj; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         };
     }

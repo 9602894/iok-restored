@@ -116,7 +116,7 @@ public final class O_0012 {
         p_0030.O_0002 o_0002 = o_0004O_0002.f2863O_0007;
         p_0032.O_0011 o_0011 = (p_0032.O_0011) o_0002.f713O_0002.getAndSet(null);
         if (o_0011 == null) {
-            o_0011 = new p_0032.O_0011();
+            o_0011 = new p_0032.O_0011(cls, cls2, cls3);
         }
         o_0011.f827O_0001 = cls;
         o_0011.f828O_0002 = cls2;
@@ -143,7 +143,7 @@ public final class O_0012 {
         p_0042.O_0001 o_0001 = this.f237O_0003.O_0002().f2856O_0002;
         Class<?> cls = obj.getClass();
         synchronized (o_0001) {
-            for (p_0030.O_0001 o_00012 : (ArrayList) o_0001.f1055O_0002) {
+            for (p_0030.O_0001 o_00012 : (Iterable<p_0030.O_0001>) (Iterable) ((ArrayList) o_0001.f1055O_0002)) {
                 if (o_00012.f709O_0001.isAssignableFrom(cls)) {
                     o_0006 = o_00012.f710O_0002;
                 }

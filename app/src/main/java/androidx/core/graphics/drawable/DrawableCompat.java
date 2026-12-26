@@ -236,7 +236,7 @@ public final class DrawableCompat {
 
     /* JADX WARN: Multi-variable type inference failed */
     public static <T extends Drawable> T unwrap(@NonNull Drawable drawable) {
-        return drawable instanceof WrappedDrawable ? (T) ((WrappedDrawable) drawable).getWrappedDrawable() : drawable;
+        return drawable instanceof WrappedDrawable ? (T) ((WrappedDrawable) drawable).getWrappedDrawable() : (T) drawable;
     }
 
     @NonNull

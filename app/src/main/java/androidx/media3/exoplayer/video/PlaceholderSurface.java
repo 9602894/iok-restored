@@ -149,7 +149,7 @@ public final class PlaceholderSurface extends Surface {
                 return GlUtil.isSurfacelessContextExtensionSupported() ? 1 : 2;
             }
             return 0;
-        } catch (GlUtil.GlException e) {
+        } catch (Exception e) {
             Log.e(TAG, "Failed to determine secure mode due to GL error: " + e.getMessage());
             return 0;
         }

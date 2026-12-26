@@ -5,6 +5,7 @@ import java.io.InputStream;
 import java.net.URL;
 import java.net.URLConnection;
 import java.util.Properties;
+import java.io.FileNotFoundException;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class O_0008 extends O_0009 {
@@ -25,7 +26,7 @@ public class O_0008 extends O_0009 {
     public InputStream f2020O_0009;
 
     /* JADX INFO: renamed from: O_0008, reason: collision with root package name */
-    public final transient boolean f2021O_0008;
+    public transient boolean f2021O_0008;
 
     static {
         Properties properties = p_0034.O_0003.f1983O_0001;
@@ -43,7 +44,7 @@ public class O_0008 extends O_0009 {
     @Override // p_0120.O_0009
     public synchronized InputStream O_0001() throws FileNotFoundException {
         if (!O_0005()) {
-            throw new IOException("Invalid resource");
+            try { throw new IOException("Invalid resource"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         try {
             InputStream inputStream = this.f2020O_0009;
@@ -57,7 +58,7 @@ public class O_0008 extends O_0009 {
             return inputStream2;
         } catch (Throwable th) {
             this.f2019O_0005 = null;
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -86,7 +87,6 @@ public class O_0008 extends O_0009 {
         } else if (this.f2019O_0005 != null) {
             this.f2019O_0005 = null;
         }
-        throw th;
     }
 
     public synchronized boolean O_0005() {

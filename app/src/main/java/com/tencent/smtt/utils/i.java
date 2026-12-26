@@ -61,8 +61,8 @@ public class i {
                 e.printStackTrace();
                 cipher = null;
             }
-            cipher.init(1, KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(android.util.Base64.decode("MCwwDQYJKoZIhvcNAQEBBQADGwAwGAIRAMRB/Q0hTCD+XtnQhpQJefUCAwEAAQ==".getBytes(), 0))));
-            this.d = b(cipher.doFinal(bytes));
+            try { cipher.init(1, KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(android.util.Base64.decode("MCwwDQYJKoZIhvcNAQEBBQADGwAwGAIRAMRB/Q0hTCD+XtnQhpQJefUCAwEAAQ==".getBytes(), 0)))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { this.d = b(cipher.doFinal(bytes)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this.d;
     }
@@ -72,6 +72,6 @@ public class i {
     }
 
     public void b() {
-        Security.addProvider((Provider) Class.forName("com.android.org.bouncycastle.jce.provider.BouncyCastleProvider", true, ClassLoader.getSystemClassLoader()).newInstance());
+        try { Security.addProvider((Provider) Class.forName("com.android.org.bouncycastle.jce.provider.BouncyCastleProvider", true, ClassLoader.getSystemClassLoader()).newInstance()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

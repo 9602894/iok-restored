@@ -61,7 +61,7 @@ public final class FragmentStrictMode {
         public Policy(Set<? extends Flag> flags, OnViolationListener onViolationListener, Map<String, ? extends Set<Class<? extends Violation>>> allowedViolations) {
             O_0007.O_0005(flags, "flags");
             O_0007.O_0005(allowedViolations, "allowedViolations");
-            this.flags = flags;
+            this.flags = (Set) flags;
             this.listener = onViolationListener;
             LinkedHashMap linkedHashMap = new LinkedHashMap();
             for (Map.Entry<String, ? extends Set<Class<? extends Violation>>> entry : allowedViolations.entrySet()) {

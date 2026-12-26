@@ -134,7 +134,7 @@ class DefaultDrmSession implements DrmSession {
 
         @Override // android.os.Handler
         public void handleMessage(Message message) {
-            Object objExecuteProvisionRequest;
+            Object objExecuteProvisionRequest = null;
             RequestTask requestTask = (RequestTask) message.obj;
             try {
                 int i = message.what;

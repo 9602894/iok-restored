@@ -151,38 +151,33 @@ public final class O_0007 extends AbstractList implements List, p_0119.O_0001 {
 
     @Override // java.util.AbstractList, java.util.List
     public final int indexOf(Object obj) {
-        int i;
         int iO_0006 = O_0006(this.f4012O_0001 + this.f4014O_0003);
         int length = this.f4012O_0001;
         if (length < iO_0006) {
             while (length < iO_0006) {
                 if (kotlin.jvm.internal.O_0007.O_0001(obj, this.f4013O_0002[length])) {
-                    i = this.f4012O_0001;
-                } else {
-                    length++;
+                    return length - this.f4012O_0001;
                 }
+                length++;
             }
             return -1;
         }
-        if (length < iO_0006) {
+        if (length == iO_0006) {
             return -1;
         }
         int length2 = this.f4013O_0002.length;
         while (length < length2) {
             if (kotlin.jvm.internal.O_0007.O_0001(obj, this.f4013O_0002[length])) {
-                i = this.f4012O_0001;
-            } else {
-                length++;
+                return length - this.f4012O_0001;
             }
+            length++;
         }
         for (int i2 = 0; i2 < iO_0006; i2++) {
             if (kotlin.jvm.internal.O_0007.O_0001(obj, this.f4013O_0002[i2])) {
-                length = i2 + this.f4013O_0002.length;
-                i = this.f4012O_0001;
+                return i2 + this.f4013O_0002.length - this.f4012O_0001;
             }
         }
         return -1;
-        return length - i;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List

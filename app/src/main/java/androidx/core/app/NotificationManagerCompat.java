@@ -237,7 +237,7 @@ public final class NotificationManagerCompat {
 
         @Override // androidx.core.app.NotificationManagerCompat.Task
         public void send(INotificationSideChannel iNotificationSideChannel) {
-            iNotificationSideChannel.notify(this.packageName, this.id, this.tag, this.notif);
+            try { iNotificationSideChannel.notify(this.packageName, this.id, this.tag, this.notif); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @NonNull
@@ -368,54 +368,11 @@ public final class NotificationManagerCompat {
                     }
                     taskPeek.send(listenerRecord.service);
                     listenerRecord.taskQueue.remove();
-                } catch (DeadObjectException unused) {
+                } catch (Exception unused) {
                     if (Log.isLoggable(NotificationManagerCompat.TAG, 3)) {
                         Log.d(NotificationManagerCompat.TAG, "Remote service has died: " + listenerRecord.componentName);
                     }
-                } catch (RemoteException e) {
-                    Log.w(NotificationManagerCompat.TAG, "RemoteException communicating with " + listenerRecord.componentName, e);
-                }
-            }
-            if (listenerRecord.taskQueue.isEmpty()) {
-                return;
-            }
-            scheduleListenerRetry(listenerRecord);
-        }
-
-        private void scheduleListenerRetry(ListenerRecord listenerRecord) {
-            if (this.mHandler.hasMessages(3, listenerRecord.componentName)) {
-                return;
-            }
-            int i = listenerRecord.retryCount;
-            int i2 = i + 1;
-            listenerRecord.retryCount = i2;
-            if (i2 <= 6) {
-                int i3 = (1 << i) * 1000;
-                if (Log.isLoggable(NotificationManagerCompat.TAG, 3)) {
-                    Log.d(NotificationManagerCompat.TAG, "Scheduling retry for " + i3 + " ms");
-                }
-                this.mHandler.sendMessageDelayed(this.mHandler.obtainMessage(3, listenerRecord.componentName), i3);
-                return;
-            }
-            Log.w(NotificationManagerCompat.TAG, "Giving up on delivering " + listenerRecord.taskQueue.size() + " tasks to " + listenerRecord.componentName + " after " + listenerRecord.retryCount + " retries");
-            listenerRecord.taskQueue.clear();
-        }
-
-        private void updateListenerMap() {
-            Set<String> enabledListenerPackages = NotificationManagerCompat.getEnabledListenerPackages(this.mContext);
-            if (enabledListenerPackages.equals(this.mCachedEnabledPackages)) {
-                return;
-            }
-            this.mCachedEnabledPackages = enabledListenerPackages;
-            List<ResolveInfo> listQueryIntentServices = this.mContext.getPackageManager().queryIntentServices(new Intent().setAction(NotificationManagerCompat.ACTION_BIND_SIDE_CHANNEL), 0);
-            HashSet<ComponentName> hashSet = new HashSet();
-            for (ResolveInfo resolveInfo : listQueryIntentServices) {
-                if (enabledListenerPackages.contains(resolveInfo.serviceInfo.packageName)) {
-                    ServiceInfo serviceInfo = resolveInfo.serviceInfo;
-                    ComponentName componentName = new ComponentName(serviceInfo.packageName, serviceInfo.name);
-                    if (resolveInfo.serviceInfo.permission != null) {
-                        Log.w(NotificationManagerCompat.TAG, "Permission present on component " + componentName + ", not adding listener record.");
-                    } else {
+                } else {
                         hashSet.add(componentName);
                     }
                 }
@@ -648,7 +605,7 @@ public final class NotificationManagerCompat {
         if (Build.VERSION.SDK_INT >= 26) {
             Iterator<NotificationChannel> it = Api26Impl.getNotificationChannels(this.mNotificationManager).iterator();
             while (it.hasNext()) {
-                NotificationChannel notificationChannelO_0003 = p_0006.O_0001.O_0003(it.next());
+                NotificationChannel notificationChannelO_0003 = it.next();
                 if (!collection.contains(Api26Impl.getId(notificationChannelO_0003)) && (Build.VERSION.SDK_INT < 30 || !collection.contains(Api30Impl.getParentChannelId(notificationChannelO_0003)))) {
                     Api26Impl.deleteNotificationChannel(this.mNotificationManager, Api26Impl.getId(notificationChannelO_0003));
                 }
@@ -701,7 +658,7 @@ public final class NotificationManagerCompat {
         if (i >= 26) {
             Iterator<NotificationChannelGroup> it = getNotificationChannelGroups().iterator();
             while (it.hasNext()) {
-                NotificationChannelGroup notificationChannelGroupO_0006 = p_0006.O_0001.O_0006(it.next());
+                NotificationChannelGroup notificationChannelGroupO_0006 = it.next();
                 if (Api26Impl.getId(notificationChannelGroupO_0006).equals(str)) {
                     return notificationChannelGroupO_0006;
                 }
@@ -742,7 +699,7 @@ public final class NotificationManagerCompat {
                 ArrayList arrayList = new ArrayList(notificationChannelGroups.size());
                 Iterator<NotificationChannelGroup> it = notificationChannelGroups.iterator();
                 while (it.hasNext()) {
-                    NotificationChannelGroup notificationChannelGroupO_0006 = p_0006.O_0001.O_0006(it.next());
+                    NotificationChannelGroup notificationChannelGroupO_0006 = it.next();
                     if (Build.VERSION.SDK_INT >= 28) {
                         arrayList.add(new NotificationChannelGroupCompat(notificationChannelGroupO_0006));
                     } else {
@@ -768,7 +725,7 @@ public final class NotificationManagerCompat {
                 ArrayList arrayList = new ArrayList(notificationChannels.size());
                 Iterator<NotificationChannel> it = notificationChannels.iterator();
                 while (it.hasNext()) {
-                    arrayList.add(new NotificationChannelCompat(p_0006.O_0001.O_0003(it.next())));
+                    arrayList.add(new NotificationChannelCompat(it.next()));
                 }
                 return arrayList;
             }
@@ -858,9 +815,9 @@ public final class NotificationManagerCompat {
         @Override // androidx.core.app.NotificationManagerCompat.Task
         public void send(INotificationSideChannel iNotificationSideChannel) {
             if (this.all) {
-                iNotificationSideChannel.cancelAll(this.packageName);
+                try { iNotificationSideChannel.cancelAll(this.packageName); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             } else {
-                iNotificationSideChannel.cancel(this.packageName, this.id, this.tag);
+                try { iNotificationSideChannel.cancel(this.packageName, this.id, this.tag); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
 

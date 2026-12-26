@@ -98,7 +98,7 @@ public final class WebvttParser implements SubtitleParser {
                     arrayList2.add(cue);
                 }
             }
-        } catch (ParserException e) {
+        } catch (Exception e) {
             throw new IllegalArgumentException(e);
         }
     }

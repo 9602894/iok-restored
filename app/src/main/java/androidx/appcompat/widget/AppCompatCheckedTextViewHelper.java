@@ -61,7 +61,7 @@ class AppCompatCheckedTextViewHelper {
 
     public void loadFromAttributes(@Nullable AttributeSet attributeSet, int i) {
         int i2;
-        int resourceId;
+        int resourceId = 0;
         int resourceId2;
         Context context = this.mView.getContext();
         int[] iArr = R.styleable.CheckedTextView;

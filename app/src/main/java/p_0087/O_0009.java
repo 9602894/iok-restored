@@ -130,7 +130,7 @@ public abstract class O_0009 extends p_0024.O_0006 {
                 o_0014.O_0013(TbsListener.ErrorCode.INFO_CODE_MINIQB, null);
                 o_0014.O_0015(o_0012, true);
                 o_0014.O_0002();
-                throw new org.eclipse.jetty.http.O_0005(TbsListener.ErrorCode.INFO_CODE_MINIQB);
+                try { throw new org.eclipse.jetty.http.O_0005(TbsListener.ErrorCode.INFO_CODE_MINIQB); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         if (z) {
@@ -143,7 +143,7 @@ public abstract class O_0009 extends p_0024.O_0006 {
     public final int O_0009() {
         p_0027.O_0002 o_0002 = this.f1868O_0005;
         var r1 = o_0002.f1839O_0006;
-        boolean zIsLowOnThreads = r1 != null ? r1.isLowOnThreads() : o_0002.f1838O_0003.f1942O_0008.isLowOnThreads();
+        boolean zIsLowOnThreads = r1 != null ? ((p_0102.O_0005) r1).isLowOnThreads() : ((p_0102.O_0005) o_0002.f1838O_0003.f1942O_0008).isLowOnThreads();
         p_0024.O_0016 o_0016 = this.f1726O_0002;
         if (zIsLowOnThreads && o_0016.O_0008() == o_0002.f1844O_0007) {
             return o_0002.f1845O_0012;

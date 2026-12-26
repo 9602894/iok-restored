@@ -69,18 +69,21 @@ public abstract class O_0001 implements kotlin.coroutines.O_0008, O_0006, Serial
             }
         }
         if (o_0008 != o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001) {
-            Method method = (Method) o_0008.f232O_0002;
-            Object objInvoke = method != null ? method.invoke(getClass(), null) : null;
-            if (objInvoke != null) {
-                Method method2 = (Method) o_0008.f233O_0003;
-                Object objInvoke2 = method2 != null ? method2.invoke(objInvoke, null) : null;
-                if (objInvoke2 != null) {
-                    Method method3 = (Method) o_0008.f234O_0006;
-                    Object objInvoke3 = method3 != null ? method3.invoke(objInvoke2, null) : null;
-                    if (objInvoke3 instanceof String) {
-                        str = (String) objInvoke3;
+            try {
+                Method method = (Method) o_0008.f232O_0002;
+                Object objInvoke = method != null ? method.invoke(getClass(), null) : null;
+                if (objInvoke != null) {
+                    Method method2 = (Method) o_0008.f233O_0003;
+                    Object objInvoke2 = method2 != null ? method2.invoke(objInvoke, null) : null;
+                    if (objInvoke2 != null) {
+                        Method method3 = (Method) o_0008.f234O_0006;
+                        Object objInvoke3 = method3 != null ? method3.invoke(objInvoke2, null) : null;
+                        if (objInvoke3 instanceof String) {
+                            str = (String) objInvoke3;
+                        }
                     }
                 }
+            } catch (Exception unused3) {
             }
         }
         if (str == null) {
@@ -91,7 +94,7 @@ public abstract class O_0001 implements kotlin.coroutines.O_0008, O_0006, Serial
         return new StackTraceElement(strC, o_0005.m(), o_0005.f(), i);
     }
 
-    public abstract Object invokeSuspend(Object obj);
+    public abstract Object invokeSuspend(Object obj) throws Throwable;
 
     @Override // kotlin.coroutines.O_0008
     public final void resumeWith(Object obj) {
@@ -112,7 +115,17 @@ public abstract class O_0001 implements kotlin.coroutines.O_0008, O_0006, Serial
             }
             o_0001.releaseIntercepted();
             if (!(o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001 instanceof O_0001)) {
-                o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001.resumeWith(obj);
+                try {
+                    o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001.resumeWith(obj);
+                } catch (Throwable th2) {
+                    if (th2 instanceof RuntimeException) {
+                        throw (RuntimeException) th2;
+                    }
+                    if (th2 instanceof Error) {
+                        throw (Error) th2;
+                    }
+                    throw new RuntimeException(th2);
+                }
                 return;
             }
             o_0008 = o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001;

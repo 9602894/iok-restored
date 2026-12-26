@@ -21,7 +21,7 @@ public abstract class O_0021 extends O_0007 {
     public volatile int f3767O_0007;
 
     static {
-        Throwable th;
+        Throwable th = null;
         p_0047.O_0001 o_0018;
         try {
             o_0018 = new O_0022(AtomicReferenceFieldUpdater.newUpdater(O_0021.class, Set.class, "O_0010"), AtomicIntegerFieldUpdater.newUpdater(O_0021.class, "O_0007"));

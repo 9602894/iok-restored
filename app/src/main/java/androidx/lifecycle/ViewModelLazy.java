@@ -48,9 +48,9 @@ public final class ViewModelLazy<VM extends ViewModel> implements p_0048.O_0003 
         O_0007.O_0005(factoryProducer, "factoryProducer");
         O_0007.O_0005(extrasProducer, "extrasProducer");
         this.viewModelClass = viewModelClass;
-        this.storeProducer = storeProducer;
-        this.factoryProducer = factoryProducer;
-        this.extrasProducer = extrasProducer;
+        this.storeProducer = (Function0) storeProducer;
+        this.factoryProducer = (Function0) factoryProducer;
+        this.extrasProducer = (Function0) extrasProducer;
     }
 
     @Override // p_0048.O_0003

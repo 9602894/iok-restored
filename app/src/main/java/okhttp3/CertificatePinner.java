@@ -132,7 +132,7 @@ public final class CertificatePinner {
         }
         CertificateChainCleaner certificateChainCleaner = this.certificateChainCleaner;
         if (certificateChainCleaner != null) {
-            list = certificateChainCleaner.clean(list, str);
+            try { list = certificateChainCleaner.clean(list, str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         int size = list.size();
         for (int i = 0; i < size; i++) {
@@ -180,7 +180,7 @@ public final class CertificatePinner {
             sb.append("\n    ");
             sb.append(pin2);
         }
-        throw new SSLPeerUnverifiedException(sb.toString());
+        try { throw new SSLPeerUnverifiedException(sb.toString()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public boolean equals(@Nullable Object obj) {

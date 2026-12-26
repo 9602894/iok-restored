@@ -172,7 +172,17 @@ public final class O_0022 implements p_0104.O_0003 {
     }
 
     @Override // p_0104.O_0003
-    public final void O_0003(int i, String str) throws IOException {
+    public final void O_0003(int i, String str) {
+        try {
+            O_0003Impl(i, str);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void O_0003Impl(int i, String str) throws IOException {
         Object obj;
         org.eclipse.jetty.http.O_0017 o_0017;
         org.eclipse.jetty.http.O_0017 o_00172;
@@ -284,7 +294,7 @@ public final class O_0022 implements p_0104.O_0003 {
         }
         O_0009 o_0009 = this.f1932O_0001;
         if (o_0009.f1878O_0015 == null) {
-            o_0009.f1878O_0015 = new O_0003(o_0009);
+            try { o_0009.f1878O_0015 = new O_0003(o_0009); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         O_0003 o_0003 = o_0009.f1878O_0015;
         this.f1938O_0008 = 1;
@@ -310,7 +320,17 @@ public final class O_0022 implements p_0104.O_0003 {
     }
 
     @Override // p_0104.O_0003
-    public final void O_0009(int i) throws IOException {
+    public final void O_0009(int i) {
+        try {
+            O_0009Impl(i);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void O_0009Impl(int i) throws IOException {
         O_0009 o_0009 = this.f1932O_0001;
         if (i == -1) {
             o_0009.f1726O_0002.close();
@@ -400,7 +420,17 @@ public final class O_0022 implements p_0104.O_0003 {
     }
 
     @Override // p_0104.O_0003
-    public final void O_0013(String str) throws org.eclipse.jetty.http.O_0005 {
+    public final void O_0013(String str) {
+        try {
+            O_0013Impl(str);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void O_0013Impl(String str) throws org.eclipse.jetty.http.O_0005 {
         String strO_0022;
         int iLastIndexOf;
         org.eclipse.jetty.http.O_0021 o_0021;

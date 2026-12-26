@@ -10,7 +10,7 @@ import kotlin.jvm.internal.O_0012;
 import kotlin.jvm.internal.O_0015;
 
 /* JADX INFO: loaded from: classes.dex */
-public final class Transformations<Y> {
+public final class Transformations {
 
     /* JADX INFO: Add missing generic type declarations: [X] */
     /* JADX INFO: renamed from: androidx.lifecycle.Transformations$distinctUntilChanged$1, reason: invalid class name */
@@ -28,18 +28,19 @@ public final class Transformations<Y> {
         /* JADX WARN: Multi-variable type inference failed */
 
         /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-        public final void invoke2(X x) {
+        public final O_0013 invoke(X x) {
             X value = this.$outputLiveData.getValue();
             if (this.$firstTime.element || ((value == null && x != null) || !(value == null || value.equals(x)))) {
                 this.$firstTime.element = false;
                 this.$outputLiveData.setValue(x);
             }
+                    return O_0013.f1681O_0001;
         }
     }
 
     /* JADX INFO: Add missing generic type declarations: [X] */
     /* JADX INFO: renamed from: androidx.lifecycle.Transformations$map$1, reason: invalid class name and case insensitive filesystem */
-    public static final class C00431<X> extends O_0012 implements Function1<X, O_0013> {
+    public static final class C00431<X, Y> extends O_0012 implements Function1<X, O_0013> {
         final /* synthetic */ MediatorLiveData<Y> $result;
         final /* synthetic */ Function1<X, Y> $transform;
 
@@ -54,8 +55,9 @@ public final class Transformations<Y> {
 
         /* JADX WARN: Type inference incomplete: some casts might be missing */
         /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-        public final void invoke2(X x) {
+        public final O_0013 invoke(X x) {
             this.$result.setValue((Y) this.$transform.invoke(x));
+                    return O_0013.f1681O_0001;
         }
     }
 
@@ -72,9 +74,10 @@ public final class Transformations<Y> {
         }
 
 
-        /* JADX INFO: renamed from: invoke, reason: collision with other method in class */
-        public final void m44invoke(Object obj) {
+        @Override // kotlin.jvm.functions.Function1
+        public final O_0013 invoke(Object obj) {
             this.$result.setValue(this.$mapFunction.apply(obj));
+            return O_0013.f1681O_0001;
         }
     }
 
@@ -130,7 +133,7 @@ public final class Transformations<Y> {
             @Override // androidx.lifecycle.Observer
             public void onChanged(X x) {
                 LiveData<Y> liveData2 = (LiveData) transform.invoke(x);
-                Object obj = this.liveData;
+                LiveData<Y> obj = this.liveData;
                 if (obj == liveData2) {
                     return;
                 }

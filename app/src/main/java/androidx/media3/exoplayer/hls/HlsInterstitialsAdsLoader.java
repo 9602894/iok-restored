@@ -319,7 +319,7 @@ public final class HlsInterstitialsAdsLoader implements AdsLoader {
             HlsInterstitialsAdsLoader.this.notifyListeners(new Consumer() { // from class: androidx.media3.exoplayer.hls.O_0005
                 @Override // androidx.media3.common.util.Consumer
                 public final void accept(Object obj) {
-                    HlsInterstitialsAdsLoader.this.lambda$handleAssetResolutionFailed$1(iOException, z, (HlsInterstitialsAdsLoader.Listener) obj);
+                    LoaderCallback.this.lambda$handleAssetResolutionFailed$1(iOException, z, (HlsInterstitialsAdsLoader.Listener) obj);
                 }
             });
             maybeContinueAssetResolution();
@@ -350,11 +350,6 @@ public final class HlsInterstitialsAdsLoader implements AdsLoader {
                 jMsToUs = unresolvedAssetListWindowPositionForContentPositionUs;
             }
             hlsInterstitialsAdsLoader.maybeExecuteOrSetNextAssetListResolutionMessage(obj, currentTimeline, currentMediaItemIndex, jMsToUs);
-        }
-
-        // androidx.media3.exoplayer.upstream.Loader.Callback
-        public final /* synthetic */ void onLoadStarted(Loader.Loadable loadable, long j, long j2, int i) {
-            androidx.media3.exoplayer.upstream.O_0007.O_0001(this, loadable, j, j2, i);
         }
 
         @Override // androidx.media3.exoplayer.upstream.Loader.Callback
@@ -752,7 +747,7 @@ public final class HlsInterstitialsAdsLoader implements AdsLoader {
     @Nullable
     private RunnableAtPosition getNextAssetResolution(Object obj, long j) {
         final TreeMap treeMap = (TreeMap) Assertions.checkNotNull(this.unresolvedAssetLists.get(obj));
-        for (final Long l : (Long) treeMap.keySet()) {
+        for (final Long l : (Iterable<Long>) (Iterable) treeMap.keySet()) {
             if (treeMap.size() == 1 || j <= l.longValue()) {
                 final AssetListData assetListData = (AssetListData) Assertions.checkNotNull((AssetListData) treeMap.get(l));
                 return new RunnableAtPosition(l.longValue(), assetListData.targetDurationUs, new Runnable() { // from class: androidx.media3.exoplayer.hls.O_0002

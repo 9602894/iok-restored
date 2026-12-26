@@ -14,6 +14,8 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Objects;
+import androidx.media3.exoplayer.source.ClippingMediaSource.IllegalClippingException;
+import androidx.media3.exoplayer.source.MergingMediaSource.IllegalMergeException;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi

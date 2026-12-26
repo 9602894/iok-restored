@@ -487,7 +487,7 @@ public class C0017 {
     /* JADX INFO: renamed from: ۡۧۨۥ, reason: not valid java name and contains not printable characters */
     public static int m706(Object obj, Object obj2) {
         if (m696() > 0) {
-            return ((JSONObject) obj).getInt((String) obj2);
+            try { return ((JSONObject) obj).getInt((String) obj2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return 0;
     }
@@ -673,7 +673,7 @@ public class C0017 {
     /* JADX INFO: renamed from: ۨ۟ۤۦ, reason: not valid java name and contains not printable characters */
     public static JSONObject m730(Object obj, Object obj2, int i) {
         if (C0014.m223() >= 0) {
-            return ((JSONObject) obj).put((String) obj2, i);
+            try { return ((JSONObject) obj).put((String) obj2, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return null;
     }

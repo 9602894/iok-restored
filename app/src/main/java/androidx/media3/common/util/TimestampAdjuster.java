@@ -152,7 +152,7 @@ public final class TimestampAdjuster {
                 }
             }
         } catch (Throwable th) {
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

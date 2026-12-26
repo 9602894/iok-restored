@@ -233,7 +233,6 @@ class DefaultSpecialEffectsController extends SpecialEffectsController {
                             container.post(new Runnable() { // from class: androidx.fragment.app.DefaultSpecialEffectsController.4.1
                                 @Override // java.lang.Runnable
                                 public void run() {
-                                    AnonymousClass4 anonymousClass4 = AnonymousClass4.this;
                                     container.endViewTransition(view3);
                                     animationInfo.completeSpecialEffect();
                                 }
@@ -367,7 +366,7 @@ class DefaultSpecialEffectsController extends SpecialEffectsController {
                     sharedElementTargetNames = arrayList8;
                 }
                 ArrayList<String> sharedElementTargetNames2 = operation2.getFragment().getSharedElementTargetNames();
-                if (z == 0) {
+                if (!z) {
                     enterTransitionCallback = operation.getFragment().getExitTransitionCallback();
                     exitTransitionCallback = operation2.getFragment().getEnterTransitionCallback();
                 } else {

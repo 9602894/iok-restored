@@ -98,7 +98,7 @@ public final class UriUtil {
     }
 
     private static String removeDotSegments(StringBuilder sb, int i, int i2) {
-        int i3;
+        int i3 = 0;
         int iLastIndexOf;
         if (i >= i2) {
             return sb.toString();

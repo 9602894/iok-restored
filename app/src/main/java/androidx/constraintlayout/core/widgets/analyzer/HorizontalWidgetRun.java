@@ -292,9 +292,9 @@ public class HorizontalWidgetRun extends WidgetRun {
         int limitedDimension;
         int i;
         int limitedDimension2;
-        float f;
-        float dimensionRatio;
-        int dimensionRatio2;
+        float f = 0;
+        float dimensionRatio = 0;
+        int dimensionRatio2 = 0;
         int i2 = AnonymousClass1.$SwitchMap$androidx$constraintlayout$core$widgets$analyzer$WidgetRun$RunType[this.mRunType.ordinal()];
         if (i2 == 1) {
             updateRunStart(dependency);

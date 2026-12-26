@@ -187,7 +187,7 @@ class OpReorderer {
     /* JADX WARN: Code duplicated, block: B:22:0x005b  */
     /* JADX WARN: Code duplicated, block: B:24:? A[RETURN, SYNTHETIC] */
     public void swapMoveUpdate(List<AdapterHelper.UpdateOp> list, int i, AdapterHelper.UpdateOp updateOp, int i2, AdapterHelper.UpdateOp updateOp2) {
-        AdapterHelper.UpdateOp updateOpObtainUpdateOp;
+        AdapterHelper.UpdateOp updateOpObtainUpdateOp = null;
         int i3;
         int i4;
         int i5;

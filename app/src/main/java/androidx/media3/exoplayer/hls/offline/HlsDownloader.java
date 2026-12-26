@@ -97,7 +97,7 @@ public final class HlsDownloader extends SegmentDownloader<HlsPlaylist> {
     }
 
     @Override // androidx.media3.exoplayer.offline.SegmentDownloader
-    public List<SegmentDownloader.Segment> getSegments(DataSource dataSource, HlsPlaylist hlsPlaylist, boolean z) throws IOException {
+    public List<SegmentDownloader.Segment> getSegments(DataSource dataSource, HlsPlaylist hlsPlaylist, boolean z) throws IOException, InterruptedException {
         Iterator it;
         HlsDownloader hlsDownloader;
         HlsDownloader hlsDownloader2;
@@ -117,7 +117,7 @@ public final class HlsDownloader extends SegmentDownloader<HlsPlaylist> {
             try {
                 HlsMediaPlaylist hlsMediaPlaylist = (HlsMediaPlaylist) hlsDownloader3.getManifest(dataSource, dataSpec, z);
                 List<HlsMediaPlaylist.Segment> list = hlsMediaPlaylist.segments;
-                long j = z == 0 ? hlsDownloader3.startPositionUs : 0L;
+                long j = !z ? hlsDownloader3.startPositionUs : 0L;
                 long j2 = z ? C.TIME_UNSET : hlsDownloader3.durationUs;
                 HlsMediaPlaylist.Segment segment = null;
                 int i = 0;

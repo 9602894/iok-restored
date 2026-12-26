@@ -39,7 +39,7 @@ public final class O_0011 implements p_0004.O_0008 {
             } finally {
                 o_0008.O_0010(bArr);
             }
-        } catch (O_0013 unused) {
+        } catch (Exception unused) {
             return -1;
         }
     }
@@ -50,21 +50,23 @@ public final class O_0011 implements p_0004.O_0008 {
             if (iO_0003 == 65496) {
                 return ImageHeaderParser$ImageType.JPEG;
             }
-            int iO_0009 = (iO_0003 << 8) | o_0004.O_0009();
+            int iO_0009 = 0;
+            try { iO_0009 = (iO_0003 << 8) | o_0004.O_0009(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (iO_0009 == 4671814) {
                 return ImageHeaderParser$ImageType.GIF;
             }
-            int iO_00092 = (iO_0009 << 8) | o_0004.O_0009();
+            int iO_00092 = 0;
+            try { iO_00092 = (iO_0009 << 8) | o_0004.O_0009(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (iO_00092 == -1991225785) {
-                o_0004.skip(21L);
+                try { o_0004.skip(21L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 try {
-                    return o_0004.O_0009() >= 3 ? ImageHeaderParser$ImageType.PNG_A : ImageHeaderParser$ImageType.PNG;
-                } catch (O_0013 unused) {
+                    try { return o_0004.O_0009() >= 3 ? ImageHeaderParser$ImageType.PNG_A : ImageHeaderParser$ImageType.PNG; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                } catch (Exception unused) {
                     return ImageHeaderParser$ImageType.PNG;
                 }
             }
             if (iO_00092 == 1380533830) {
-                o_0004.skip(4L);
+                try { o_0004.skip(4L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 if (((o_0004.O_0003() << 16) | o_0004.O_0003()) != 1464156752) {
                     return ImageHeaderParser$ImageType.UNKNOWN;
                 }
@@ -77,11 +79,12 @@ public final class O_0011 implements p_0004.O_0008 {
                     if (i != 76) {
                         return ImageHeaderParser$ImageType.WEBP;
                     }
-                    o_0004.skip(4L);
-                    return (o_0004.O_0009() & 8) != 0 ? ImageHeaderParser$ImageType.WEBP_A : ImageHeaderParser$ImageType.WEBP;
+                    try { o_0004.skip(4L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    try { return (o_0004.O_0009() & 8) != 0 ? ImageHeaderParser$ImageType.WEBP_A : ImageHeaderParser$ImageType.WEBP; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
-                o_0004.skip(4L);
-                short sO_0009 = o_0004.O_0009();
+                try { o_0004.skip(4L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                short sO_0009 = 0;
+                try { sO_0009 = o_0004.O_0009(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 if ((sO_0009 & 2) != 0) {
                     return ImageHeaderParser$ImageType.ANIMATED_WEBP;
                 }
@@ -96,7 +99,7 @@ public final class O_0011 implements p_0004.O_0008 {
             }
             int i2 = 0;
             boolean z = iO_00033 == 1635150182;
-            o_0004.skip(4L);
+            try { o_0004.skip(4L); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             int i3 = iO_00092 - 16;
             if (i3 % 4 == 0) {
                 while (i2 < 5 && i3 > 0) {
@@ -112,7 +115,7 @@ public final class O_0011 implements p_0004.O_0008 {
                 }
             }
             return z ? ImageHeaderParser$ImageType.AVIF : ImageHeaderParser$ImageType.UNKNOWN;
-        } catch (O_0013 unused2) {
+        } catch (Exception unused2) {
             return ImageHeaderParser$ImageType.UNKNOWN;
         }
     }
@@ -123,14 +126,15 @@ public final class O_0011 implements p_0004.O_0008 {
         long j;
         long jSkip;
         do {
-            short sO_00092 = o_0004.O_0009();
+            short sO_00092 = 0;
+            try { sO_00092 = o_0004.O_0009(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (sO_00092 != 255) {
                 if (Log.isLoggable("DfltImageHeaderParser", 3)) {
                     Log.d("DfltImageHeaderParser", "Unknown segmentId=" + ((int) sO_00092));
                 }
                 return -1;
             }
-            sO_0009 = o_0004.O_0009();
+            try { sO_0009 = o_0004.O_0009(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (sO_0009 == 218) {
                 return -1;
             }
@@ -145,7 +149,7 @@ public final class O_0011 implements p_0004.O_0008 {
                 return iO_0003;
             }
             j = iO_0003;
-            jSkip = o_0004.skip(j);
+            try { jSkip = o_0004.skip(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } while (jSkip == j);
         if (Log.isLoggable("DfltImageHeaderParser", 3)) {
             StringBuilder sbO_0016 = p_0008.O_0001.O_0016(sO_0009, iO_0003, "Unable to skip enough data, type: ", ", wanted to skip: ", ", but actually skipped: ");
@@ -157,7 +161,8 @@ public final class O_0011 implements p_0004.O_0008 {
 
     public static int O_0010(O_0004 o_0004, byte[] bArr, int i) {
         ByteOrder byteOrder;
-        int i2 = o_0004.read(bArr, i);
+        int i2 = 0;
+        try { i2 = o_0004.read(bArr, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (i2 != i) {
             if (Log.isLoggable("DfltImageHeaderParser", 3)) {
                 Log.d("DfltImageHeaderParser", "Unable to read exif segment data, length: " + i + ", actually read: " + i2);
@@ -248,7 +253,17 @@ public final class O_0011 implements p_0004.O_0008 {
     }
 
     @Override // p_0004.O_0008
-    public final ImageHeaderParser$ImageType O_0002(InputStream inputStream) throws Throwable {
+    public final ImageHeaderParser$ImageType O_0002(InputStream inputStream) {
+        try {
+            return O_0002Impl(inputStream);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private ImageHeaderParser$ImageType O_0002Impl(InputStream inputStream) throws Throwable {
         return O_0009(new p_0050.O_0001(inputStream, 8));
     }
 

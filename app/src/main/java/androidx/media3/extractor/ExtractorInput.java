@@ -2,13 +2,14 @@ package androidx.media3.extractor;
 
 import androidx.media3.common.DataReader;
 import androidx.media3.common.util.UnstableApi;
+import java.io.IOException;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi
 public interface ExtractorInput extends DataReader {
-    void advancePeekPosition(int i) throws InterruptedIOException;
+    void advancePeekPosition(int i) throws IOException;
 
-    boolean advancePeekPosition(int i, boolean z) throws InterruptedIOException;
+    boolean advancePeekPosition(int i, boolean z) throws IOException;
 
     long getLength();
 
@@ -16,26 +17,26 @@ public interface ExtractorInput extends DataReader {
 
     long getPosition();
 
-    int peek(byte[] bArr, int i, int i2) throws InterruptedIOException;
+    int peek(byte[] bArr, int i, int i2) throws IOException;
 
-    void peekFully(byte[] bArr, int i, int i2);
+    void peekFully(byte[] bArr, int i, int i2) throws IOException;
 
-    boolean peekFully(byte[] bArr, int i, int i2, boolean z);
+    boolean peekFully(byte[] bArr, int i, int i2, boolean z) throws IOException;
 
     @Override // androidx.media3.common.DataReader
-    int read(byte[] bArr, int i, int i2) throws InterruptedIOException;
+    int read(byte[] bArr, int i, int i2) throws IOException;
 
-    void readFully(byte[] bArr, int i, int i2) throws InterruptedIOException;
+    void readFully(byte[] bArr, int i, int i2) throws IOException;
 
-    boolean readFully(byte[] bArr, int i, int i2, boolean z) throws InterruptedIOException;
+    boolean readFully(byte[] bArr, int i, int i2, boolean z) throws IOException;
 
     void resetPeekPosition();
 
-    <E extends Throwable> void setRetryPosition(long j, E e);
+    <E extends Throwable> void setRetryPosition(long j, E e) throws E;
 
-    int skip(int i) throws InterruptedIOException;
+    int skip(int i) throws IOException;
 
-    void skipFully(int i) throws InterruptedIOException;
+    void skipFully(int i) throws IOException;
 
-    boolean skipFully(int i, boolean z) throws InterruptedIOException;
+    boolean skipFully(int i, boolean z) throws IOException;
 }

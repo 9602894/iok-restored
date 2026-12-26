@@ -53,7 +53,7 @@ public final class O_0002 implements p_0004.O_0015 {
                     if (o_0008 != null) {
                         try {
                             o_0003 = new com.bumptech.glide.load.data.O_0003(fileOutputStream, o_0008);
-                        } catch (IOException e) {
+                        } catch (Exception e) {
                             
                             o_0003 = fileOutputStream;
                             if (Log.isLoggable("BitmapEncoder", 3)) {
@@ -92,7 +92,7 @@ public final class O_0002 implements p_0004.O_0015 {
                 if (Log.isLoggable("BitmapEncoder", 2)) {
                     Log.v("BitmapEncoder", "Compressed with type: " + compressFormat + " of size " + p_0032.O_0016.O_0003(bitmap) + " in " + p_0032.O_0012.O_0001(jElapsedRealtimeNanos) + ", options format: " + o_0013.O_0003(o_0014) + ", hasAlpha: " + bitmap.hasAlpha());
                 }
-                return z;
+                return z = null;
             } catch (Throwable th2) {
             }
         } catch (Throwable th3) {

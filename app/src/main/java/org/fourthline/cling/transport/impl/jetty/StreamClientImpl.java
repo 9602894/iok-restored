@@ -156,7 +156,7 @@ public class StreamClientImpl extends AbstractStreamClient<StreamClientConfigura
                 }
                 try {
                     streamResponseMessage.setBodyCharacters(responseContentBytes);
-                } catch (UnsupportedEncodingException e) {
+                } catch (Exception e) {
                     throw new RuntimeException("Unsupported character encoding: " + e, e);
                 }
             } else if (responseContentBytes != null && responseContentBytes.length > 0) {

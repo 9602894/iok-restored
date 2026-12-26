@@ -197,69 +197,41 @@ public class a {
     }
 
     public static String a(File file) {
-        FileInputStream fileInputStream;
-        int i;
         char[] cArr = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'};
         char[] cArr2 = new char[32];
-        FileInputStream fileInputStream2 = null;
+        FileInputStream fileInputStream = null;
         try {
             MessageDigest messageDigest = MessageDigest.getInstance("MD5");
             fileInputStream = new FileInputStream(file);
-            try {
-                try {
-                    byte[] bArr = new byte[8192];
-                    while (true) {
-                        int i2 = fileInputStream.read(bArr);
-                        if (i2 == -1) {
-                            break;
-                        }
-                        messageDigest.update(bArr, 0, i2);
-                        th = th;
-                        fileInputStream2 = fileInputStream;
-                        if (fileInputStream2 != null) {
-                            try {
-                                fileInputStream2.close();
-                            } catch (IOException e) {
-                                e.printStackTrace();
-                            }
-                        }
-                        throw th;
-                    }
-                    byte[] bArrDigest = messageDigest.digest();
-                    int i3 = 0;
-                    for (i = 0; i < 16; i++) {
-                        byte b = bArrDigest[i];
-                        int i4 = i3 + 1;
-                        cArr2[i3] = cArr[(b >>> 4) & 15];
-                        i3 += 2;
-                        cArr2[i4] = cArr[b & 15];
-                    }
-                    String str = new String(cArr2);
-                    try {
-                        fileInputStream.close();
-                    } catch (IOException e2) {
-                        e2.printStackTrace();
-                    }
-                    return str;
-                } catch (Throwable th) {
-                    fileInputStream2 = fileInputStream;
+            byte[] bArr = new byte[8192];
+            while (true) {
+                int i2 = fileInputStream.read(bArr);
+                if (i2 == -1) {
+                    break;
                 }
-            } catch (Exception e3) {
-                
-                e3.printStackTrace();
-                if (fileInputStream != null) {
-                    try {
-                        fileInputStream.close();
-                    } catch (IOException e4) {
-                        e4.printStackTrace();
-                    }
-                }
-                return null;
+                messageDigest.update(bArr, 0, i2);
             }
-        } catch (Exception e5) {
-            fileInputStream = null;
-        } catch (Throwable th2) {
-            
+            byte[] bArrDigest = messageDigest.digest();
+            int i3 = 0;
+            for (int i = 0; i < 16; i++) {
+                byte b = bArrDigest[i];
+                int i4 = i3 + 1;
+                cArr2[i3] = cArr[(b >>> 4) & 15];
+                i3 += 2;
+                cArr2[i4] = cArr[b & 15];
+            }
+            return new String(cArr2);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        } finally {
+            if (fileInputStream != null) {
+                try {
+                    fileInputStream.close();
+                } catch (IOException e2) {
+                    e2.printStackTrace();
+                }
+            }
         }
     }
 

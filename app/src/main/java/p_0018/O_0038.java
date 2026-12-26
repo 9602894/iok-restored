@@ -46,4 +46,9 @@ public final class O_0038 implements O_0021 {
                 return this.f538O_0002.O_0002(new O_0012((URL) obj), i, i2, o_0013);
         }
     }
+
+    @Override // p_0018.O_0021
+    public final boolean O_0001(Object obj) {
+        return this.f538O_0002.O_0001(obj);
+    }
 }

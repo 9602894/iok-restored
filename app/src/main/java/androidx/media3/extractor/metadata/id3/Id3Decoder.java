@@ -258,6 +258,7 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
         if (z5) {
             iRemoveUnsynchronization = removeUnsynchronization(parsableByteArray, iRemoveUnsynchronization);
         }
+        Throwable e = null;
         try {
             if (unsignedByte == 84 && unsignedByte2 == 88 && unsignedByte3 == 88 && (i == 2 || unsignedByte4 == 88)) {
                 id3FrameDecodeBinaryFrame = decodeTxxxFrame(parsableByteArray, iRemoveUnsynchronization);
@@ -336,10 +337,10 @@ public final class Id3Decoder extends SimpleMetadataDecoder {
             }
             parsableByteArray.setPosition(i3);
             id3Frame = id3FrameDecodeBinaryFrame;
-            e = null;
-        } catch (Exception e) {
-        } catch (OutOfMemoryError e2) {
-            
+        } catch (Exception e2) {
+            e = e2;
+        } catch (OutOfMemoryError e3) {
+            e = e3;
         } finally {
             parsableByteArray.setPosition(i3);
         }

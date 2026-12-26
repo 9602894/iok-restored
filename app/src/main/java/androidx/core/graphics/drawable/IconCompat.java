@@ -554,6 +554,7 @@ public class IconCompat extends CustomVersionedParcelable {
             default:
                 return null;
         }
+        return null;
     }
 
     private static String typeToString(int i) {

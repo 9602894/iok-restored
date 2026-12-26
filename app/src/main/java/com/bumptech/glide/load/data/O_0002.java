@@ -88,9 +88,9 @@ public abstract class O_0002 implements O_0005 {
 
     public abstract void O_0009(Object obj) throws IOException;
 
-    public abstract Object O_0008(AssetManager assetManager, String str);
+    public Object O_0008(AssetManager assetManager, String str) throws IOException { throw new IOException("Not supported"); }
 
-    public abstract Object O_0010(Uri uri, ContentResolver contentResolver) throws FileNotFoundException;
+    public Object O_0010(Uri uri, ContentResolver contentResolver) throws FileNotFoundException { throw new FileNotFoundException("Not supported"); }
 
     @Override // com.bumptech.glide.load.data.O_0005
     public final void cancel() {

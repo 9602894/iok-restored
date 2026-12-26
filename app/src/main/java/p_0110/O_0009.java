@@ -125,7 +125,7 @@ public abstract class O_0009 {
         long jNextLong;
         long j3;
         long jNextBits;
-        int iNextInt;
+        int iNextInt = 0;
         if (j2 <= j) {
             throw new IllegalArgumentException(com.bumptech.glide.O_0006.O_0001(Long.valueOf(j), Long.valueOf(j2)).toString());
         }

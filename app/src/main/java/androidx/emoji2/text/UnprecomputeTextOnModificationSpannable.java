@@ -40,7 +40,7 @@ class UnprecomputeTextOnModificationSpannable implements Spannable {
     public static class PrecomputedTextDetector_28 extends PrecomputedTextDetector {
         @Override // androidx.emoji2.text.UnprecomputeTextOnModificationSpannable.PrecomputedTextDetector
         public boolean isPrecomputedText(CharSequence charSequence) {
-            return O_0003.O_0014(charSequence) || (charSequence instanceof PrecomputedTextCompat);
+            return (charSequence instanceof android.text.PrecomputedText) || (charSequence instanceof PrecomputedTextCompat);
         }
     }
 

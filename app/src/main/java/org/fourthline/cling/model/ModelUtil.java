@@ -16,7 +16,7 @@ public class ModelUtil {
     static {
         boolean z = true;
         boolean z2 = false;
-        ANDROID_RUNTIME = Thread.currentThread().getContextClassLoader().loadClass("android.os.Build").getField("ID").get(null) != null;
+        try { ANDROID_RUNTIME = Thread.currentThread().getContextClassLoader().loadClass("android.os.Build").getField("ID").get(null) != null; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         try {
             String str = (String) Thread.currentThread().getContextClassLoader().loadClass("android.os.Build").getField("PRODUCT").get(null);
             if (!"google_sdk".equals(str) && !"sdk".equals(str)) {

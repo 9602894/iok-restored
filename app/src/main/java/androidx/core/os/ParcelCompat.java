@@ -198,7 +198,7 @@ public final class ParcelCompat {
     @NonNull
     @RequiresApi(api = 29)
     public static <T> List<T> readParcelableList(@NonNull Parcel parcel, @NonNull List<T> list, @Nullable ClassLoader classLoader, @NonNull Class<T> cls) {
-        return Build.VERSION.SDK_INT >= 34 ? Api33Impl.readParcelableList(parcel, list, classLoader, cls) : Api29Impl.readParcelableList(parcel, list, classLoader);
+        return Build.VERSION.SDK_INT >= 34 ? Api33Impl.readParcelableList(parcel, list, classLoader, cls) : (List<T>) Api29Impl.readParcelableList(parcel, (List) list, classLoader);
     }
 
     @Nullable

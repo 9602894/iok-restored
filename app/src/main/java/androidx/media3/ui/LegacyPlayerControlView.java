@@ -1136,20 +1136,16 @@ public class LegacyPlayerControlView extends FrameLayout {
         this.updateProgressAction = new Runnable() { // from class: androidx.media3.ui.O_0002
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ LegacyPlayerControlView f2765O_0002;
 
-            {
-                this.f2765O_0002 = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 switch (i2) {
                     case 0:
-                        this.f2765O_0002.updateProgress();
+                        LegacyPlayerControlView.this.updateProgress();
                         break;
                     default:
-                        this.f2765O_0002.hide();
+                        LegacyPlayerControlView.this.hide();
                         break;
                 }
             }
@@ -1158,20 +1154,16 @@ public class LegacyPlayerControlView extends FrameLayout {
         this.hideAction = new Runnable() { // from class: androidx.media3.ui.O_0002
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ LegacyPlayerControlView f2765O_0002;
 
-            {
-                this.f2765O_0002 = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 switch (i3) {
                     case 0:
-                        this.f2765O_0002.updateProgress();
+                        LegacyPlayerControlView.this.updateProgress();
                         break;
                     default:
-                        this.f2765O_0002.hide();
+                        LegacyPlayerControlView.this.hide();
                         break;
                 }
             }

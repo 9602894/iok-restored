@@ -358,7 +358,7 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device<DI, D, 
         if (dArr != null) {
             for (D d : dArr) {
                 if (d != null) {
-                    d.setParentDevice(this);
+                    d.setParentDevice((D) this);
                     z2 = false;
                 }
             }

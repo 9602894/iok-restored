@@ -192,7 +192,7 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
                 }
                 this.activeRunnables.add(runnableFutureTask);
             } catch (Throwable th) {
-                throw th;
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }
@@ -265,17 +265,23 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
         throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.offline.SegmentDownloader.download(androidx.media3.exoplayer.offline.Downloader$ProgressListener):void");
     }
 
-    public final <T> T execute(RunnableFutureTask<T, ?> runnableFutureTask, boolean z) throws Throwable {
+    public final <T> T execute(RunnableFutureTask<T, ?> runnableFutureTask, boolean z) throws IOException, InterruptedException {
         if (z) {
             runnableFutureTask.run();
             try {
                 return runnableFutureTask.get();
-            } catch (ExecutionException e) {
+            } catch (Exception e) {
                 Throwable th = (Throwable) Assertions.checkNotNull(e.getCause());
                 if (th instanceof IOException) {
                     throw ((IOException) th);
                 }
-                Util.sneakyThrow(e);
+                if (th instanceof RuntimeException) {
+                    throw ((RuntimeException) th);
+                }
+                if (th instanceof Error) {
+                    throw ((Error) th);
+                }
+                throw new IllegalStateException(th);
             }
         }
         while (!this.isCanceled) {
@@ -290,14 +296,20 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
                 runnableFutureTask.blockUntilFinished();
                 removeActiveRunnable((RunnableFutureTask<?, ?>) runnableFutureTask);
                 return t;
-            } catch (ExecutionException e2) {
+            } catch (Exception e2) {
                 try {
                     Throwable th2 = (Throwable) Assertions.checkNotNull(e2.getCause());
                     if (!(th2 instanceof PriorityTaskManager.PriorityTooLowException)) {
                         if (th2 instanceof IOException) {
                             throw ((IOException) th2);
                         }
-                        Util.sneakyThrow(e2);
+                        if (th2 instanceof RuntimeException) {
+                            throw ((RuntimeException) th2);
+                        }
+                        if (th2 instanceof Error) {
+                            throw ((Error) th2);
+                        }
+                        throw new IllegalStateException(th2);
                     }
                     runnableFutureTask.blockUntilFinished();
                     removeActiveRunnable((RunnableFutureTask<?, ?>) runnableFutureTask);
@@ -311,7 +323,7 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
         throw new InterruptedException();
     }
 
-    public final M getManifest(final DataSource dataSource, final DataSpec dataSpec, boolean z) {
+    public final M getManifest(final DataSource dataSource, final DataSpec dataSpec, boolean z) throws IOException, InterruptedException {
         return (M) execute(new RunnableFutureTask<M, IOException>() { // from class: androidx.media3.exoplayer.offline.SegmentDownloader.1
             @Override // androidx.media3.common.util.RunnableFutureTask
             public M doWork() {
@@ -320,7 +332,7 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
         }, z);
     }
 
-    public abstract List<Segment> getSegments(DataSource dataSource, M m, boolean z) throws IOException;
+    public abstract List<Segment> getSegments(DataSource dataSource, M m, boolean z) throws IOException, InterruptedException;
 
     @Override // androidx.media3.exoplayer.offline.Downloader
     public final void remove() {

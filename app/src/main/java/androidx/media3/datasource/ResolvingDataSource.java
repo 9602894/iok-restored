@@ -47,7 +47,7 @@ public final class ResolvingDataSource implements DataSource {
     }
 
     @Override // androidx.media3.datasource.DataSource
-    public void close() {
+    public void close() throws java.io.IOException {
         if (this.upstreamOpened) {
             this.upstreamOpened = false;
             this.upstreamDataSource.close();
@@ -73,11 +73,11 @@ public final class ResolvingDataSource implements DataSource {
     public long open(DataSpec dataSpec) {
         DataSpec dataSpecResolveDataSpec = this.resolver.resolveDataSpec(dataSpec);
         this.upstreamOpened = true;
-        return this.upstreamDataSource.open(dataSpecResolveDataSpec);
+        try { return this.upstreamDataSource.open(dataSpecResolveDataSpec); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.common.DataReader
     public int read(byte[] bArr, int i, int i2) {
-        return this.upstreamDataSource.read(bArr, i, i2);
+        try { return this.upstreamDataSource.read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

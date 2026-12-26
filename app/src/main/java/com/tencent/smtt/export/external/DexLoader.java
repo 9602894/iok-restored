@@ -10,7 +10,6 @@ import android.text.TextUtils;
 import android.util.Log;
 import com.tencent.smtt.utils.m;
 import dalvik.system.DexClassLoader;
-import dalvik.system.VMStack;
 import java.io.BufferedReader;
 import java.io.Closeable;
 import java.io.File;
@@ -45,7 +44,7 @@ public class DexLoader {
         public Class<?> loadClass(String str, boolean z) {
             ClassLoader parent;
             if (str == null) {
-                return super.loadClass(str, z);
+                try { return super.loadClass(str, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             for (String str2 : DexLoader.mPrivatePrefix) {
                 if (str.startsWith(str2)) {
@@ -57,14 +56,14 @@ public class DexLoader {
                         clsFindLoadedClass = findClass(str);
                     } catch (ClassNotFoundException unused) {
                     }
-                    return (clsFindLoadedClass != null || (parent = getParent()) == null) ? clsFindLoadedClass : parent.loadClass(str);
+                    try { return (clsFindLoadedClass != null || (parent = getParent()) == null) ? clsFindLoadedClass : parent.loadClass(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
-            return super.loadClass(str, z);
+            try { return super.loadClass(str, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
-    public DexLoader(Context context, String str, String str2) {
+    public DexLoader(Context context, String str, String str2) throws Throwable {
         this(context, new String[]{str}, str2);
     }
 
@@ -85,7 +84,7 @@ public class DexLoader {
     /* JADX WARN: Code duplicated, block: B:47:0x01f9  */
     /* JADX WARN: Code duplicated, block: B:57:0x0234  */
     private DexClassLoader createDexClassLoader(String str, String str2, String str3, ClassLoader classLoader, Context context) throws Throwable {
-        DexClassLoader dexClassLoader;
+        DexClassLoader dexClassLoader = null;
         DexClassLoader dexClassLoaderCreateDexClassLoader;
         ApplicationInfo applicationInfo;
         String privateDexFilePath;
@@ -387,7 +386,7 @@ public class DexLoader {
         }
     }
 
-    public DexLoader(Context context, String[] strArr, String str) {
+    public DexLoader(Context context, String[] strArr, String str) throws Throwable {
         this((String) null, context, strArr, str);
     }
 
@@ -426,13 +425,18 @@ public class DexLoader {
         }
     }
 
-    public DexLoader(String str, Context context, String[] strArr, String str2) {
+    public DexLoader(String str, Context context, String[] strArr, String str2) throws Throwable {
         this(str, context, strArr, str2, null);
     }
 
     public DexLoader(String str, Context context, String[] strArr, String str2, Map<String, Object> map) throws Throwable {
         initTbsSettings(map);
-        ClassLoader callingClassLoader = VMStack.getCallingClassLoader();
+        ClassLoader callingClassLoader = null;
+        try {
+            // dalvik.system.VMStack is a hidden API, not in android.jar: call it reflectively.
+            callingClassLoader = (ClassLoader) Class.forName("dalvik.system.VMStack").getMethod("getCallingClassLoader").invoke(null);
+        } catch (Throwable unused) {
+        }
         callingClassLoader = callingClassLoader == null ? context.getClassLoader() : callingClassLoader;
         Log.d("dexloader", "Set base classLoader for DexClassLoader: " + callingClassLoader);
         int i = 0;

@@ -1,5 +1,8 @@
 package androidx.media3.exoplayer.drm;
 
+import android.media.DeniedByServerException;
+import android.media.MediaDrmException;
+import android.media.NotProvisionedException;
 import android.os.PersistableBundle;
 import androidx.annotation.Nullable;
 import androidx.media3.common.DrmInitData;
@@ -178,7 +181,7 @@ public interface ExoMediaDrm {
 
     void removeOfflineLicense(byte[] bArr);
 
-    boolean requiresSecureDecoder(byte[] bArr, String str) throws Throwable;
+    boolean requiresSecureDecoder(byte[] bArr, String str);
 
     void restoreKeys(byte[] bArr, byte[] bArr2);
 

@@ -36,7 +36,7 @@ public abstract class OnBackPressedCallback<T> {
 
     @MainThread
     public final void remove() {
-        Iterator<T> it = this.cancellables.iterator();
+        Iterator<T> it = (Iterator) this.cancellables.iterator();
         while (it.hasNext()) {
             ((Cancellable) it.next()).cancel();
         }

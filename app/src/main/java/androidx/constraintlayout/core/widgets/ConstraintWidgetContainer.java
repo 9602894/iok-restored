@@ -561,13 +561,13 @@ public class ConstraintWidgetContainer extends WidgetContainer {
                     z3 = true;
                     z2 = true;
                 }
-                if (this.mListDimensionBehaviors[r6] != dimensionBehaviour10 || i <= 0 || getHeight() <= i) {
+                if (this.mListDimensionBehaviors[((Number) r6).intValue()] != dimensionBehaviour10 || i <= 0 || getHeight() <= i) {
                     z7 = z3;
                     z4 = z2;
                     i3 = 8;
                 } else {
                     this.mHeightMeasuredTooSmall = (boolean) (r6);
-                    this.mListDimensionBehaviors[r6] = ConstraintWidget.DimensionBehaviour.FIXED;
+                    this.mListDimensionBehaviors[((Number) r6).intValue()] = ConstraintWidget.DimensionBehaviour.FIXED;
                     setHeight(i);
                     i3 = 8;
                     z4 = true;

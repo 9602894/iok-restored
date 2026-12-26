@@ -9,13 +9,9 @@ import org.fourthline.cling.model.types.Datatype;
 public class ActionArgumentValue<S extends Service> extends VariableValue {
     private final ActionArgument<S> argument;
 
-    /* JADX WARN: Illegal instructions before constructor call */
     public ActionArgumentValue(ActionArgument<S> actionArgument, Object obj) {
-        Datatype datatype = actionArgument.getDatatype();
-        if (obj != null && obj.getClass().isEnum()) {
-        super(datatype, obj);
-            obj = obj.toString();
-        }
+        super(actionArgument.getDatatype(),
+                obj != null && obj.getClass().isEnum() ? obj.toString() : obj);
         this.argument = actionArgument;
     }
 

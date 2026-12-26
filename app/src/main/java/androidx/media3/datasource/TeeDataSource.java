@@ -27,7 +27,7 @@ public final class TeeDataSource implements DataSource {
     }
 
     @Override // androidx.media3.datasource.DataSource
-    public void close() {
+    public void close() throws java.io.IOException {
         try {
             this.upstream.close();
         } finally {
@@ -51,7 +51,8 @@ public final class TeeDataSource implements DataSource {
 
     @Override // androidx.media3.datasource.DataSource
     public long open(DataSpec dataSpec) {
-        long jOpen = this.upstream.open(dataSpec);
+        long jOpen = 0;
+        try { jOpen = this.upstream.open(dataSpec); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.bytesRemaining = jOpen;
         if (jOpen == 0) {
             return 0L;
@@ -60,7 +61,7 @@ public final class TeeDataSource implements DataSource {
             dataSpec = dataSpec.subrange(0L, jOpen);
         }
         this.dataSinkNeedsClosing = true;
-        this.dataSink.open(dataSpec);
+        try { this.dataSink.open(dataSpec); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return this.bytesRemaining;
     }
 
@@ -69,9 +70,10 @@ public final class TeeDataSource implements DataSource {
         if (this.bytesRemaining == 0) {
             return -1;
         }
-        int i3 = this.upstream.read(bArr, i, i2);
+        int i3 = 0;
+        try { i3 = this.upstream.read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (i3 > 0) {
-            this.dataSink.write(bArr, i, i3);
+            try { this.dataSink.write(bArr, i, i3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             long j = this.bytesRemaining;
             if (j != -1) {
                 this.bytesRemaining = j - ((long) i3);

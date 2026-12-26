@@ -13,10 +13,10 @@ public final class AnimatorKt$addListener$listener$1 implements Animator.Animato
 
     /* JADX WARN: Multi-variable type inference failed */
     public AnimatorKt$addListener$listener$1(Function1<? super Animator, O_0013> function1, Function1<? super Animator, O_0013> function2, Function1<? super Animator, O_0013> function3, Function1<? super Animator, O_0013> function4) {
-        this.$onRepeat = function1;
-        this.$onEnd = function2;
-        this.$onCancel = function3;
-        this.$onStart = function4;
+        this.$onRepeat = (Function1) function1;
+        this.$onEnd = (Function1) function2;
+        this.$onCancel = (Function1) function3;
+        this.$onStart = (Function1) function4;
     }
 
     @Override // android.animation.Animator.AnimatorListener

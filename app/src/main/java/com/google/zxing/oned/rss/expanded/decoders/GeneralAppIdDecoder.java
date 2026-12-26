@@ -142,10 +142,10 @@ final class GeneralAppIdDecoder {
         int i2 = i + 7;
         if (i2 > this.information.getSize()) {
             int iExtractNumericValueFromBitArray = extractNumericValueFromBitArray(i, 4);
-            return iExtractNumericValueFromBitArray == 0 ? new DecodedNumeric(this.information.getSize(), 10, 10) : new DecodedNumeric(this.information.getSize(), iExtractNumericValueFromBitArray - 1, 10);
+            try { return iExtractNumericValueFromBitArray == 0 ? new DecodedNumeric(this.information.getSize(), 10, 10) : new DecodedNumeric(this.information.getSize(), iExtractNumericValueFromBitArray - 1, 10); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         int iExtractNumericValueFromBitArray2 = extractNumericValueFromBitArray(i, 7) - 8;
-        return new DecodedNumeric(i2, iExtractNumericValueFromBitArray2 / 11, iExtractNumericValueFromBitArray2 % 11);
+        try { return new DecodedNumeric(i2, iExtractNumericValueFromBitArray2 / 11, iExtractNumericValueFromBitArray2 % 11); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private boolean isAlphaOr646ToNumericLatch(int i) {

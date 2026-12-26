@@ -34,8 +34,8 @@ public class a {
                                     break;
                                 }
                                 break;
-                                break;
-                                break;
+
+
                             }
                         } catch (IOException e) {
                             bufferedReader = bufferedReader2;
@@ -69,8 +69,9 @@ public class a {
                 }
                 throw th3;
             }
-        } catch (IOException e4) {
+        } catch (Exception e4) {
             e4.printStackTrace();
         }
+        return 0;
     }
 }

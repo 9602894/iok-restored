@@ -13,7 +13,7 @@ public final class O_0020 {
     public static final byte[] f4497O_0009;
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
-    public final Object f4498O_0001;
+    public final Appendable f4498O_0001;
 
     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
     public int f4499O_0002;

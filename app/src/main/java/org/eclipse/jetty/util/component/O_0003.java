@@ -72,8 +72,8 @@ public abstract class O_0003 extends O_0001 implements O_0005 {
     }
 
     @Override // org.eclipse.jetty.util.component.O_0001
-    public void doStart() throws Throwable {
-        for (O_0002 o_0002 : (O_0002) this.f4504O_0001) {
+    public void doStart() throws Exception {
+        for (O_0002 o_0002 : (Iterable<O_0002>) (Iterable) (this.f4504O_0001)) {
             if (o_0002.f4503O_0002) {
                 Object obj = o_0002.f4502O_0001;
                 if (obj instanceof O_0008) {
@@ -89,7 +89,7 @@ public abstract class O_0003 extends O_0001 implements O_0005 {
     }
 
     @Override // org.eclipse.jetty.util.component.O_0001
-    public void doStop() {
+    public void doStop() throws Exception {
         this.f4505O_0002 = false;
         ArrayList<O_0002> arrayList = new ArrayList(this.f4504O_0001);
         Collections.reverse(arrayList);

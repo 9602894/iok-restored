@@ -18,7 +18,7 @@ public final class O_0003 {
     public Date f896O_0002;
 
     /* JADX INFO: renamed from: O_0003, reason: collision with root package name */
-    public final String f897O_0003;
+    public String f897O_0003;
 
     /* JADX INFO: renamed from: O_0006, reason: collision with root package name */
     public String f898O_0006;
@@ -27,10 +27,10 @@ public final class O_0003 {
     public String f899O_0005;
 
     /* JADX INFO: renamed from: O_0009, reason: collision with root package name */
-    public final String f900O_0009;
+    public String f900O_0009;
 
     /* JADX INFO: renamed from: O_0008, reason: collision with root package name */
-    public final Date f901O_0008;
+    public Date f901O_0008;
 
     /* JADX INFO: renamed from: O_0010, reason: collision with root package name */
     public long f902O_0010;

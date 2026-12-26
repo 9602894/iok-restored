@@ -151,7 +151,7 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
     @Override // androidx.media3.exoplayer.source.MediaPeriod
     public void maybeThrowPrepareError() {
         for (MediaPeriod mediaPeriod : this.periods) {
-            mediaPeriod.maybeThrowPrepareError();
+            try { mediaPeriod.maybeThrowPrepareError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -294,18 +294,18 @@ final class MergingMediaPeriod implements MediaPeriod, MediaPeriod.Callback {
         int i2 = 0;
         while (i2 < this.periods.length) {
             for (int i3 = 0; i3 < exoTrackSelectionArr.length; i3++) {
-                sampleStreamArr3[i3] = iArr[i3] == i2 ? sampleStreamArr[i3] : num;
+                sampleStreamArr3[i3] = iArr[i3] == i2 ? sampleStreamArr[i3] : null;
                 if (iArr2[i3] == i2) {
                     ExoTrackSelection exoTrackSelection2 = (ExoTrackSelection) Assertions.checkNotNull(exoTrackSelectionArr[i3]);
                     objArr[i3] = new MergingMediaPeriodTrackSelection(exoTrackSelection2, (TrackGroup) Assertions.checkNotNull(this.childTrackGroupByMergedTrackGroup.get(exoTrackSelection2.getTrackGroup())));
                 } else {
-                    objArr[i3] = num;
+                    objArr[i3] = null;
                 }
             }
             int i4 = i2;
             ArrayList arrayList2 = arrayList;
             Object[] objArr2 = objArr;
-            long jSelectTracks = this.periods[i2].selectTracks(objArr, zArr, sampleStreamArr3, zArr2, j2);
+            long jSelectTracks = this.periods[i2].selectTracks((ExoTrackSelection[]) objArr, zArr, sampleStreamArr3, zArr2, j2);
             if (i4 == 0) {
                 j2 = jSelectTracks;
             } else if (jSelectTracks != j2) {

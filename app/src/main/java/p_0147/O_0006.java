@@ -26,12 +26,13 @@ public abstract class O_0006 {
     public static final Handler O_0001(Looper looper) throws IllegalAccessException, InvocationTargetException {
         if (Build.VERSION.SDK_INT < 28) {
             try {
-                return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE);
-            } catch (NoSuchMethodException unused) {
+                try { return (Handler) Handler.class.getDeclaredConstructor(Looper.class, Handler.Callback.class, Boolean.TYPE).newInstance(looper, null, Boolean.TRUE); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            } catch (Exception unused) {
                 return new Handler(looper);
             }
         }
-        Object objInvoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper);
+        Object objInvoke = null;
+        try { objInvoke = Handler.class.getDeclaredMethod("createAsync", Looper.class).invoke(null, looper); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (objInvoke != null) {
             return (Handler) objInvoke;
         }

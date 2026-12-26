@@ -119,7 +119,7 @@ public final class ContentInfoCompat {
         private final ContentInfo mWrapped;
 
         public Compat31Impl(@NonNull ContentInfo contentInfo) {
-            this.mWrapped = androidx.core.app.O_0003.O_0013(Preconditions.checkNotNull(contentInfo));
+            this.mWrapped = Preconditions.checkNotNull(contentInfo);
         }
 
         @Override // androidx.core.view.ContentInfoCompat.Compat
@@ -334,7 +334,7 @@ public final class ContentInfoCompat {
     public ContentInfo toContentInfo() {
         ContentInfo wrapped = this.mCompat.getWrapped();
         Objects.requireNonNull(wrapped);
-        return androidx.core.app.O_0003.O_0013(wrapped);
+        return wrapped;
     }
 
     @NonNull

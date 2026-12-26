@@ -67,7 +67,7 @@ public final class O_0009 {
                 string = jSONObject.getString("icon");
                 try {
                     O_0050.f1579O_0007.put(str2.toLowerCase(), string);
-                } catch (JSONException unused) {
+                } catch (Exception unused) {
                     return string;
                 }
             } else {
@@ -91,7 +91,7 @@ public final class O_0009 {
                     arrayList.add(new p_0033.O_0003(date, strOptString, strOptString2, strOptString3, str3));
                 }
             }
-            O_0001(arrayList, date);
+            try { O_0001(arrayList, date); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return string;
         } catch (JSONException unused2) {
             return null;

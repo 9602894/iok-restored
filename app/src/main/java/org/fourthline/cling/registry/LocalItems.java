@@ -127,7 +127,7 @@ class LocalItems extends RegistryItems<LocalDevice, LocalGENASubscription> {
         }
         for (RegistryItem registryItem5 : hashSet2) {
             log.fine("Removing expired: " + registryItem5);
-            removeSubscription((GENASubscription) registryItem5.getItem());
+            removeSubscription((LocalGENASubscription) (GENASubscription) registryItem5.getItem());
             ((LocalGENASubscription) registryItem5.getItem()).end(CancelReason.EXPIRED);
         }
     }

@@ -35,7 +35,8 @@ public final class O_0001 implements Thread.UncaughtExceptionHandler {
             file.mkdirs();
         }
         String str2 = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.CHINA).format(new Date(System.currentTimeMillis()));
-        PrintWriter printWriter = new PrintWriter(new BufferedWriter(new FileWriter(file2)));
+        PrintWriter printWriter = null;
+        try { printWriter = new PrintWriter(new BufferedWriter(new FileWriter(file2))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         printWriter.println("日志时间：" + str2);
         PackageInfo packageInfo = this.f891O_0001.getPackageManager().getPackageInfo(this.f891O_0001.getPackageName(), 1);
         printWriter.println("软件版本：" + packageInfo.versionName + "_" + packageInfo.versionCode);
@@ -63,7 +64,7 @@ public final class O_0001 implements Thread.UncaughtExceptionHandler {
             this.f891O_0001.getApplicationContext().startActivity(intent);
             System.exit(0);
             Process.killProcess(Process.myPid());
-        } catch (PackageManager.NameNotFoundException | IOException e) {
+        } catch (Exception e) {
             p_0008.O_0001.O_0026(e, new StringBuilder("运行出错！CrashActivity启动失败 "), 1);
         }
     }

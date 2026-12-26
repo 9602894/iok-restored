@@ -30,12 +30,12 @@ public final class ProcessLifecycleOwner implements LifecycleOwner {
 
         @Override // androidx.lifecycle.ReportFragment.ActivityInitializationListener
         public void onResume() {
-            this.this$0.activityResumed$lifecycle_process_release();
+            ProcessLifecycleOwner.this.activityResumed$lifecycle_process_release();
         }
 
         @Override // androidx.lifecycle.ReportFragment.ActivityInitializationListener
         public void onStart() {
-            this.this$0.activityStarted$lifecycle_process_release();
+            ProcessLifecycleOwner.this.activityStarted$lifecycle_process_release();
         }
     };
 
@@ -140,21 +140,21 @@ public final class ProcessLifecycleOwner implements LifecycleOwner {
             public void onActivityCreated(Activity activity, Bundle bundle) {
                 O_0007.O_0005(activity, "activity");
                 if (Build.VERSION.SDK_INT < 29) {
-                    ReportFragment.Companion.get(activity).setProcessListener(this.this$0.initializationListener);
+                    ReportFragment.Companion.get(activity).setProcessListener(ProcessLifecycleOwner.this.initializationListener);
                 }
             }
 
             @Override // androidx.lifecycle.EmptyActivityLifecycleCallbacks, android.app.Application.ActivityLifecycleCallbacks
             public void onActivityPaused(Activity activity) {
                 O_0007.O_0005(activity, "activity");
-                this.this$0.activityPaused$lifecycle_process_release();
+                ProcessLifecycleOwner.this.activityPaused$lifecycle_process_release();
             }
 
             @Override // android.app.Application.ActivityLifecycleCallbacks
             @RequiresApi(29)
             public void onActivityPreCreated(Activity activity, Bundle bundle) {
                 O_0007.O_0005(activity, "activity");
-                final ProcessLifecycleOwner processLifecycleOwner = this.this$0;
+                final ProcessLifecycleOwner processLifecycleOwner = ProcessLifecycleOwner.this;
                 ProcessLifecycleOwner.Api29Impl.registerActivityLifecycleCallbacks(activity, new EmptyActivityLifecycleCallbacks() { // from class: androidx.lifecycle.ProcessLifecycleOwner$attach$1$onActivityPreCreated$1
                     @Override // android.app.Application.ActivityLifecycleCallbacks
                     public void onActivityPostResumed(Activity activity2) {
@@ -173,7 +173,7 @@ public final class ProcessLifecycleOwner implements LifecycleOwner {
             @Override // androidx.lifecycle.EmptyActivityLifecycleCallbacks, android.app.Application.ActivityLifecycleCallbacks
             public void onActivityStopped(Activity activity) {
                 O_0007.O_0005(activity, "activity");
-                this.this$0.activityStopped$lifecycle_process_release();
+                ProcessLifecycleOwner.this.activityStopped$lifecycle_process_release();
             }
         });
     }

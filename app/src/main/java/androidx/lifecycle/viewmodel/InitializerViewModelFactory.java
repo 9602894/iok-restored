@@ -15,8 +15,8 @@ public final class InitializerViewModelFactory implements ViewModelProvider.Fact
     }
 
     @Override // androidx.lifecycle.ViewModelProvider.Factory
-    public final /* synthetic */ ViewModel create(Class cls) {
-        return O_0009.O_0001(this, cls);
+    public <T extends ViewModel> T create(Class<T> modelClass) {
+        return (T) O_0009.O_0001(this, modelClass);
     }
 
     @Override // androidx.lifecycle.ViewModelProvider.Factory
@@ -26,7 +26,7 @@ public final class InitializerViewModelFactory implements ViewModelProvider.Fact
         T t = null;
         for (ViewModelInitializer<?> viewModelInitializer : this.initializers) {
             if (O_0007.O_0001(viewModelInitializer.getClazz$lifecycle_viewmodel_release(), modelClass)) {
-                T tInvoke = viewModelInitializer.getInitializer$lifecycle_viewmodel_release().invoke(extras);
+                T tInvoke = (T) viewModelInitializer.getInitializer$lifecycle_viewmodel_release().invoke(extras);
                 t = tInvoke instanceof ViewModel ? tInvoke : null;
             }
         }

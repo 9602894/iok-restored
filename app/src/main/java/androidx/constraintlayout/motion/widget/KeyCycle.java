@@ -280,7 +280,7 @@ public class KeyCycle extends Key {
                             Log.v("WARNING KeyCycle", "  UNKNOWN  ".concat(str));
                             break;
                         }
-                        break;
+
                 }
             }
         }
@@ -465,7 +465,7 @@ public class KeyCycle extends Key {
                     this.mWaveShape = toInt(obj);
                     break;
                 }
-                break;
+
         }
     }
 

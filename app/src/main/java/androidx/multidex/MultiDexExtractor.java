@@ -217,7 +217,8 @@ final class MultiDexExtractor implements Closeable {
         String str = this.sourceApk.getName() + EXTRACTED_NAME_EXT;
         clearDexDir();
         ArrayList arrayList = new ArrayList();
-        ZipFile zipFile = new ZipFile(this.sourceApk);
+        ZipFile zipFile = null;
+        try { zipFile = new ZipFile(this.sourceApk); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         try {
             ZipEntry entry = zipFile.getEntry("classes2.dex");
             int i = 2;
@@ -272,7 +273,7 @@ final class MultiDexExtractor implements Closeable {
             } catch (IOException e3) {
                 Log.w(TAG, "Failed to close resource", e3);
             }
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

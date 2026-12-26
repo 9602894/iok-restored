@@ -29,7 +29,7 @@ public final class O_0043 extends WebView {
     public long f1548O_0002;
 
     /* JADX INFO: renamed from: O_0003, reason: collision with root package name */
-    public final CookieManager f1549O_0003;
+    public CookieManager f1549O_0003;
 
     /* JADX INFO: renamed from: O_0006, reason: collision with root package name */
     public p_0076.O_0015 f1550O_0006;
@@ -145,7 +145,7 @@ public final class O_0043 extends WebView {
             str = query != null ? str.substring(0, str.indexOf("#")) + "&time=" + System.currentTimeMillis() + "#" + fragment + str2 : str.substring(0, str.indexOf("#")) + "?time=" + System.currentTimeMillis() + "#" + fragment + str2;
         }
         if (map != null) {
-            for (String str3 : (String) map.keySet()) {
+            for (String str3 : (Iterable<String>) (Iterable) (map.keySet())) {
                 if ("User-Agent".equalsIgnoreCase(str3)) {
                     getSettings().setUserAgentString((String) map.get(str3));
                 }

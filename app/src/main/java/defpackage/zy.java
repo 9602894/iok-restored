@@ -4,6 +4,7 @@ import android.R;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
@@ -11,8 +12,10 @@ import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
 import android.os.Environment;
 import android.os.Handler;
+import android.os.Looper;
 import android.speech.tts.TextToSpeech;
 import android.util.AttributeSet;
 import android.util.Base64;
@@ -105,6 +108,15 @@ public class zy {
     private static List<CheckBox> delCheckBoxList = new ArrayList();
     private static List<File> innerSelectFileList = new ArrayList();
     private static List<CheckBox> innerCheckBoxList = new ArrayList();
+    // Split out from fields whose names collided when the decompiled code was
+    // renamed: isMainDialogOpen/isRunning/isPaused/pool/currentTimeoutSec were
+    // also used as Handler, Dialog, Context and DecimalFormat.
+    private static Context appContext;
+    private static final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private static Dialog mainDialog;
+    private static final DecimalFormat percentFormat = new DecimalFormat("#.00");
+    private static ReceiveCallback receiveCallback;
+    private static HttpFileServer httpFileServer;
 
     private static class FileProgressItem {
         String fileNameShow;
@@ -145,6 +157,170 @@ public class zy {
                 copyDir(file, file2);
             }
         }
+    }
+
+
+    private static String receiveBaseDir() {
+        if (basePath != null) {
+            return basePath;
+        }
+        return new StringBuffer().append(Environment.getExternalStorageDirectory().getAbsolutePath()).append(File.separator).toString();
+    }
+
+    private static File receiveSaveDir() {
+        File file = new File(receiveBaseDir());
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        return file;
+    }
+
+    private static List<String> receiveDirNames() {
+        ArrayList<String> arrayList = new ArrayList();
+        File[] fileArrListFiles = receiveSaveDir().listFiles();
+        if (fileArrListFiles != null) {
+            for (File file : fileArrListFiles) {
+                if (file.isDirectory()) {
+                    arrayList.add(file.getName());
+                }
+            }
+        }
+        if (arrayList.isEmpty()) {
+            arrayList.add("localData");
+        }
+        return arrayList;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static void showReceiveProgress(final String fileName, final String perStr) {
+        mainHandler.post(new Runnable() {
+            @Override // java.lang.Runnable
+            public void run() {
+                String str = perStr.endsWith("%") ? perStr : new StringBuffer().append(perStr).append("%").toString();
+                for (FileProgressItem fileProgressItem : zy.fileItemList) {
+                    if (fileProgressItem.fileNameShow != null && (fileProgressItem.fileNameShow.equals(fileName) || fileName.startsWith(fileProgressItem.fileNameShow))) {
+                        fileProgressItem.tvPercent.setText(str);
+                        try {
+                            int i2 = (int) Double.parseDouble(perStr.replace("%", ""));
+                            fileProgressItem.progress = i2;
+                            fileProgressItem.progressBar.setProgress(i2);
+                        } catch (Exception e2) {
+                        }
+                        return;
+                    }
+                }
+                if (zy.tvLog != null) {
+                    zy.tvLog.setText(new StringBuffer().append(zy.logCache.toString()).append(fileName).append(" ").append(str).toString());
+                }
+            }
+        });
+    }
+
+    private static void onReceiveFileStart(String str) {
+        showReceiveProgress(str, "0%");
+    }
+
+    private static void updateReceiveProgress(final int percent, final String perStr) {
+        mainHandler.post(new Runnable() {
+            @Override // java.lang.Runnable
+            public void run() {
+                String str = perStr.endsWith("%") ? perStr : new StringBuffer().append(perStr).append("%").toString();
+                if (!zy.fileItemList.isEmpty()) {
+                    FileProgressItem fileProgressItem = (FileProgressItem) zy.fileItemList.get(zy.fileItemList.size() - 1);
+                    fileProgressItem.progress = percent;
+                    fileProgressItem.progressBar.setProgress(percent);
+                    fileProgressItem.tvPercent.setText(str);
+                } else if (zy.tvLog != null) {
+                    zy.tvLog.setText(new StringBuffer().append(zy.logCache.toString()).append(str).toString());
+                }
+            }
+        });
+    }
+
+    private static void appendReceiveLog(String str) {
+        logCache.append(str).append("\n");
+        mainHandler.post(new Runnable() {
+            @Override // java.lang.Runnable
+            public void run() {
+                if (zy.tvLog != null) {
+                    zy.tvLog.setText(zy.logCache.toString());
+                    if (zy.scrollView != null) {
+                        zy.scrollView.fullScroll(130);
+                    }
+                }
+            }
+        });
+    }
+
+    private static void toastReceive(final String str) {
+        if (appContext == null) {
+            return;
+        }
+        mainHandler.post(new Runnable() {
+            @Override // java.lang.Runnable
+            public void run() {
+                Toast.makeText(zy.appContext, str, 0).show();
+            }
+        });
+    }
+
+    private static void onReceiveFinished() {
+        final Context context = appContext;
+        if (context == null || llProgressContainer == null) {
+            return;
+        }
+        mainHandler.post(new Runnable() {
+            @Override // java.lang.Runnable
+            public void run() {
+                zy.initFileProgressUI(context);
+            }
+        });
+    }
+
+    private static void installReceivedApk(File file) {
+        if (appContext == null) {
+            return;
+        }
+        if (receiveCallback != null) {
+            receiveCallback.onReceiveApk(appContext, file);
+            return;
+        }
+        try {
+            Intent intent = new Intent("android.intent.action.VIEW");
+            intent.setDataAndType(Uri.fromFile(file), "application/vnd.android.package-archive");
+            intent.addFlags(268435456);
+            appContext.startActivity(intent);
+        } catch (Exception e2) {
+            e2.printStackTrace();
+        }
+    }
+
+    private static void handleReceiveSocket(Context context, Socket socket) {
+        if (context != null) {
+            appContext = context;
+        }
+        new Thread(new ReceiveFileTask(socket)).start();
+    }
+
+    private static void handleReceiveTaskSocket(Context context, Socket socket) {
+        if (context != null) {
+            appContext = context;
+        }
+        new Thread(new ReceiveTask(socket)).start();
+    }
+
+    private static void stopReceiveService() {
+        if (httpFileServer != null) {
+            httpFileServer.stop();
+            httpFileServer = (HttpFileServer) null;
+        }
+    }
+
+    private static void onReceiveServiceStopped(Context context) {
+        if (context != null) {
+            appContext = context;
+        }
+        toastReceive("服务已停止");
     }
 
     private class ClientTask implements Runnable {
@@ -207,9 +383,9 @@ public class zy {
                         }
                         return;
                     }
-                    zy.access$1000026(this.this$0, str);
-                    zy.access$1000031(this.this$0, new StringBuffer().append("正在接收：").append(str).toString());
-                    File file = new File(zy.access$L1000011(this.this$0), str);
+                    zy.onReceiveFileStart(str);
+                    zy.appendReceiveLog(new StringBuffer().append("正在接收：").append(str).toString());
+                    File file = new File(zy.receiveSaveDir(), str);
                     fileOutputStream = new FileOutputStream(file);
                     byte[] bArr = new byte[4096];
                     long j2 = 0;
@@ -220,24 +396,22 @@ public class zy {
                         }
                         fileOutputStream.write(bArr, 0, i);
                         j2 += (long) i;
-                        zy.access$1000028(this.this$0, (int) ((j2 * ((long) 100)) / j), zy.access$L1000014(this.this$0).format((j2 * ((double) 100)) / j));
+                        zy.updateReceiveProgress((int) ((j2 * ((long) 100)) / j), zy.percentFormat.format((j2 * ((double) 100)) / j));
                     }
-                    zy.access$L1000005(this.this$0).post(new Runnable() { // from class: zy.ClientTask.100000002
-                        private final ClientTask this$0;
+                    zy.mainHandler.post(new Runnable() { // from class: zy.ClientTask.100000002
                         private final File val$resultFile;
 
                         {
-                            this.this$0 = this;
                             this.val$resultFile = file;
                         }
 
                         @Override // java.lang.Runnable
                         public void run() {
-                            zy.access$1000030(this.this$0.this$0);
-                            zy.access$1000037(this.this$0.this$0, new StringBuffer().append("接收完成：").append(this.val$resultFile.getName()).toString());
-                            zy.access$1000031(this.this$0.this$0, "文件接收完成");
+                            zy.onReceiveFinished();
+                            zy.toastReceive(new StringBuffer().append("接收完成：").append(this.val$resultFile.getName()).toString());
+                            zy.appendReceiveLog("文件接收完成");
                             if (this.val$resultFile.getName().toLowerCase().endsWith(".apk")) {
-                                zy.access$1000032(this.this$0.this$0, this.val$resultFile);
+                                zy.installReceivedApk(this.val$resultFile);
                             }
                         }
                     });
@@ -261,19 +435,18 @@ public class zy {
                     }
                 } catch (Exception e3) {
                     e3.printStackTrace();
-                    zy.access$L1000005(this.this$0).post(new Runnable(this, e3.getMessage()) { // from class: zy.ClientTask.100000003
-                        private final ClientTask this$0;
+                    final String errMessage = e3.getMessage();
+                    zy.mainHandler.post(new Runnable() { // from class: zy.ClientTask.100000003
                         private final String val$errMsg;
 
                         {
-                            this.this$0 = this;
-                            this.val$errMsg = str;
+                            this.val$errMsg = errMessage;
                         }
 
                         @Override // java.lang.Runnable
                         public void run() {
-                            zy.access$1000037(this.this$0.this$0, new StringBuffer().append("传输失败：").append(this.val$errMsg).toString());
-                            zy.access$1000030(this.this$0.this$0);
+                            zy.toastReceive(new StringBuffer().append("传输失败：").append(this.val$errMsg).toString());
+                            zy.onReceiveFinished();
                         }
                     });
                 }
@@ -296,13 +469,13 @@ public class zy {
                     }
                 } else {
                     if (fileOutputStream != null) {
-                        fileOutputStream.close();
+                        try { fileOutputStream.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                     if (bufferedInputStream != null) {
-                        bufferedInputStream.close();
+                        try { bufferedInputStream.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                     if (this.mClientSocket != null) {
-                        this.mClientSocket.close();
+                        try { this.mClientSocket.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 }
                 throw th;
@@ -350,6 +523,7 @@ public class zy {
     }
 
     private static void initAutoPath(Context context) {
+        appContext = context;
         migrateOldFolder(context);
         basePath = new StringBuffer().append(new StringBuffer().append(new StringBuffer().append(Environment.getExternalStorageDirectory()).append(ServiceReference.DELIMITER).toString()).append(getAppName(context)).toString()).append(ServiceReference.DELIMITER).toString();
         n = new StringBuffer().append(basePath).append("配置/").toString();
@@ -378,7 +552,7 @@ public class zy {
                 String[] strArrSplit = new String(bArr, 0, inputStream.read(bArr)).trim().split("\\|");
                 if (strArrSplit.length >= 2) {
                     String str = strArrSplit[0];
-                    File file = new File(new StringBuffer().append(new StringBuffer().append(zy.access$L1000009()).append(File.separator).toString()).append(strArrSplit[1]).toString());
+                    File file = new File(new StringBuffer().append(new StringBuffer().append(zy.receiveBaseDir()).append(File.separator).toString()).append(strArrSplit[1]).toString());
                     if (!file.exists()) {
                         file.mkdirs();
                     }
@@ -387,18 +561,16 @@ public class zy {
                     long j = 0;
                     byte[] bArr2 = new byte[4096];
                     fileOutputStream = new FileOutputStream(file2);
-                    zy.isMainDialogOpen.post(new Runnable() { // from class: zy.ReceiveFileTask.100000003
-                        private final ReceiveFileTask this$0;
+                    zy.mainHandler.post(new Runnable() { // from class: zy.ReceiveFileTask.100000003
                         private final String val$fileName;
 
                         {
-                            this.this$0 = this;
                             this.val$fileName = str;
                         }
 
                         @Override // java.lang.Runnable
                         public void run() {
-                            zy.access$1000027(this.val$fileName, "0%");
+                            zy.showReceiveProgress(this.val$fileName, "0%");
                         }
                     });
                     while (true) {
@@ -408,40 +580,37 @@ public class zy {
                         }
                         fileOutputStream.write(bArr2, 0, i);
                         j += (long) i;
-                        zy.isMainDialogOpen.post(new Runnable(this, str, this.df.format(jAvailable <= ((long) 0) ? 0 : (j / jAvailable) * 100)) { // from class: zy.ReceiveFileTask.100000004
-                            private final ReceiveFileTask this$0;
+                        final String percentText = this.df.format(jAvailable <= ((long) 0) ? 0 : (j / jAvailable) * 100);
+                        zy.mainHandler.post(new Runnable() { // from class: zy.ReceiveFileTask.100000004
                             private final String val$fileName;
                             private final String val$perStr;
 
                             {
-                                this.this$0 = this;
                                 this.val$fileName = str;
-                                this.val$perStr = str;
+                                this.val$perStr = percentText;
                             }
 
                             @Override // java.lang.Runnable
                             public void run() {
-                                zy.access$1000028(this.val$fileName, this.val$perStr);
+                                zy.showReceiveProgress(this.val$fileName, this.val$perStr);
                             }
                         });
                     }
                     fileOutputStream.flush();
-                    zy.isMainDialogOpen.post(new Runnable() { // from class: zy.ReceiveFileTask.100000005
-                        private final ReceiveFileTask this$0;
+                    zy.mainHandler.post(new Runnable() { // from class: zy.ReceiveFileTask.100000005
                         private final String val$fileName;
                         private final File val$saveFile;
 
                         {
-                            this.this$0 = this;
                             this.val$fileName = str;
                             this.val$saveFile = file2;
                         }
 
                         @Override // java.lang.Runnable
                         public void run() {
-                            Toast.makeText(zy.isPaused, new StringBuffer().append(this.val$fileName).append("接收完成").toString(), 0).show();
+                            Toast.makeText(zy.appContext, new StringBuffer().append(this.val$fileName).append("接收完成").toString(), 0).show();
                             if (this.val$fileName.endsWith(".apk")) {
-                                zy.access$1000031(this.val$saveFile);
+                                zy.installReceivedApk(this.val$saveFile);
                             }
                         }
                     });
@@ -490,10 +659,10 @@ public class zy {
                     }
                 } else {
                     if (fileOutputStream != null) {
-                        fileOutputStream.close();
+                        try { fileOutputStream.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                     if (this.mSocket != null) {
-                        this.mSocket.close();
+                        try { this.mSocket.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 }
                 throw th;
@@ -512,7 +681,7 @@ public class zy {
 
             @Override // java.lang.Runnable
             public void run() {
-                zy.access$1000025(this.val$fileName, "0%");
+                zy.showReceiveProgress(this.val$fileName, "0%");
             }
         }
 
@@ -530,9 +699,9 @@ public class zy {
 
             @Override // java.lang.Runnable
             public void run() {
-                Toast.makeText(zy.isPaused, new StringBuffer().append(this.val$fileName).append("接收完成").toString(), 0).show();
+                Toast.makeText(zy.appContext, new StringBuffer().append(this.val$fileName).append("接收完成").toString(), 0).show();
                 if (this.val$fileName.endsWith(".apk")) {
-                    zy.access$1000034(this.val$saveFile);
+                    zy.installReceivedApk(this.val$saveFile);
                 }
             }
         }
@@ -588,17 +757,15 @@ public class zy {
 
             /* JADX INFO: renamed from: zy$100000001$100000000, reason: invalid class name */
             class AnonymousClass100000000 implements Runnable {
-                private final AnonymousClass100000001 this$0;
                 private final Socket val$clientSock;
 
-                AnonymousClass100000000(AnonymousClass100000001 anonymousClass100000001, Socket socket) {
-                    this.this$0 = anonymousClass100000001;
+                AnonymousClass100000000(Socket socket) {
                     this.val$clientSock = socket;
                 }
 
                 @Override // java.lang.Runnable
                 public void run() {
-                    zy.access$1000018(AnonymousClass100000001.access$0(this.this$0), this.val$clientSock);
+                    zy.handleReceiveSocket(val$ctx, this.val$clientSock);
                 }
             }
 
@@ -625,33 +792,29 @@ public class zy {
 
             /* JADX INFO: renamed from: zy$100000002$100000000, reason: invalid class name */
             class AnonymousClass100000000 implements Runnable {
-                private final AnonymousClass100000002 this$0;
                 private final Socket val$client;
 
-                AnonymousClass100000000(AnonymousClass100000002 anonymousClass100000002, Socket socket) {
-                    this.this$0 = anonymousClass100000002;
+                AnonymousClass100000000(Socket socket) {
                     this.val$client = socket;
                 }
 
                 @Override // java.lang.Runnable
                 public void run() {
-                    zy.access$1000018(AnonymousClass100000002.access$0(this.this$0), this.val$client);
+                    zy.handleReceiveSocket(val$ctx, this.val$client);
                 }
             }
 
             /* JADX INFO: renamed from: zy$100000002$100000001, reason: invalid class name */
             class AnonymousClass100000001 implements Runnable {
-                private final AnonymousClass100000002 this$0;
                 private final Socket val$client;
 
-                AnonymousClass100000001(AnonymousClass100000002 anonymousClass100000002, Socket socket) {
-                    this.this$0 = anonymousClass100000002;
+                AnonymousClass100000001(Socket socket) {
                     this.val$client = socket;
                 }
 
                 @Override // java.lang.Runnable
                 public void run() {
-                    zy.access$1000022(AnonymousClass100000002.access$0(this.this$0), this.val$client);
+                    zy.handleReceiveTaskSocket(val$ctx, this.val$client);
                 }
             }
 
@@ -692,20 +855,16 @@ public class zy {
         button4.setLayoutParams(layoutParams);
         button4.setOnClickListener(new View.OnClickListener() { // from class: zy.100000004
             private final Context val$ctx;
-            private final Dialog val$dialog;
 
             {
-                this.val$dialog = dialog;
                 this.val$ctx = context;
             }
 
             /* JADX INFO: renamed from: zy$100000004$100000001, reason: invalid class name */
             class AnonymousClass100000001 implements Runnable {
-                private final AnonymousClass100000004 this$0;
                 private final TextView val$statusText;
 
-                AnonymousClass100000001(AnonymousClass100000004 anonymousClass100000004, TextView textView) {
-                    this.this$0 = anonymousClass100000004;
+                AnonymousClass100000001(TextView textView) {
                     this.val$statusText = textView;
                 }
 
@@ -719,30 +878,26 @@ public class zy {
 
             /* JADX INFO: renamed from: zy$100000004$100000002, reason: invalid class name */
             class AnonymousClass100000002 implements Runnable {
-                private final AnonymousClass100000004 this$0;
                 private final Socket val$clientSocket;
                 private final Context val$context;
 
-                AnonymousClass100000002(AnonymousClass100000004 anonymousClass100000004, Context context, Socket socket) {
-                    this.this$0 = anonymousClass100000004;
+                AnonymousClass100000002(Context context, Socket socket) {
                     this.val$context = context;
                     this.val$clientSocket = socket;
                 }
 
                 @Override // java.lang.Runnable
                 public void run() {
-                    zy.access$1000013(this.val$context, this.val$clientSocket);
+                    zy.handleReceiveSocket(this.val$context, this.val$clientSocket);
                 }
             }
 
             /* JADX INFO: renamed from: zy$100000004$100000003, reason: invalid class name */
             class AnonymousClass100000003 implements Runnable {
-                private final AnonymousClass100000004 this$0;
                 private final Context val$context;
                 private final Exception val$e;
 
-                AnonymousClass100000003(AnonymousClass100000004 anonymousClass100000004, Context context, Exception exc) {
-                    this.this$0 = anonymousClass100000004;
+                AnonymousClass100000003(Context context, Exception exc) {
                     this.val$context = context;
                     this.val$e = exc;
                 }
@@ -750,10 +905,10 @@ public class zy {
                 @Override // java.lang.Runnable
                 public void run() {
                     Toast.makeText(this.val$context, new StringBuffer().append("服务异常：").append(this.val$e.getMessage()).toString(), 0).show();
-                    if (zy.isMainDialogOpen == false || !zy.isMainDialogOpen.isShowing()) {
+                    if (zy.mainDialog == null || !zy.mainDialog.isShowing()) {
                         return;
                     }
-                    zy.isMainDialogOpen.dismiss();
+                    zy.mainDialog.dismiss();
                 }
             }
 
@@ -775,7 +930,7 @@ public class zy {
                 }
                 zy.fileItemList.clear();
                 zy.HISTORY_PROGRESS.clear();
-                this.val$dialog.dismiss();
+                dialog.dismiss();
                 Toast.makeText(this.val$ctx, "已保存数据并清空状态", 0).show();
             }
         });
@@ -833,30 +988,26 @@ public class zy {
 
             /* JADX INFO: renamed from: zy$100000006$100000004, reason: invalid class name */
             class AnonymousClass100000004 implements View.OnClickListener {
-                private final AnonymousClass100000006 this$0;
 
-                AnonymousClass100000004(AnonymousClass100000006 anonymousClass100000006) {
-                    this.this$0 = anonymousClass100000006;
+                AnonymousClass100000004() {
                 }
 
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    AnonymousClass100000006.access$0(this.this$0).stopService();
-                    zy.access$1000030(AnonymousClass100000006.access$0(this.this$0));
+                    zy.stopReceiveService();
+                    zy.onReceiveServiceStopped(val$ctx);
                 }
             }
 
             /* JADX INFO: renamed from: zy$100000006$100000005, reason: invalid class name */
             class AnonymousClass100000005 implements View.OnClickListener {
-                private final AnonymousClass100000006 this$0;
 
-                AnonymousClass100000005(AnonymousClass100000006 anonymousClass100000006) {
-                    this.this$0 = anonymousClass100000006;
+                AnonymousClass100000005() {
                 }
 
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    zy.access$1000030(AnonymousClass100000006.access$0(this.this$0));
+                    zy.onReceiveServiceStopped(val$ctx);
                 }
             }
 
@@ -933,30 +1084,26 @@ public class zy {
 
             /* JADX INFO: renamed from: zy$100000008$100000006, reason: invalid class name */
             class AnonymousClass100000006 implements View.OnClickListener {
-                private final AnonymousClass100000008 this$0;
 
-                AnonymousClass100000006(AnonymousClass100000008 anonymousClass100000008) {
-                    this.this$0 = anonymousClass100000008;
+                AnonymousClass100000006() {
                 }
 
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    AnonymousClass100000008.access$0(this.this$0).stopService();
-                    zy.access$1000024(AnonymousClass100000008.access$0(this.this$0));
+                    zy.stopReceiveService();
+                    zy.onReceiveServiceStopped(val$ctx);
                 }
             }
 
             /* JADX INFO: renamed from: zy$100000008$100000007, reason: invalid class name */
             class AnonymousClass100000007 implements View.OnClickListener {
-                private final AnonymousClass100000008 this$0;
 
-                AnonymousClass100000007(AnonymousClass100000008 anonymousClass100000008) {
-                    this.this$0 = anonymousClass100000008;
+                AnonymousClass100000007() {
                 }
 
                 @Override // android.view.View.OnClickListener
                 public void onClick(View view) {
-                    zy.access$1000024(AnonymousClass100000008.access$0(this.this$0));
+                    zy.onReceiveServiceStopped(val$ctx);
                 }
             }
 
@@ -1132,8 +1279,11 @@ public class zy {
             @Override // android.content.DialogInterface.OnDismissListener
             public void onDismiss(DialogInterface dialogInterface) {
                 zy.isMainDialogOpen = false;
+                zy.mainDialog = (Dialog) null;
             }
         });
+        mainDialog = dialog;
+        isMainDialogOpen = true;
         dialog.show();
     }
 
@@ -1161,7 +1311,7 @@ public class zy {
                     if (strArrSplit.length >= 2) {
                         this.saveDirName = strArrSplit[0];
                         this.fileName = strArrSplit[1];
-                        File file = new File(zy.access$L1000002(), this.saveDirName);
+                        File file = new File(zy.receiveBaseDir(), this.saveDirName);
                         if (!file.exists()) {
                             file.mkdirs();
                         }
@@ -1171,18 +1321,16 @@ public class zy {
                         long j = 0;
                         byte[] bArr2 = new byte[8192];
                         String str = this.fileName;
-                        zy.isRunning.post(new Runnable() { // from class: zy.ReceiveTask.100000004
-                            private final ReceiveTask this$0;
+                        zy.mainHandler.post(new Runnable() { // from class: zy.ReceiveTask.100000004
                             private final String val$fName;
 
                             {
-                                this.this$0 = this;
                                 this.val$fName = str;
                             }
 
                             @Override // java.lang.Runnable
                             public void run() {
-                                zy.access$1000030(this.val$fName, "0%");
+                                zy.showReceiveProgress(this.val$fName, "0%");
                             }
                         });
                         while (true) {
@@ -1192,39 +1340,36 @@ public class zy {
                             }
                             fileOutputStream.write(bArr2, 0, i);
                             j += (long) i;
-                            zy.isRunning.post(new Runnable(this, zy.access$L1000009().format(jAvailable <= ((long) 0) ? 0 : (j / jAvailable) * 100)) { // from class: zy.ReceiveTask.100000005
-                                private final ReceiveTask this$0;
+                            final String percentText = zy.percentFormat.format(jAvailable <= ((long) 0) ? 0 : (j / jAvailable) * 100);
+                            zy.mainHandler.post(new Runnable() { // from class: zy.ReceiveTask.100000005
                                 private final String val$perStr;
 
                                 {
-                                    this.this$0 = this;
-                                    this.val$perStr = str;
+                                    this.val$perStr = percentText;
                                 }
 
                                 @Override // java.lang.Runnable
                                 public void run() {
-                                    zy.access$1000031(this.val$perStr);
+                                    zy.showReceiveProgress(ReceiveTask.this.fileName, this.val$perStr);
                                 }
                             });
                         }
                         fileOutputStream.flush();
                         fileOutputStream.close();
-                        zy.isRunning.post(new Runnable() { // from class: zy.ReceiveTask.100000006
-                            private final ReceiveTask this$0;
+                        zy.mainHandler.post(new Runnable() { // from class: zy.ReceiveTask.100000006
                             private final String val$fName;
                             private final File val$finalFile;
 
                             {
-                                this.this$0 = this;
                                 this.val$fName = str;
                                 this.val$finalFile = file2;
                             }
 
                             @Override // java.lang.Runnable
                             public void run() {
-                                Toast.makeText(zy.pool, new StringBuffer().append(this.val$fName).append("接收完成").toString(), 0).show();
+                                Toast.makeText(zy.appContext, new StringBuffer().append(this.val$fName).append("接收完成").toString(), 0).show();
                                 if (this.val$fName.toLowerCase().endsWith(".apk")) {
-                                    zy.access$1000034(this.val$finalFile);
+                                    zy.installReceivedApk(this.val$finalFile);
                                 }
                             }
                         });
@@ -1279,10 +1424,10 @@ public class zy {
                 }
             }
             if (outputStream != null) {
-                outputStream.close();
+                try { outputStream.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             if (this.mSocket != null) {
-                this.mSocket.close();
+                try { this.mSocket.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }
@@ -1305,18 +1450,12 @@ public class zy {
             if (!this.isRunning) {
                 this.isRunning = true;
                 new Thread(new Runnable() { // from class: zy.HttpFileServer.100000006
-                    private final HttpFileServer this$0;
-
-                    {
-                        this.this$0 = this;
-                    }
-
                     @Override // java.lang.Runnable
                     public void run() {
                         try {
-                            this.this$0.serverSocket = new ServerSocket(this.this$0.port);
-                            while (this.this$0.isRunning) {
-                                this.this$0.threadPool.execute(new ClientTask(this.this$0, this.this$0.serverSocket.accept()));
+                            HttpFileServer.this.serverSocket = new ServerSocket(HttpFileServer.this.port);
+                            while (HttpFileServer.this.isRunning) {
+                                HttpFileServer.this.threadPool.execute(new ClientTask(HttpFileServer.this, HttpFileServer.this.serverSocket.accept()));
                             }
                         } catch (Exception e) {
                             e.printStackTrace();
@@ -1337,9 +1476,9 @@ public class zy {
             @Override // java.lang.Runnable
             public void run() {
                 try {
-                    HttpFileServer.access$S1000017(this.this$0, new ServerSocket(HttpFileServer.access$L1000015(this.this$0)));
-                    while (HttpFileServer.access$L1000019(this.this$0)) {
-                        HttpFileServer.access$L1000018(this.this$0).execute(new ClientTask(this.this$0, HttpFileServer.access$L1000017(this.this$0).accept()));
+                    this.this$0.serverSocket = new ServerSocket(this.this$0.port);
+                    while (this.this$0.isRunning) {
+                        this.this$0.threadPool.execute(new ClientTask(this.this$0, this.this$0.serverSocket.accept()));
                     }
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -1382,7 +1521,7 @@ public class zy {
                         String[] strArrSplit = new String(bArr, 0, inputStream.read(bArr)).trim().split("\\|");
                         if (strArrSplit.length < 2) {
                             String string = "<html><body><h3>请选择保存目录</h3><select id='dirSel'>";
-                            for (String str : zy.access$L1000000()) {
+                            for (String str : zy.receiveDirNames()) {
                                 string = new StringBuffer().append(string).append(new StringBuffer().append(new StringBuffer().append("<option>").append(str).toString()).append("</option>").toString()).toString();
                             }
                             String string2 = new StringBuffer().append(string).append("</select><br><br><input type='file' multiple id='fileInput'><button onclick='sendFile()'>确认传输</button><div id='msg'></div><script>async function sendFile(){let sel=document.getElementById('dirSel').value;let fs=document.getElementById('fileInput').files;document.getElementById('msg').innerText='选中'+fs.length+'个文件';for(let i=0;i<fs.length;i++){let f=fs[i];let buf=await f.arrayBuffer();let head=sel+'|'+f.name;await fetch(location.origin,{method:'POST',body:head+buf});document.getElementById('msg').innerText=f.name+'上传完毕';}}</script></body></html>").toString();
@@ -1422,26 +1561,24 @@ public class zy {
                             }
                             fileOutputStream.write(bArr2, 0, i);
                             j += (long) i;
-                            defpackage.zy.showReceiveProgress(str3, defpackage.zy.isPaused.format(jAvailable <= ((long) 0) ? 0 : (j / jAvailable) * 100));
+                            zy.showReceiveProgress(str3, zy.percentFormat.format(jAvailable <= ((long) 0) ? 0 : (j / jAvailable) * 100));
                         }
                         fileOutputStream.flush();
                         fileOutputStream.close();
-                        zy.currentTimeoutSec.post(new Runnable() { // from class: zy.HttpFileServer.ClientTask.100000007
-                            private final ClientTask this$0;
+                        zy.mainHandler.post(new Runnable() { // from class: zy.HttpFileServer.ClientTask.100000007
                             private final File val$finalApk;
 
                             {
-                                this.this$0 = this;
                                 this.val$finalApk = file2;
                             }
 
                             @Override // java.lang.Runnable
                             public void run() {
-                                Toast.makeText(zy.isRunning, new StringBuffer().append(this.val$finalApk.getName()).append("接收完成").toString(), 0).show();
-                                if (!this.val$finalApk.getName().toLowerCase().endsWith(".apk") || this.this$0.this$0.callback == null) {
+                                Toast.makeText(zy.appContext, new StringBuffer().append(this.val$finalApk.getName()).append("接收完成").toString(), 0).show();
+                                if (!this.val$finalApk.getName().toLowerCase().endsWith(".apk") || HttpFileServer.this.callback == null) {
                                     return;
                                 }
-                                this.this$0.this$0.callback.onReceiveApk(zy.isRunning, this.val$finalApk);
+                                HttpFileServer.this.callback.onReceiveApk(zy.appContext, this.val$finalApk);
                             }
                         });
                         outputStream.write("HTTP/1.1 200 OK\r\nContent-Type:text/plain;charset=utf-8\r\n\r\n上传成功".getBytes("UTF-8"));
@@ -1476,10 +1613,10 @@ public class zy {
                         }
                     } else {
                         if (outputStream != null) {
-                            outputStream.close();
+                            try { outputStream.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                         }
                         if (this.socket != null) {
-                            this.socket.close();
+                            try { this.socket.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                         }
                     }
                     throw th;
@@ -1815,13 +1952,6 @@ public class zy {
                     if (!strTrim.isEmpty() && !strTrim.startsWith("#genre#") && !strTrim.startsWith("#group#")) {
                         i2++;
                     }
-                    if (bufferedReader != null) {
-                        try {
-                            bufferedReader.close();
-                        } catch (Exception e2) {
-                        }
-                    }
-                    throw th;
                 }
                 if (bufferedReader != null) {
                     try {
@@ -2339,12 +2469,13 @@ public class zy {
                     LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(0, -2, 1.0f);
                     layoutParams3.setMargins(5, 0, 5, 0);
                     button3.setLayoutParams(layoutParams3);
+                    final Context context2 = this.val$ctx;
+                    final LinearLayout fileLayout = this.val$delFileLayout;
+                    final TextView pathTextView = this.val$delPathTv;
                     button3.setOnClickListener(new View.OnClickListener() { // from class: zy.100000022.100000020
-                        private final AnonymousClass100000022 this$0;
                         private final Dialog val$tipDialog;
 
                         {
-                            this.this$0 = this;
                             this.val$tipDialog = dialog2;
                         }
 
@@ -2365,18 +2496,16 @@ public class zy {
                     layoutParams4.setMargins(5, 0, 5, 0);
                     button4.setLayoutParams(layoutParams4);
                     button4.setOnClickListener(new View.OnClickListener() { // from class: zy.100000022.100000021
-                        private final AnonymousClass100000022 this$0;
                         private final Context val$ctx;
                         private final LinearLayout val$delFileLayout;
                         private final TextView val$delPathTv;
                         private final Dialog val$tipDialog;
 
                         {
-                            this.this$0 = this;
-                            this.val$ctx = context;
+                            this.val$ctx = context2;
                             this.val$tipDialog = dialog2;
-                            this.val$delFileLayout = linearLayout;
-                            this.val$delPathTv = textView;
+                            this.val$delFileLayout = fileLayout;
+                            this.val$delPathTv = pathTextView;
                         }
 
                         @Override // android.view.View.OnClickListener
@@ -2569,12 +2698,13 @@ public class zy {
                     LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(0, -2, 1.0f);
                     layoutParams3.setMargins(5, 0, 5, 0);
                     button3.setLayoutParams(layoutParams3);
+                    final Context context2 = this.val$ctx;
+                    final LinearLayout innerLayout = this.val$innerFileLayout;
+                    final TextView innerPathTextView = this.val$innerPathTv;
                     button3.setOnClickListener(new View.OnClickListener() { // from class: zy.100000028.100000024
-                        private final AnonymousClass100000028 this$0;
                         private final Dialog val$innerTipDialog;
 
                         {
-                            this.this$0 = this;
                             this.val$innerTipDialog = dialog2;
                         }
 
@@ -2595,18 +2725,16 @@ public class zy {
                     layoutParams4.setMargins(5, 0, 5, 0);
                     button4.setLayoutParams(layoutParams4);
                     button4.setOnClickListener(new View.OnClickListener() { // from class: zy.100000028.100000027
-                        private final AnonymousClass100000028 this$0;
                         private final Context val$ctx;
                         private final LinearLayout val$innerFileLayout;
                         private final TextView val$innerPathTv;
                         private final Dialog val$innerTipDialog;
 
                         {
-                            this.this$0 = this;
-                            this.val$ctx = context;
+                            this.val$ctx = context2;
                             this.val$innerTipDialog = dialog2;
-                            this.val$innerFileLayout = linearLayout;
-                            this.val$innerPathTv = textView;
+                            this.val$innerFileLayout = innerLayout;
+                            this.val$innerPathTv = innerPathTextView;
                         }
 
                         @Override // android.view.View.OnClickListener
@@ -2638,12 +2766,15 @@ public class zy {
                             LinearLayout.LayoutParams layoutParams5 = new LinearLayout.LayoutParams(0, 95, 1.0f);
                             layoutParams5.setMargins(5, 0, 5, 0);
                             button5.setLayoutParams(layoutParams5);
+                            final Context context2 = this.val$ctx;
+                            final LinearLayout innerLayout = this.val$innerFileLayout;
+                            final TextView innerPathTextView = this.val$innerPathTv;
+                            final Dialog tipDialog2 = this.val$innerTipDialog;
+                            final int[] clickCounter = new int[1];
                             button5.setOnClickListener(new View.OnClickListener() { // from class: zy.100000028.100000027.100000025
-                                private final AnonymousClass100000027 this$0;
                                 private final Dialog val$pwdDialog;
 
                                 {
-                                    this.this$0 = this;
                                     this.val$pwdDialog = dialog3;
                                 }
 
@@ -2664,7 +2795,6 @@ public class zy {
                             layoutParams6.setMargins(5, 0, 5, 0);
                             button6.setLayoutParams(layoutParams6);
                             button6.setOnClickListener(new View.OnClickListener() { // from class: zy.100000028.100000027.100000026
-                                private final AnonymousClass100000027 this$0;
                                 private final int[] val$clickCount;
                                 private final Context val$ctx;
                                 private final LinearLayout val$innerFileLayout;
@@ -2674,13 +2804,12 @@ public class zy {
                                 private final TextView val$pwdTip;
 
                                 {
-                                    this.this$0 = this;
-                                    this.val$clickCount = iArr;
+                                    this.val$clickCount = clickCounter;
                                     this.val$pwdDialog = dialog3;
-                                    this.val$innerTipDialog = dialog;
-                                    this.val$ctx = context;
-                                    this.val$innerFileLayout = linearLayout;
-                                    this.val$innerPathTv = textView;
+                                    this.val$innerTipDialog = tipDialog2;
+                                    this.val$ctx = context2;
+                                    this.val$innerFileLayout = innerLayout;
+                                    this.val$innerPathTv = innerPathTextView;
                                     this.val$pwdTip = textView3;
                                 }
 

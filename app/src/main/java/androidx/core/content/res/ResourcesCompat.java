@@ -173,7 +173,11 @@ public final class ResourcesCompat {
                     if (sRebaseMethodFetched) {
                         method = sRebaseMethod;
                         if (method != null) {
-                            method.invoke(theme, null);
+                            try {
+                                method.invoke(theme, null);
+                            } catch (IllegalAccessException | InvocationTargetException e3) {
+                                Log.i(ResourcesCompat.TAG, "Failed to invoke rebase() method via reflection", e3);
+                            }
                         }
                     } else {
                         try {
@@ -194,7 +198,6 @@ public final class ResourcesCompat {
                             }
                         }
                     }
-                    throw th;
                 }
             }
         }
@@ -447,7 +450,7 @@ public final class ResourcesCompat {
             if (z2) {
                 return null;
             }
-            try {
+            {
                 try {
                     if (string.toLowerCase().endsWith(".xml")) {
                         FontResourcesParserCompat.FamilyResourceEntry familyResourceEntry = FontResourcesParserCompat.parse(resources.getXml(i), resources);
@@ -485,11 +488,6 @@ public final class ResourcesCompat {
                     fontCallback.callbackFailAsync(i3, handler);
                     return null;
                 }
-            } catch (IOException e3) {
-                i3 = -3;
-            } catch (XmlPullParserException e4) {
-                
-                i3 = -3;
             }
         } else {
             throw new Resources.NotFoundException("Resource \"" + resources.getResourceName(i) + "\" (" + Integer.toHexString(i) + ") is not a Font: " + typedValue);

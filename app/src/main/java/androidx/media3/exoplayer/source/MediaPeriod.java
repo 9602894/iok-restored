@@ -6,6 +6,9 @@ import androidx.media3.exoplayer.LoadingInfo;
 import androidx.media3.exoplayer.SeekParameters;
 import androidx.media3.exoplayer.trackselection.ExoTrackSelection;
 import java.util.List;
+import androidx.media3.common.ParserException;
+import androidx.media3.exoplayer.source.ClippingMediaSource.IllegalClippingException;
+import java.io.IOException;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi

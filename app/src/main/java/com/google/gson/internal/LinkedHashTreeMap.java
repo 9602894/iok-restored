@@ -270,7 +270,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
     }
 
     public LinkedHashTreeMap() {
-        this(NATURAL_ORDER);
+        this((Comparator) NATURAL_ORDER);
     }
 
     private void doubleCapacity() {
@@ -495,7 +495,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
             return null;
         }
         try {
-            return (K) (find(obj, false));
+            return find((K) obj, false);
         } catch (ClassCastException unused) {
             return null;
         }
@@ -607,7 +607,7 @@ public final class LinkedHashTreeMap<K, V> extends AbstractMap<K, V> implements 
     public LinkedHashTreeMap(Comparator<? super K> comparator) {
         this.size = 0;
         this.modCount = 0;
-        this.comparator = comparator == null ? NATURAL_ORDER : comparator;
+        this.comparator = comparator == null ? (Comparator<? super K>) NATURAL_ORDER : comparator;
         this.header = new Node<>();
         Node<K, V>[] nodeArr = new Node[16];
         this.table = nodeArr;

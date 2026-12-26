@@ -47,8 +47,8 @@ final class JpegMotionPhotoExtractor implements Extractor {
 
     private void advancePeekPositionToNextSegment(ExtractorInput extractorInput) {
         this.scratch.reset(2);
-        extractorInput.peekFully(this.scratch.getData(), 0, 2);
-        extractorInput.advancePeekPosition(this.scratch.readUnsignedShort() - 2);
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.advancePeekPosition(this.scratch.readUnsignedShort() - 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private void endReading() {
@@ -72,13 +72,13 @@ final class JpegMotionPhotoExtractor implements Extractor {
 
     private int peekMarker(ExtractorInput extractorInput) {
         this.scratch.reset(2);
-        extractorInput.peekFully(this.scratch.getData(), 0, 2);
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return this.scratch.readUnsignedShort();
     }
 
     private void readMarker(ExtractorInput extractorInput) {
         this.scratch.reset(2);
-        extractorInput.readFully(this.scratch.getData(), 0, 2);
+        try { extractorInput.readFully(this.scratch.getData(), 0, 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         int unsignedShort = this.scratch.readUnsignedShort();
         this.marker = unsignedShort;
         if (unsignedShort == MARKER_SOS) {
@@ -99,7 +99,7 @@ final class JpegMotionPhotoExtractor implements Extractor {
         String nullTerminatedString;
         if (this.marker == MARKER_APP1) {
             ParsableByteArray parsableByteArray = new ParsableByteArray(this.segmentLength);
-            extractorInput.readFully(parsableByteArray.getData(), 0, this.segmentLength);
+            try { extractorInput.readFully(parsableByteArray.getData(), 0, this.segmentLength); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (this.motionPhotoMetadata == null && HEADER_XMP_APP1.equals(parsableByteArray.readNullTerminatedString()) && (nullTerminatedString = parsableByteArray.readNullTerminatedString()) != null) {
                 MotionPhotoMetadata motionPhotoMetadata = getMotionPhotoMetadata(nullTerminatedString, extractorInput.getLength());
                 this.motionPhotoMetadata = motionPhotoMetadata;
@@ -108,14 +108,14 @@ final class JpegMotionPhotoExtractor implements Extractor {
                 }
             }
         } else {
-            extractorInput.skipFully(this.segmentLength);
+            try { extractorInput.skipFully(this.segmentLength); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         this.state = 0;
     }
 
     private void readSegmentLength(ExtractorInput extractorInput) {
         this.scratch.reset(2);
-        extractorInput.readFully(this.scratch.getData(), 0, 2);
+        try { extractorInput.readFully(this.scratch.getData(), 0, 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.segmentLength = this.scratch.readUnsignedShort() - 2;
         this.state = 2;
     }

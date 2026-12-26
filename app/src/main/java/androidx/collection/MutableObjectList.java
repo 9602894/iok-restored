@@ -131,6 +131,11 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             return this.objectList.getSize();
         }
 
+        @Override
+        public int size() {
+            return getSize();
+        }
+
         @Override // java.util.List
         public int indexOf(Object obj) {
             return this.objectList.indexOf(obj);
@@ -302,6 +307,11 @@ public final class MutableObjectList<E> extends ObjectList<E> {
 
         public int getSize() {
             return this.end - this.start;
+        }
+
+        @Override
+        public int size() {
+            return getSize();
         }
 
         @Override // java.util.List
@@ -928,7 +938,9 @@ public final class MutableObjectList<E> extends ObjectList<E> {
             }
             Object obj = objArr[i2];
             int i4 = 0;
-            for (Object obj2 : elements) {
+            Iterator it = elements.iterator();
+            while (it.hasNext()) {
+                Object obj2 = it.next();
                 if (i4 >= 0) {
                     if (O_0007.O_0001(obj, obj2)) {
                         i3 = i4;
@@ -1005,7 +1017,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
     public final boolean addAll(E[] elements) {
         O_0007.O_0005(elements, "elements");
         int i = this._size;
-        plusAssign((Object[]) elements);
+        plusAssign(elements);
         return i != this._size;
     }
 

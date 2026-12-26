@@ -39,11 +39,11 @@ public class ReflectionUtils {
     }
 
     private static Object createLookup() {
-        return METHOD_HANDLES_LOOKUP.invoke(null, null);
+        try { return METHOD_HANDLES_LOOKUP.invoke(null, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static Object createPrivateLookupIn(Class cls, Object obj) {
-        return METHOD_HANDLES_PRIVATE_LOOKUP_IN.invoke(null, cls, obj);
+        try { return METHOD_HANDLES_PRIVATE_LOOKUP_IN.invoke(null, cls, obj); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static Constructor getConstructorLookupClass() {
@@ -57,7 +57,7 @@ public class ReflectionUtils {
         try {
             return mhViaFindSpecial(createPrivateLookupIn(method.getDeclaringClass(), createLookup()), method);
         } catch (Exception unused) {
-            return mhViaUnreflectSpecial(getConstructorLookupClass().newInstance(method.getDeclaringClass()), method);
+            try { return mhViaUnreflectSpecial(getConstructorLookupClass().newInstance(method.getDeclaringClass()), method); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -126,7 +126,7 @@ public class ReflectionUtils {
     }
 
     private static Object mhViaFindSpecial(Object obj, Method method) {
-        return METHOD_HANDLES_LOOKUP_FIND_SPECIAL.invoke(obj, method.getDeclaringClass(), method.getName(), METHOD_TYPE.invoke(null, method.getReturnType(), method.getParameterTypes()), method.getDeclaringClass());
+        try { return METHOD_HANDLES_LOOKUP_FIND_SPECIAL.invoke(obj, method.getDeclaringClass(), method.getName(), METHOD_TYPE.invoke(null, method.getReturnType(), method.getParameterTypes()), method.getDeclaringClass()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static Object mhViaUnreflectSpecial(Object obj, Method method) throws IllegalAccessException, InvocationTargetException {

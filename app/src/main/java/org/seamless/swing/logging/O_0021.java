@@ -21,6 +21,44 @@ public final class O_0021 extends AbstractTableModel {
         this.f4527O_0001 = i;
     }
 
+    @Override // javax.swing.table.TableModel
+    public int getRowCount() {
+        return O_0002();
+    }
+
+    @Override // javax.swing.table.TableModel
+    public int getColumnCount() {
+        return 5;
+    }
+
+    @Override // javax.swing.table.TableModel
+    public Object getValueAt(int i, int i2) {
+        return O_0003(i);
+    }
+
+    @Override // javax.swing.table.AbstractTableModel, javax.swing.table.TableModel
+    public Class<?> getColumnClass(int i) {
+        return O_0022.class;
+    }
+
+    @Override // javax.swing.table.AbstractTableModel, javax.swing.table.TableModel
+    public String getColumnName(int i) {
+        switch (i) {
+            case 0:
+                return "";
+            case 1:
+                return "Time";
+            case 2:
+                return "Thread";
+            case 3:
+                return "Category";
+            case 4:
+                return "Message";
+            default:
+                return super.getColumnName(i);
+        }
+    }
+
     public final void O_0001() {
         this.f4529O_0003.clear();
         fireTableDataChanged();

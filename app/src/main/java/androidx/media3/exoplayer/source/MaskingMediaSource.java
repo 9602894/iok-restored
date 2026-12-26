@@ -189,7 +189,7 @@ public final class MaskingMediaSource extends WrappingMediaSource {
     @Override // androidx.media3.exoplayer.source.WrappingMediaSource
     public void onChildSourceInfoRefreshed(Timeline timeline) {
         long j;
-        MediaSource.MediaPeriodId mediaPeriodIdCopyWithPeriodUid;
+        MediaSource.MediaPeriodId mediaPeriodIdCopyWithPeriodUid = null;
         if (this.isPrepared) {
             this.timeline = this.timeline.cloneWithUpdatedTimeline(timeline);
             MaskingMediaPeriod maskingMediaPeriod = this.unpreparedMaskingMediaPeriod;

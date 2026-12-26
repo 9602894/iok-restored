@@ -61,6 +61,7 @@ import xyz.doikki.videoplayer.player.PlayerFactory;
 import xyz.doikki.videoplayer.player.VideoView;
 import xyz.doikki.videoplayer.render.RenderViewFactory;
 import xyz.doikki.videoplayer.render.TextureRenderViewFactory;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 public abstract class O_0001 {
@@ -84,7 +85,7 @@ public abstract class O_0001 {
     /* JADX WARN: Code duplicated, block: B:32:0x00d1 A[Catch: Exception | OutOfMemoryError -> 0x00d6, TRY_LEAVE, TryCatch #0 {Exception | OutOfMemoryError -> 0x00d6, blocks: (B:3:0x000e, B:5:0x0016, B:8:0x0021, B:10:0x0036, B:15:0x0077, B:17:0x0080, B:21:0x009c, B:22:0x00a2, B:24:0x00aa, B:25:0x00b3, B:27:0x00ba, B:28:0x00be, B:30:0x00c3, B:32:0x00d1, B:11:0x006c), top: B:36:0x000e }] */
     /* JADX WARN: Code duplicated, block: B:37:0x00be A[EDGE_INSN: B:37:0x00be->B:28:0x00be BREAK  A[LOOP:0: B:25:0x00b3->B:27:0x00ba], SYNTHETIC] */
     public static String O_0001(AddressItem addressItem, String str) {
-        boolean z;
+        boolean z = false;
         InputStream inputStream;
         ByteArrayOutputStream byteArrayOutputStream;
         byte[] bArr;
@@ -150,7 +151,7 @@ public abstract class O_0001 {
                     i = inputStream.read(bArr);
                     if (i != -1) {
                         break;
-                        break;
+
                     }
                     byteArrayOutputStream.write(bArr, 0, i);
                 }
@@ -319,7 +320,8 @@ public abstract class O_0001 {
     }
 
     public static String O_0011(String str) {
-        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(str).openConnection();
+        HttpURLConnection httpURLConnection = null;
+        try { httpURLConnection = (HttpURLConnection) new URL(str).openConnection(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         httpURLConnection.setInstanceFollowRedirects(false);
         httpURLConnection.setConnectTimeout(5000);
         return httpURLConnection.getHeaderField("location");
@@ -348,14 +350,6 @@ public abstract class O_0001 {
                             return string;
                         }
                         byteArrayOutputStream.write(bArr, 0, i);
-                        if (inputStream != null) {
-                            try {
-                                inputStream.close();
-                            } catch (Throwable th) {
-                                th.addSuppressed(th);
-                            }
-                        }
-                        throw th;
                     }
                 } catch (Throwable th2) {
                     try {
@@ -382,7 +376,7 @@ public abstract class O_0001 {
 
     /* JADX WARN: Code duplicated, block: B:29:0x0047  */
     public static boolean O_0022(SQLiteDatabase sQLiteDatabase, O_0003 o_0003) throws Throwable {
-        boolean z;
+        boolean z = false;
         Cursor cursorRawQuery;
         int i;
         o_0003.getClass();
@@ -467,7 +461,7 @@ public abstract class O_0001 {
             }
             p_0074.O_0001 o_0001 = new p_0074.O_0001();
             if (map != null) {
-                for (String str4 : (String) map.keySet()) {
+                for (String str4 : (Iterable<String>) (Iterable) (map.keySet())) {
                     o_0001.put(str4, (String) map.get(str4));
                 }
                 responseExecute = ((p_0105.O_0001) new p_0105.O_0001(str).headers(o_0001)).execute();
@@ -736,7 +730,7 @@ public abstract class O_0001 {
         }
         map2 = map;
         if (map2 != null) {
-            for (Map.Entry entry : (Entry) map2.entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map2.entrySet())) {
                 uRLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
             }
         }

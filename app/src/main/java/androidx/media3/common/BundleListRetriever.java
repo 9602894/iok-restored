@@ -74,7 +74,7 @@ public final class BundleListRetriever extends Binder {
     @Override // android.os.Binder
     public boolean onTransact(int i, Parcel parcel, @Nullable Parcel parcel2, int i2) {
         if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
+            try { return super.onTransact(i, parcel, parcel2, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         if (parcel2 == null) {
             return false;

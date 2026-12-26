@@ -12,7 +12,7 @@ public final class Utf8 {
     }
 
     public static long size(String str, int i, int i2) {
-        long j;
+        long j = 0;
         if (str == null) {
             throw new IllegalArgumentException("string == null");
         }

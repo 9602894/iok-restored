@@ -18,6 +18,7 @@ import java.util.RandomAccess;
 import java.util.Set;
 import java.util.SortedSet;
 import tv.danmaku.ijk.media.player.IjkMediaMeta;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class O_0039 {
@@ -154,7 +155,7 @@ public abstract class O_0039 {
         if (obj instanceof O_0098) {
             O_0098 o_00982 = (O_0098) obj;
             if (o_0098.size() == o_00982.size() && o_0098.entrySet().size() == o_00982.entrySet().size()) {
-                for (O_0097 o_0097 : (O_0097) o_00982.entrySet()) {
+                for (O_0097 o_0097 : (Iterable<O_0097>) o_00982.entrySet()) {
                     if (o_0098.count(o_0097.getElement()) != o_0097.getCount()) {
                         return false;
                     }
@@ -190,7 +191,7 @@ public abstract class O_0039 {
             o00000OoOOoOoOOoo0oOoOoOOO0OooOoO0oOo0o1.getClass();
             return new O_0189(o_0189.f3688O_0001, new com.google.common.base.O_0020(Arrays.asList(o00000OoOOoOoOOoo0oOoOoOOO0OooOoO0oOo0o1, o_0021), null));
         }
-        Set set2 = (SortedSet) set;
+        SortedSet set2 = (SortedSet) set;
         if (!(set2 instanceof O_0189)) {
             set2.getClass();
             return new O_0246(set2, o_0021);
@@ -468,7 +469,7 @@ public abstract class O_0039 {
         StringBuilder sb = new StringBuilder((int) Math.min(((long) size) * 8, IjkMediaMeta.AV_CH_STEREO_RIGHT));
         sb.append('{');
         boolean z = true;
-        for (Map.Entry entry : (Entry) map.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) map.entrySet()) {
             if (!z) {
                 sb.append(", ");
             }

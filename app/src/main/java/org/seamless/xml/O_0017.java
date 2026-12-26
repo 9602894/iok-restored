@@ -15,7 +15,7 @@ public abstract class O_0017 {
     public static final Logger f4539O_0001 = Logger.getLogger(O_0017.class.getName());
 
     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-    public static final XmlPullParserFactory f4540O_0002;
+    public static XmlPullParserFactory f4540O_0002;
 
     static {
         try {

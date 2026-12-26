@@ -37,11 +37,21 @@ public class O_0001 extends O_0002 {
         this.f1748O_0009 = socket;
         this.f1749O_0008 = (InetSocketAddress) socket.getLocalSocketAddress();
         this.f1750O_0010 = (InetSocketAddress) socket.getRemoteSocketAddress();
-        this.f1753O_0003 = socket.getSoTimeout();
+        try { this.f1753O_0003 = socket.getSoTimeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0024.O_0016
-    public final void O_0001(int i) throws SocketException {
+    public final void O_0001(int i) {
+        try {
+            O_0001Impl(i);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void O_0001Impl(int i) throws SocketException {
         if (i != this.f1753O_0003) {
             this.f1748O_0009.setSoTimeout(i > 0 ? i : 0);
         }
@@ -49,7 +59,17 @@ public class O_0001 extends O_0002 {
     }
 
     @Override // p_0024.O_0016
-    public final void O_0003() throws IOException {
+    public final void O_0003() {
+        try {
+            O_0003Impl();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void O_0003Impl() throws IOException {
         InputStream inputStream;
         Socket socket = this.f1748O_0009;
         if (socket instanceof SSLSocket) {
@@ -96,7 +116,17 @@ public class O_0001 extends O_0002 {
     }
 
     @Override // p_0024.O_0016
-    public final void O_0013() throws IOException {
+    public final void O_0013() {
+        try {
+            O_0013Impl();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void O_0013Impl() throws IOException {
         OutputStream outputStream;
         Socket socket = this.f1748O_0009;
         if (socket instanceof SSLSocket) {
@@ -129,7 +159,17 @@ public class O_0001 extends O_0002 {
     }
 
     @Override // p_0024.O_0016
-    public void close() throws IOException {
+    public void close() {
+        try {
+            closeImpl();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void closeImpl() throws IOException {
         this.f1748O_0009.close();
         this.f1751O_0001 = null;
         this.f1752O_0002 = null;

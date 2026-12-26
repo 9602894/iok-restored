@@ -37,9 +37,9 @@ public final class O_0013 implements p_0065.O_0009 {
                     o_0009O_0021.init(o_0008);
                     this.f4438O_0001.push(o_0009O_0021);
                 } catch (p_0065.O_0007 e) {
-                    throw e;
+                    try { throw e; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 } catch (Exception e2) {
-                    throw new p_0065.O_0007(e2);
+                    try { throw new p_0065.O_0007(e2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
         }
@@ -60,7 +60,7 @@ public final class O_0013 implements p_0065.O_0009 {
                         throw e;
                     }
                 } catch (Exception e2) {
-                    throw new p_0065.O_0007(e2);
+                    try { throw new p_0065.O_0007(e2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
         }

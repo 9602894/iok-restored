@@ -368,28 +368,22 @@ public class ViewDragHelper {
     	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
      */
     private void reportNewEdgeDrags(float f, float f2, int i) {
-        int i2;
-        boolean zCheckNewEdgeDrag = checkNewEdgeDrag(f, f2, i, 1);
-        var r0 = zCheckNewEdgeDrag;
+        int i2 = checkNewEdgeDrag(f, f2, i, 1) ? 1 : 0;
         if (checkNewEdgeDrag(f2, f, i, 4)) {
-            r0 = (zCheckNewEdgeDrag ? 1 : 0) | 4;
+            i2 |= 4;
         }
-        var r1 = r0;
         if (checkNewEdgeDrag(f, f2, i, 2)) {
-            r1 = (r0 == true ? 1 : 0) | 2;
+            i2 |= 2;
         }
-        var r2 = r1;
         if (checkNewEdgeDrag(f2, f, i, 8)) {
-            i2 = (r1 == true ? 1 : 0) | 8;
+            i2 |= 8;
         }
-        if (r2 == false) {
-            r2 = i2;
+        if (i2 == 0) {
             return;
         }
-        r2 = i2;
         int[] iArr = this.mEdgeDragsInProgress;
-        iArr[i] = (iArr[i] | r2) == true ? 1 : 0;
-        this.mCallback.onEdgeDragStarted(r2, i);
+        iArr[i] |= i2;
+        this.mCallback.onEdgeDragStarted(i2, i);
     }
 
     private void saveInitialMotion(float f, float f2, int i) {

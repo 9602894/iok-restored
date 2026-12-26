@@ -274,9 +274,9 @@ public class PagerTitleStrip extends ViewGroup {
 
     public void updateTextPositions(int i, float f, boolean z) {
         int i2;
-        int i3;
-        int i4;
-        int i5;
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
         if (i != this.mLastKnownCurrentPage) {
             updateText(i, this.mPager.getAdapter());
         } else if (!z && f == this.mLastKnownPositionOffset) {

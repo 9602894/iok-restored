@@ -5,6 +5,7 @@ import androidx.media3.exoplayer.LoadingInfo;
 import androidx.media3.exoplayer.SeekParameters;
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy;
 import java.util.List;
+import java.io.IOException;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi

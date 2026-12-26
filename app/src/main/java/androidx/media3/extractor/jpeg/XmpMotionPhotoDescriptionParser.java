@@ -27,8 +27,8 @@ final class XmpMotionPhotoDescriptionParser {
     @Nullable
     public static MotionPhotoDescription parse(String str) {
         try {
-            return parseInternal(str);
-        } catch (ParserException | NumberFormatException | XmlPullParserException unused) {
+            try { return parseInternal(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        } catch (Exception unused) {
             Log.w(TAG, "Ignoring unexpected XMP metadata");
             return null;
         }

@@ -59,7 +59,7 @@ public class ReceivingNotification extends ReceivingAsync<IncomingNotificationRe
                 }
                 logger.finer("Remote device was already known: " + udn);
             }
-        } catch (ValidationException e) {
+        } catch (Exception e) {
             log.warning("Validation errors of device during discovery: " + remoteDeviceIdentity);
             Iterator<ValidationError> it = e.getErrors().iterator();
             while (it.hasNext()) {

@@ -6,7 +6,7 @@ public final class O_0002 implements Runnable {
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
-    public final /* synthetic */ int f2039O_0001;
+    public /* synthetic */ int f2039O_0001;
 
     @Override // java.lang.Runnable
     public final void run() {

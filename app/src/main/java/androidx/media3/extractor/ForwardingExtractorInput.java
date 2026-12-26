@@ -13,7 +13,7 @@ public class ForwardingExtractorInput implements ExtractorInput {
 
     @Override // androidx.media3.extractor.ExtractorInput
     public boolean advancePeekPosition(int i, boolean z) {
-        return this.input.advancePeekPosition(i, z);
+        try { return this.input.advancePeekPosition(i, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.ExtractorInput
@@ -33,22 +33,22 @@ public class ForwardingExtractorInput implements ExtractorInput {
 
     @Override // androidx.media3.extractor.ExtractorInput
     public int peek(byte[] bArr, int i, int i2) {
-        return this.input.peek(bArr, i, i2);
+        try { return this.input.peek(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.ExtractorInput
     public boolean peekFully(byte[] bArr, int i, int i2, boolean z) {
-        return this.input.peekFully(bArr, i, i2, z);
+        try { return this.input.peekFully(bArr, i, i2, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.ExtractorInput, androidx.media3.common.DataReader
     public int read(byte[] bArr, int i, int i2) {
-        return this.input.read(bArr, i, i2);
+        try { return this.input.read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.ExtractorInput
     public boolean readFully(byte[] bArr, int i, int i2, boolean z) {
-        return this.input.readFully(bArr, i, i2, z);
+        try { return this.input.readFully(bArr, i, i2, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.ExtractorInput
@@ -58,36 +58,36 @@ public class ForwardingExtractorInput implements ExtractorInput {
 
     @Override // androidx.media3.extractor.ExtractorInput
     public <E extends Throwable> void setRetryPosition(long j, E e) {
-        this.input.setRetryPosition(j, e);
+        try { this.input.setRetryPosition(j, e); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.ExtractorInput
     public int skip(int i) {
-        return this.input.skip(i);
+        try { return this.input.skip(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.ExtractorInput
     public boolean skipFully(int i, boolean z) {
-        return this.input.skipFully(i, z);
+        try { return this.input.skipFully(i, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.ExtractorInput
     public void advancePeekPosition(int i) {
-        this.input.advancePeekPosition(i);
+        try { this.input.advancePeekPosition(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.ExtractorInput
     public void peekFully(byte[] bArr, int i, int i2) {
-        this.input.peekFully(bArr, i, i2);
+        try { this.input.peekFully(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.ExtractorInput
     public void readFully(byte[] bArr, int i, int i2) {
-        this.input.readFully(bArr, i, i2);
+        try { this.input.readFully(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.ExtractorInput
     public void skipFully(int i) {
-        this.input.skipFully(i);
+        try { this.input.skipFully(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

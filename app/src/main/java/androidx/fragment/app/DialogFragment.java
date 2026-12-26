@@ -453,7 +453,7 @@ public class DialogFragment extends Fragment implements DialogInterface.OnCancel
         }
         this.mStyle = i;
         if (i == 2 || i == 3) {
-            this.mTheme = R.style.Theme.Panel;
+            this.mTheme = R.style.Theme_Panel;
         }
         if (i2 != 0) {
             this.mTheme = i2;

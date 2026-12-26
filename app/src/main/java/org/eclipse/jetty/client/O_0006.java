@@ -172,7 +172,6 @@ public final class O_0006 extends O_0002 implements p_0106.O_0001 {
                                     this.f4208O_0009.O_0007();
                                     this.f4207O_0005.O_0010();
                                     ((p_0034.O_0005) f4216O_0016).O_0006("unhandle {} on {}", this.f4210O_0010, this.f1726O_0002);
-                                    throw th;
                                 }
                                 ((p_0034.O_0005) o_0006).O_0006("complete {}", o_0016);
                                 this.f4207O_0005.O_0002();

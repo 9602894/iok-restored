@@ -43,7 +43,7 @@ public final class AssetDataSource extends BaseDataSource {
     }
 
     @Override // androidx.media3.datasource.DataSource
-    public void close() {
+    public void close() throws AssetDataSourceException {
         this.uri = null;
         try {
             try {
@@ -122,13 +122,14 @@ public final class AssetDataSource extends BaseDataSource {
             return -1;
         }
         if (j != -1) {
-            try {
-                i2 = (int) Math.min(j, i2);
-            } catch (IOException e) {
-                throw new AssetDataSourceException(e, 2000);
-            }
+            i2 = (int) Math.min(j, i2);
         }
-        int i3 = ((InputStream) Util.castNonNull(this.inputStream)).read(bArr, i, i2);
+        int i3;
+        try {
+            i3 = ((InputStream) Util.castNonNull(this.inputStream)).read(bArr, i, i2);
+        } catch (IOException e) {
+            throw new AssetDataSourceException(e, 2000);
+        }
         if (i3 == -1) {
             return -1;
         }

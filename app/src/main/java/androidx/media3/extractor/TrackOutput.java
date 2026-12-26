@@ -11,6 +11,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Arrays;
+import java.io.EOFException;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi

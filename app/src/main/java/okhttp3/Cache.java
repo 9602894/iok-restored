@@ -91,7 +91,7 @@ public final class Cache implements Closeable, Flushable {
                     Util.closeQuietly(this.cacheOut);
                     try {
                         this.editor.abort();
-                    } catch (IOException unused) {
+                    } catch (Exception unused) {
                     }
                 } catch (Throwable th) {
                     throw th;
@@ -164,7 +164,7 @@ public final class Cache implements Closeable, Flushable {
         if (editor != null) {
             try {
                 editor.abort();
-            } catch (IOException unused) {
+            } catch (Exception unused) {
             }
         }
     }
@@ -223,12 +223,13 @@ public final class Cache implements Closeable, Flushable {
                 }
                 Util.closeQuietly(response.body());
                 return null;
-            } catch (IOException unused) {
+            } catch (Exception unused) {
                 Util.closeQuietly(snapshot);
                 return null;
             }
-        } catch (IOException unused2) {
+        } catch (Exception unused2) {
         }
+        return null;
     }
 
     public synchronized int hitCount() {
@@ -258,7 +259,7 @@ public final class Cache implements Closeable, Flushable {
         if (HttpMethod.invalidatesCache(response.request().method())) {
             try {
                 remove(response.request());
-            } catch (IOException unused) {
+            } catch (Exception unused) {
             }
             return null;
         }
@@ -278,9 +279,10 @@ public final class Cache implements Closeable, Flushable {
                 abortQuietly(editorEdit);
                 return null;
             }
-        } catch (IOException unused3) {
+        } catch (Exception unused3) {
             editorEdit = null;
         }
+        return null;
     }
 
     public void remove(Request request) {
@@ -325,7 +327,7 @@ public final class Cache implements Closeable, Flushable {
                     abortQuietly(editorEdit);
                 }
             }
-        } catch (IOException unused2) {
+        } catch (Exception unused2) {
             editorEdit = null;
         }
     }
@@ -484,8 +486,8 @@ public final class Cache implements Closeable, Flushable {
                 }
                 source.close();
             } catch (Throwable th) {
-                source.close();
-                throw th;
+                try { source.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
 

@@ -73,4 +73,24 @@ public final class O_0134 extends O_0067 implements Serializable {
         }
         return Long.valueOf(jLongValue - 1);
     }
+
+    @Override // com.google.common.collect.O_0067
+    public long distance(Comparable comparable, Comparable comparable2) {
+        return distance((Long) comparable, (Long) comparable2);
+    }
+
+    @Override // com.google.common.collect.O_0067
+    public Comparable next(Comparable comparable) {
+        return next((Long) comparable);
+    }
+
+    @Override // com.google.common.collect.O_0067
+    public Comparable offset(Comparable comparable, long j) {
+        return offset((Long) comparable, j);
+    }
+
+    @Override // com.google.common.collect.O_0067
+    public Comparable previous(Comparable comparable) {
+        return previous((Long) comparable);
+    }
 }

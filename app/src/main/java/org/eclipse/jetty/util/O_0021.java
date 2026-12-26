@@ -53,7 +53,7 @@ public abstract class O_0021 implements Cloneable {
   0x0072: PHI (r8v5 int) = (r8v2 int), (r8v7 int), (r8v8 int) binds: [B:76:0x00da, B:37:0x0070, B:62:0x00b6] A[DONT_GENERATE, DONT_INLINE]
   0x0072: PHI (r10v17 int) = (r10v11 int), (r10v21 int), (r10v24 int) binds: [B:76:0x00da, B:37:0x0070, B:62:0x00b6] A[DONT_GENERATE, DONT_INLINE]] */
     public static String O_0022(String str) {
-        int i;
+        int i = 0;
         if (str == null || str.length() == 0) {
             return str;
         }

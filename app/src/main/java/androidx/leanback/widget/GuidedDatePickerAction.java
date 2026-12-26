@@ -52,22 +52,22 @@ public class GuidedDatePickerAction extends GuidedAction {
 
         public B date(long j) {
             this.mDate = j;
-            return this;
+            return (B) this;
         }
 
         public B datePickerFormat(String str) {
             this.mDatePickerFormat = str;
-            return this;
+            return (B) this;
         }
 
         public B maxDate(long j) {
             this.mMaxDate = j;
-            return this;
+            return (B) this;
         }
 
         public B minDate(long j) {
             this.mMinDate = j;
-            return this;
+            return (B) this;
         }
     }
 

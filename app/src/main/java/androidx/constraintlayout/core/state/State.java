@@ -280,7 +280,7 @@ public class State {
     }
 
     public HelperReference helper(Object obj, Helper helper) {
-        HelperReference horizontalChainReference;
+        HelperReference horizontalChainReference = null;
         if (obj == null) {
             obj = createHelperKey();
         }

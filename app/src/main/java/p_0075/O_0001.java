@@ -34,8 +34,6 @@ public abstract class O_0001 {
                     }
                     sb.append(line);
                     sb.append("\n");
-                    e.printStackTrace();
-                    return "";
                 }
             } catch (Throwable th) {
                 try {

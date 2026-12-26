@@ -29,7 +29,7 @@ public final class O_0015 {
                     sb.append(next2 instanceof CharSequence ? (CharSequence) next2 : next2.toString());
                 }
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             throw new AssertionError(e);
         }
     }

@@ -65,7 +65,7 @@ public class SendingRenewal extends SendingSync<OutgoingRenewalRequestMessage, I
                 });
             }
             return incomingSubscribeResponseMessage;
-        } catch (RouterException e) {
+        } catch (Exception e) {
             onRenewalFailure();
             throw e;
         }

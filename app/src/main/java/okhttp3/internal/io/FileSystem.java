@@ -14,7 +14,7 @@ public interface FileSystem {
         public Sink appendingSink(File file) {
             try {
                 return Okio.appendingSink(file);
-            } catch (FileNotFoundException unused) {
+            } catch (Exception unused) {
                 file.getParentFile().mkdirs();
                 return Okio.appendingSink(file);
             }
@@ -62,7 +62,7 @@ public interface FileSystem {
         public Sink sink(File file) {
             try {
                 return Okio.sink(file);
-            } catch (FileNotFoundException unused) {
+            } catch (Exception unused) {
                 file.getParentFile().mkdirs();
                 return Okio.sink(file);
             }

@@ -151,12 +151,12 @@ public final class Ac4Util {
     /* JADX WARN: Code duplicated, block: B:72:0x0131  */
     public static Format parseAc4AnnexEFormat(ParsableByteArray parsableByteArray, String str, @Nullable String str2, @Nullable DrmInitData drmInitData) throws ParserException {
         int adjustedChannelCount;
-        boolean bit;
-        int bits;
-        int bits2;
-        int iBitsLeft;
+        boolean bit = false;
+        int bits = 0;
+        int bits2 = 0;
+        int iBitsLeft = 0;
         int bits3;
-        boolean z;
+        boolean z = false;
         boolean bit2;
         int i;
         int bits4;

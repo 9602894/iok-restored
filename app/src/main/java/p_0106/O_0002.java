@@ -71,9 +71,9 @@ public abstract class O_0002 implements O_0016 {
         }
         try {
             if (!socket.isInputShutdown()) {
-                this.f1759O_0003.shutdownInput();
+                try { this.f1759O_0003.shutdownInput(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
-        } catch (SocketException e) {
+        } catch (Exception e) {
             ((p_0034.O_0005) o_0006).O_0006(e.toString(), new Object[0]);
             ((p_0034.O_0005) o_0006).O_0014(e);
         } finally {
@@ -126,9 +126,9 @@ public abstract class O_0002 implements O_0016 {
         }
         try {
             if (!socket.isOutputShutdown()) {
-                this.f1759O_0003.shutdownOutput();
+                try { this.f1759O_0003.shutdownOutput(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
-        } catch (SocketException e) {
+        } catch (Exception e) {
             ((p_0034.O_0005) o_0006).O_0006(e.toString(), new Object[0]);
             ((p_0034.O_0005) o_0006).O_0014(e);
         } finally {
@@ -176,7 +176,7 @@ public abstract class O_0002 implements O_0016 {
                         o_0001.O_0041(iO_0019);
                     }
                 } catch (Throwable th) {
-                    throw th;
+                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
         }

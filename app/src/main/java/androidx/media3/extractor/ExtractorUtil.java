@@ -64,8 +64,8 @@ public final class ExtractorUtil {
 
     public static boolean peekFullyQuietly(ExtractorInput extractorInput, byte[] bArr, int i, int i2, boolean z) throws EOFException {
         try {
-            return extractorInput.peekFully(bArr, i, i2, z);
-        } catch (EOFException e) {
+            try { return extractorInput.peekFully(bArr, i, i2, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        } catch (Exception e) {
             if (z) {
                 return false;
             }
@@ -76,7 +76,8 @@ public final class ExtractorUtil {
     public static int peekToLength(ExtractorInput extractorInput, byte[] bArr, int i, int i2) {
         int i3 = 0;
         while (i3 < i2) {
-            int iPeek = extractorInput.peek(bArr, i + i3, i2 - i3);
+            int iPeek = 0;
+            try { iPeek = extractorInput.peek(bArr, i + i3, i2 - i3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (iPeek == -1) {
                 break;
             }
@@ -87,18 +88,18 @@ public final class ExtractorUtil {
 
     public static boolean readFullyQuietly(ExtractorInput extractorInput, byte[] bArr, int i, int i2) {
         try {
-            extractorInput.readFully(bArr, i, i2);
+            try { extractorInput.readFully(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return true;
-        } catch (EOFException unused) {
+        } catch (Exception unused) {
             return false;
         }
     }
 
     public static boolean skipFullyQuietly(ExtractorInput extractorInput, int i) {
         try {
-            extractorInput.skipFully(i);
+            try { extractorInput.skipFully(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return true;
-        } catch (EOFException unused) {
+        } catch (Exception unused) {
             return false;
         }
     }

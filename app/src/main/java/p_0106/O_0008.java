@@ -43,56 +43,7 @@ public final class O_0008 implements Runnable {
                         while (o_0014.isRunning()) {
                             try {
                                 o_0012.O_0003();
-                            } catch (IOException e) {
-                                ((p_0034.O_0005) O_0014.f1804O_0005).O_0014(e);
-                            } catch (Exception e2) {
-                                ((p_0034.O_0005) O_0014.f1804O_0005).O_0016(e2);
                             }
-                            break;
-                        }
-                        ((p_0034.O_0005) O_0014.f1804O_0005).O_0006("Stopped {} on {}", Thread.currentThread(), this);
-                    }
-                    Thread.currentThread().setName(name);
-                    return;
-                } catch (Throwable th) {
-                    ((p_0034.O_0005) O_0014.f1804O_0005).O_0006("Stopped {} on {}", Thread.currentThread(), this);
-                    Thread.currentThread().setName(name);
-                    o_0014.getClass();
-                    throw th;
-                }
-            default:
-                Thread threadCurrentThread = Thread.currentThread();
-                synchronized (((p_0087.O_0001) this.f1789O_0003)) {
-                    try {
-                        Thread[] threadArr2 = ((p_0087.O_0001) this.f1789O_0003).f1847O_0013;
-                        if (threadArr2 == null) {
-                            return;
-                        }
-                        threadArr2[this.f1788O_0002] = threadCurrentThread;
-                        String name2 = threadCurrentThread.getName();
-                        threadCurrentThread.setName(name2 + " Acceptor" + this.f1788O_0002 + " " + ((p_0087.O_0001) this.f1789O_0003));
-                        int priority = threadCurrentThread.getPriority();
-                        try {
-                            ((p_0087.O_0001) this.f1789O_0003).getClass();
-                            threadCurrentThread.setPriority(priority);
-                            while (((p_0087.O_0001) this.f1789O_0003).isRunning()) {
-                                p_0087.O_0001 o_0001 = (p_0087.O_0001) this.f1789O_0003;
-                                if (((p_0027.O_0002) o_0001).f1958O_0018 == null) {
-                                    threadCurrentThread.setPriority(priority);
-                                    threadCurrentThread.setName(name2);
-                                    synchronized (((p_0087.O_0001) this.f1789O_0003)) {
-                                        try {
-                                            threadArr = ((p_0087.O_0001) this.f1789O_0003).f1847O_0013;
-                                            if (threadArr != null) {
-                                                threadArr[this.f1788O_0002] = null;
-                                            }
-                                        } catch (Throwable th2) {
-                                            throw th2;
-                                        }
-                                        break;
-                                    }
-                                    return;
-                                }
                                 try {
                                     try {
                                         o_0001.O_0011();

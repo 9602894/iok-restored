@@ -385,7 +385,7 @@ public final class HlsMediaSource extends BaseMediaSource implements HlsPlaylist
 
     @Override // androidx.media3.exoplayer.source.MediaSource
     public void maybeThrowSourceInfoRefreshError() {
-        this.playlistTracker.maybeThrowPrimaryPlaylistRefreshError();
+        try { this.playlistTracker.maybeThrowPrimaryPlaylistRefreshError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.hls.playlist.HlsPlaylistTracker.PrimaryPlaylistListener

@@ -20,7 +20,7 @@ public abstract class O_0018 extends kotlin.coroutines.O_0001 implements kotlin.
         kotlin.jvm.internal.O_0007.O_0005(key, "key");
         if (!(key instanceof O_0022)) {
             if (kotlin.coroutines.O_0010.f4016O_0001 == key) {
-                return this;
+                return (E) this;
             }
             return null;
         }
@@ -38,7 +38,7 @@ public abstract class O_0018 extends kotlin.coroutines.O_0001 implements kotlin.
     }
 
     // kotlin.coroutines.O_0007
-    public final <T> kotlin.coroutines.O_0008 interceptContinuation(kotlin.coroutines.O_0008 o_0008) {
+    public final kotlin.coroutines.O_0008 interceptContinuation(kotlin.coroutines.O_0008 o_0008) {
         return new kotlinx.coroutines.internal.O_0003(this, o_0008);
     }
 

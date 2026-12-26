@@ -117,7 +117,7 @@ class AndroidPlatform extends Platform {
             this.warnIfOpenMethod = method3;
         }
 
-        public static CloseGuard get() throws NoSuchMethodException {
+        public static CloseGuard get() {
             Method method;
             Method method2;
             Method method3 = null;
@@ -169,7 +169,7 @@ class AndroidPlatform extends Platform {
 
     private boolean api23IsCleartextTrafficPermitted(String str, Class<?> cls, Object obj) {
         try {
-            return ((Boolean) cls.getMethod("isCleartextTrafficPermitted", null).invoke(obj, null)).booleanValue();
+            try { return ((Boolean) cls.getMethod("isCleartextTrafficPermitted", null).invoke(obj, null)).booleanValue(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (NoSuchMethodException unused) {
             return super.isCleartextTrafficPermitted(str);
         }
@@ -177,7 +177,7 @@ class AndroidPlatform extends Platform {
 
     private boolean api24IsCleartextTrafficPermitted(String str, Class<?> cls, Object obj) {
         try {
-            return ((Boolean) cls.getMethod("isCleartextTrafficPermitted", String.class).invoke(obj, str)).booleanValue();
+            try { return ((Boolean) cls.getMethod("isCleartextTrafficPermitted", String.class).invoke(obj, str)).booleanValue(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (NoSuchMethodException unused) {
             return api23IsCleartextTrafficPermitted(str, cls, obj);
         }

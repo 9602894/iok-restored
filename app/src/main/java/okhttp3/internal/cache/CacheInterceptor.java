@@ -46,7 +46,7 @@ public final class CacheInterceptor implements Interceptor {
                     this.cacheRequestClosed = true;
                     cacheRequest.abort();
                 }
-                bufferedSourceSource.close();
+                try { bufferedSourceSource.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
 
             @Override // okio.Source
@@ -74,7 +74,7 @@ public final class CacheInterceptor implements Interceptor {
 
             @Override // okio.Source
             public Timeout timeout() {
-                return bufferedSourceSource.timeout();
+                try { return bufferedSourceSource.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }))).build();
     }
@@ -154,7 +154,7 @@ public final class CacheInterceptor implements Interceptor {
                 if (HttpMethod.invalidatesCache(request.method())) {
                     try {
                         this.cache.remove(request);
-                    } catch (IOException unused) {
+                    } catch (Exception unused) {
                     }
                 }
             }

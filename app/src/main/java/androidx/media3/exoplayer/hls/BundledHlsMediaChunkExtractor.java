@@ -57,7 +57,7 @@ public final class BundledHlsMediaChunkExtractor implements HlsMediaChunkExtract
 
     @Override // androidx.media3.exoplayer.hls.HlsMediaChunkExtractor
     public boolean read(ExtractorInput extractorInput) {
-        return this.extractor.read(extractorInput, POSITION_HOLDER) == 0;
+        try { return this.extractor.read(extractorInput, POSITION_HOLDER) == 0; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.hls.HlsMediaChunkExtractor

@@ -126,7 +126,7 @@ public class MenuBuilder implements SupportMenu {
         if (this.mPresenters.isEmpty()) {
             return;
         }
-        SparseArray<? extends Parcelable> sparseArray = new SparseArray<>();
+        SparseArray<Parcelable> sparseArray = new SparseArray<>();
         for (WeakReference<MenuPresenter> weakReference : this.mPresenters) {
             MenuPresenter menuPresenter = weakReference.get();
             if (menuPresenter == null) {
@@ -211,7 +211,7 @@ public class MenuBuilder implements SupportMenu {
 
     /* JADX WARN: Code duplicated, block: B:8:0x001c  */
     private void setShortcutsVisibleInner(boolean z) {
-        boolean z2;
+        boolean z2 = false;
         if (z) {
             z2 = this.mResources.getConfiguration().keyboard != 1 && ViewConfigurationCompat.shouldShowMenuShortcutsWhenKeyboardPresent(ViewConfiguration.get(this.mContext), this.mContext);
         }
@@ -705,7 +705,7 @@ public class MenuBuilder implements SupportMenu {
                 if (sparseArray == null) {
                     sparseArray = new SparseArray<>();
                 }
-                actionView.saveHierarchyState(sparseArray);
+                actionView.saveHierarchyState((SparseArray) sparseArray);
                 if (item.isActionViewExpanded()) {
                     bundle.putInt(EXPANDED_ACTION_VIEW_ID, item.getItemId());
                 }

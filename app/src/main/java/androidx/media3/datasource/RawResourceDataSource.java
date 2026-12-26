@@ -231,6 +231,7 @@ public final class RawResourceDataSource extends BaseDataSource {
     public long open(DataSpec dataSpec) throws RawResourceDataSourceException {
         this.dataSpec = dataSpec;
         transferInitializing(dataSpec);
+        try {
         AssetFileDescriptor assetFileDescriptorOpenAssetFileDescriptor = openAssetFileDescriptor(this.applicationContext, dataSpec);
         this.assetFileDescriptor = assetFileDescriptorOpenAssetFileDescriptor;
         long length = assetFileDescriptorOpenAssetFileDescriptor.getLength();
@@ -267,7 +268,7 @@ public final class RawResourceDataSource extends BaseDataSource {
             long j = length - jSkip;
             this.bytesRemaining = j;
             if (j < 0) {
-                throw new DataSourceException(2008);
+                throw new RawResourceDataSourceException(null, null, 2008);
             }
         }
         long jMin = dataSpec.length;
@@ -282,6 +283,11 @@ public final class RawResourceDataSource extends BaseDataSource {
         transferStarted(dataSpec);
         long j3 = dataSpec.length;
         return j3 != -1 ? j3 : this.bytesRemaining;
+        } catch (RawResourceDataSourceException e) {
+            throw e;
+        } catch (IOException e2) {
+            throw new RawResourceDataSourceException(null, e2, 2000);
+        }
     }
 
     @Override // androidx.media3.common.DataReader
@@ -294,13 +300,14 @@ public final class RawResourceDataSource extends BaseDataSource {
             return -1;
         }
         if (j != -1) {
-            try {
-                i2 = (int) Math.min(j, i2);
-            } catch (IOException e) {
-                throw new RawResourceDataSourceException(null, e, 2000);
-            }
+            i2 = (int) Math.min(j, i2);
         }
-        int i3 = ((InputStream) Util.castNonNull(this.inputStream)).read(bArr, i, i2);
+        int i3;
+        try {
+            i3 = ((InputStream) Util.castNonNull(this.inputStream)).read(bArr, i, i2);
+        } catch (IOException e) {
+            throw new RawResourceDataSourceException(null, e, 2000);
+        }
         if (i3 == -1) {
             if (this.bytesRemaining == -1) {
                 return -1;

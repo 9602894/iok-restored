@@ -281,8 +281,8 @@ public final class O_0109 extends AbstractMap implements ConcurrentMap, Serializ
     }
 
     // java.util.AbstractMap, java.util.Map
-    public void putAll(Map<Object, Object> map) {
-        for (Map.Entry<Object, Object> entry : map.entrySet()) {
+    public void putAll(Map map) {
+        for (Map.Entry<Object, Object> entry : (Iterable<Map.Entry<Object, Object>>) map.entrySet()) {
             put(entry.getKey(), entry.getValue());
         }
     }

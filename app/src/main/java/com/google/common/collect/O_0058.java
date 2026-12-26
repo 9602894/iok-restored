@@ -217,11 +217,11 @@ public abstract class O_0058 extends O_0062 implements Set {
             return of((Object) next);
         }
         O_0108 o_0108 = new O_0108(4);
-        o_0108.O_0007(next);
+        o_0108.O_0001(next);
         while (it.hasNext()) {
-            o_0108.O_0007(it.next());
+            o_0108.O_0001(it.next());
         }
-        return o_0108.O_0013();
+        return o_0108.O_0002();
     }
 
     public static <E> O_0058 copyOf(E[] eArr) {

@@ -304,7 +304,17 @@ public abstract class O_0001 extends p_0065.O_0005 {
     }
 
     @Override // p_0065.O_0005, p_0065.O_0009
-    public void service(O_0014 o_0014, O_0004 o_0004) throws IOException, p_0065.O_0007 {
+    public void service(O_0014 o_0014, O_0004 o_0004) {
+        try {
+            serviceImpl(o_0014, o_0004);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void serviceImpl(O_0014 o_0014, O_0004 o_0004) throws IOException, p_0065.O_0007 {
         if ((o_0014 instanceof O_0002) && (o_0004 instanceof O_0003)) {
             service((O_0002) o_0014, (O_0003) o_0004);
             return;

@@ -43,7 +43,7 @@ public final class DummyTrackOutput implements TrackOutput {
 
     @Override // androidx.media3.extractor.TrackOutput
     public int sampleData(DataReader dataReader, int i, boolean z, int i2) {
-        return this.discardingTrackOutput.sampleData(dataReader, i, z, i2);
+        try { return this.discardingTrackOutput.sampleData(dataReader, i, z, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.TrackOutput

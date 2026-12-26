@@ -115,8 +115,8 @@ public final class O_0004 {
     public final ArrayList O_0005(Class cls, Class cls2, Class cls3) {
         ArrayList arrayList;
         ArrayList arrayList2 = new ArrayList();
-        for (Class cls4 : (Class) this.f2857O_0003.O_0022(cls, cls2)) {
-            for (Class cls5 : (Class) this.f2860O_0009.O_0003(cls4, cls3)) {
+        for (Class cls4 : (Iterable<Class>) (Iterable) (this.f2857O_0003.O_0022(cls, cls2))) {
+            for (Class cls5 : (Iterable<Class>) (Iterable) (this.f2860O_0009.O_0003(cls4, cls3))) {
                 p_0007.O_0009 o_0009 = this.f2857O_0003;
                 synchronized (o_0009) {
                     arrayList = new ArrayList();
@@ -195,7 +195,7 @@ public final class O_0004 {
                 p_0032.O_0010.O_0002(obj);
                 com.bumptech.glide.load.data.O_0009 o_0009 = (com.bumptech.glide.load.data.O_0009) ((HashMap) o_0010.f2901O_0002).get(obj.getClass());
                 if (o_0009 == null) {
-                    for (com.bumptech.glide.load.data.O_0009 o_00092 : ((HashMap) o_0010.f2901O_0002).values()) {
+                    for (com.bumptech.glide.load.data.O_0009 o_00092 : (Iterable<com.bumptech.glide.load.data.O_0009>) (Iterable) (((HashMap) o_0010.f2901O_0002).values())) {
                         if (o_00092.O_0001().isAssignableFrom(obj.getClass())) {
                             o_0009 = o_00092;
                             break;

@@ -12,7 +12,7 @@ public final class O_0005 extends O_0001 {
     public static final String f1989O_0008 = System.getProperty("line.separator");
 
     /* JADX INFO: renamed from: O_0010, reason: collision with root package name */
-    public static final org.eclipse.jetty.util.O_0006 f1990O_0010;
+    public static org.eclipse.jetty.util.O_0006 f1990O_0010;
 
     /* JADX INFO: renamed from: O_0007, reason: collision with root package name */
     public static final Properties f1991O_0007;

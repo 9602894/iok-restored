@@ -29,7 +29,7 @@ public final class O_0001 implements p_0004.O_0011 {
     public final boolean O_0001(Object obj, p_0004.O_0013 o_0013) {
         switch (this.f574O_0001) {
             case 0:
-                return ((p_0004.O_0011) this.f575O_0002).O_0001(obj, o_0013);
+                try { return ((p_0004.O_0011) this.f575O_0002).O_0001(obj, o_0013); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             case 1:
                 return "android.resource".equals(((Uri) obj).getScheme());
             default:
@@ -86,6 +86,7 @@ public final class O_0001 implements p_0004.O_0011 {
                     }
                 }
         }
+        return null;
     }
 
     public O_0001(Resources resources, p_0004.O_0011 o_0011) {

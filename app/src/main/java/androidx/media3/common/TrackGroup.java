@@ -123,7 +123,7 @@ public final class TrackGroup {
     @UnstableApi
     public Bundle toBundle() {
         Bundle bundle = new Bundle();
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.formats.length);
+        ArrayList<Bundle> arrayList = new ArrayList<>(this.formats.length);
         for (Format format : this.formats) {
             arrayList.add(format.toBundle());
         }

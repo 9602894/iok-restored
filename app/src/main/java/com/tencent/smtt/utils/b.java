@@ -248,45 +248,23 @@ public class b {
             return "";
         }
         if (z) {
-            var r2 = 0;
-            RandomAccessFile randomAccessFile = null;
-            r2 = 0;
             try {
+                byte[] bArr = new byte[2];
+                RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
                 try {
-                    byte[] bArr = new byte[2];
-                    RandomAccessFile randomAccessFile2 = new RandomAccessFile(file, "r");
-                    try {
-                        randomAccessFile2.read(bArr);
-                        String str = new String(bArr);
-                        if (!str.equalsIgnoreCase("PK")) {
-                            try {
-                                randomAccessFile2.close();
-                            } catch (IOException e2) {
-                                e2.printStackTrace();
-                            }
-                            return "";
-                        }
-                        randomAccessFile2.close();
-                        r2 = str;
-                    } catch (Exception e3) {
-                        randomAccessFile = randomAccessFile2;
-                        e3.printStackTrace();
-                        randomAccessFile.close();
-                        r2 = randomAccessFile;
-                    } catch (Throwable th) {
-                        
-                        r2 = randomAccessFile2;
-                        try {
-                            r2.close();
-                        } catch (IOException e4) {
-                            e4.printStackTrace();
-                        }
-                        throw th;
+                    randomAccessFile.read(bArr);
+                    if (!new String(bArr).equalsIgnoreCase("PK")) {
+                        return "";
                     }
-                } catch (Exception e5) {
+                } finally {
+                    try {
+                        randomAccessFile.close();
+                    } catch (IOException e2) {
+                        e2.printStackTrace();
+                    }
                 }
-            } catch (IOException e6) {
-                e6.printStackTrace();
+            } catch (Exception e3) {
+                e3.printStackTrace();
             }
         }
         try {

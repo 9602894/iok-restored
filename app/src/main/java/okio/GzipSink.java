@@ -1,5 +1,7 @@
 package okio;
 
+import java.io.IOException;
+
 import p_0008.O_0001;
 import java.util.zip.CRC32;
 import java.util.zip.Deflater;
@@ -35,12 +37,13 @@ public final class GzipSink implements Sink {
     }
 
     private void writeFooter() {
-        this.sink.writeIntLe((int) this.crc.getValue());
-        this.sink.writeIntLe((int) this.deflater.getBytesRead());
+        try { this.sink.writeIntLe((int) this.crc.getValue()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.sink.writeIntLe((int) this.deflater.getBytesRead()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private void writeHeader() {
-        Buffer buffer = this.sink.buffer();
+        Buffer buffer = null;
+        try { buffer = this.sink.buffer(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         buffer.writeShort(8075);
         buffer.writeByte(8);
         buffer.writeByte(0);
@@ -50,25 +53,29 @@ public final class GzipSink implements Sink {
     }
 
     @Override // okio.Sink, java.io.Closeable, java.lang.AutoCloseable
-    public void close() throws Throwable {
+    public void close() throws IOException {
         if (this.closed) {
             return;
         }
-        this.deflaterSink.finishDeflate();
-        writeFooter();
-        th = null;
+        Throwable th = null;
+        try {
+            this.deflaterSink.finishDeflate();
+            writeFooter();
+        } catch (Throwable th0) {
+            th = th0;
+        }
         try {
             this.deflater.end();
-        } catch (Throwable th) {
+        } catch (Throwable th1) {
             if (th == null) {
-                
+                th = th1;
             }
         }
         try {
             this.sink.close();
         } catch (Throwable th2) {
-            if (th2 == null) {
-                
+            if (th == null) {
+                th = th2;
             }
         }
         this.closed = true;
@@ -88,7 +95,7 @@ public final class GzipSink implements Sink {
 
     @Override // okio.Sink
     public Timeout timeout() {
-        return this.sink.timeout();
+        try { return this.sink.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okio.Sink

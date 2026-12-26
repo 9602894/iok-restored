@@ -302,21 +302,21 @@ public class PagingIndicator extends View {
     }
 
     private Animator createDotAlphaAnimator(float f, float f2) {
-        ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat((Object) null, DOT_ALPHA, f, f2);
+        ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat((Dot) null, DOT_ALPHA, f, f2);
         objectAnimatorOfFloat.setDuration(DURATION_ALPHA);
         objectAnimatorOfFloat.setInterpolator(DECELERATE_INTERPOLATOR);
         return objectAnimatorOfFloat;
     }
 
     private Animator createDotDiameterAnimator(float f, float f2) {
-        ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat((Object) null, DOT_DIAMETER, f, f2);
+        ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat((Dot) null, DOT_DIAMETER, f, f2);
         objectAnimatorOfFloat.setDuration(417L);
         objectAnimatorOfFloat.setInterpolator(DECELERATE_INTERPOLATOR);
         return objectAnimatorOfFloat;
     }
 
     private Animator createDotTranslationXAnimator() {
-        ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat((Object) null, DOT_TRANSLATION_X, (-this.mArrowGap) + this.mDotGap, 0.0f);
+        ObjectAnimator objectAnimatorOfFloat = ObjectAnimator.ofFloat((Dot) null, DOT_TRANSLATION_X, (-this.mArrowGap) + this.mDotGap, 0.0f);
         objectAnimatorOfFloat.setDuration(417L);
         objectAnimatorOfFloat.setInterpolator(DECELERATE_INTERPOLATOR);
         return objectAnimatorOfFloat;

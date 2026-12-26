@@ -77,7 +77,9 @@ public abstract class O_0001 extends org.eclipse.jetty.util.component.O_0003 imp
         return this.f1852O_0017.f4297O_0012;
     }
 
-    public abstract void O_0011();
+    public abstract void O_0011() throws IOException, InterruptedException;
+
+    public abstract void O_0022() throws IOException;
 
     /* JADX WARN: Type inference failed for: r2v8, types: [p_0102.O_0005, org.eclipse.jetty.util.component.O_0001] */
     /* JADX WARN: Type inference failed for: r3v4, types: [p_0102.O_0005, org.eclipse.jetty.util.component.O_0001] */
@@ -98,11 +100,11 @@ public abstract class O_0001 extends org.eclipse.jetty.util.component.O_0003 imp
             try {
                 this.f1847O_0013 = new Thread[this.f1842O_0008];
                 for (int i2 = 0; i2 < this.f1847O_0013.length; i2++) {
-                    if (!this.f1839O_0006.dispatch(new p_0106.O_0008(this, i2, i))) {
+                    if (!((p_0102.O_0005) this.f1839O_0006).dispatch(new p_0106.O_0008(this, i2, i))) {
                         throw new IllegalStateException("!accepting");
                     }
                 }
-                if (this.f1839O_0006.isLowOnThreads()) {
+                if (((p_0102.O_0005) this.f1839O_0006).isLowOnThreads()) {
                     ((p_0034.O_0005) f1837O_0022).O_0015("insufficient threads configured for {}", this);
                 }
             } catch (Throwable th) {
@@ -126,7 +128,7 @@ public abstract class O_0001 extends org.eclipse.jetty.util.component.O_0003 imp
         } catch (IOException e) {
             ((p_0034.O_0005) f1837O_0022).O_0016(e);
         }
-        super.doStop();
+        try { super.doStop(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         synchronized (this) {
             threadArr = this.f1847O_0013;
             this.f1847O_0013 = null;

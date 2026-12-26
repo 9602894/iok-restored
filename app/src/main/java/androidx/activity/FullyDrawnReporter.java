@@ -88,7 +88,7 @@ public final class FullyDrawnReporter<T> {
         synchronized (this.lock) {
             try {
                 this.reportedFullyDrawn = true;
-                Iterator<T> it = this.onReportCallbacks.iterator();
+                Iterator<T> it = (Iterator) this.onReportCallbacks.iterator();
                 while (it.hasNext()) {
                     ((Function0) it.next()).invoke();
                 }

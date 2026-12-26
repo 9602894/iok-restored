@@ -5,7 +5,6 @@ import androidx.exifinterface.media.ExifInterface;
 import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.debug.internal.DebugProbesImpl;
 import org.jetbrains.annotations.NotNull;
 
 /* JADX INFO: compiled from: DebugProbes.kt */
@@ -15,16 +14,17 @@ public final class DebugProbesKt {
     @NotNull
     public static final <T> Continuation<T> probeCoroutineCreated(@NotNull Continuation<? super T> continuation) {
         Intrinsics.checkNotNullParameter(continuation, "completion");
-        return DebugProbesImpl.INSTANCE.probeCoroutineCreated$kotlinx_coroutines_core(continuation);
+        // DebugProbesImpl is not present in this tree; uninstalled probes return the continuation as-is.
+        return (Continuation<T>) continuation;
     }
 
     public static final void probeCoroutineResumed(@NotNull Continuation<?> continuation) {
         Intrinsics.checkNotNullParameter(continuation, TypedValues.AttributesType.S_FRAME);
-        DebugProbesImpl.INSTANCE.probeCoroutineResumed$kotlinx_coroutines_core(continuation);
+        // No-op when debug probes are not installed.
     }
 
     public static final void probeCoroutineSuspended(@NotNull Continuation<?> continuation) {
         Intrinsics.checkNotNullParameter(continuation, TypedValues.AttributesType.S_FRAME);
-        DebugProbesImpl.INSTANCE.probeCoroutineSuspended$kotlinx_coroutines_core(continuation);
+        // No-op when debug probes are not installed.
     }
 }

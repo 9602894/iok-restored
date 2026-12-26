@@ -428,7 +428,7 @@ public final class Util {
 
     @UnstableApi
     public static File createTempFile(Context context, String str) {
-        return File.createTempFile(str, null, (File) Assertions.checkNotNull(context.getCacheDir()));
+        try { return File.createTempFile(str, null, (File) Assertions.checkNotNull(context.getCacheDir())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @UnstableApi
@@ -1496,11 +1496,11 @@ public final class Util {
             o_0045.cancel(false);
         } catch (RuntimeException e2) {
             o_0045.O_0011(e2);
-        } catch (ExecutionException e3) {
+        } catch (Exception e3) {
             
             Throwable cause = e3.getCause();
             if (cause != null) {
-                e3 = cause;
+                e3 = (ExecutionException) cause;
             }
             o_0045.O_0011(e3);
         }
@@ -1520,8 +1520,8 @@ public final class Util {
     public static String loadAsset(Context context, String str) {
         InputStream inputStreamOpen = null;
         try {
-            inputStreamOpen = context.getAssets().open(str);
-            return fromUtf8Bytes(p_0091.O_0002.O_0002(inputStreamOpen));
+            try { inputStreamOpen = context.getAssets().open(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { return fromUtf8Bytes(p_0091.O_0002.O_0002(inputStreamOpen)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             closeQuietly(inputStreamOpen);
         }
@@ -2039,7 +2039,7 @@ public final class Util {
     @UnstableApi
     @Deprecated
     public static byte[] toByteArray(InputStream inputStream) {
-        return p_0091.O_0002.O_0002(inputStream);
+        try { return p_0091.O_0002.O_0002(inputStream); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @UnstableApi

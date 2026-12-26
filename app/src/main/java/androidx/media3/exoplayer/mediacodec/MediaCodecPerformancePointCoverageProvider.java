@@ -48,14 +48,14 @@ final class MediaCodecPerformancePointCoverageProvider {
                         }
                     }
                 }
-            } catch (MediaCodecUtil.DecoderQueryException unused) {
+            } catch (Exception unused) {
             }
             return 0;
         }
 
         private static int evaluatePerformancePointCoverage(List<android.media.MediaCodecInfo.VideoCapabilities.PerformancePoint> list, android.media.MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint) {
             for (int i = 0; i < list.size(); i++) {
-                if (androidx.media3.exoplayer.audio.O_0012.O_0008(list.get(i)).covers(performancePoint)) {
+                if (list.get(i).covers(performancePoint)) {
                     return 2;
                 }
             }

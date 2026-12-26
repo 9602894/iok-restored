@@ -9,9 +9,9 @@ import java.util.SortedSet;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0211 extends O_0232 implements NavigableSet, SortedSet {
-    public O_0211(O_0041 arg0) {}
+    public O_0211(O_0041 arg0) { super(arg0); }
 
-    public O_0211(O_0055 arg0) {}
+    public O_0211(O_0055 arg0) { super(arg0); }
 
     @Override // com.google.common.collect.O_0232
     public final Map O_0001() {

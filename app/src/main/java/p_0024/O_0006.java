@@ -36,11 +36,11 @@ public abstract class O_0006 implements O_0015 {
             } else {
                 o_0016.O_0013();
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             ((p_0034.O_0005) o_0006).O_0014(e);
             try {
                 o_0016.close();
-            } catch (IOException e2) {
+            } catch (Exception e2) {
                 ((p_0034.O_0005) o_0006).O_0014(e2);
             }
         }

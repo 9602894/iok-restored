@@ -54,8 +54,8 @@ public class NonOverlappingLinearLayout extends LinearLayout {
     /* JADX WARN: Type inference failed for: r0v6 */
     @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
     public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        boolean z2;
-        int size;
+        boolean z2 = false;
+        int size = 0;
         var r0 = 0;
         int i5 = 0;
         try {

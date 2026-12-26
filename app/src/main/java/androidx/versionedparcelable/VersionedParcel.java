@@ -100,7 +100,7 @@ public abstract class VersionedParcel {
         return cls3;
     }
 
-    private Method getReadMethod(String str) throws NoSuchMethodException {
+    private Method getReadMethod(String str) throws NoSuchMethodException, ClassNotFoundException {
         Method method = this.mReadCache.get(str);
         if (method != null) {
             return method;
@@ -179,17 +179,17 @@ public abstract class VersionedParcel {
                 }
             } else if (i2 == 3) {
                 while (i > 0) {
-                    s.add(readSerializable());
+                    s.add((T) readSerializable());
                     i--;
                 }
             } else if (i2 == 4) {
                 while (i > 0) {
-                    s.add(readString());
+                    s.add((T) readString());
                     i--;
                 }
             } else if (i2 == 5) {
                 while (i > 0) {
-                    s.add(readStrongBinder());
+                    s.add((T) readStrongBinder());
                     i--;
                 }
             }
@@ -379,7 +379,7 @@ public abstract class VersionedParcel {
         try {
             return (Serializable) new ObjectInputStream(new ByteArrayInputStream(readByteArray())) { // from class: androidx.versionedparcelable.VersionedParcel.1
                 @Override // java.io.ObjectInputStream
-                public Class<?> resolveClass(ObjectStreamClass objectStreamClass) throws ClassNotFoundException {
+                public Class<?> resolveClass(ObjectStreamClass objectStreamClass) throws IOException, ClassNotFoundException {
                     Class<?> cls = Class.forName(objectStreamClass.getName(), false, getClass().getClassLoader());
                     return cls != null ? cls : super.resolveClass(objectStreamClass);
                 }

@@ -29,7 +29,7 @@ final class TypeAdapterRuntimeTypeWrapper<T> extends TypeAdapter<T> {
 
     @Override // com.google.gson.TypeAdapter
     public T read(JsonReader jsonReader) {
-        return this.delegate.read(jsonReader);
+        try { return this.delegate.read(jsonReader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.gson.TypeAdapter
@@ -37,7 +37,7 @@ final class TypeAdapterRuntimeTypeWrapper<T> extends TypeAdapter<T> {
         TypeAdapter<T> adapter = this.delegate;
         Type runtimeTypeIfMoreSpecific = getRuntimeTypeIfMoreSpecific(this.type, t);
         if (runtimeTypeIfMoreSpecific != this.type) {
-            adapter = this.context.getAdapter(TypeToken.get(runtimeTypeIfMoreSpecific));
+            adapter = (TypeAdapter<T>) this.context.getAdapter(TypeToken.get(runtimeTypeIfMoreSpecific));
             if (adapter instanceof ReflectiveTypeAdapterFactory.Adapter) {
                 TypeAdapter<T> typeAdapter = this.delegate;
                 if (!(typeAdapter instanceof ReflectiveTypeAdapterFactory.Adapter)) {
@@ -45,6 +45,6 @@ final class TypeAdapterRuntimeTypeWrapper<T> extends TypeAdapter<T> {
                 }
             }
         }
-        adapter.write(jsonWriter, t);
+        try { adapter.write(jsonWriter, t); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

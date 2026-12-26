@@ -27,7 +27,7 @@ public final class EAN8Writer extends UPCEANWriter {
                 if (!UPCEANReader.checkStandardUPCEANChecksum(str)) {
                     throw new IllegalArgumentException("Contents do not pass checksum");
                 }
-            } catch (FormatException unused) {
+            } catch (Exception unused) {
                 throw new IllegalArgumentException("Illegal contents");
             }
         }

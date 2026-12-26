@@ -14,7 +14,9 @@ import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import androidx.annotation.RequiresApi;
 import androidx.core.content.res.ResourcesCompat;
+import java.io.IOException;
 import java.io.InputStream;
+import org.xmlpull.v1.XmlPullParserException;
 
 /* JADX INFO: loaded from: classes.dex */
 class ResourcesWrapper extends Resources {
@@ -201,11 +203,15 @@ class ResourcesWrapper extends Resources {
 
     @Override // android.content.res.Resources
     public void parseBundleExtra(String str, AttributeSet attributeSet, Bundle bundle) {
-        this.mResources.parseBundleExtra(str, attributeSet, bundle);
+        try {
+            this.mResources.parseBundleExtra(str, attributeSet, bundle);
+        } catch (XmlPullParserException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override // android.content.res.Resources
-    public void parseBundleExtras(XmlResourceParser xmlResourceParser, Bundle bundle) {
+    public void parseBundleExtras(XmlResourceParser xmlResourceParser, Bundle bundle) throws XmlPullParserException, IOException {
         this.mResources.parseBundleExtras(xmlResourceParser, bundle);
     }
 

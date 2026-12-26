@@ -6,7 +6,7 @@ public final class O_0003 {
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
-    public final /* synthetic */ int f407O_0001;
+    public /* synthetic */ int f407O_0001;
 
     public final int O_0001(Object obj) {
         switch (this.f407O_0001) {

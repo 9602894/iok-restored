@@ -18,7 +18,8 @@ public final class Transformations$switchMap$1$onChanged$1<Y> extends O_0012 imp
     /* JADX WARN: Multi-variable type inference failed */
 
     /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-    public final void invoke2(Y y) {
+    public final O_0013 invoke(Y y) {
         this.$result.setValue(y);
-    }
+                return O_0013.f1681O_0001;
+        }
 }

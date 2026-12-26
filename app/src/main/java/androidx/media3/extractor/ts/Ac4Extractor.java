@@ -48,7 +48,8 @@ public final class Ac4Extractor implements Extractor {
 
     @Override // androidx.media3.extractor.Extractor
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) {
-        int i = extractorInput.read(this.sampleData.getData(), 0, 16384);
+        int i = 0;
+        try { i = extractorInput.read(this.sampleData.getData(), 0, 16384); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (i == -1) {
             return -1;
         }
@@ -77,7 +78,7 @@ public final class Ac4Extractor implements Extractor {
         ParsableByteArray parsableByteArray = new ParsableByteArray(10);
         int i = 0;
         while (true) {
-            extractorInput.peekFully(parsableByteArray.getData(), 0, 10);
+            try { extractorInput.peekFully(parsableByteArray.getData(), 0, 10); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             parsableByteArray.setPosition(0);
             if (parsableByteArray.readUnsignedInt24() != 4801587) {
                 break;
@@ -85,15 +86,15 @@ public final class Ac4Extractor implements Extractor {
             parsableByteArray.skipBytes(3);
             int synchSafeInt = parsableByteArray.readSynchSafeInt();
             i += synchSafeInt + 10;
-            extractorInput.advancePeekPosition(synchSafeInt);
+            try { extractorInput.advancePeekPosition(synchSafeInt); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         extractorInput.resetPeekPosition();
-        extractorInput.advancePeekPosition(i);
+        try { extractorInput.advancePeekPosition(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         int i2 = i;
         while (true) {
             int i3 = 0;
             while (true) {
-                extractorInput.peekFully(parsableByteArray.getData(), 0, 7);
+                try { extractorInput.peekFully(parsableByteArray.getData(), 0, 7); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 parsableByteArray.setPosition(0);
                 int unsignedShort = parsableByteArray.readUnsignedShort();
                 if (unsignedShort == 44096 || unsignedShort == 44097) {
@@ -105,7 +106,7 @@ public final class Ac4Extractor implements Extractor {
                     if (ac4SyncframeSize == -1) {
                         return false;
                     }
-                    extractorInput.advancePeekPosition(ac4SyncframeSize - 7);
+                    try { extractorInput.advancePeekPosition(ac4SyncframeSize - 7); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
             extractorInput.resetPeekPosition();

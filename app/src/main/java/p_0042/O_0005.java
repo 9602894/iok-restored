@@ -51,7 +51,7 @@ import org.json.JSONObject;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0005 extends O_0004 {
-    public O_0005(int arg0) {}
+    public O_0005(int arg0) { super(arg0); }
 
 
     /* JADX INFO: renamed from: O_0017, reason: collision with root package name */
@@ -123,7 +123,7 @@ public final class O_0005 extends O_0004 {
     public static JSONObject O_0010() throws JSONException {
         JSONObject jSONObject = new JSONObject();
         JSONArray jSONArray = new JSONArray();
-        for (O_0010 o_0010 : (O_0010) p_0023.O_0001.f1339O_0015) {
+        for (O_0010 o_0010 : (Iterable<O_0010>) (Iterable) (p_0023.O_0001.f1339O_0015)) {
             JSONObject jSONObject2 = new JSONObject();
             jSONObject2.put("groupName", o_0010.f960O_0001);
             jSONObject2.put("groupNamePath", o_0010.f961O_0002);
@@ -207,7 +207,7 @@ public final class O_0005 extends O_0004 {
         p_0033.O_0009 o_0009;
         p_0033.O_0005 o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1;
         byte[] bArrLookupHttpsForwardSync;
-        String string;
+        String string = null;
         String str4;
         String strConcat = "";
         p_0080.O_0006.O_0002().O_0009(new O_0007(19));
@@ -240,7 +240,7 @@ public final class O_0005 extends O_0004 {
                         if (objArrProxyInvoke.length > 3) {
                             try {
                                 HashMap map = (HashMap) objArrProxyInvoke[3];
-                                for (String str6 : (String) map.keySet()) {
+                                for (String str6 : (Iterable<String>) (Iterable) (map.keySet())) {
                                     o_0012.f3985O_0005.put(str6, (String) map.get(str6));
                                 }
                             } catch (Throwable th) {
@@ -351,7 +351,7 @@ public final class O_0005 extends O_0004 {
                         }
                     }
                     o_0005.O_0010(map3);
-                    for (O_0009 o_00094 : (O_0009) this.f1067O_0004) {
+                    for (O_0009 o_00094 : (Iterable<O_0009>) (Iterable) (this.f1067O_0004)) {
                         if (o_00094.O_0002(o_0005, strTrim)) {
                             return o_00094.O_0001(strTrim, o_0005.O_0008());
                         }
@@ -360,7 +360,7 @@ public final class O_0005 extends O_0004 {
                         HashMap mapO000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001 = o_0005.O_0008();
                         if (strTrim.equals("/upload")) {
                             String str13 = (String) mapO000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001.get("path");
-                            for (String str14 : (String) map3.keySet()) {
+                            for (String str14 : (Iterable<String>) (Iterable) (map3.keySet())) {
                                 if (str14.startsWith("files-")) {
                                     String str15 = (String) mapO000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001.get(str14);
                                     File file2 = new File((String) map3.get(str14));
@@ -495,9 +495,9 @@ public final class O_0005 extends O_0004 {
                     } catch (Throwable th7) {
                         return O_0004.O_0003(fi.iki.elonen.O_0007.OK, "text/plain", "catch error " + th7.getMessage());
                     }
-                } catch (O_0014 e2) {
+                } catch (Exception e2) {
                     return O_0004.O_0003(e2.getStatus(), "text/plain", e2.getMessage());
-                } catch (IOException e3) {
+                } catch (Exception e3) {
                     return O_0004.O_0003(fi.iki.elonen.O_0007.INTERNAL_ERROR, "text/plain", "SERVER INTERNAL ERROR: IOException: " + e3.getMessage());
                 }
             }
@@ -511,7 +511,7 @@ public final class O_0005 extends O_0004 {
             O_0004.O_0006(this.f3999O_0002);
             fi.iki.elonen.O_0003 o_0003 = this.f4001O_0006;
             o_0003.getClass();
-            for (fi.iki.elonen.O_0001 o_0001 : new ArrayList(o_0003.f3962O_0002)) {
+            for (fi.iki.elonen.O_0001 o_0001 : (Iterable<fi.iki.elonen.O_0001>) (Iterable) (new ArrayList(o_0003.f3962O_0002))) {
                 O_0004.O_0006(o_0001.f3951O_0001);
                 O_0004.O_0006(o_0001.f3952O_0002);
             }

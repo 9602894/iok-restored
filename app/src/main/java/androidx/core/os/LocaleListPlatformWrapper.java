@@ -13,7 +13,7 @@ final class LocaleListPlatformWrapper implements LocaleListInterface {
     private final LocaleList mLocaleList;
 
     public LocaleListPlatformWrapper(Object obj) {
-        this.mLocaleList = O_0001.O_0010(obj);
+        this.mLocaleList = (LocaleList) obj;
     }
 
     public boolean equals(Object obj) {

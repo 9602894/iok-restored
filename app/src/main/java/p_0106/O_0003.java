@@ -125,7 +125,7 @@ public final class O_0003 extends p_0024.O_0001 implements O_0005 {
                             throw th;
                         }
                     } catch (Throwable th2) {
-                        throw th2;
+                        try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 }
                 O_0041(iWrite);
@@ -201,7 +201,7 @@ public final class O_0003 extends p_0024.O_0001 implements O_0005 {
         int i4 = 0;
         int i5 = 0;
         int i6 = 0;
-        do {
+        try { do {
             byteBuffer = this.f1765O_0013;
             if (i4 >= i) {
                 break;
@@ -242,9 +242,9 @@ public final class O_0003 extends p_0024.O_0001 implements O_0005 {
                 }
                 byteBuffer.position(0);
                 byteBuffer.limit(byteBuffer.capacity());
-                throw th;
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
-        } while (inputStream.available() > 0);
+        } while (inputStream.available() > 0); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (i6 >= 0 || i4 != 0) {
             ReadableByteChannel readableByteChannel3 = this.f1766O_0004;
             if (readableByteChannel3 != null && !readableByteChannel3.isOpen()) {

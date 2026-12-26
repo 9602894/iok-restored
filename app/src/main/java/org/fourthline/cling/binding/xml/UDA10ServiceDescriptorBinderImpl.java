@@ -325,7 +325,7 @@ public class UDA10ServiceDescriptorBinderImpl implements ServiceDescriptorBinder
             hydrateBasic(mutableService, s);
             hydrateRoot(mutableService, document.getDocumentElement());
             return (S) buildInstance(s, mutableService);
-        } catch (ValidationException e) {
+        } catch (Exception e) {
             throw e;
         } catch (Exception e2) {
             throw new DescriptorBindingException("Could not parse service DOM: " + e2.toString(), e2);

@@ -142,9 +142,9 @@ public class AlertDialogLayout extends LinearLayoutCompat {
     /* JADX WARN: Code duplicated, block: B:32:0x00a9  */
     @Override // androidx.appcompat.widget.LinearLayoutCompat, android.view.ViewGroup, android.view.View
     public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        int i6;
-        int i7;
+        int i5 = 0;
+        int i6 = 0;
+        int i7 = 0;
         int paddingLeft = getPaddingLeft();
         int i8 = i3 - i;
         int paddingRight = i8 - getPaddingRight();

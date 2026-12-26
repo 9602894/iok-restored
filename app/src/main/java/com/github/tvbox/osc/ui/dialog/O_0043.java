@@ -77,7 +77,7 @@ public final class O_0043 extends O_0003 {
             public final /* synthetic */ O_0043 f3168O_0002;
 
             {
-                this.f3168O_0002 = this;
+                this.f3168O_0002 = O_0043.this;
             }
 
             @Override // android.view.View.OnClickListener
@@ -153,7 +153,7 @@ public final class O_0043 extends O_0003 {
             public final /* synthetic */ O_0043 f3168O_0002;
 
             {
-                this.f3168O_0002 = this;
+                this.f3168O_0002 = O_0043.this;
             }
 
             @Override // android.view.View.OnClickListener
@@ -231,7 +231,7 @@ public final class O_0043 extends O_0003 {
             public final /* synthetic */ O_0043 f3168O_0002;
 
             {
-                this.f3168O_0002 = this;
+                this.f3168O_0002 = O_0043.this;
             }
 
             @Override // android.view.View.OnClickListener

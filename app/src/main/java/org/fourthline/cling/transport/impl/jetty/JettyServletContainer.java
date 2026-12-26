@@ -35,7 +35,7 @@ public class JettyServletContainer implements ServletContainerAdapter {
         o_0002 = new p_0027.O_0002();
         o_0002.f1840O_0005 = str;
         o_0002.f1841O_0009 = i;
-        o_0002.O_0022();
+        try { o_0002.O_0022(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         O_0021 o_0021 = this.server;
         o_0021.O_0022((O_0013[]) O_0010.addToArray(o_0021.f1943O_0010, o_0002, O_0013.class));
         if (this.server.isStarted()) {

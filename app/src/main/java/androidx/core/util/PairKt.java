@@ -16,11 +16,11 @@ public final class PairKt {
     }
 
     public static final <F, S> android.util.Pair<F, S> toAndroidPair(O_0005 o_0005) {
-        return new android.util.Pair<>(o_0005.getFirst(), o_0005.getSecond());
+        return new android.util.Pair<>((F) o_0005.getFirst(), (S) o_0005.getSecond());
     }
 
     public static final <F, S> Pair<F, S> toAndroidXPair(O_0005 o_0005) {
-        return new Pair<>(o_0005.getFirst(), o_0005.getSecond());
+        return new Pair<>((F) o_0005.getFirst(), (S) o_0005.getSecond());
     }
 
     public static final <F, S> O_0005 toKotlinPair(Pair<F, S> pair) {

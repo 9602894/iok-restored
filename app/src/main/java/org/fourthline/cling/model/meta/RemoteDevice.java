@@ -57,7 +57,7 @@ public class RemoteDevice extends Device<RemoteDeviceIdentity, RemoteDevice, Rem
 
     @Override // org.fourthline.cling.model.meta.Device
     public RemoteDevice[] getEmbeddedDevices() {
-        D[] dArr = this.embeddedDevices;
+        RemoteDevice[] dArr = this.embeddedDevices;
         return dArr != null ? (RemoteDevice[]) dArr : new RemoteDevice[0];
     }
 
@@ -75,7 +75,7 @@ public class RemoteDevice extends Device<RemoteDeviceIdentity, RemoteDevice, Rem
 
     @Override // org.fourthline.cling.model.meta.Device
     public RemoteService[] getServices() {
-        S[] sArr = this.services;
+        RemoteService[] sArr = this.services;
         return sArr != null ? (RemoteService[]) sArr : new RemoteService[0];
     }
 
@@ -117,7 +117,7 @@ public class RemoteDevice extends Device<RemoteDeviceIdentity, RemoteDevice, Rem
 
     @Override // org.fourthline.cling.model.meta.Device
     public RemoteService newInstance(ServiceType serviceType, ServiceId serviceId, URI uri, URI uri2, URI uri3, Action<RemoteService>[] actionArr, StateVariable<RemoteService>[] stateVariableArr) {
-        return new RemoteService(serviceType, serviceId, uri, uri2, uri3, actionArr, stateVariableArr);
+        try { return new RemoteService(serviceType, serviceId, uri, uri2, uri3, actionArr, stateVariableArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public RemoteDevice(RemoteDeviceIdentity remoteDeviceIdentity, DeviceType deviceType, DeviceDetails deviceDetails, Icon icon, RemoteService remoteService, RemoteDevice remoteDevice) {

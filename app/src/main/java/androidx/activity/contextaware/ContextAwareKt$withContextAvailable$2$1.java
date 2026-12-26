@@ -18,7 +18,8 @@ public final class ContextAwareKt$withContextAvailable$2$1 extends O_0012 implem
 
 
     /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-    public final void invoke2(Throwable th) {
+    public final O_0013 invoke(Throwable th) {
         this.$this_withContextAvailable.removeOnContextAvailableListener(this.$listener);
-    }
+                return O_0013.f1681O_0001;
+        }
 }

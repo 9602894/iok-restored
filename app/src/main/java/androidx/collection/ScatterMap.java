@@ -48,18 +48,18 @@ public abstract class ScatterMap<K, V> {
 
         @Override // java.util.Map
         public boolean containsKey(Object obj) {
-            return ScatterMap.this.containsKey(obj);
+            return ScatterMap.this.containsKey((K) obj);
         }
 
         @Override // java.util.Map
         public boolean containsValue(Object obj) {
-            return ScatterMap.this.containsValue(obj);
+            return ScatterMap.this.containsValue((V) obj);
         }
 
 
         @Override // java.util.Map
         public V get(Object obj) {
-            return (V) (ScatterMap.this.get(obj));
+            return (V) (ScatterMap.this.get((K) obj));
         }
 
         public Set<Map.Entry<K, V>> getEntries() {
@@ -76,6 +76,26 @@ public abstract class ScatterMap<K, V> {
 
         public Collection<V> getValues() {
             return new ScatterMap$MapWrapper$values$1(ScatterMap.this);
+        }
+
+        @Override // java.util.Map
+        public Set<Map.Entry<K, V>> entrySet() {
+            return getEntries();
+        }
+
+        @Override // java.util.Map
+        public Set<K> keySet() {
+            return getKeys();
+        }
+
+        @Override // java.util.Map
+        public int size() {
+            return getSize();
+        }
+
+        @Override // java.util.Map
+        public Collection<V> values() {
+            return getValues();
         }
 
         @Override // java.util.Map
@@ -357,7 +377,7 @@ public abstract class ScatterMap<K, V> {
                 if ((((~j) << 7) & j & (-9187201950435737472L)) == -9187201950435737472L) {
                     if (i != length) {
                         break;
-                        break;
+
                     }
                     i++;
                 } else {
@@ -695,7 +715,7 @@ public abstract class ScatterMap<K, V> {
                 if ((((~j) << 7) & j & (-9187201950435737472L)) == -9187201950435737472L) {
                     if (i != length) {
                         break;
-                        break;
+
                     }
                     i++;
                 } else {
@@ -887,7 +907,7 @@ public abstract class ScatterMap<K, V> {
                             sbO_0018.append('=');
                             sbO_0018.append(obj2);
                         } else {
-                            sbO_0018.append(function2.invoke((K) obj, obj2));
+                            sbO_0018.append(function2.invoke((K) obj, (V) obj2));
                         }
                         i3++;
                     }

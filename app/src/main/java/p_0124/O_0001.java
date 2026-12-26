@@ -6,6 +6,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class O_0001 {
@@ -24,7 +25,7 @@ public abstract class O_0001 {
             } else {
                 sb.append("?");
             }
-            for (Map.Entry entry : (Entry) linkedHashMap.entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (linkedHashMap.entrySet())) {
                 Iterator it = ((List) entry.getValue()).iterator();
                 while (it.hasNext()) {
                     String strEncode = URLEncoder.encode((String) it.next(), "UTF-8");

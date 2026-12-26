@@ -115,7 +115,7 @@ public class CallbackReference extends WeakReference<Callback> {
                     structureNewInstance.conditionalAutoRead();
                     return structureNewInstance;
                 }
-                Structure structureNewInstance2 = Structure.newInstance(cls);
+                Structure structureNewInstance2 = Structure.newInstance((Class<Structure>) cls);
                 int size = structureNewInstance2.size();
                 byte[] bArr = new byte[size];
                 ((Pointer) obj).read(0L, bArr, 0, size);
@@ -263,7 +263,7 @@ public class CallbackReference extends WeakReference<Callback> {
             if (Platform.isWindows()) {
                 try {
                     DLL_CALLBACK_CLASS = DLLCallback.class;
-                } catch (ClassNotFoundException e) {
+                } catch (Exception e) {
                     throw new Error("Error loading DLLCallback class", e);
                 }
             } else {
@@ -446,7 +446,7 @@ public class CallbackReference extends WeakReference<Callback> {
 
     private Class<?> getNativeType(Class<?> cls) {
         if (Structure.class.isAssignableFrom(cls)) {
-            Structure.validate(cls);
+            Structure.validate((Class) cls);
             if (!Structure.ByValue.class.isAssignableFrom(cls)) {
                 return Pointer.class;
             }

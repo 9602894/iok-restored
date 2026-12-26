@@ -14,7 +14,7 @@ public abstract /* synthetic */ class O_0002 {
 
     public static Subtitle O_0002(SubtitleParser subtitleParser, byte[] bArr, int i, int i2) {
         O_0066 o_0066Builder = O_0027.builder();
-        SubtitleParser.OutputOptions outputOptions = SubtitleParser.OutputOptions.ALL;
+        SubtitleParser.OutputOptions outputOptions = SubtitleParser.OutputOptions.allCues();
         Objects.requireNonNull(o_0066Builder);
         subtitleParser.parse(bArr, i, i2, outputOptions, new O_0019(o_0066Builder, 11));
         return new CuesWithTimingSubtitle(o_0066Builder.O_0002());

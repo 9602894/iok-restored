@@ -481,7 +481,7 @@ public class IntentSanitizer {
     /* JADX WARN: Code duplicated, block: B:39:0x00af  */
     public static void sanitizeClipData(@NonNull Intent intent, Intent intent2, Predicate<ClipData> predicate, boolean z, Predicate<Uri> predicate2, Consumer<String> consumer) {
         CharSequence text;
-        Uri uri;
+        Uri uri = null;
         ClipData clipData = intent.getClipData();
         if (clipData == null) {
             return;

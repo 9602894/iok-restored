@@ -440,7 +440,7 @@ public class O_0056 extends AbstractSet implements Serializable {
 
     // java.util.AbstractCollection, java.util.Collection, java.util.Set
     @CanIgnoreReturnValue
-    public <T> T[] toArray(T[] tArr) {
+    public Object[] toArray(Object[] tArr) {
         if (needsAllocArrays()) {
             if (tArr.length > 0) {
                 tArr[0] = null;
@@ -449,16 +449,16 @@ public class O_0056 extends AbstractSet implements Serializable {
         }
         Set<Object> setDelegateOrNull = delegateOrNull();
         if (setDelegateOrNull != null) {
-            return (T[]) setDelegateOrNull.toArray(tArr);
+            return (Object[]) setDelegateOrNull.toArray(tArr);
         }
         Object[] objArrO_0002 = O_0002();
         int i = this.f3484O_0006;
         org.eclipse.jetty.util.O_0007.O_0012(0, i, objArrO_0002.length);
         if (tArr.length < i) {
             if (tArr.length != 0) {
-                tArr = (T[]) Arrays.copyOf(tArr, 0);
+                tArr = (Object[]) Arrays.copyOf(tArr, 0);
             }
-            tArr = (T[]) Arrays.copyOf(tArr, i);
+            tArr = (Object[]) Arrays.copyOf(tArr, i);
         } else if (tArr.length > i) {
             tArr[i] = null;
         }

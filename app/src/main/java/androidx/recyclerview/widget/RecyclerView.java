@@ -2805,10 +2805,10 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         @Nullable
         public ViewHolder tryGetViewHolderForPositionByDeadline(int i, boolean z, long j) {
             ViewHolder viewHolderCreateViewHolder;
-            boolean z2;
+            boolean z2 = false;
             ViewHolder viewHolder;
             boolean z3;
-            boolean zTryBindViewHolderByDeadline;
+            boolean zTryBindViewHolderByDeadline = false;
             ViewGroup.LayoutParams layoutParams;
             LayoutParams layoutParams2;
             int iFindPositionOffset;
@@ -4196,7 +4196,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
                     return;
                 }
                 Object parent = recyclerView.getParent();
-                recyclerView = parent instanceof View ? (View) parent : null;
+                recyclerView = parent instanceof RecyclerView ? (RecyclerView) parent : null;
             }
             viewHolder.mNestedRecyclerView = null;
         }
@@ -4231,7 +4231,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             }
             String fullClassName = getFullClassName(context, strTrim);
             try {
-                Class<? extends U> clsAsSubclass = Class.forName(fullClassName, false, isInEditMode() ? getClass().getClassLoader() : context.getClassLoader()).asSubclass(LayoutManager.class);
+                Class<? extends LayoutManager> clsAsSubclass = Class.forName(fullClassName, false, isInEditMode() ? getClass().getClassLoader() : context.getClassLoader()).asSubclass(LayoutManager.class);
                 try {
                     constructor = clsAsSubclass.getConstructor(LAYOUT_MANAGER_CONSTRUCTOR_SIGNATURE);
                     objArr = new Object[]{context, attributeSet, Integer.valueOf(i), Integer.valueOf(i2)};
@@ -4865,7 +4865,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
     /* JADX WARN: Code duplicated, block: B:15:0x005a  */
     /* JADX WARN: Code duplicated, block: B:16:0x0071  */
     private void pullGlows(float f, float f2, float f3, float f4) {
-        boolean z;
+        boolean z = false;
         boolean z2 = true;
         if (f2 >= 0.0f) {
             if (f2 > 0.0f) {
@@ -5740,7 +5740,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
     public View findContainingItemView(@NonNull View view) {
         ViewParent parent = view.getParent();
         while (parent != null && parent != this && (parent instanceof View)) {
-            view = parent;
+            view = (View) parent;
             parent = view.getParent();
         }
         if (parent == this) {
@@ -5822,9 +5822,9 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         if (this.mLayoutSuppressed) {
             return false;
         }
-        int iCanScrollHorizontally = layoutManager.canScrollHorizontally();
+        boolean zCanScrollHorizontally = layoutManager.canScrollHorizontally();
         boolean zCanScrollVertically = this.mLayout.canScrollVertically();
-        if (iCanScrollHorizontally == 0 || Math.abs(i) < this.mMinFlingVelocity) {
+        if (!zCanScrollHorizontally || Math.abs(i) < this.mMinFlingVelocity) {
             i = 0;
         }
         if (!zCanScrollVertically || Math.abs(i2) < this.mMinFlingVelocity) {
@@ -5891,6 +5891,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         float f = i;
         float f2 = i3;
         if (!dispatchNestedPreFling(f, f2)) {
+            int iCanScrollHorizontally = zCanScrollHorizontally ? 1 : 0;
             boolean z = iCanScrollHorizontally != 0 || zCanScrollVertically;
             dispatchNestedFling(f, f2, z);
             OnFlingListener onFlingListener = this.mOnFlingListener;
@@ -6533,7 +6534,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
     @Override // android.view.View
     public boolean onGenericMotionEvent(MotionEvent motionEvent) {
         float f;
-        float axisValue;
+        float axisValue = 0;
         if (this.mLayout != null && !this.mLayoutSuppressed && motionEvent.getAction() == 8) {
             if ((motionEvent.getSource() & 2) != 0) {
                 f = this.mLayout.canScrollVertically() ? -motionEvent.getAxisValue(9) : 0.0f;
@@ -6601,7 +6602,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
             int[] iArr = this.mNestedOffsets;
             iArr[1] = 0;
             iArr[0] = 0;
-            int i = zCanScrollHorizontally;
+            int i = (zCanScrollHorizontally ? 1 : 0);
             if (zCanScrollVertically) {
                 i = (zCanScrollHorizontally ? 1 : 0) | 2;
             }
@@ -6907,10 +6908,10 @@ public class RecyclerView extends ViewGroup implements ScrollingView, NestedScro
         this.mLastTouchY = y3;
         this.mInitialTouchY = y3;
         if (zCanScrollVertically) {
-            i = zCanScrollHorizontally;
+            i = (zCanScrollHorizontally ? 1 : 0);
             i = (zCanScrollHorizontally ? 1 : 0) | 2;
         }
-        i = zCanScrollHorizontally;
+        i = (zCanScrollHorizontally ? 1 : 0);
         startNestedScroll(i, 0);
         this.mVelocityTracker.addMovement(motionEventObtain);
         motionEventObtain.recycle();

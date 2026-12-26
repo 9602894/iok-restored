@@ -375,7 +375,7 @@ public class RouterImpl implements Router {
             return null;
         } catch (Throwable th) {
             unlock(this.readLock);
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -394,7 +394,7 @@ public class RouterImpl implements Router {
     }
 
     public void lock(Lock lock) {
-        lock(lock, getLockTimeoutMillis());
+        try { lock(lock, getLockTimeoutMillis()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // org.fourthline.cling.transport.Router

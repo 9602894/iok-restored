@@ -16,7 +16,7 @@ public final class O_0003<E extends Enum<E>> extends O_0008<E> implements O_0001
     }
 
     private final Object writeReplace() {
-        return new O_0006(O_0001());
+        return new O_0006<>(O_0001());
     }
 
     public final E[] O_0001() {

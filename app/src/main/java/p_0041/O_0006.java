@@ -22,7 +22,17 @@ public final class O_0006 implements ViewTreeObserver.OnPreDrawListener {
     }
 
     @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() throws Throwable {
+    public final boolean onPreDraw() {
+        try {
+            return onPreDrawImpl();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private boolean onPreDrawImpl() throws Throwable {
         switch (this.f788O_0001) {
             case 0:
                 if (Log.isLoggable("CustomViewTarget", 2)) {

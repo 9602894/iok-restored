@@ -71,49 +71,49 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
     -28791, 31577, 24423, -30741, 22370, 29363, 24458, 22167, -28344, 1029, 1683, 1703, 1685, 1699, 1706, 1699, 1701, 1714, 1699, 1698};
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
-    public final LivePlayActivity f3279O_0001;
+    public LivePlayActivity f3279O_0001;
 
     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-    public final p_0037.O_0057 f3280O_0002;
+    public p_0037.O_0057 f3280O_0002;
 
     /* JADX INFO: renamed from: O_0003, reason: collision with root package name */
-    public final p_0037.O_0075 f3281O_0003;
+    public p_0037.O_0075 f3281O_0003;
 
     /* JADX INFO: renamed from: O_0006, reason: collision with root package name */
-    public final p_0037.O_0033 f3282O_0006;
+    public p_0037.O_0033 f3282O_0006;
 
     /* JADX INFO: renamed from: O_0005, reason: collision with root package name */
-    public final CustomRecyclerView f3283O_0005;
+    public CustomRecyclerView f3283O_0005;
 
     /* JADX INFO: renamed from: O_0009, reason: collision with root package name */
-    public final CustomRecyclerView f3284O_0009;
+    public CustomRecyclerView f3284O_0009;
 
     /* JADX INFO: renamed from: O_0008, reason: collision with root package name */
-    public final CustomRecyclerView f3285O_0008;
+    public CustomRecyclerView f3285O_0008;
 
     /* JADX INFO: renamed from: O_0010, reason: collision with root package name */
-    public final LinearLayout f3286O_0010;
+    public LinearLayout f3286O_0010;
 
     /* JADX INFO: renamed from: O_0007, reason: collision with root package name */
-    public final LinearLayout f3287O_0007;
+    public LinearLayout f3287O_0007;
 
     /* JADX INFO: renamed from: O_0012, reason: collision with root package name */
-    public final LinearLayout f3288O_0012;
+    public LinearLayout f3288O_0012;
 
     /* JADX INFO: renamed from: O_0014, reason: collision with root package name */
-    public final LinearLayout f3289O_0014;
+    public LinearLayout f3289O_0014;
 
     /* JADX INFO: renamed from: O_0013, reason: collision with root package name */
-    public final LinearLayout f3290O_0013;
+    public LinearLayout f3290O_0013;
 
     /* JADX INFO: renamed from: O_0004, reason: collision with root package name */
-    public final LinearLayout f3291O_0004;
+    public LinearLayout f3291O_0004;
 
     /* JADX INFO: renamed from: O_0011, reason: collision with root package name */
-    public final PopupWindow f3292O_0011;
+    public PopupWindow f3292O_0011;
 
     /* JADX INFO: renamed from: O_0015, reason: collision with root package name */
-    public final Handler f3293O_0015;
+    public Handler f3293O_0015;
 
     /* JADX INFO: renamed from: O_0016, reason: collision with root package name */
     public O_0051 f3294O_0016;
@@ -141,10 +141,10 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
 
     /* JADX INFO: renamed from: O_0031, reason: collision with root package name */
     public O_0061 f3302O_0031;
-    public final View O_0040;
+    public View O_0040;
 
     /* JADX INFO: renamed from: O_0026, reason: collision with root package name */
-    public final p_0015.O_0001 f3303O_0026;
+    public p_0015.O_0001 f3303O_0026;
 
     /* JADX INFO: renamed from: O_0028, reason: collision with root package name */
     public TextView f3304O_0028;
@@ -208,7 +208,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
         ArrayList arrayList20;
         ArrayList arrayList21;
         ArrayList arrayList22;
-        String str13;
+        String str13 = null;
         String str14;
         ArrayList arrayList23;
         String str15;
@@ -7063,7 +7063,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                         } else {
                             iM221 = (C0014.f3 / C0016.f9) ^ 56357;
                         }
-                    } catch (JSONException e2) {
+                    } catch (Exception e2) {
                         str2 = "۠ۡ۟";
                         strM171 = str7;
                         str7 = strM171;
@@ -7145,7 +7145,7 @@ public final class O_0042 implements View.OnKeyListener, View.OnClickListener {
                     iM221 = C0016.m643("ۢۨۧ");
                     break;
                 case 1752673:
-                    jSONObject.put("pl", i);
+                    try { jSONObject.put("pl", i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     if ((C0016.f9 | (C0017.f10 + 2728)) <= 0) {
                         C0017.f10 = 41;
                         strM171 = str7;

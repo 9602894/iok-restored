@@ -209,7 +209,7 @@ public class ChainRun extends WidgetRun {
         int i9;
         int i10;
         int i11;
-        int i12;
+        int i12 = 0;
         float f2;
         if (this.start.resolved && this.end.resolved) {
             ConstraintWidget parent = this.widget.getParent();

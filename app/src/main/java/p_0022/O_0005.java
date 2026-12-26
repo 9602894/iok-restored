@@ -26,7 +26,7 @@ public final class O_0005 implements ExecutorService {
 
     @Override // java.util.concurrent.ExecutorService
     public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.f474O_0001.awaitTermination(j, timeUnit);
+        try { return this.f474O_0001.awaitTermination(j, timeUnit); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.util.concurrent.Executor
@@ -36,12 +36,12 @@ public final class O_0005 implements ExecutorService {
 
     @Override // java.util.concurrent.ExecutorService
     public final List invokeAll(Collection collection) {
-        return this.f474O_0001.invokeAll(collection);
+        try { return this.f474O_0001.invokeAll(collection); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.util.concurrent.ExecutorService
     public final Object invokeAny(Collection collection) {
-        return this.f474O_0001.invokeAny(collection);
+        try { return this.f474O_0001.invokeAny(collection); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.util.concurrent.ExecutorService
@@ -75,12 +75,12 @@ public final class O_0005 implements ExecutorService {
 
     @Override // java.util.concurrent.ExecutorService
     public final List invokeAll(Collection collection, long j, TimeUnit timeUnit) {
-        return this.f474O_0001.invokeAll(collection, j, timeUnit);
+        try { return this.f474O_0001.invokeAll(collection, j, timeUnit); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.util.concurrent.ExecutorService
     public final Object invokeAny(Collection collection, long j, TimeUnit timeUnit) {
-        return this.f474O_0001.invokeAny(collection, j, timeUnit);
+        try { return this.f474O_0001.invokeAny(collection, j, timeUnit); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.util.concurrent.ExecutorService

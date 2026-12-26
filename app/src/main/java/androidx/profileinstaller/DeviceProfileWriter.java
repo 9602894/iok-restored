@@ -93,6 +93,7 @@ public class DeviceProfileWriter {
             this.mProfile = null;
             this.mDiagnostics.onResultReceived(8, e3);
         }
+        return null;
     }
 
     private void assertDeviceAllowsProfileInstallerAotWritesCalled() {
@@ -133,25 +134,8 @@ public class DeviceProfileWriter {
     private InputStream getProfileInputStream(AssetManager assetManager) {
         try {
             return openStreamFromAssets(assetManager, this.mProfileSourceLocation);
-        } catch (FileNotFoundException e) {
-            this.mDiagnostics.onResultReceived(6, e);
-            return null;
-        } catch (IOException e2) {
-            this.mDiagnostics.onResultReceived(7, e2);
-            return null;
         }
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$result$0(int i, Object obj) {
-        this.mDiagnostics.onResultReceived(i, obj);
-    }
-
-    @Nullable
-    private InputStream openStreamFromAssets(AssetManager assetManager, String str) {
-        try {
-            return assetManager.openFd(str).createInputStream();
-        } catch (FileNotFoundException e) {
+        } catch (Exception e) {
             String message = e.getMessage();
             if (message != null && message.contains("compressed")) {
                 this.mDiagnostics.onDiagnosticReceived(5, null);
@@ -169,7 +153,7 @@ public class DeviceProfileWriter {
                         DexProfileData[] profile = ProfileTranscoder.readProfile(inputStream, ProfileTranscoder.readHeader(inputStream, ProfileTranscoder.MAGIC_PROF), this.mApkName);
                         try {
                             return profile;
-                        } catch (IOException e) {
+                        } catch (Exception e) {
                             return profile;
                         }
                     } catch (IOException e2) {

@@ -35,7 +35,7 @@ class OptionalMethod<T> {
                 if ((method.getModifiers() & 1) == 0) {
                     return null;
                 }
-            } catch (NoSuchMethodException unused) {
+            } catch (Exception unused) {
             }
             return method;
         } catch (NoSuchMethodException unused2) {
@@ -49,8 +49,8 @@ class OptionalMethod<T> {
             throw new AssertionError("Method " + this.methodName + " not supported for object " + t);
         }
         try {
-            return method.invoke(t, objArr);
-        } catch (IllegalAccessException e) {
+            try { return method.invoke(t, objArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        } catch (Exception e) {
             AssertionError assertionError = new AssertionError("Unexpectedly could not call: " + method);
             assertionError.initCause(e);
             throw assertionError;
@@ -63,8 +63,8 @@ class OptionalMethod<T> {
             return null;
         }
         try {
-            return method.invoke(t, objArr);
-        } catch (IllegalAccessException unused) {
+            try { return method.invoke(t, objArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        } catch (Exception unused) {
             return null;
         }
     }
@@ -72,7 +72,7 @@ class OptionalMethod<T> {
     public Object invokeOptionalWithoutCheckedException(T t, Object... objArr) {
         try {
             return invokeOptional(t, objArr);
-        } catch (InvocationTargetException e) {
+        } catch (Exception e) {
             Throwable targetException = e.getTargetException();
             if (targetException instanceof RuntimeException) {
                 throw ((RuntimeException) targetException);
@@ -86,7 +86,7 @@ class OptionalMethod<T> {
     public Object invokeWithoutCheckedException(T t, Object... objArr) {
         try {
             return invoke(t, objArr);
-        } catch (InvocationTargetException e) {
+        } catch (Exception e) {
             Throwable targetException = e.getTargetException();
             if (targetException instanceof RuntimeException) {
                 throw ((RuntimeException) targetException);

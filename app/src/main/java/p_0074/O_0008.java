@@ -71,10 +71,10 @@ public final class O_0008 implements Serializable {
         contentValues.put("status", Integer.valueOf(o_0008.status));
         contentValues.put(PRIORITY, Integer.valueOf(o_0008.priority));
         contentValues.put(DATE, Long.valueOf(o_0008.date));
-        contentValues.put(REQUEST, com.bumptech.glide.O_0006.O_0004(o_0008.request));
-        contentValues.put(EXTRA1, com.bumptech.glide.O_0006.O_0004(o_0008.extra1));
-        contentValues.put(EXTRA2, com.bumptech.glide.O_0006.O_0004(o_0008.extra2));
-        contentValues.put(EXTRA3, com.bumptech.glide.O_0006.O_0004(o_0008.extra3));
+        try { contentValues.put(REQUEST, com.bumptech.glide.O_0006.O_0004(o_0008.request)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { contentValues.put(EXTRA1, com.bumptech.glide.O_0006.O_0004(o_0008.extra1)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { contentValues.put(EXTRA2, com.bumptech.glide.O_0006.O_0004(o_0008.extra2)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { contentValues.put(EXTRA3, com.bumptech.glide.O_0006.O_0004(o_0008.extra3)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return contentValues;
     }
 
@@ -106,10 +106,10 @@ public final class O_0008 implements Serializable {
         o_0008.status = cursor.getInt(cursor.getColumnIndex("status"));
         o_0008.priority = cursor.getInt(cursor.getColumnIndex(PRIORITY));
         o_0008.date = cursor.getLong(cursor.getColumnIndex(DATE));
-        o_0008.request = (com.lzy.okgo.request.base.O_0005) com.bumptech.glide.O_0006.O_0011(cursor.getBlob(cursor.getColumnIndex(REQUEST)));
-        o_0008.extra1 = (Serializable) com.bumptech.glide.O_0006.O_0011(cursor.getBlob(cursor.getColumnIndex(EXTRA1)));
-        o_0008.extra2 = (Serializable) com.bumptech.glide.O_0006.O_0011(cursor.getBlob(cursor.getColumnIndex(EXTRA2)));
-        o_0008.extra3 = (Serializable) com.bumptech.glide.O_0006.O_0011(cursor.getBlob(cursor.getColumnIndex(EXTRA3)));
+        try { o_0008.request = (com.lzy.okgo.request.base.O_0005) com.bumptech.glide.O_0006.O_0011(cursor.getBlob(cursor.getColumnIndex(REQUEST))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { o_0008.extra1 = (Serializable) com.bumptech.glide.O_0006.O_0011(cursor.getBlob(cursor.getColumnIndex(EXTRA1))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { o_0008.extra2 = (Serializable) com.bumptech.glide.O_0006.O_0011(cursor.getBlob(cursor.getColumnIndex(EXTRA2))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { o_0008.extra3 = (Serializable) com.bumptech.glide.O_0006.O_0011(cursor.getBlob(cursor.getColumnIndex(EXTRA3))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return o_0008;
     }
 

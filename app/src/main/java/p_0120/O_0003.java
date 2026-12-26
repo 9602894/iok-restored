@@ -13,7 +13,7 @@ import org.fourthline.cling.model.ServiceReference;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0003 extends O_0005 {
-    public O_0003(URL arg0, boolean arg1) {}
+    public O_0003(URL arg0, boolean arg1) { super(arg0, arg1); }
 
 
     /* JADX INFO: renamed from: O_0022, reason: collision with root package name */
@@ -178,7 +178,7 @@ public final class O_0003 extends O_0005 {
             this.f2004O_0014 = this.f2013O_0007.getJarFile();
             this.f2005O_0013 = new File(this.f2004O_0014.getName());
         } catch (Throwable th) {
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

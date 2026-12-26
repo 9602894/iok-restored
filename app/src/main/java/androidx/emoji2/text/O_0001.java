@@ -9,7 +9,7 @@ public final /* synthetic */ class O_0001 implements Executor {
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
-    public final /* synthetic */ Handler f2228O_0001;
+    public /* synthetic */ Handler f2228O_0001;
 
     @Override // java.util.concurrent.Executor
     public final void execute(Runnable runnable) {

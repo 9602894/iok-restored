@@ -197,15 +197,15 @@ public final class H264Reader implements ElementaryStreamReader {
         /* JADX WARN: Code duplicated, block: B:77:0x0155  */
         public void appendToNalUnit(byte[] bArr, int i, int i2) {
             boolean z;
-            boolean z2;
-            boolean bit;
+            boolean z2 = false;
+            boolean bit = false;
             boolean z3;
             int unsignedExpGolombCodedInt;
             int i3;
             int i4;
-            int i5;
-            int signedExpGolombCodedInt;
-            int signedExpGolombCodedInt2;
+            int i5 = 0;
+            int signedExpGolombCodedInt = 0;
+            int signedExpGolombCodedInt2 = 0;
             int bits;
             if (this.isFilling) {
                 int i6 = i2 - i;

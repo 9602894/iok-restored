@@ -165,7 +165,7 @@ public final class PesReader implements TsPayloadReader {
                         iBytesLeft -= i5;
                         parsableByteArray.setLimit(parsableByteArray.getPosition() + iBytesLeft);
                     }
-                    this.reader.consume(parsableByteArray);
+                    try { this.reader.consume(parsableByteArray); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     int i6 = this.payloadSize;
                     if (i6 != -1) {
                         int i7 = i6 - iBytesLeft;

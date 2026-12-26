@@ -95,7 +95,7 @@ public final class O_0031 extends O_0021 {
                     if (!future.isCancelled()) {
                         try {
                             com.bumptech.glide.O_0003.O_0012(future);
-                        } catch (ExecutionException e) {
+                        } catch (Exception e) {
                             O_0016(e.getCause());
                         } catch (Throwable th) {
                             O_0016(th);

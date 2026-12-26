@@ -150,7 +150,7 @@ public final class DefaultDataSource implements DataSource {
                 DataSource dataSource = (DataSource) RtmpDataSource.class.getConstructor(null).newInstance(null);
                 this.rtmpDataSource = dataSource;
                 addListenersToDataSource(dataSource);
-            } catch (ClassNotFoundException unused) {
+            } catch (Exception unused) {
                 Log.w(TAG, "Attempting to play RTMP stream without depending on the RTMP extension");
             } catch (Exception e) {
                 throw new RuntimeException("Error instantiating RTMP extension", e);
@@ -194,7 +194,7 @@ public final class DefaultDataSource implements DataSource {
 
     @Override // androidx.media3.datasource.DataSource
     @UnstableApi
-    public void close() {
+    public void close() throws java.io.IOException {
         DataSource dataSource = this.dataSource;
         if (dataSource != null) {
             try {
@@ -250,13 +250,13 @@ public final class DefaultDataSource implements DataSource {
         } else {
             this.dataSource = this.baseDataSource;
         }
-        return this.dataSource.open(dataSpec);
+        try { return this.dataSource.open(dataSpec); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.common.DataReader
     @UnstableApi
     public int read(byte[] bArr, int i, int i2) {
-        return ((DataSource) Assertions.checkNotNull(this.dataSource)).read(bArr, i, i2);
+        try { return ((DataSource) Assertions.checkNotNull(this.dataSource)).read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @UnstableApi

@@ -226,13 +226,14 @@ public final class ContentDataSource extends BaseDataSource {
             return -1;
         }
         if (j != -1) {
-            try {
-                i2 = (int) Math.min(j, i2);
-            } catch (IOException e) {
-                throw new ContentDataSourceException(e, 2000);
-            }
+            i2 = (int) Math.min(j, i2);
         }
-        int i3 = ((FileInputStream) Util.castNonNull(this.inputStream)).read(bArr, i, i2);
+        int i3;
+        try {
+            i3 = ((FileInputStream) Util.castNonNull(this.inputStream)).read(bArr, i, i2);
+        } catch (IOException e) {
+            throw new ContentDataSourceException(e, 2000);
+        }
         if (i3 == -1) {
             return -1;
         }

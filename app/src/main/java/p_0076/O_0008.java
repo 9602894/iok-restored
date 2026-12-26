@@ -23,6 +23,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import xyz.doikki.videoplayer.player.AbstractPlayer;
 import xyz.doikki.videoplayer.util.PlayerUtils;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0008 extends AbstractPlayer implements MPVLib.EventObserver, MPVLib.LogObserver {
@@ -377,7 +378,7 @@ public final class O_0008 extends AbstractPlayer implements MPVLib.EventObserver
         Log.e("MPVPlayer", "setDataSource: " + map);
         if (map != null && !map.isEmpty()) {
             StringBuilder sb = new StringBuilder();
-            for (Map.Entry entry : (Entry) map.entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map.entrySet())) {
                 sb.append((String) entry.getKey());
                 sb.append(": ");
                 sb.append((String) entry.getValue());

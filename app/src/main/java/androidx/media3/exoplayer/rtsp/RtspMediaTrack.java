@@ -193,7 +193,7 @@ final class RtspMediaTrack {
         Assertions.checkArgument(strArrSplit.length == 2, "empty sprop value");
         O_0027 o_0027Of = O_0027.of(getInitializationDataFromParameterSet(strArrSplit[0]), getInitializationDataFromParameterSet(strArrSplit[1]));
         builder.setInitializationData(o_0027Of);
-        byte[] bArr = o_0027Of.get(0);
+        byte[] bArr = (byte[]) o_0027Of.get(0);
         NalUnitUtil.SpsData spsNalUnit = NalUnitUtil.parseSpsNalUnit(bArr, NalUnitUtil.NAL_START_CODE.length, bArr.length);
         builder.setPixelWidthHeightRatio(spsNalUnit.pixelWidthHeightRatio);
         builder.setHeight(spsNalUnit.height);
@@ -219,7 +219,7 @@ final class RtspMediaTrack {
         Assertions.checkArgument(o_0049.containsKey(PARAMETER_H265_SPROP_PPS), "missing sprop-pps parameter");
         O_0027 o_0027Of = O_0027.of(getInitializationDataFromParameterSet(str), getInitializationDataFromParameterSet(str2), getInitializationDataFromParameterSet((String) Assertions.checkNotNull((String) o_0049.get(PARAMETER_H265_SPROP_PPS))));
         builder.setInitializationData(o_0027Of);
-        byte[] bArr = o_0027Of.get(1);
+        byte[] bArr = (byte[]) o_0027Of.get(1);
         NalUnitUtil.H265SpsData h265SpsNalUnit = NalUnitUtil.parseH265SpsNalUnit(bArr, NalUnitUtil.NAL_START_CODE.length, bArr.length, null);
         builder.setPixelWidthHeightRatio(h265SpsNalUnit.pixelWidthHeightRatio);
         builder.setHeight(h265SpsNalUnit.height).setWidth(h265SpsNalUnit.width);

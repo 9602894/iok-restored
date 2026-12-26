@@ -44,7 +44,7 @@ public final class O_0001 implements O_0019, p_0004.O_0006, O_0043, O_0004, O_00
 
     @Override // p_0020.O_0004
     public int O_0003() {
-        return (O_0009() << 8) | O_0009();
+        try { return (O_0009() << 8) | O_0009(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.bumptech.glide.load.data.O_0008
@@ -136,8 +136,9 @@ public final class O_0001 implements O_0019, p_0004.O_0006, O_0043, O_0004, O_00
                 return true;
             } catch (Throwable th2) {
             }
-        } catch (IOException e2) {
+        } catch (Exception e2) {
         }
+        return false;
     }
 
     @Override // p_0018.O_0019

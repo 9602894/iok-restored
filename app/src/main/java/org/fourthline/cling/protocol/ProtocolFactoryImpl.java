@@ -193,7 +193,7 @@ public class ProtocolFactoryImpl implements ProtocolFactory {
     public SendingSubscribe createSendingSubscribe(RemoteGENASubscription remoteGENASubscription) throws ProtocolCreationException {
         try {
             return new SendingSubscribe(getUpnpService(), remoteGENASubscription, getUpnpService().getRouter().getActiveStreamServers(remoteGENASubscription.getService().getDevice().getIdentity().getDiscoveredOnLocalAddress()));
-        } catch (RouterException e) {
+        } catch (Exception e) {
             throw new ProtocolCreationException("Failed to obtain local stream servers (for event callback URL creation) from router", e);
         }
     }

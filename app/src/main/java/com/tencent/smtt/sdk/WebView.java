@@ -446,7 +446,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
 
     public static boolean getTbsNeedReboot() {
         c();
-        return com.tencent.smtt.sdk.f.a(true).g();
+        try { return com.tencent.smtt.sdk.f.a(true).g(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static int getTbsSDKVersion(Context context) {
@@ -2002,13 +2002,13 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
         try {
             new Thread(new Runnable() { // from class: com.tencent.smtt.sdk.WebView.8
                 @Override // java.lang.Runnable
-                public void run() throws Throwable {
+                public void run() {
                     if (WebView.i == null) {
                         TbsLog.d("TbsNeedReboot", "WebView.updateNeeeRebootStatus--mAppContext == null");
                         return;
                     }
                     f fVarA = com.tencent.smtt.sdk.f.a(true);
-                    if (f.b) {
+                    if (com.tencent.smtt.sdk.f.b) {
                         TbsLog.d("TbsNeedReboot", "WebView.updateNeeeRebootStatus--needReboot = true");
                         return;
                     }
@@ -2207,7 +2207,7 @@ public class WebView extends FrameLayout implements View.OnLongClickListener {
     }
 
     private void a(AttributeSet attributeSet) {
-        View view;
+        View view = null;
         if (attributeSet != null) {
             try {
                 int attributeCount = attributeSet.getAttributeCount();

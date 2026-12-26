@@ -118,7 +118,7 @@ public class PlaybackBannerControlGlue<T extends PlayerAdapter> extends Playback
         }
         ArrayObjectAdapter arrayObjectAdapter = (ArrayObjectAdapter) getControlsRow().getPrimaryActionsAdapter();
         PlaybackControlsRow.PlayPauseAction playPauseAction = this.mPlayPauseAction;
-        if (playPauseAction != null && playPauseAction.getIndex() != z) {
+        if (playPauseAction != null && playPauseAction.getIndex() != (z ? 1 : 0)) {
             this.mPlayPauseAction.setIndex(z ? 1 : 0);
             PlaybackBaseControlGlue.notifyItemChanged(arrayObjectAdapter, this.mPlayPauseAction);
         }

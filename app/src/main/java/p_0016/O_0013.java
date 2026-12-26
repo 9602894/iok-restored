@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0013 {
@@ -99,7 +100,7 @@ public final class O_0013 {
             if (num != null && num.intValue() <= iO_0006 * 8) {
                 if (num.intValue() == iO_0006 && (config2 != null ? config2.equals(config) : config == null)) {
                     break;
-                    break;
+
                 }
                 o_0009.O_0002(o_0014);
                 int iIntValue = num.intValue();
@@ -154,7 +155,7 @@ public final class O_0013 {
         sbO_0020.append(this.f442O_0002);
         sbO_0020.append(", sortedSizes=(");
         HashMap map = this.f443O_0003;
-        for (Map.Entry entry : (Entry) map.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map.entrySet())) {
             sbO_0020.append(entry.getKey());
             sbO_0020.append('[');
             sbO_0020.append(entry.getValue());

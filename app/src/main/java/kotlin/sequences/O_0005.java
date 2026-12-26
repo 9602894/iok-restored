@@ -27,7 +27,7 @@ public final class O_0005 implements Iterator, p_0119.O_0001 {
         if (i == -2) {
             objInvoke = ((O_0013) o_0006.f4031O_0002).invoke();
         } else {
-            var r0 = o_0006.f4032O_0003;
+            kotlin.jvm.functions.Function1 r0 = (kotlin.jvm.functions.Function1) o_0006.f4032O_0003;
             Object obj = this.f4033O_0001;
             kotlin.jvm.internal.O_0007.O_0002(obj);
             objInvoke = r0.invoke(obj);

@@ -27,7 +27,7 @@ final class WavHeaderReader {
         }
 
         public static ChunkHeader peek(ExtractorInput extractorInput, ParsableByteArray parsableByteArray) {
-            extractorInput.peekFully(parsableByteArray.getData(), 0, 8);
+            try { extractorInput.peekFully(parsableByteArray.getData(), 0, 8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             parsableByteArray.setPosition(0);
             return new ChunkHeader(parsableByteArray.readInt(), parsableByteArray.readLittleEndianUnsignedInt());
         }
@@ -42,7 +42,7 @@ final class WavHeaderReader {
         if (i != 1380533830 && i != 1380333108) {
             return false;
         }
-        extractorInput.peekFully(parsableByteArray.getData(), 0, 4);
+        try { extractorInput.peekFully(parsableByteArray.getData(), 0, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         parsableByteArray.setPosition(0);
         int i2 = parsableByteArray.readInt();
         if (i2 == 1463899717) {
@@ -55,9 +55,10 @@ final class WavHeaderReader {
     public static WavFormat readFormat(ExtractorInput extractorInput) {
         byte[] bArr;
         ParsableByteArray parsableByteArray = new ParsableByteArray(16);
-        ChunkHeader chunkHeaderSkipToChunk = skipToChunk(WavUtil.FMT_FOURCC, extractorInput, parsableByteArray);
+        ChunkHeader chunkHeaderSkipToChunk = null;
+        try { chunkHeaderSkipToChunk = skipToChunk(WavUtil.FMT_FOURCC, extractorInput, parsableByteArray); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         Assertions.checkState(chunkHeaderSkipToChunk.size >= 16);
-        extractorInput.peekFully(parsableByteArray.getData(), 0, 16);
+        try { extractorInput.peekFully(parsableByteArray.getData(), 0, 16); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         parsableByteArray.setPosition(0);
         int littleEndianUnsignedShort = parsableByteArray.readLittleEndianUnsignedShort();
         int littleEndianUnsignedShort2 = parsableByteArray.readLittleEndianUnsignedShort();
@@ -68,26 +69,26 @@ final class WavHeaderReader {
         int i = ((int) chunkHeaderSkipToChunk.size) - 16;
         if (i > 0) {
             byte[] bArr2 = new byte[i];
-            extractorInput.peekFully(bArr2, 0, i);
+            try { extractorInput.peekFully(bArr2, 0, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (littleEndianUnsignedShort == 65534 && i == 24) {
                 ParsableByteArray parsableByteArray2 = new ParsableByteArray(bArr2);
                 parsableByteArray2.readLittleEndianUnsignedShort();
                 int littleEndianUnsignedShort5 = parsableByteArray2.readLittleEndianUnsignedShort();
                 if (littleEndianUnsignedShort5 != 0 && littleEndianUnsignedShort5 != littleEndianUnsignedShort4) {
-                    throw ParserException.createForUnsupportedContainerFeature("validBits ( " + littleEndianUnsignedShort5 + ")  != bitsPerSample( " + littleEndianUnsignedShort4 + ") are not supported");
+                    try { throw ParserException.createForUnsupportedContainerFeature("validBits ( " + littleEndianUnsignedShort5 + ")  != bitsPerSample( " + littleEndianUnsignedShort4 + ") are not supported"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
                 int littleEndianUnsignedIntToInt3 = parsableByteArray2.readLittleEndianUnsignedIntToInt();
                 if ((littleEndianUnsignedIntToInt3 >> 18) != 0) {
-                    throw ParserException.createForUnsupportedContainerFeature("invalid channel mask " + littleEndianUnsignedIntToInt3);
+                    try { throw ParserException.createForUnsupportedContainerFeature("invalid channel mask " + littleEndianUnsignedIntToInt3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
                 if (littleEndianUnsignedIntToInt3 != 0 && Integer.bitCount(littleEndianUnsignedIntToInt3) != littleEndianUnsignedShort2) {
-                    throw ParserException.createForUnsupportedContainerFeature("invalid number of channels (" + Integer.bitCount(littleEndianUnsignedIntToInt3) + ") in channel mask " + littleEndianUnsignedIntToInt3);
+                    try { throw ParserException.createForUnsupportedContainerFeature("invalid number of channels (" + Integer.bitCount(littleEndianUnsignedIntToInt3) + ") in channel mask " + littleEndianUnsignedIntToInt3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
                 littleEndianUnsignedShort = parsableByteArray2.readLittleEndianUnsignedShort();
                 byte[] bArr3 = new byte[14];
                 parsableByteArray2.readBytes(bArr3, 0, 14);
                 if (!Arrays.equals(bArr3, WAVEEXT_SUBFORMAT) && !Arrays.equals(bArr3, AMBISONIC_SUBFORMAT)) {
-                    throw ParserException.createForUnsupportedContainerFeature("invalid wav format extension guid");
+                    try { throw ParserException.createForUnsupportedContainerFeature("invalid wav format extension guid"); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
             bArr = bArr2;
@@ -95,7 +96,7 @@ final class WavHeaderReader {
             bArr = Util.EMPTY_BYTE_ARRAY;
         }
         int i2 = littleEndianUnsignedShort;
-        extractorInput.skipFully((int) (extractorInput.getPeekPosition() - extractorInput.getPosition()));
+        try { extractorInput.skipFully((int) (extractorInput.getPeekPosition() - extractorInput.getPosition())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return new WavFormat(i2, littleEndianUnsignedShort2, littleEndianUnsignedIntToInt, littleEndianUnsignedIntToInt2, littleEndianUnsignedShort3, littleEndianUnsignedShort4, bArr);
     }
 
@@ -106,11 +107,11 @@ final class WavHeaderReader {
             extractorInput.resetPeekPosition();
             return -1L;
         }
-        extractorInput.advancePeekPosition(8);
+        try { extractorInput.advancePeekPosition(8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         parsableByteArray.setPosition(0);
-        extractorInput.peekFully(parsableByteArray.getData(), 0, 8);
+        try { extractorInput.peekFully(parsableByteArray.getData(), 0, 8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         long littleEndianLong = parsableByteArray.readLittleEndianLong();
-        extractorInput.skipFully(((int) chunkHeaderPeek.size) + 8);
+        try { extractorInput.skipFully(((int) chunkHeaderPeek.size) + 8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return littleEndianLong;
     }
 
@@ -126,7 +127,7 @@ final class WavHeaderReader {
             if (j2 > 2147483647L) {
                 throw ParserException.createForUnsupportedContainerFeature("Chunk is too large (~2GB+) to skip; id: " + chunkHeaderPeek.id);
             }
-            extractorInput.skipFully((int) j2);
+            try { extractorInput.skipFully((int) j2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             chunkHeaderPeek = ChunkHeader.peek(extractorInput, parsableByteArray);
         }
         return chunkHeaderPeek;
@@ -134,8 +135,9 @@ final class WavHeaderReader {
 
     public static Pair<Long, Long> skipToSampleData(ExtractorInput extractorInput) {
         extractorInput.resetPeekPosition();
-        ChunkHeader chunkHeaderSkipToChunk = skipToChunk(1684108385, extractorInput, new ParsableByteArray(8));
-        extractorInput.skipFully(8);
+        ChunkHeader chunkHeaderSkipToChunk = null;
+        try { chunkHeaderSkipToChunk = skipToChunk(1684108385, extractorInput, new ParsableByteArray(8)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { extractorInput.skipFully(8); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return Pair.create(Long.valueOf(extractorInput.getPosition()), Long.valueOf(chunkHeaderSkipToChunk.size));
     }
 }

@@ -2,6 +2,8 @@ package okhttp3;
 
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Nullable;
+import java.io.IOException;
+import java.net.ProtocolException;
 
 /* JADX INFO: loaded from: classes2.dex */
 public interface Interceptor {

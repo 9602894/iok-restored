@@ -69,7 +69,8 @@ public abstract class LastChangeParser extends O_0016 {
     public Document buildDOM(Event event) {
         DocumentBuilderFactory documentBuilderFactoryNewInstance = DocumentBuilderFactory.newInstance();
         documentBuilderFactoryNewInstance.setNamespaceAware(true);
-        Document documentNewDocument = documentBuilderFactoryNewInstance.newDocumentBuilder().newDocument();
+        Document documentNewDocument = null;
+        try { documentNewDocument = documentBuilderFactoryNewInstance.newDocumentBuilder().newDocument(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         generateRoot(event, documentNewDocument);
         return documentNewDocument;
     }
@@ -77,7 +78,7 @@ public abstract class LastChangeParser extends O_0016 {
     public EventedValue createValue(String str, Map.Entry<String, String>[] entryArr) {
         for (Class<? extends EventedValue> cls : getEventedVariables()) {
             if (cls.getSimpleName().equals(str)) {
-                return cls.getConstructor(Map.Entry[].class).newInstance(entryArr);
+                try { return cls.getConstructor(Map.Entry[].class).newInstance(entryArr); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return null;
@@ -161,7 +162,7 @@ public abstract class LastChangeParser extends O_0016 {
             if (resourceAsStream != null) {
                 resourceAsStream.close();
             }
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

@@ -95,11 +95,11 @@ public final class O_0002 implements O_0009 {
                 Device device = (Device) obj;
                 DeviceType deviceType2 = f59O_0010;
                 if (deviceType2 == null || !deviceType2.equals(device.getType())) {
-                    arrayList.add(obj);
+                    arrayList.add((Device) obj);
                 }
             }
             for (Device device2 : arrayList) {
-                for (O_0009 o_0009 : f62O_0014) {
+                for (O_0009 o_0009 : (Iterable<O_0009>) (Iterable) (f62O_0014)) {
                     O_0007.O_0002(device2);
                     o_0009.O_0003(device2);
                 }

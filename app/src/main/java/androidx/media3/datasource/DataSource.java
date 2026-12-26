@@ -6,6 +6,12 @@ import androidx.media3.common.DataReader;
 import androidx.media3.common.util.UnstableApi;
 import java.util.List;
 import java.util.Map;
+import androidx.media3.datasource.AssetDataSource.AssetDataSourceException;
+import androidx.media3.datasource.ContentDataSource.ContentDataSourceException;
+import androidx.media3.datasource.FileDataSource.FileDataSourceException;
+import androidx.media3.datasource.RawResourceDataSource.RawResourceDataSourceException;
+import androidx.media3.datasource.UdpDataSource.UdpDataSourceException;
+import java.io.IOException;
 
 /* JADX INFO: loaded from: classes.dex */
 public interface DataSource extends DataReader {
@@ -19,7 +25,7 @@ public interface DataSource extends DataReader {
     void addTransferListener(TransferListener transferListener);
 
     @UnstableApi
-    void close();
+    void close() throws IOException;
 
     @UnstableApi
     Map<String, List<String>> getResponseHeaders();
@@ -29,5 +35,5 @@ public interface DataSource extends DataReader {
     Uri getUri();
 
     @UnstableApi
-    long open(DataSpec dataSpec) throws AssetDataSourceException, DataSourceException, FileDataSourceException, IOException, UdpDataSourceException, O_0001, ContentDataSourceException, RawResourceDataSourceException;
+    long open(DataSpec dataSpec) throws AssetDataSourceException, DataSourceException, FileDataSourceException, IOException, UdpDataSourceException, ContentDataSourceException, RawResourceDataSourceException;
 }

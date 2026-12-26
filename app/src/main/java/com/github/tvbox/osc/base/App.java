@@ -3336,7 +3336,7 @@ public class App extends MultiDexApplication implements Runnable {
     public static OkHttpClient.Builder m86(Object obj, Object obj2) {
         String str;
         OkHttpClient.Builder builder;
-        String str2;
+        String str2 = null;
         int iM221 = C0014.m221("ۥۣۡ");
         OkHttpClient.Builder builderConnectionSpecs = null;
         OkHttpClient.Builder builder2 = null;
@@ -3758,7 +3758,7 @@ public class App extends MultiDexApplication implements Runnable {
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۧۥۦۨ, reason: not valid java name and contains not printable characters */
     public static AutoSizeConfig m91(Object obj, boolean z) {
-        String str;
+        String str = null;
         String str2;
         int iM221 = C0014.m221("ۣۦۥ");
         AutoSizeConfig customFragment = null;

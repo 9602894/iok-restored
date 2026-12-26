@@ -6,7 +6,7 @@ import java.util.NoSuchElementException;
 import kotlin.jvm.functions.Function2;
 
 /* JADX INFO: loaded from: classes2.dex */
-public final class O_0012 extends kotlin.jvm.internal.O_0012 implements Function2 {
+public final class O_0012 extends kotlin.jvm.internal.O_0012 implements Function2<CharSequence, Integer, p_0048.O_0005> {
     final /* synthetic */ List<String> $delimitersList;
     final /* synthetic */ boolean $ignoreCase;
 
@@ -18,7 +18,7 @@ public final class O_0012 extends kotlin.jvm.internal.O_0012 implements Function
     }
 
     /* JADX WARN: Code duplicated, block: B:53:0x00c8 A[EDGE_INSN: B:53:0x00c8->B:54:0x00c9 BREAK  A[LOOP:0: B:27:0x0062->B:38:0x0092]] */
-    public final p_0048.O_0005 invoke(CharSequence $receiver, int i) {
+    public final p_0048.O_0005 invoke(CharSequence $receiver, Integer i) {
         Object next;
         p_0048.O_0005 o_0005;
         String str;
@@ -36,7 +36,7 @@ public final class O_0012 extends kotlin.jvm.internal.O_0012 implements Function
             if (!z2) {
                 if (i <= i2) {
                     while (true) {
-                        Iterator<T> it = list.iterator();
+                        Iterator<String> it = list.iterator();
                         do {
                             if (!it.hasNext()) {
                                 next = null;
@@ -63,7 +63,7 @@ public final class O_0012 extends kotlin.jvm.internal.O_0012 implements Function
                 }
             } else if (i <= i2) {
                 while (true) {
-                    Iterator<T> it2 = list.iterator();
+                    Iterator<String> it2 = list.iterator();
                     do {
                         if (!it2.hasNext()) {
                             next2 = null;

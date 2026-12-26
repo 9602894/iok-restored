@@ -140,7 +140,7 @@ final class Hpack {
         }
 
         private int readByte() {
-            return this.source.readByte() & 255;
+            try { return this.source.readByte() & 255; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         private void readIndexedHeader(int i) throws IOException {
@@ -160,11 +160,11 @@ final class Hpack {
         }
 
         private void readLiteralHeaderWithIncrementalIndexingIndexedName(int i) {
-            insertIntoDynamicTable(-1, new Header(getName(i), readByteString()));
+            try { insertIntoDynamicTable(-1, new Header(getName(i), readByteString())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         private void readLiteralHeaderWithIncrementalIndexingNewName() {
-            insertIntoDynamicTable(-1, new Header(Hpack.checkLowercase(readByteString()), readByteString()));
+            try { insertIntoDynamicTable(-1, new Header(Hpack.checkLowercase(readByteString()), readByteString())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         private void readLiteralHeaderWithoutIndexingIndexedName(int i) throws IOException {
@@ -189,7 +189,7 @@ final class Hpack {
             int i = readByte();
             boolean z = (i & 128) == 128;
             int i2 = readInt(i, 127);
-            return z ? ByteString.of(Huffman.get().decode(this.source.readByteArray(i2))) : this.source.readByteString(i2);
+            try { return z ? ByteString.of(Huffman.get().decode(this.source.readByteArray(i2))) : this.source.readByteString(i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         public void readHeaders() throws IOException {
@@ -378,9 +378,9 @@ final class Hpack {
         /* JADX WARN: Code duplicated, block: B:57:0x00a3 A[SYNTHETIC] */
         /* JADX WARN: Code duplicated, block: B:58:0x00a3 A[SYNTHETIC] */
         public void writeHeaders(List<Header> list) {
-            int length;
+            int length = 0;
             int length2;
-            int i;
+            int i = 0;
             int length3;
             if (this.emitDynamicTableSizeUpdate) {
                 int i2 = this.smallestHeaderTableSizeSetting;

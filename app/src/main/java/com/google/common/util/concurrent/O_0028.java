@@ -41,7 +41,7 @@ public final class O_0028 implements Runnable {
                     org.eclipse.jetty.util.O_0007.O_0014("Future was expected to be done: %s", o_0032.isDone(), o_0032);
                     o_0026.onSuccess(com.bumptech.glide.O_0003.O_0012(o_0032));
                     return;
-                } catch (ExecutionException e) {
+                } catch (Exception e) {
                     o_0026.onFailure(e.getCause());
                     return;
                 } catch (Throwable th) {
@@ -92,13 +92,13 @@ public final class O_0028 implements Runnable {
                                 try {
                                     o_0013.O_0006(o_0005, true);
                                     return;
-                                } catch (IOException e2) {
+                                } catch (Exception e2) {
                                     ((p_0034.O_0005) org.eclipse.jetty.client.O_0019.f4267O_0002).O_0005(e2);
                                     return;
                                 }
                             }
                             o_0015 = o_0015O_0001;
-                        } catch (IOException e3) {
+                        } catch (Exception e3) {
                             if (e3 instanceof InterruptedIOException) {
                                 ((p_0034.O_0005) org.eclipse.jetty.client.O_0019.f4267O_0002).O_0014(e3);
                             } else {
@@ -120,7 +120,7 @@ public final class O_0028 implements Runnable {
                             try {
                                 o_0013.O_0006(o_0005, true);
                                 return;
-                            } catch (IOException e4) {
+                            } catch (Exception e4) {
                                 ((p_0034.O_0005) org.eclipse.jetty.client.O_0019.f4267O_0002).O_0005(e4);
                                 return;
                             }
@@ -129,7 +129,7 @@ public final class O_0028 implements Runnable {
                         try {
                             o_0013.O_0006(o_0005, true);
                             break;
-                        } catch (IOException e5) {
+                        } catch (Exception e5) {
                             ((p_0034.O_0005) org.eclipse.jetty.client.O_0019.f4267O_0002).O_0005(e5);
                         }
                         throw th4;

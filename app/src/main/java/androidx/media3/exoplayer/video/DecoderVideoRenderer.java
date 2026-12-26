@@ -233,7 +233,7 @@ public abstract class DecoderVideoRenderer extends BaseRenderer {
             long jElapsedRealtime2 = SystemClock.elapsedRealtime();
             this.eventDispatcher.decoderInitialized(((Decoder) Assertions.checkNotNull(this.decoder)).getName(), jElapsedRealtime2, jElapsedRealtime2 - jElapsedRealtime);
             this.decoderCounters.decoderInitCount++;
-        } catch (DecoderException e) {
+        } catch (Exception e) {
             Log.e(TAG, "Video codec error", e);
             this.eventDispatcher.videoCodecError(e);
             throw createRendererException(e, this.inputFormat, PlaybackException.ERROR_CODE_DECODER_INIT_FAILED);
@@ -590,7 +590,7 @@ public abstract class DecoderVideoRenderer extends BaseRenderer {
                 }
                 TraceUtil.endSection();
                 this.decoderCounters.ensureUpdated();
-            } catch (DecoderException e) {
+            } catch (Exception e) {
                 Log.e(TAG, "Video codec error", e);
                 this.eventDispatcher.videoCodecError(e);
                 throw createRendererException(e, this.inputFormat, PlaybackException.ERROR_CODE_DECODING_FAILED);

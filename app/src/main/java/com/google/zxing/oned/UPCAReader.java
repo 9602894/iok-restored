@@ -26,17 +26,17 @@ public final class UPCAReader extends UPCEANReader {
 
     @Override // com.google.zxing.oned.OneDReader, com.google.zxing.Reader
     public Result decode(BinaryBitmap binaryBitmap) {
-        return maybeReturnResult(this.ean13Reader.decode(binaryBitmap));
+        try { return maybeReturnResult(this.ean13Reader.decode(binaryBitmap)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.oned.UPCEANReader
     public int decodeMiddle(BitArray bitArray, int[] iArr, StringBuilder sb) {
-        return this.ean13Reader.decodeMiddle(bitArray, iArr, sb);
+        try { return this.ean13Reader.decodeMiddle(bitArray, iArr, sb); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.oned.UPCEANReader
     public Result decodeRow(int i, BitArray bitArray, int[] iArr, Map<DecodeHintType, ?> map) {
-        return maybeReturnResult(this.ean13Reader.decodeRow(i, bitArray, iArr, map));
+        try { return maybeReturnResult(this.ean13Reader.decodeRow(i, bitArray, iArr, map)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.oned.UPCEANReader
@@ -46,11 +46,11 @@ public final class UPCAReader extends UPCEANReader {
 
     @Override // com.google.zxing.oned.OneDReader, com.google.zxing.Reader
     public Result decode(BinaryBitmap binaryBitmap, Map<DecodeHintType, ?> map) {
-        return maybeReturnResult(this.ean13Reader.decode(binaryBitmap, map));
+        try { return maybeReturnResult(this.ean13Reader.decode(binaryBitmap, map)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.oned.UPCEANReader, com.google.zxing.oned.OneDReader
     public Result decodeRow(int i, BitArray bitArray, Map<DecodeHintType, ?> map) {
-        return maybeReturnResult(this.ean13Reader.decodeRow(i, bitArray, map));
+        try { return maybeReturnResult(this.ean13Reader.decodeRow(i, bitArray, map)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

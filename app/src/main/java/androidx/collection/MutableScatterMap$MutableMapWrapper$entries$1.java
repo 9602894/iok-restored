@@ -46,7 +46,7 @@ public final class MutableScatterMap$MutableMapWrapper$entries$1<K, V> implement
         if (elements.isEmpty()) {
             return true;
         }
-        Iterator<T> it = elements.iterator();
+        Iterator<?> it = elements.iterator();
         while (it.hasNext()) {
             Map.Entry entry = (Map.Entry) it.next();
             if (!O_0007.O_0001(mutableScatterMap.get((K) entry.getKey()), entry.getValue())) {
@@ -58,6 +58,11 @@ public final class MutableScatterMap$MutableMapWrapper$entries$1<K, V> implement
 
     public int getSize() {
         return this.this$0._size;
+    }
+
+    @Override
+    public int size() {
+        return getSize();
     }
 
     @Override // java.util.Set, java.util.Collection

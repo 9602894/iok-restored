@@ -39,7 +39,7 @@ public class NormalPlayTimeRange {
     /* JADX WARN: Code duplicated, block: B:15:0x0037  */
     /* JADX WARN: Code duplicated, block: B:18:0x0040  */
     public static NormalPlayTimeRange valueOf(String str, boolean z) {
-        NormalPlayTime normalPlayTimeValueOf;
+        NormalPlayTime normalPlayTimeValueOf = null;
         if (str.startsWith(PREFIX)) {
             String[] strArrSplit = str.substring(4).split("[-/]");
             int length = strArrSplit.length;

@@ -255,7 +255,7 @@ public abstract class DownloadService extends Service {
                 this.handler.postDelayed(new Runnable() { // from class: androidx.media3.exoplayer.offline.O_0007
                     @Override // java.lang.Runnable
                     public final void run() {
-                        DownloadService.this.update();
+                        ForegroundNotificationUpdater.this.update();
                     }
                 }, this.updateInterval);
             }
@@ -461,7 +461,7 @@ public abstract class DownloadService extends Service {
             Scheduler scheduler = (z && (Build.VERSION.SDK_INT < 31)) ? getScheduler() : null;
             DownloadManager downloadManager = getDownloadManager();
             downloadManager.resumeDownloads();
-            downloadManagerHelper = new DownloadManagerHelper(getApplicationContext(), downloadManager, z, scheduler, cls);
+            downloadManagerHelper = new DownloadManagerHelper(getApplicationContext(), downloadManager, z, scheduler, (Class) cls);
             map.put((Class<? extends DownloadService>) cls, downloadManagerHelper);
         }
         this.downloadManagerHelper = downloadManagerHelper;
@@ -506,7 +506,7 @@ public abstract class DownloadService extends Service {
                     downloadManager.setStopReason(stringExtra, intent.getIntExtra(KEY_STOP_REASON, 0));
                     break;
                 }
-                break;
+
             case "androidx.media3.exoplayer.downloadService.action.REMOVE_DOWNLOAD":
                 if (stringExtra != null) {
                     downloadManager.removeDownload(stringExtra);
@@ -515,7 +515,7 @@ public abstract class DownloadService extends Service {
                     Log.e(TAG, "Ignored REMOVE_DOWNLOAD: Missing content_id extra");
                     break;
                 }
-                break;
+
             case "androidx.media3.exoplayer.downloadService.action.RESTART":
             case "androidx.media3.exoplayer.downloadService.action.INIT":
                 break;
@@ -534,7 +534,7 @@ public abstract class DownloadService extends Service {
                     Log.e(TAG, "Ignored ADD_DOWNLOAD: Missing download_request extra");
                     break;
                 }
-                break;
+
             case "androidx.media3.exoplayer.downloadService.action.SET_REQUIREMENTS":
                 Requirements requirements = (Requirements) ((Intent) Assertions.checkNotNull(intent)).getParcelableExtra("requirements");
                 if (requirements != null) {
@@ -544,7 +544,7 @@ public abstract class DownloadService extends Service {
                     Log.e(TAG, "Ignored SET_REQUIREMENTS: Missing requirements extra");
                     break;
                 }
-                break;
+
             case "androidx.media3.exoplayer.downloadService.action.PAUSE_DOWNLOADS":
                 downloadManager.pauseDownloads();
                 break;

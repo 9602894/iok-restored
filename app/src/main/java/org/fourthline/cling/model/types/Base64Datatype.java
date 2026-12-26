@@ -19,7 +19,7 @@ public class Base64Datatype extends AbstractDatatype<byte[]> {
         try {
             try {
                 strO_0003 = O_0001.O_0003(bArr, bArr.length);
-            } catch (IOException unused) {
+            } catch (Exception unused) {
                 strO_0003 = null;
             }
             return new String(strO_0003.getBytes(), "UTF-8");

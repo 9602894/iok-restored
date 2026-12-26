@@ -25,7 +25,7 @@ final class FragmentManagerViewModel extends ViewModel {
         @Override // androidx.lifecycle.ViewModelProvider.Factory
         @NonNull
         public <T extends ViewModel> T create(@NonNull Class<T> cls) {
-            return new FragmentManagerViewModel(true);
+            return (T) new FragmentManagerViewModel(true);
         }
     };
     private static final String TAG = "FragmentManager";

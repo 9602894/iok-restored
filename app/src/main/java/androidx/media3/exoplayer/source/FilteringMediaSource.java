@@ -78,7 +78,7 @@ public class FilteringMediaSource extends WrappingMediaSource {
 
         @Override // androidx.media3.exoplayer.source.MediaPeriod
         public void maybeThrowPrepareError() {
-            this.mediaPeriod.maybeThrowPrepareError();
+            try { this.mediaPeriod.maybeThrowPrepareError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // androidx.media3.exoplayer.source.MediaPeriod.Callback

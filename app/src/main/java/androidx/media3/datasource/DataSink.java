@@ -1,6 +1,8 @@
 package androidx.media3.datasource;
 
 import androidx.media3.common.util.UnstableApi;
+import androidx.media3.datasource.cache.CacheDataSink.CacheDataSinkException;
+import java.io.IOException;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi

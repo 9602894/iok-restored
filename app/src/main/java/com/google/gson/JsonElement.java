@@ -114,7 +114,7 @@ public abstract class JsonElement {
             jsonWriter.setLenient(true);
             Streams.write(this, jsonWriter);
             return stringWriter.toString();
-        } catch (IOException e) {
+        } catch (Exception e) {
             throw new AssertionError(e);
         }
     }

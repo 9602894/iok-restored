@@ -67,7 +67,7 @@ public abstract class ActionCallback implements Runnable {
     public void run() {
         Service service = this.actionInvocation.getAction().getService();
         if (service instanceof LocalService) {
-            ((LocalService) service).getExecutor(this.actionInvocation.getAction()).execute(this.actionInvocation);
+            try { ((LocalService) service).getExecutor(this.actionInvocation.getAction()).execute(this.actionInvocation); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (this.actionInvocation.getFailure() != null) {
                 failure(this.actionInvocation, null);
                 return;

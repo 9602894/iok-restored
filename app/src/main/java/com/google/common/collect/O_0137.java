@@ -45,13 +45,17 @@ public final class O_0137 extends O_0059 implements Serializable {
     }
 
     public O_0137(List<Object> list) {
+        this(buildRankMap(list));
+    }
+
+    private static O_0049 buildRankMap(List<Object> list) {
         O_0093 o_0093 = new O_0093(list.size());
         Iterator<Object> it = list.iterator();
         int i = 0;
         while (it.hasNext()) {
-        this(o_0093.O_0001());
             o_0093.O_0003(it.next(), Integer.valueOf(i));
             i++;
         }
+        return o_0093.O_0001();
     }
 }

@@ -27,16 +27,18 @@ public abstract class O_0329 extends O_0119 implements Serializable {
 
     public void readEntries(ObjectInputStream objectInputStream) {
         while (true) {
-            Object object = objectInputStream.readObject();
+            Object object = null;
+            try { object = objectInputStream.readObject(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (object == null) {
                 return;
             }
-            this.delegate.put(object, objectInputStream.readObject());
+            try { this.delegate.put(object, objectInputStream.readObject()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     public O_0114 readMapMaker(ObjectInputStream objectInputStream) {
-        int i = objectInputStream.readInt();
+        int i = 0;
+        try { i = objectInputStream.readInt(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         O_0114 o_0114 = new O_0114();
         org.eclipse.jetty.util.O_0007.O_0005(i >= 0);
         o_0114.f3590O_0002 = i;
@@ -74,12 +76,12 @@ public abstract class O_0329 extends O_0119 implements Serializable {
     }
 
     public void writeMapTo(ObjectOutputStream objectOutputStream) {
-        objectOutputStream.writeInt(this.delegate.size());
+        try { objectOutputStream.writeInt(this.delegate.size()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         for (Map.Entry<Object, Object> entry : this.delegate.entrySet()) {
-            objectOutputStream.writeObject(entry.getKey());
-            objectOutputStream.writeObject(entry.getValue());
+            try { objectOutputStream.writeObject(entry.getKey()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+            try { objectOutputStream.writeObject(entry.getValue()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
-        objectOutputStream.writeObject(null);
+        try { objectOutputStream.writeObject(null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.common.collect.O_0110, com.google.common.collect.O_0160

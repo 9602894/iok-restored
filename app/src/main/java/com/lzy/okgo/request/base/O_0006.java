@@ -16,7 +16,7 @@ public final class O_0006 extends RequestBody {
     public final long contentLength() {
         try {
             return this.f3791O_0001.contentLength();
-        } catch (IOException e) {
+        } catch (Exception e) {
             e.printStackTrace();
             return -1L;
         }
@@ -31,6 +31,6 @@ public final class O_0006 extends RequestBody {
     public final void writeTo(BufferedSink bufferedSink) {
         BufferedSink bufferedSinkBuffer = Okio.buffer(new O_0002(this, bufferedSink));
         this.f3791O_0001.writeTo(bufferedSinkBuffer);
-        bufferedSinkBuffer.flush();
+        try { bufferedSinkBuffer.flush(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

@@ -23,11 +23,11 @@ public abstract class O_0059 implements Comparator {
     }
 
     public static <T> O_0059 explicit(List<T> list) {
-        return new O_0137(list);
+        return new O_0137((List<Object>) (List) list);
     }
 
     public static <T> O_0059 from(Comparator<T> comparator) {
-        return comparator instanceof O_0059 ? (O_0059) comparator : new O_0094(comparator);
+        return comparator instanceof O_0059 ? (O_0059) comparator : new O_0094((Comparator<Object>) (Comparator) comparator);
     }
 
     public static <C extends Comparable> O_0059 natural() {
@@ -45,7 +45,7 @@ public abstract class O_0059 implements Comparator {
 
     public <U> O_0059 compound(Comparator<? super U> comparator) {
         comparator.getClass();
-        return new O_0092(this, comparator);
+        return new O_0092(this, (Comparator<Object>) (Comparator) comparator);
     }
 
     public <E> List<E> greatestOf(Iterable<E> iterable, int i) {
@@ -97,7 +97,7 @@ public abstract class O_0059 implements Comparator {
                 if (array.length > i) {
                     array = Arrays.copyOf(array, i);
                 }
-                return Collections.unmodifiableList(Arrays.asList(array));
+                return (List<E>) (List) Collections.unmodifiableList(Arrays.asList(array));
             }
         }
         return leastOf(iterable.iterator(), i);
@@ -169,7 +169,7 @@ public abstract class O_0059 implements Comparator {
     }
 
     public static <T> O_0059 compound(Iterable<? extends Comparator<? super T>> iterable) {
-        return new O_0092(iterable);
+        return new O_0092((Iterable) iterable);
     }
 
     @Deprecated
@@ -350,7 +350,7 @@ public abstract class O_0059 implements Comparator {
                                                 }
                                             }
                                         }
-                                        break;
+
                                     case 4:
                                     case 5:
                                         iNumberOfLeadingZeros = 32 - Integer.numberOfLeadingZeros(i12 - 2);
@@ -418,7 +418,7 @@ public abstract class O_0059 implements Comparator {
                                                 }
                                             }
                                         }
-                                        break;
+
                                     case 6:
                                     case 7:
                                     case 8:
@@ -488,7 +488,7 @@ public abstract class O_0059 implements Comparator {
                                                 }
                                             }
                                         }
-                                        break;
+
                                     default:
                                         throw new AssertionError();
                                 }
@@ -509,7 +509,7 @@ public abstract class O_0059 implements Comparator {
                     o_0115.f3696O_0006 = i8;
                     o_0115.f3697O_0005 = objArr[i8 - 1];
                 }
-                return Collections.unmodifiableList(Arrays.asList(Arrays.copyOf(objArr, o_0115.f3696O_0006)));
+                return (List<E>) (List) Collections.unmodifiableList(Arrays.asList(Arrays.copyOf(objArr, o_0115.f3696O_0006)));
             }
         }
     }

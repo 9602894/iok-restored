@@ -30,7 +30,7 @@ public final class O_0003 {
     public final int[] f1651O_0002 = new int[2];
 
     /* JADX INFO: renamed from: O_0003, reason: collision with root package name */
-    public final ArrowView f1652O_0003;
+    public ArrowView f1652O_0003;
 
     /* JADX INFO: renamed from: O_0006, reason: collision with root package name */
     public TextView f1653O_0006;
@@ -39,7 +39,7 @@ public final class O_0003 {
     public PopupWindow f1654O_0005;
 
     /* JADX INFO: renamed from: O_0009, reason: collision with root package name */
-    public final LinearLayout f1655O_0009;
+    public LinearLayout f1655O_0009;
 
     /* JADX INFO: renamed from: O_0008, reason: collision with root package name */
     public final int f1656O_0008;

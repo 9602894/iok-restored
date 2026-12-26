@@ -66,7 +66,7 @@ final class DefaultSuitableOutputChecker implements SuitableOutputChecker {
         public /* synthetic */ void lambda$disable$2() {
             AudioManager audioManager = this.audioManager;
             if (audioManager != null) {
-                audioManager.unregisterAudioDeviceCallback(androidx.media3.common.util.O_0008.O_0007(Assertions.checkNotNull(this.audioDeviceCallback)));
+                audioManager.unregisterAudioDeviceCallback(Assertions.checkNotNull(this.audioDeviceCallback));
             }
         }
 
@@ -148,9 +148,9 @@ final class DefaultSuitableOutputChecker implements SuitableOutputChecker {
 
         /* JADX INFO: Access modifiers changed from: private */
         public /* synthetic */ void lambda$disable$2() {
-            androidx.core.view.O_0016.O_0007(Assertions.checkNotNull(this.router)).unregisterControllerCallback(androidx.core.view.O_0016.O_0005(Assertions.checkNotNull(this.controllerCallback)));
+            Assertions.checkNotNull(this.router).unregisterControllerCallback(Assertions.checkNotNull(this.controllerCallback));
             this.controllerCallback = null;
-            this.router.unregisterRouteCallback(androidx.core.view.O_0016.O_0009(Assertions.checkNotNull(this.routeCallback)));
+            this.router.unregisterRouteCallback(Assertions.checkNotNull(this.routeCallback));
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -209,11 +209,11 @@ final class DefaultSuitableOutputChecker implements SuitableOutputChecker {
 
         /* JADX INFO: Access modifiers changed from: private */
         public static boolean isSelectedOutputSuitableForPlayback(MediaRouter2 mediaRouter2) {
-            int transferReason = androidx.core.view.O_0016.O_0007(Assertions.checkNotNull(mediaRouter2)).getSystemController().getRoutingSessionInfo().getTransferReason();
+            int transferReason = Assertions.checkNotNull(mediaRouter2).getSystemController().getRoutingSessionInfo().getTransferReason();
             boolean zWasTransferInitiatedBySelf = mediaRouter2.getSystemController().wasTransferInitiatedBySelf();
             Iterator it = mediaRouter2.getSystemController().getSelectedRoutes().iterator();
             while (it.hasNext()) {
-                if (isRouteSuitableForMediaPlayback(androidx.core.view.O_0016.O_0006(it.next()), transferReason, zWasTransferInitiatedBySelf)) {
+                if (isRouteSuitableForMediaPlayback((MediaRoute2Info) it.next(), transferReason, zWasTransferInitiatedBySelf)) {
                     return true;
                 }
             }

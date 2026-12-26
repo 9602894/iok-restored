@@ -9,10 +9,11 @@ import is.xyz.mpv.MPVLib;
 import xyz.doikki.videoplayer.player.AbstractPlayer;
 import xyz.doikki.videoplayer.render.IRenderView;
 import xyz.doikki.videoplayer.render.MeasureHelper;
+import android.content.Context;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0002 extends SurfaceView implements IRenderView, SurfaceHolder.Callback {
-    public O_0002(Context arg0) {}
+    public O_0002(Context arg0) { super(arg0); }
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */

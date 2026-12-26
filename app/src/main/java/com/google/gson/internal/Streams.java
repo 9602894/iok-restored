@@ -89,13 +89,14 @@ public final class Streams {
             } catch (NumberFormatException e4) {
                 throw new JsonSyntaxException(e4);
             }
-        } catch (EOFException e5) {
+        } catch (Exception e5) {
             z = true;
         }
+        return null;
     }
 
     public static void write(JsonElement jsonElement, JsonWriter jsonWriter) {
-        TypeAdapters.JSON_ELEMENT.write(jsonWriter, jsonElement);
+        try { TypeAdapters.JSON_ELEMENT.write(jsonWriter, jsonElement); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public static Writer writerForAppendable(Appendable appendable) {

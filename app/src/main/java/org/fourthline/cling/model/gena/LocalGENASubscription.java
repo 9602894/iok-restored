@@ -106,7 +106,7 @@ public abstract class LocalGENASubscription extends GENASubscription<LocalServic
                     String name = stateVariableValue.getStateVariable().getName();
                     if (!setModerateStateVariables.contains(name)) {
                         log.fine("Adding state variable value to current values of event: " + stateVariableValue.getStateVariable() + " = " + stateVariableValue);
-                        this.currentValues.put(stateVariableValue.getStateVariable().getName(), (StateVariableValue<S>) stateVariableValue);
+                        this.currentValues.put(stateVariableValue.getStateVariable().getName(), (StateVariableValue<LocalService>) stateVariableValue);
                         this.lastSentTimestamp.put(name, Long.valueOf(time));
                         if (stateVariableValue.getStateVariable().isModeratedNumericType()) {
                             this.lastSentNumericValue.put(name, Long.valueOf(stateVariableValue.toString()));
@@ -147,7 +147,7 @@ public abstract class LocalGENASubscription extends GENASubscription<LocalServic
         Collection<StateVariableValue> currentState = getService().getManager().getCurrentState();
         log.finer("Got evented state variable values: " + currentState.size());
         for (StateVariableValue stateVariableValue : currentState) {
-            this.currentValues.put(stateVariableValue.getStateVariable().getName(), (StateVariableValue<S>) stateVariableValue);
+            this.currentValues.put(stateVariableValue.getStateVariable().getName(), (StateVariableValue<LocalService>) stateVariableValue);
             if (log.isLoggable(Level.FINEST)) {
                 log.finer("Read state variable value '" + stateVariableValue.getStateVariable().getName() + "': " + stateVariableValue.toString());
             }

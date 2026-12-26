@@ -89,7 +89,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
         }
 
         public static void setAudioSinkPreferredDevice(AudioSink audioSink, @Nullable Object obj) {
-            audioSink.setPreferredDevice(androidx.media3.common.util.O_0008.O_0012(obj));
+            audioSink.setPreferredDevice((android.media.AudioDeviceInfo) obj);
         }
     }
 
@@ -189,7 +189,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
                 this.outputBuffer = null;
                 try {
                     processEndOfStream();
-                } catch (AudioSink.WriteException e) {
+                } catch (Exception e) {
                     throw createRendererException(e, e.format, e.isRecoverable, 5002);
                 }
             }
@@ -314,7 +314,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
             long jElapsedRealtime2 = SystemClock.elapsedRealtime();
             this.eventDispatcher.decoderInitialized(this.decoder.getName(), jElapsedRealtime2, jElapsedRealtime2 - jElapsedRealtime);
             this.decoderCounters.decoderInitCount++;
-        } catch (DecoderException e) {
+        } catch (Exception e) {
             Log.e(TAG, "Audio codec error", e);
             this.eventDispatcher.audioCodecError(e);
             throw createRendererException(e, this.inputFormat, PlaybackException.ERROR_CODE_DECODER_INIT_FAILED);
@@ -598,7 +598,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
                 this.audioSink.playToEndOfStream();
                 this.nextBufferToWritePresentationTimeUs = this.lastBufferInStreamPresentationTimeUs;
                 return;
-            } catch (AudioSink.WriteException e) {
+            } catch (Exception e) {
                 throw createRendererException(e, e.format, e.isRecoverable, 5002);
             }
         }
@@ -613,7 +613,7 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
                     try {
                         processEndOfStream();
                         return;
-                    } catch (AudioSink.WriteException e2) {
+                    } catch (Exception e2) {
                         throw createRendererException(e2, null, 5002);
                     }
                 }
@@ -631,15 +631,15 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
                 }
                 TraceUtil.endSection();
                 this.decoderCounters.ensureUpdated();
-            } catch (DecoderException e3) {
+            } catch (Exception e3) {
                 Log.e(TAG, "Audio codec error", e3);
                 this.eventDispatcher.audioCodecError(e3);
                 throw createRendererException(e3, this.inputFormat, PlaybackException.ERROR_CODE_DECODING_FAILED);
-            } catch (AudioSink.ConfigurationException e4) {
+            } catch (Exception e4) {
                 throw createRendererException(e4, e4.format, 5001);
-            } catch (AudioSink.InitializationException e5) {
+            } catch (Exception e5) {
                 throw createRendererException(e5, e5.format, e5.isRecoverable, 5001);
-            } catch (AudioSink.WriteException e6) {
+            } catch (Exception e6) {
                 throw createRendererException(e6, e6.format, e6.isRecoverable, 5002);
             }
         }

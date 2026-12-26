@@ -52,11 +52,6 @@ public final class RtspMessageChannel implements Closeable {
         public void onLoadCompleted(Receiver receiver, long j, long j2) {
         }
 
-        // androidx.media3.exoplayer.upstream.Loader.Callback
-        public final /* synthetic */ void onLoadStarted(Loader.Loadable loadable, long j, long j2, int i) {
-            O_0007.O_0001(this, loadable, j, j2, i);
-        }
-
         @Override // androidx.media3.exoplayer.upstream.Loader.Callback
         public Loader.LoadErrorAction onLoadError(Receiver receiver, long j, long j2, IOException iOException, int i) {
             if (!RtspMessageChannel.this.closed) {
@@ -193,7 +188,7 @@ public final class RtspMessageChannel implements Closeable {
             if (RtspMessageChannel.this.closed) {
                 return;
             }
-            RtspMessageChannel.this.messageListener.onRtspMessageReceived(this.messageParser.parseNext(b, this.dataInputStream));
+            try { RtspMessageChannel.this.messageListener.onRtspMessageReceived(this.messageParser.parseNext(b, this.dataInputStream)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // androidx.media3.exoplayer.upstream.Loader.Loadable
@@ -275,7 +270,7 @@ public final class RtspMessageChannel implements Closeable {
             this.receiverLoader.release();
             Socket socket = this.socket;
             if (socket != null) {
-                socket.close();
+                try { socket.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         } finally {
             this.closed = true;
@@ -284,8 +279,8 @@ public final class RtspMessageChannel implements Closeable {
 
     public void open(Socket socket) {
         this.socket = socket;
-        this.sender = new Sender(socket.getOutputStream());
-        this.receiverLoader.startLoading(new Receiver(socket.getInputStream()), new LoaderCallbackImpl(), 0);
+        try { this.sender = new Sender(socket.getOutputStream()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { this.receiverLoader.startLoading(new Receiver(socket.getInputStream()), new LoaderCallbackImpl(), 0); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void registerInterleavedBinaryDataListener(int i, InterleavedBinaryDataListener interleavedBinaryDataListener) {

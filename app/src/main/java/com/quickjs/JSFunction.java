@@ -2,6 +2,10 @@ package com.quickjs;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class JSFunction extends JSObject {
+    public JSFunction(O_0017 o_0017, long j, int i, double d, long j2) {
+        super(o_0017, j, i, d, j2);
+    }
+
     public JSFunction(O_0017 o_0017, O_0019 o_0019) {
         super(o_0017, o_0017.f3855O_0001.f3869O_0003._initNewJSFunction(o_0017.f3856O_0002, o_0019.hashCode(), false));
         O_0017 o_00172 = this.context;

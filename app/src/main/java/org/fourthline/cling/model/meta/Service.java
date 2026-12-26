@@ -147,13 +147,13 @@ public abstract class Service<D extends Device, S extends Service> {
         if (actionArr != null) {
             for (Action<S> action : actionArr) {
                 this.actions.put(action.getName(), action);
-                action.setService(this);
+                action.setService((S) this);
             }
         }
         if (stateVariableArr != null) {
             for (StateVariable<S> stateVariable : stateVariableArr) {
                 this.stateVariables.put(stateVariable.getName(), stateVariable);
-                stateVariable.setService(this);
+                stateVariable.setService((S) this);
             }
         }
     }

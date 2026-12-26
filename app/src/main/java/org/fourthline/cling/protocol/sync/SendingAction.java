@@ -84,6 +84,7 @@ public class SendingAction extends SendingSync<OutgoingActionRequestMessage, Inc
             }
         } catch (ActionException e2) {
         }
+        return null;
     }
 
     public StreamResponseMessage sendRemoteRequest(OutgoingActionRequestMessage outgoingActionRequestMessage) throws ActionException, RouterException {
@@ -101,7 +102,7 @@ public class SendingAction extends SendingSync<OutgoingActionRequestMessage, Inc
                 logger2.log(level, "Exception root cause: ", O_0003.O_0018(e));
             }
             throw new ActionException(ErrorCode.ACTION_FAILED, "Error writing request message. " + e.getMessage());
-        } catch (RouterException e2) {
+        } catch (Exception e2) {
             Throwable thO_0018 = O_0003.O_0018(e2);
             if (!(thO_0018 instanceof InterruptedException)) {
                 throw e2;
@@ -116,6 +117,6 @@ public class SendingAction extends SendingSync<OutgoingActionRequestMessage, Inc
 
     @Override // org.fourthline.cling.protocol.SendingSync
     public IncomingActionResponseMessage executeSync() {
-        return invokeRemote(getInputMessage());
+        try { return invokeRemote(getInputMessage()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

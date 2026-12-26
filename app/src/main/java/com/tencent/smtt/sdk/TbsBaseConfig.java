@@ -106,10 +106,6 @@ public abstract class TbsBaseConfig {
                         }
                     }
                 }
-                TbsLog.i(TAG, "refreshSyncMap stack is " + Log.getStackTraceString(th));
-                if (bufferedInputStream != null) {
-                    bufferedInputStream.close();
-                }
             } catch (Throwable th2) {
                 if (bufferedInputStream != null) {
                     try {
@@ -136,7 +132,7 @@ public abstract class TbsBaseConfig {
     /* JADX WARN: Code duplicated, block: B:70:0x0127 A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:86:? A[Catch: all -> 0x00c8, SYNTHETIC, TryCatch #9 {, blocks: (B:4:0x0005, B:20:0x00c4, B:26:0x00e6, B:29:0x00ec, B:30:0x0103, B:25:0x00cc, B:38:0x0127, B:43:0x0148, B:46:0x014d, B:41:0x012c, B:52:0x016a, B:57:0x018b, B:61:0x01aa, B:60:0x0190, B:55:0x016f, B:36:0x010b), top: B:82:0x0005, inners: #0, #1, #2, #3, #4, #5, #6 }] */
     public synchronized void writeTbsDownloadInfo() {
-        BufferedOutputStream bufferedOutputStream;
+        BufferedOutputStream bufferedOutputStream = null;
         String str;
         String str2;
         TbsLog.i(TAG, "writeTbsDownloadInfo #1");
@@ -202,15 +198,7 @@ public abstract class TbsBaseConfig {
                     }
                 } catch (Throwable th2) {
                     bufferedOutputStream = null;
-                }
-                TbsLog.i(TAG, "writeTbsDownloadInfo stack is " + Log.getStackTraceString(th));
-                if (bufferedInputStream != null) {
-                    bufferedInputStream.close();
-                    if (bufferedOutputStream != null) {
-                        bufferedOutputStream.close();
-                    }
-                } else if (bufferedOutputStream != null) {
-                    bufferedOutputStream.close();
+                    TbsLog.i(TAG, "writeTbsDownloadInfo stack is " + Log.getStackTraceString(th2));
                 }
             } catch (Throwable th3) {
                 if (bufferedInputStream == null) {

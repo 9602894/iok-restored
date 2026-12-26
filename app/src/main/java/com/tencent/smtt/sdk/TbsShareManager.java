@@ -73,7 +73,7 @@ public class TbsShareManager {
                 return null;
             }
         }
-        return context.createPackageContext(str, 2);
+        try { return context.createPackageContext(str, 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Deprecated
@@ -122,6 +122,7 @@ public class TbsShareManager {
         } catch (Throwable th) {
             TbsLog.i(th);
         }
+        return false;
     }
 
     @Deprecated

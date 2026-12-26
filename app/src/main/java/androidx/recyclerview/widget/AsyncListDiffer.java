@@ -108,7 +108,7 @@ public class AsyncListDiffer<T> {
                             Object obj = list2.get(i2);
                             Object obj2 = list.get(i3);
                             if (obj != null && obj2 != null) {
-                                return (T) (AsyncListDiffer.this.mConfig.getDiffCallback().areContentsTheSame(obj, obj2));
+                                return AsyncListDiffer.this.mConfig.getDiffCallback().areContentsTheSame((T) obj, (T) obj2);
                             }
                             if (obj == null && obj2 == null) {
                                 return true;
@@ -124,7 +124,7 @@ public class AsyncListDiffer<T> {
                             if (obj == null || obj2 == null) {
                                 return obj == null && obj2 == null;
                             }
-                            return (T) (AsyncListDiffer.this.mConfig.getDiffCallback().areItemsTheSame(obj, obj2));
+                            return AsyncListDiffer.this.mConfig.getDiffCallback().areItemsTheSame((T) obj, (T) obj2);
                         }
 
                         /* JADX WARN: Multi-variable type inference failed */
@@ -136,7 +136,7 @@ public class AsyncListDiffer<T> {
                             if (obj == null || obj2 == null) {
                                 throw new AssertionError();
                             }
-                            return (T) (AsyncListDiffer.this.mConfig.getDiffCallback().getChangePayload(obj, obj2));
+                            return AsyncListDiffer.this.mConfig.getDiffCallback().getChangePayload((T) obj, (T) obj2);
                         }
 
                         @Override // androidx.recyclerview.widget.DiffUtil.Callback
@@ -152,7 +152,6 @@ public class AsyncListDiffer<T> {
                     AsyncListDiffer.this.mMainThreadExecutor.execute(new Runnable() { // from class: androidx.recyclerview.widget.AsyncListDiffer.1.2
                         @Override // java.lang.Runnable
                         public void run() {
-                            AnonymousClass1 anonymousClass1 = AnonymousClass1.this;
                             AsyncListDiffer asyncListDiffer = AsyncListDiffer.this;
                             if (asyncListDiffer.mMaxScheduledGeneration == i) {
                                 asyncListDiffer.latchList(list, diffResultCalculateDiff, runnable);

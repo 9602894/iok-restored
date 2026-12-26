@@ -7,6 +7,7 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.util.Properties;
 import org.fourthline.cling.model.ServiceReference;
+import java.io.FileNotFoundException;
 
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class O_0009 {

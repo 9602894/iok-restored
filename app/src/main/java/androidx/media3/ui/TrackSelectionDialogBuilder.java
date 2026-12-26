@@ -72,29 +72,7 @@ public final class TrackSelectionDialogBuilder {
             AlertDialog.Builder.class.getMethod("setPositiveButton", cls, DialogInterface.OnClickListener.class).invoke(objNewInstance, Integer.valueOf(android.R.string.ok), upDialogView);
             AlertDialog.Builder.class.getMethod("setNegativeButton", cls, DialogInterface.OnClickListener.class).invoke(objNewInstance, Integer.valueOf(android.R.string.cancel), null);
             return (Dialog) AlertDialog.Builder.class.getMethod("create", null).invoke(objNewInstance, null);
-        } catch (ClassNotFoundException unused) {
-            return null;
-        } catch (Exception e) {
-            throw new IllegalStateException(e);
         }
-    }
-
-    private Dialog buildForPlatform() {
-        android.app.AlertDialog.Builder builder = new android.app.AlertDialog.Builder(this.context, this.themeResId);
-        View viewInflate = LayoutInflater.from(builder.getContext()).inflate(R.layout.exo_track_selection_dialog, (ViewGroup) null);
-        return builder.setTitle(this.title).setView(viewInflate).setPositiveButton(android.R.string.ok, setUpDialogView(viewInflate)).setNegativeButton(android.R.string.cancel, (DialogInterface.OnClickListener) null).create();
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$new$0(Player player, int i, boolean z, Map map) {
-        if (player.isCommandAvailable(29)) {
-            TrackSelectionParameters.Builder builderBuildUpon = player.getTrackSelectionParameters().buildUpon();
-            builderBuildUpon.setTrackTypeDisabled(i, z);
-            builderBuildUpon.clearOverridesOfType(i);
-            Iterator it = map.values().iterator();
-            while (it.hasNext()) {
-                builderBuildUpon.addOverride((TrackSelectionOverride) it.next());
-            }
             player.setTrackSelectionParameters(builderBuildUpon.build());
         }
     }

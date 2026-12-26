@@ -68,7 +68,7 @@ public final class ConcatAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
     }
 
     public boolean addAdapter(@NonNull RecyclerView.Adapter<? extends RecyclerView.ViewHolder> adapter) {
-        return this.mController.addAdapter(adapter);
+        return this.mController.addAdapter((RecyclerView.Adapter<RecyclerView.ViewHolder>) adapter);
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView.Adapter
@@ -147,7 +147,7 @@ public final class ConcatAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
     }
 
     public boolean removeAdapter(@NonNull RecyclerView.Adapter<? extends RecyclerView.ViewHolder> adapter) {
-        return this.mController.removeAdapter(adapter);
+        return this.mController.removeAdapter((RecyclerView.Adapter<RecyclerView.ViewHolder>) adapter);
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView.Adapter
@@ -166,7 +166,7 @@ public final class ConcatAdapter extends RecyclerView.Adapter<RecyclerView.ViewH
     }
 
     public boolean addAdapter(int i, @NonNull RecyclerView.Adapter<? extends RecyclerView.ViewHolder> adapter) {
-        return this.mController.addAdapter(i, adapter);
+        return this.mController.addAdapter(i, (RecyclerView.Adapter<RecyclerView.ViewHolder>) adapter);
     }
 
     public ConcatAdapter(@NonNull List<? extends RecyclerView.Adapter<? extends RecyclerView.ViewHolder>> list) {

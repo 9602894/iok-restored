@@ -326,7 +326,7 @@ public final class WindowInsetsControllerCompat {
             var r0 = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: androidx.core.view.O_0017
                 @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
                 public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController, int i) {
-                    WindowInsetsControllerCompat.this.lambda$addOnControllableInsetsChangedListener$0(onControllableInsetsChangedListener, windowInsetsController, i);
+                    Impl30.this.lambda$addOnControllableInsetsChangedListener$0(onControllableInsetsChangedListener, windowInsetsController, i);
                 }
             };
             this.mListeners.put(onControllableInsetsChangedListener, r0);
@@ -385,7 +385,7 @@ public final class WindowInsetsControllerCompat {
 
         @Override // androidx.core.view.WindowInsetsControllerCompat.Impl
         public void removeOnControllableInsetsChangedListener(@NonNull OnControllableInsetsChangedListener onControllableInsetsChangedListener) {
-            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListenerO_0009 = O_0011.O_0009(this.mListeners.remove(onControllableInsetsChangedListener));
+            WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListenerO_0009 = this.mListeners.remove(onControllableInsetsChangedListener);
             if (onControllableInsetsChangedListenerO_0009 != null) {
                 this.mInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListenerO_0009);
             }

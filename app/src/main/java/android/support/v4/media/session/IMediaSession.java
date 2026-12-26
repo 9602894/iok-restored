@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
+import android.os.RemoteException;
 import android.support.v4.media.MediaDescriptionCompat;
 import android.support.v4.media.MediaMetadataCompat;
 import android.support.v4.media.RatingCompat;
@@ -77,7 +78,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void addQueueItem(MediaDescriptionCompat mediaDescriptionCompat) {
+            public void addQueueItem(MediaDescriptionCompat mediaDescriptionCompat) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -97,7 +98,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void addQueueItemAt(MediaDescriptionCompat mediaDescriptionCompat, int i) {
+            public void addQueueItemAt(MediaDescriptionCompat mediaDescriptionCompat, int i) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -118,7 +119,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void adjustVolume(int i, int i2, String str) {
+            public void adjustVolume(int i, int i2, String str) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -140,7 +141,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void fastForward() {
+            public void fastForward() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -154,7 +155,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public Bundle getExtras() {
+            public Bundle getExtras() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -169,7 +170,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public long getFlags() {
+            public long getFlags() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -188,7 +189,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public PendingIntent getLaunchPendingIntent() {
+            public PendingIntent getLaunchPendingIntent() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -203,7 +204,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public MediaMetadataCompat getMetadata() {
+            public MediaMetadataCompat getMetadata() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -218,7 +219,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public String getPackageName() {
+            public String getPackageName() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -233,7 +234,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public PlaybackStateCompat getPlaybackState() {
+            public PlaybackStateCompat getPlaybackState() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -248,7 +249,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public List<MediaSessionCompat.QueueItem> getQueue() {
+            public List<MediaSessionCompat.QueueItem> getQueue() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -263,7 +264,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public CharSequence getQueueTitle() {
+            public CharSequence getQueueTitle() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -278,7 +279,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public int getRatingType() {
+            public int getRatingType() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -293,7 +294,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public int getRepeatMode() {
+            public int getRepeatMode() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -308,7 +309,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public int getShuffleMode() {
+            public int getShuffleMode() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -323,7 +324,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public String getTag() {
+            public String getTag() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -338,7 +339,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public ParcelableVolumeInfo getVolumeAttributes() {
+            public ParcelableVolumeInfo getVolumeAttributes() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -353,7 +354,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public boolean isCaptioningEnabled() {
+            public boolean isCaptioningEnabled() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -368,7 +369,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public boolean isShuffleModeEnabledRemoved() {
+            public boolean isShuffleModeEnabledRemoved() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -383,7 +384,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public boolean isTransportControlEnabled() {
+            public boolean isTransportControlEnabled() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -398,7 +399,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void next() {
+            public void next() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -412,7 +413,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void pause() {
+            public void pause() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -426,7 +427,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void play() {
+            public void play() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -440,7 +441,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void playFromMediaId(String str, Bundle bundle) {
+            public void playFromMediaId(String str, Bundle bundle) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -461,7 +462,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void playFromSearch(String str, Bundle bundle) {
+            public void playFromSearch(String str, Bundle bundle) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -482,7 +483,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void playFromUri(Uri uri, Bundle bundle) {
+            public void playFromUri(Uri uri, Bundle bundle) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -508,7 +509,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void prepare() {
+            public void prepare() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -522,7 +523,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void prepareFromMediaId(String str, Bundle bundle) {
+            public void prepareFromMediaId(String str, Bundle bundle) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -543,7 +544,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void prepareFromSearch(String str, Bundle bundle) {
+            public void prepareFromSearch(String str, Bundle bundle) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -564,7 +565,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void prepareFromUri(Uri uri, Bundle bundle) {
+            public void prepareFromUri(Uri uri, Bundle bundle) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -590,7 +591,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void previous() {
+            public void previous() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -604,7 +605,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void rate(RatingCompat ratingCompat) {
+            public void rate(RatingCompat ratingCompat) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -624,7 +625,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void rateWithExtras(RatingCompat ratingCompat, Bundle bundle) {
+            public void rateWithExtras(RatingCompat ratingCompat, Bundle bundle) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -650,7 +651,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void registerCallbackListener(IMediaControllerCallback iMediaControllerCallback) {
+            public void registerCallbackListener(IMediaControllerCallback iMediaControllerCallback) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -665,7 +666,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void removeQueueItem(MediaDescriptionCompat mediaDescriptionCompat) {
+            public void removeQueueItem(MediaDescriptionCompat mediaDescriptionCompat) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -685,7 +686,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void removeQueueItemAt(int i) {
+            public void removeQueueItemAt(int i) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -700,7 +701,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void rewind() {
+            public void rewind() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -714,7 +715,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void seekTo(long j) {
+            public void seekTo(long j) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -729,7 +730,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void sendCommand(String str, Bundle bundle, MediaSessionCompat.ResultReceiverWrapper resultReceiverWrapper) {
+            public void sendCommand(String str, Bundle bundle, MediaSessionCompat.ResultReceiverWrapper resultReceiverWrapper) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -756,7 +757,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void sendCustomAction(String str, Bundle bundle) {
+            public void sendCustomAction(String str, Bundle bundle) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -777,7 +778,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public boolean sendMediaButton(KeyEvent keyEvent) {
+            public boolean sendMediaButton(KeyEvent keyEvent) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -798,7 +799,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void setCaptioningEnabled(boolean z) {
+            public void setCaptioningEnabled(boolean z) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -813,7 +814,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void setRepeatMode(int i) {
+            public void setRepeatMode(int i) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -828,7 +829,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void setShuffleMode(int i) {
+            public void setShuffleMode(int i) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -843,7 +844,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void setShuffleModeEnabledRemoved(boolean z) {
+            public void setShuffleModeEnabledRemoved(boolean z) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -858,7 +859,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void setVolumeTo(int i, int i2, String str) {
+            public void setVolumeTo(int i, int i2, String str) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -875,7 +876,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void skipToQueueItem(long j) {
+            public void skipToQueueItem(long j) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -890,7 +891,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void stop() {
+            public void stop() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -904,7 +905,7 @@ public interface IMediaSession extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaSession
-            public void unregisterCallbackListener(IMediaControllerCallback iMediaControllerCallback) {
+            public void unregisterCallbackListener(IMediaControllerCallback iMediaControllerCallback) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 Parcel parcelObtain2 = Parcel.obtain();
                 try {
@@ -937,7 +938,7 @@ public interface IMediaSession extends IInterface {
         }
 
         @Override // android.os.Binder
-        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             if (i == 51) {
                 parcel.enforceInterface(DESCRIPTOR);
                 rateWithExtras(parcel.readInt() != 0 ? RatingCompat.CREATOR.createFromParcel(parcel) : null, parcel.readInt() != 0 ? (Bundle) Bundle.CREATOR.createFromParcel(parcel) : null);
@@ -1242,101 +1243,101 @@ public interface IMediaSession extends IInterface {
         }
     }
 
-    void addQueueItem(MediaDescriptionCompat mediaDescriptionCompat);
+    void addQueueItem(MediaDescriptionCompat mediaDescriptionCompat) throws RemoteException;
 
-    void addQueueItemAt(MediaDescriptionCompat mediaDescriptionCompat, int i);
+    void addQueueItemAt(MediaDescriptionCompat mediaDescriptionCompat, int i) throws RemoteException;
 
-    void adjustVolume(int i, int i2, String str);
+    void adjustVolume(int i, int i2, String str) throws RemoteException;
 
-    void fastForward();
+    void fastForward() throws RemoteException;
 
-    Bundle getExtras();
+    Bundle getExtras() throws RemoteException;
 
-    long getFlags();
+    long getFlags() throws RemoteException;
 
-    PendingIntent getLaunchPendingIntent();
+    PendingIntent getLaunchPendingIntent() throws RemoteException;
 
-    MediaMetadataCompat getMetadata();
+    MediaMetadataCompat getMetadata() throws RemoteException;
 
-    String getPackageName();
+    String getPackageName() throws RemoteException;
 
-    PlaybackStateCompat getPlaybackState();
+    PlaybackStateCompat getPlaybackState() throws RemoteException;
 
-    List<MediaSessionCompat.QueueItem> getQueue();
+    List<MediaSessionCompat.QueueItem> getQueue() throws RemoteException;
 
-    CharSequence getQueueTitle();
+    CharSequence getQueueTitle() throws RemoteException;
 
-    int getRatingType();
+    int getRatingType() throws RemoteException;
 
-    int getRepeatMode();
+    int getRepeatMode() throws RemoteException;
 
-    int getShuffleMode();
+    int getShuffleMode() throws RemoteException;
 
-    String getTag();
+    String getTag() throws RemoteException;
 
-    ParcelableVolumeInfo getVolumeAttributes();
+    ParcelableVolumeInfo getVolumeAttributes() throws RemoteException;
 
-    boolean isCaptioningEnabled();
+    boolean isCaptioningEnabled() throws RemoteException;
 
-    boolean isShuffleModeEnabledRemoved();
+    boolean isShuffleModeEnabledRemoved() throws RemoteException;
 
-    boolean isTransportControlEnabled();
+    boolean isTransportControlEnabled() throws RemoteException;
 
-    void next();
+    void next() throws RemoteException;
 
-    void pause();
+    void pause() throws RemoteException;
 
-    void play();
+    void play() throws RemoteException;
 
-    void playFromMediaId(String str, Bundle bundle);
+    void playFromMediaId(String str, Bundle bundle) throws RemoteException;
 
-    void playFromSearch(String str, Bundle bundle);
+    void playFromSearch(String str, Bundle bundle) throws RemoteException;
 
-    void playFromUri(Uri uri, Bundle bundle);
+    void playFromUri(Uri uri, Bundle bundle) throws RemoteException;
 
-    void prepare();
+    void prepare() throws RemoteException;
 
-    void prepareFromMediaId(String str, Bundle bundle);
+    void prepareFromMediaId(String str, Bundle bundle) throws RemoteException;
 
-    void prepareFromSearch(String str, Bundle bundle);
+    void prepareFromSearch(String str, Bundle bundle) throws RemoteException;
 
-    void prepareFromUri(Uri uri, Bundle bundle);
+    void prepareFromUri(Uri uri, Bundle bundle) throws RemoteException;
 
-    void previous();
+    void previous() throws RemoteException;
 
-    void rate(RatingCompat ratingCompat);
+    void rate(RatingCompat ratingCompat) throws RemoteException;
 
-    void rateWithExtras(RatingCompat ratingCompat, Bundle bundle);
+    void rateWithExtras(RatingCompat ratingCompat, Bundle bundle) throws RemoteException;
 
-    void registerCallbackListener(IMediaControllerCallback iMediaControllerCallback);
+    void registerCallbackListener(IMediaControllerCallback iMediaControllerCallback) throws RemoteException;
 
-    void removeQueueItem(MediaDescriptionCompat mediaDescriptionCompat);
+    void removeQueueItem(MediaDescriptionCompat mediaDescriptionCompat) throws RemoteException;
 
-    void removeQueueItemAt(int i);
+    void removeQueueItemAt(int i) throws RemoteException;
 
-    void rewind();
+    void rewind() throws RemoteException;
 
-    void seekTo(long j);
+    void seekTo(long j) throws RemoteException;
 
-    void sendCommand(String str, Bundle bundle, MediaSessionCompat.ResultReceiverWrapper resultReceiverWrapper);
+    void sendCommand(String str, Bundle bundle, MediaSessionCompat.ResultReceiverWrapper resultReceiverWrapper) throws RemoteException;
 
-    void sendCustomAction(String str, Bundle bundle);
+    void sendCustomAction(String str, Bundle bundle) throws RemoteException;
 
-    boolean sendMediaButton(KeyEvent keyEvent);
+    boolean sendMediaButton(KeyEvent keyEvent) throws RemoteException;
 
-    void setCaptioningEnabled(boolean z);
+    void setCaptioningEnabled(boolean z) throws RemoteException;
 
-    void setRepeatMode(int i);
+    void setRepeatMode(int i) throws RemoteException;
 
-    void setShuffleMode(int i);
+    void setShuffleMode(int i) throws RemoteException;
 
-    void setShuffleModeEnabledRemoved(boolean z);
+    void setShuffleModeEnabledRemoved(boolean z) throws RemoteException;
 
-    void setVolumeTo(int i, int i2, String str);
+    void setVolumeTo(int i, int i2, String str) throws RemoteException;
 
-    void skipToQueueItem(long j);
+    void skipToQueueItem(long j) throws RemoteException;
 
-    void stop();
+    void stop() throws RemoteException;
 
-    void unregisterCallbackListener(IMediaControllerCallback iMediaControllerCallback);
+    void unregisterCallbackListener(IMediaControllerCallback iMediaControllerCallback) throws RemoteException;
 }

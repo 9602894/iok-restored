@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi
@@ -136,7 +137,7 @@ public final class AudioCapabilities {
             if (audioDevicesForAttributes.isEmpty()) {
                 return null;
             }
-            return new AudioDeviceInfoApi23(androidx.media3.common.util.O_0008.O_0012(audioDevicesForAttributes.get(0)));
+            return new AudioDeviceInfoApi23((AudioDeviceInfo) audioDevicesForAttributes.get(0));
         }
     }
 
@@ -165,7 +166,7 @@ public final class AudioCapabilities {
         HashMap map = new HashMap();
         map.put(2, new HashSet(com.bumptech.glide.O_0003.O_0001(12)));
         for (int i = 0; i < list.size(); i++) {
-            android.media.AudioProfile audioProfileO_0003 = O_0026.O_0003(list.get(i));
+            android.media.AudioProfile audioProfileO_0003 = list.get(i);
             if (audioProfileO_0003.getEncapsulationType() != 1) {
                 int format = audioProfileO_0003.getFormat();
                 if (Util.isEncodingLinearPcm(format) || ALL_SURROUND_ENCODINGS_AND_MAX_CHANNELS.containsKey(Integer.valueOf(format))) {
@@ -178,7 +179,7 @@ public final class AudioCapabilities {
             }
         }
         O_0066 o_0066Builder = O_0027.builder();
-        for (Map.Entry entry : (Entry) map.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map.entrySet())) {
             o_0066Builder.O_0006(new AudioProfile(((Integer) entry.getKey()).intValue(), (Set<Integer>) entry.getValue()));
         }
         return o_0066Builder.O_0002();

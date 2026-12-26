@@ -521,7 +521,7 @@ public final class TtmlParser implements SubtitleParser {
                         ttmlStyle = createIfNull(ttmlStyle).setId(attributeValue);
                         break;
                     }
-                    break;
+
                 case "ruby":
                     String strO_00302 = O_0001.O_0030(attributeValue);
                     strO_00302.getClass();
@@ -551,7 +551,7 @@ public final class TtmlParser implements SubtitleParser {
                         O_0003.O_0008("Failed parsing color value: ", attributeValue, TAG);
                         break;
                     }
-                    break;
+
                 case "shear":
                     ttmlStyle = createIfNull(ttmlStyle).setShearPercentage(parseShear(attributeValue));
                     break;
@@ -567,7 +567,7 @@ public final class TtmlParser implements SubtitleParser {
                         ttmlStyle = createIfNull(ttmlStyle).setTextCombine(true);
                         break;
                     }
-                    break;
+
                 case "fontSize":
                     try {
                         ttmlStyle = createIfNull(ttmlStyle);
@@ -577,7 +577,7 @@ public final class TtmlParser implements SubtitleParser {
                         O_0003.O_0008("Failed parsing fontSize value: ", attributeValue, TAG);
                         break;
                     }
-                    break;
+
                 case "textEmphasis":
                     ttmlStyle = createIfNull(ttmlStyle).setTextEmphasis(TextEmphasis.parse(attributeValue));
                     break;
@@ -593,7 +593,7 @@ public final class TtmlParser implements SubtitleParser {
                         ttmlStyle = createIfNull(ttmlStyle).setRubyPosition(1);
                         break;
                     }
-                    break;
+
                 case "backgroundColor":
                     ttmlStyle = createIfNull(ttmlStyle);
                     try {
@@ -603,7 +603,7 @@ public final class TtmlParser implements SubtitleParser {
                         O_0003.O_0008("Failed parsing background value: ", attributeValue, TAG);
                         break;
                     }
-                    break;
+
                 case "multiRowAlign":
                     ttmlStyle = createIfNull(ttmlStyle).setMultiRowAlign(parseAlignment(attributeValue));
                     break;

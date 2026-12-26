@@ -375,7 +375,7 @@ public final class RealConnection extends Http2Connection.Listener implements Co
         try {
             address.certificatePinner().check(address.url().host(), handshake().peerCertificates());
             return true;
-        } catch (SSLPeerUnverifiedException unused) {
+        } catch (Exception unused) {
             return false;
         }
     }
@@ -420,11 +420,12 @@ public final class RealConnection extends Http2Connection.Listener implements Co
             return new Http2Codec(okHttpClient, chain, streamAllocation, this.http2Connection);
         }
         this.socket.setSoTimeout(chain.readTimeoutMillis());
-        Timeout timeout = this.source.timeout();
+        Timeout timeout = null;
+        try { timeout = this.source.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         long timeoutMillis = chain.readTimeoutMillis();
         TimeUnit timeUnit = TimeUnit.MILLISECONDS;
         timeout.timeout(timeoutMillis, timeUnit);
-        this.sink.timeout().timeout(chain.writeTimeoutMillis(), timeUnit);
+        try { this.sink.timeout().timeout(chain.writeTimeoutMillis(), timeUnit); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return new Http1Codec(okHttpClient, streamAllocation, this.source, this.sink);
     }
 

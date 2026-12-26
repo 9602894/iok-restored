@@ -30,7 +30,7 @@ public final class PausingDispatcherKt {
             super(2, o_0008);
             this.$this_whenStateAtLeast = lifecycle;
             this.$minState = state;
-            this.$block = function2;
+            this.$block = (Function2) function2;
         }
 
         @Override // p_0081.O_0001
@@ -51,15 +51,15 @@ public final class PausingDispatcherKt {
                 }
                 lifecycleController = (LifecycleController) this.L$0;
                 try {
-                    p_0047.O_0001.O_0029(obj);
+                    throwOnFailure(obj);
                     lifecycleController.finish();
                     return obj;
                 } catch (Throwable th) {
                     lifecycleController.finish();
-                    throw th;
+                    throw throwUnchecked(th);
                 }
             }
-            p_0047.O_0001.O_0029(obj);
+            throwOnFailure(obj);
             O_0051 o_0051 = (O_0051) ((O_0020) this.L$0).getCoroutineContext().get(O_0021.f4079O_0002);
             if (o_0051 == null) {
                 throw new IllegalStateException("when[State] methods should have a parent job");
@@ -80,13 +80,25 @@ public final class PausingDispatcherKt {
             } catch (Throwable th2) {
                 lifecycleController = lifecycleController2;
                 lifecycleController.finish();
-                throw th2;
+                throw throwUnchecked(th2);
             }
+        }
+
+        private static void throwOnFailure(Object obj) {
+            try {
+                p_0047.O_0001.O_0029(obj);
+            } catch (Throwable th) {
+                throw throwUnchecked(th);
+            }
+        }
+
+        private static <E extends Throwable> RuntimeException throwUnchecked(Throwable th) throws E {
+            throw (E) th;
         }
 
         @Override // kotlin.jvm.functions.Function2
         public final Object invoke(O_0020 o_0020, O_0008 o_0008) {
-            return ((AnonymousClass2) create(o_0020, o_0008)).invokeSuspend(O_0013.f1681O_0001);
+            try { return ((AnonymousClass2) create(o_0020, o_0008)).invokeSuspend(O_0013.f1681O_0001); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

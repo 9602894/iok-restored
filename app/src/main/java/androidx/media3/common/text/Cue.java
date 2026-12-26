@@ -498,7 +498,7 @@ public final class Cue {
 
     @UnstableApi
     public Builder buildUpon() {
-        return new Builder();
+        return new Builder(this);
     }
 
     public boolean equals(@Nullable Object obj) {

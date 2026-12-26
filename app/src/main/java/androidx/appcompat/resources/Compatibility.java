@@ -25,7 +25,7 @@ public final class Compatibility {
         @NonNull
         @DoNotInline
         public static Drawable createFromXmlInner(@NonNull Resources resources, @NonNull XmlPullParser xmlPullParser, @NonNull AttributeSet attributeSet, @Nullable Resources.Theme theme) {
-            return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
+            try { return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @DoNotInline

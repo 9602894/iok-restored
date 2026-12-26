@@ -62,7 +62,7 @@ public abstract class X5Downloader implements ProgressListener {
     }
 
     public X5Downloader(Context context) {
-        throw new com.tencent.smtt.utils.a.a();
+        throw new com.tencent.smtt.utils.TbsUnsupportedException();
     }
 
     private long b() {
@@ -245,8 +245,8 @@ public abstract class X5Downloader implements ProgressListener {
     /* JADX WARN: Type inference failed for: r2v1, types: [boolean, int] */
     /* JADX WARN: Type inference failed for: r2v16 */
     public void a() {
-        String str;
-        int i;
+        String str = null;
+        int i = 0;
         long jB;
         Closeable closeable;
         InputStream inputStream;
@@ -318,7 +318,7 @@ public abstract class X5Downloader implements ProgressListener {
                                             b(this.A, this.B);
                                             break;
                                         } else {
-                                            this.x = r2;
+                                            this.x = (r2 != 0);
                                             break;
                                         }
                                     }
@@ -344,7 +344,7 @@ public abstract class X5Downloader implements ProgressListener {
                                             b(-1, "other http code come up: " + responseCode);
                                             break;
                                         }
-                                        this.s = r2;
+                                        this.s = (r2 != 0);
                                     }
                                     r2 = 1;
                                 }
@@ -364,7 +364,7 @@ public abstract class X5Downloader implements ProgressListener {
                                         b(-8, "response input stream null.");
                                         a((Closeable) null);
                                         a((Closeable) null);
-                                    } catch (IOException e) {
+                                    } catch (Exception e) {
                                         
                                         closeable = null;
                                         try {
@@ -403,12 +403,12 @@ public abstract class X5Downloader implements ProgressListener {
                                     File file = this.e;
                                     String contentEncoding = this.t.getContentEncoding();
                                     if (contentEncoding == null || !contentEncoding.contains("gzip")) {
-                                        inflaterInputStream = (contentEncoding == null || !contentEncoding.contains("deflate")) ? inputStream : new InflaterInputStream(inputStream, new Inflater(r2));
+                                        inflaterInputStream = (contentEncoding == null || !contentEncoding.contains("deflate")) ? inputStream : new InflaterInputStream(inputStream, new Inflater((r2 != 0)));
                                     } else {
                                         inflaterInputStream = new GZIPInputStream(inputStream);
                                     }
                                     try {
-                                        FileOutputStream fileOutputStream2 = new FileOutputStream(file, (boolean) r2);
+                                        FileOutputStream fileOutputStream2 = new FileOutputStream(file, (boolean) (r2 != 0));
                                         try {
                                             try {
                                                 long jCurrentTimeMillis = System.currentTimeMillis();
@@ -418,7 +418,7 @@ public abstract class X5Downloader implements ProgressListener {
                                                             try {
                                                                 b(i2, "user cancel download");
                                                                 break;
-                                                            } catch (IOException e2) {
+                                                            } catch (Exception e2) {
                                                                 closeable = inflaterInputStream;
                                                                 closeable2 = fileOutputStream2;
                                                                 if (e2 instanceof SocketTimeoutException) {
@@ -465,7 +465,28 @@ public abstract class X5Downloader implements ProgressListener {
                                                             i4 = 8192;
                                                             i2 = -6;
                                                             i3 = 0;
-                                                        } catch (IOException e3) {
+                                                        } catch (Exception e3) {
+                                                            closeable2 = fileOutputStream;
+                                                            closeable = inflaterInputStream;
+                                                            if ((e3 instanceof SocketTimeoutException) || (e3 instanceof SocketException)) {
+                                                                this.r = AacUtil.AAC_LC_MAX_RATE_BYTES_PER_SECOND;
+                                                                a(0L);
+                                                                a(closeable2);
+                                                                a(closeable);
+                                                            } else if (!FileUtil.b(this.a)) {
+                                                                b(-5, "no disk space left");
+                                                                a(closeable2);
+                                                                a(closeable);
+                                                                a(inputStream);
+                                                                break;
+                                                            } else {
+                                                                a(0L);
+                                                                a(closeable2);
+                                                                a(closeable);
+                                                            }
+                                                            a(inputStream);
+                                                            r2 = 1;
+                                                            break;
                                                         } catch (Throwable th4) {
                                                             
                                                             Closeable closeable3 = inflaterInputStream;
@@ -476,28 +497,6 @@ public abstract class X5Downloader implements ProgressListener {
                                                             a(inputStream);
                                                             throw th4;
                                                         }
-                                                        Closeable closeable4 = inflaterInputStream;
-                                                        closeable2 = fileOutputStream;
-                                                        closeable = closeable4;
-                                                        if ((e instanceof SocketTimeoutException) || (e instanceof SocketException)) {
-                                                            this.r = AacUtil.AAC_LC_MAX_RATE_BYTES_PER_SECOND;
-                                                            a(0L);
-                                                            a(closeable2);
-                                                            a(closeable);
-                                                        } else {
-                                                            if (!FileUtil.b(this.a)) {
-                                                                b(-5, "no disk space left");
-                                                                a(closeable2);
-                                                                a(closeable);
-                                                                a(inputStream);
-                                                                break;
-                                                            }
-                                                            a(0L);
-                                                            a(closeable2);
-                                                            a(closeable);
-                                                        }
-                                                        a(inputStream);
-                                                        r2 = 1;
                                                     }
                                                 }
                                                 a(fileOutputStream2);
@@ -505,7 +504,7 @@ public abstract class X5Downloader implements ProgressListener {
                                             } catch (Throwable th5) {
                                                 fileOutputStream = fileOutputStream2;
                                             }
-                                        } catch (IOException e4) {
+                                        } catch (Exception e4) {
                                             fileOutputStream = fileOutputStream2;
                                         }
                                     } catch (IOException e5) {
@@ -603,7 +602,8 @@ public abstract class X5Downloader implements ProgressListener {
     }
 
     private void a(String str) throws ProtocolException {
-        URL url = new URL(str);
+        URL url = null;
+        try { url = new URL(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         HttpURLConnection httpURLConnection = this.t;
         if (httpURLConnection != null) {
             try {
@@ -612,7 +612,8 @@ public abstract class X5Downloader implements ProgressListener {
                 TbsLog.e("X5Downloader", "[initHttpRequest] mHttpRequest.disconnect() Throwable:" + th.toString());
             }
         }
-        HttpURLConnection httpURLConnection2 = (HttpURLConnection) url.openConnection();
+        HttpURLConnection httpURLConnection2 = null;
+        try { httpURLConnection2 = (HttpURLConnection) url.openConnection(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.t = httpURLConnection2;
         httpURLConnection2.setRequestProperty("User-Agent", TbsDownloader.b(this.a));
         this.t.setRequestProperty(p_0074.O_0001.HEAD_KEY_ACCEPT_ENCODING, "identity");
@@ -623,7 +624,7 @@ public abstract class X5Downloader implements ProgressListener {
     }
 
     private boolean a(boolean z) {
-        Exception exc;
+        Exception exc = null;
         boolean zRenameTo;
         File file = z ? this.f : this.e;
         if (this.e == null || !file.exists()) {

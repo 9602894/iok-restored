@@ -158,7 +158,7 @@ public class FontRequestEmojiCompatConfig extends EmojiCompat.Config {
                     throw new RuntimeException("fetchFonts failed (empty result)");
                 }
                 return fonts[0];
-            } catch (PackageManager.NameNotFoundException e) {
+            } catch (Exception e) {
                 throw new RuntimeException("provider not found", e);
             }
         }

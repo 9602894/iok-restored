@@ -19,7 +19,7 @@ public final class O_0002 {
 
     public final synchronized void O_0001() {
         if (!O_0002()) {
-            throw new p_0045.O_0001(this.f871O_0003);
+            try { throw new p_0045.O_0001(this.f871O_0003); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

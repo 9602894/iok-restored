@@ -8,7 +8,7 @@ import kotlinx.coroutines.O_0005;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class ContextAwareKt {
-    public static final <R> Object withContextAvailable(ContextAware contextAware, Function1<Context, R> function1, O_0008 o_0008) {
+    public static final <R> Object withContextAvailable(ContextAware contextAware, Function1<Context, R> function1, O_0008 o_0008) throws Throwable {
         Context contextPeekAvailableContext = contextAware.peekAvailableContext();
         if (contextPeekAvailableContext != null) {
             return function1.invoke(contextPeekAvailableContext);
@@ -21,7 +21,7 @@ public final class ContextAwareKt {
         return o_0005.O_0014();
     }
 
-    private static final <R> Object withContextAvailable$$forInline(ContextAware contextAware, Function1<Context, R> function1, O_0008 o_0008) {
+    private static final <R> Object withContextAvailable$$forInline(ContextAware contextAware, Function1<Context, R> function1, O_0008 o_0008) throws Throwable {
         Context contextPeekAvailableContext = contextAware.peekAvailableContext();
         if (contextPeekAvailableContext != null) {
             return function1.invoke(contextPeekAvailableContext);

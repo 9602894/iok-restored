@@ -104,7 +104,7 @@ public final class PgsParser implements SubtitleParser {
 
         @Nullable
         public Cue build() {
-            int unsignedByte;
+            int unsignedByte = 0;
             if (this.planeWidth == 0 || this.planeHeight == 0 || this.bitmapWidth == 0 || this.bitmapHeight == 0 || this.bitmapData.limit() == 0 || this.bitmapData.getPosition() != this.bitmapData.limit() || !this.colorsSet) {
                 return null;
             }

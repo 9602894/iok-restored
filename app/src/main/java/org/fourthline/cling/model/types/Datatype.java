@@ -78,90 +78,31 @@ public interface Datatype<V> {
         }
     }
 
-    /* JADX WARN: Enum visitor error
-    jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'BOOLEAN' uses external variables
-    	at jadx.core.dex.visitors.EnumVisitor.createEnumFieldByConstructor(EnumVisitor.java:485)
-    	at jadx.core.dex.visitors.EnumVisitor.processEnumFieldByRegister(EnumVisitor.java:422)
-    	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromFilledArray(EnumVisitor.java:351)
-    	at jadx.core.dex.visitors.EnumVisitor.extractEnumFieldsFromInsn(EnumVisitor.java:284)
-    	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:153)
-    	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:102)
-     */
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    public static final class Default {
-        private static final /* synthetic */ Default[] $VALUES;
-        public static final Default BOOLEAN;
-        public static final Default BOOLEAN_PRIMITIVE;
-        public static final Default BYTES;
-        public static final Default CALENDAR;
-        public static final Default CHAR;
-        public static final Default CHAR_PRIMITIVE;
-        public static final Default DOUBLE;
-        public static final Default DOUBLE_PRIMTIIVE;
-        public static final Default FLOAT;
-        public static final Default FLOAT_PRIMITIVE;
-        public static final Default INTEGER;
-        public static final Default INTEGER_PRIMITIVE;
-        public static final Default SHORT;
-        public static final Default SHORT_PRIMITIVE;
-        public static final Default STRING;
-        public static final Default UNSIGNED_INTEGER_FOUR_BYTES;
-        public static final Default UNSIGNED_INTEGER_ONE_BYTE;
-        public static final Default UNSIGNED_INTEGER_TWO_BYTES;
-        public static final Default URI;
+    public enum Default {
+        BOOLEAN(Boolean.class, Builtin.BOOLEAN),
+        BOOLEAN_PRIMITIVE(Boolean.TYPE, Builtin.BOOLEAN),
+        SHORT(Short.class, Builtin.I2_SHORT),
+        SHORT_PRIMITIVE(Short.TYPE, Builtin.I2_SHORT),
+        INTEGER(Integer.class, Builtin.I4),
+        INTEGER_PRIMITIVE(Integer.TYPE, Builtin.I4),
+        UNSIGNED_INTEGER_ONE_BYTE(UnsignedIntegerOneByte.class, Builtin.UI1),
+        UNSIGNED_INTEGER_TWO_BYTES(UnsignedIntegerTwoBytes.class, Builtin.UI2),
+        UNSIGNED_INTEGER_FOUR_BYTES(UnsignedIntegerFourBytes.class, Builtin.UI4),
+        FLOAT(Float.class, Builtin.R4),
+        FLOAT_PRIMITIVE(Float.TYPE, Builtin.R4),
+        DOUBLE(Double.class, Builtin.FLOAT),
+        DOUBLE_PRIMTIIVE(Double.TYPE, Builtin.FLOAT),
+        CHAR(Character.class, Builtin.CHAR),
+        CHAR_PRIMITIVE(Character.TYPE, Builtin.CHAR),
+        STRING(String.class, Builtin.STRING),
+        CALENDAR(Calendar.class, Builtin.DATETIME),
+        BYTES(byte[].class, Builtin.BIN_BASE64),
+        URI(URI.class, Builtin.URI);
+
         private Builtin builtinType;
         private Class javaType;
 
-        static {
-            Builtin builtin = Builtin.BOOLEAN;
-            Default r0 = new Default("BOOLEAN", 0, Boolean.class, builtin);
-            BOOLEAN = r0;
-            Default r2 = new Default("BOOLEAN_PRIMITIVE", 1, Boolean.TYPE, builtin);
-            BOOLEAN_PRIMITIVE = r2;
-            Builtin builtin2 = Builtin.I2_SHORT;
-            Default r1 = new Default("SHORT", 2, Short.class, builtin2);
-            SHORT = r1;
-            Default r6 = new Default("SHORT_PRIMITIVE", 3, Short.TYPE, builtin2);
-            SHORT_PRIMITIVE = r6;
-            Builtin builtin3 = Builtin.I4;
-            Default r5 = new Default("INTEGER", 4, Integer.class, builtin3);
-            INTEGER = r5;
-            Default r10 = new Default("INTEGER_PRIMITIVE", 5, Integer.TYPE, builtin3);
-            INTEGER_PRIMITIVE = r10;
-            Default r9 = new Default("UNSIGNED_INTEGER_ONE_BYTE", 6, UnsignedIntegerOneByte.class, Builtin.UI1);
-            UNSIGNED_INTEGER_ONE_BYTE = r9;
-            Default r13 = new Default("UNSIGNED_INTEGER_TWO_BYTES", 7, UnsignedIntegerTwoBytes.class, Builtin.UI2);
-            UNSIGNED_INTEGER_TWO_BYTES = r13;
-            Default r12 = new Default("UNSIGNED_INTEGER_FOUR_BYTES", 8, UnsignedIntegerFourBytes.class, Builtin.UI4);
-            UNSIGNED_INTEGER_FOUR_BYTES = r12;
-            Builtin builtin4 = Builtin.R4;
-            Default r11 = new Default("FLOAT", 9, Float.class, builtin4);
-            FLOAT = r11;
-            Default r7 = new Default("FLOAT_PRIMITIVE", 10, Float.TYPE, builtin4);
-            FLOAT_PRIMITIVE = r7;
-            Builtin builtin5 = Builtin.FLOAT;
-            Default r4 = new Default("DOUBLE", 11, Double.class, builtin5);
-            DOUBLE = r4;
-            Default r3 = new Default("DOUBLE_PRIMTIIVE", 12, Double.TYPE, builtin5);
-            DOUBLE_PRIMTIIVE = r3;
-            Builtin builtin6 = Builtin.CHAR;
-            Default r8 = new Default("CHAR", 13, Character.class, builtin6);
-            CHAR = r8;
-            Default r14 = new Default("CHAR_PRIMITIVE", 14, Character.TYPE, builtin6);
-            CHAR_PRIMITIVE = r14;
-            Default r15 = new Default("STRING", 15, String.class, Builtin.STRING);
-            STRING = r15;
-            Default r16 = new Default("CALENDAR", 16, Calendar.class, Builtin.DATETIME);
-            CALENDAR = r16;
-            Default r17 = new Default("BYTES", 17, byte[].class, Builtin.BIN_BASE64);
-            BYTES = r17;
-            Default r18 = new Default("URI", 18, URI.class, Builtin.URI);
-            URI = r18;
-            $VALUES = new Default[]{r0, r2, r1, r6, r5, r10, r9, r13, r12, r11, r7, r4, r3, r8, r14, r15, r16, r17, r18};
-        }
-
-        private Default(String str, int i, Class cls, Builtin builtin) {
-            super(str, i);
+        Default(Class cls, Builtin builtin) {
             this.javaType = cls;
             this.builtinType = builtin;
         }
@@ -173,14 +114,6 @@ public interface Datatype<V> {
                 }
             }
             return null;
-        }
-
-        public static Default valueOf(String str) {
-            return (Default) Enum.valueOf(Default.class, str);
-        }
-
-        public static Default[] values() {
-            return (Default[]) $VALUES.clone();
         }
 
         public Builtin getBuiltinType() {

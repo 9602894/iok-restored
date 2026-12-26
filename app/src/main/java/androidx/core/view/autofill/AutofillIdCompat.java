@@ -23,6 +23,6 @@ public class AutofillIdCompat {
     @NonNull
     @RequiresApi(26)
     public AutofillId toAutofillId() {
-        return O_0001.O_0017(this.mWrappedObj);
+        return (AutofillId) this.mWrappedObj;
     }
 }

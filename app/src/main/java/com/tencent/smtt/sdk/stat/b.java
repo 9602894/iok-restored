@@ -52,7 +52,7 @@ public class b {
     }
 
     private static String a(Context context) {
-        JSONObject jSONObject;
+        JSONObject jSONObject = null;
         JSONObject jSONObject2 = null;
         try {
             jSONObject = new JSONObject();
@@ -123,152 +123,52 @@ public class b {
     /* JADX WARN: Code duplicated, block: B:75:0x00ab A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:83:0x006e A[EDGE_INSN: B:83:0x006e->B:28:0x006e BREAK  A[LOOP:0: B:21:0x0045->B:23:0x004c], SYNTHETIC] */
     /* JADX WARN: Instruction removed from duplicated block: B:23:0x004c, please report this as an issue */
-    private static String a(HttpURLConnection httpURLConnection, String str, boolean z) throws Throwable {
-        InputStream inputStream;
-        InputStream inflaterInputStream;
-        ByteArrayOutputStream byteArrayOutputStream;
-        byte[] bArr;
-        int i;
-        byte[] byteArray;
-        byte[] bArr2;
+    private static String a(HttpURLConnection httpURLConnection, String str, boolean z) {
         String str2 = "";
-        ByteArrayOutputStream byteArrayOutputStream2 = null;
-        byteArrayOutputStream2 = null;
-        byteArrayOutputStream2 = null;
-        byteArrayOutputStream2 = null;
-        byteArrayOutputStream2 = null;
+        InputStream inputStream = null;
+        ByteArrayOutputStream byteArrayOutputStream = null;
         try {
-            try {
-                try {
-                    inputStream = httpURLConnection.getInputStream();
-                    String contentEncoding = httpURLConnection.getContentEncoding();
-                    try {
-                        try {
-                            try {
-                                if (contentEncoding == null || !contentEncoding.equalsIgnoreCase("gzip")) {
-                                    if (contentEncoding == null || !contentEncoding.equalsIgnoreCase("deflate")) {
-                                        byteArrayOutputStream = new ByteArrayOutputStream();
-                                        bArr = new byte[128];
-                                        while (true) {
-                                            i = inputStream.read(bArr);
-                                            if (i != -1) {
-                                                break;
-                                            }
-                                            TbsLog.i("HttpUtils", "getResponseFromConnection len is " + i);
-                                            byteArrayOutputStream.write(bArr, 0, i);
-                                        }
-                                        byteArray = byteArrayOutputStream.toByteArray();
-                                        if (byteArray.length == 7) {
-                                            bArr2 = byteArray;
-                                        } else if (z) {
-                                            byte[] bArrC = h.a().c(byteArray);
-                                            str2 = new String(bArrC);
-                                            bArr2 = bArrC;
-                                        } else {
-                                            str2 = new String(h.b(byteArray, str));
-                                            bArr2 = byteArray;
-                                        }
-                                        byteArrayOutputStream.close();
-                                        inputStream.close();
-                                        byteArrayOutputStream2 = bArr2;
-                                        TbsLog.i("HttpUtils", "getResponseFromConnection,response=" + str2 + ";isUseRSA=" + z);
-                                        return str2;
-                                    }
-                                    inflaterInputStream = new InflaterInputStream(inputStream, new Inflater(true));
-                                    TbsLog.i(e);
-                                    if (byteArrayOutputStream2 != null) {
-                                        try {
-                                            byteArrayOutputStream2.close();
-                                        } catch (IOException e) {
-                                            TbsLog.i(e);
-                                        }
-                                    }
-                                    if (inputStream != null) {
-                                        inputStream.close();
-                                        byteArrayOutputStream2 = byteArrayOutputStream2;
-                                    }
-                                    TbsLog.i("HttpUtils", "getResponseFromConnection,response=" + str2 + ";isUseRSA=" + z);
-                                    return str2;
-                                }
-                                inflaterInputStream = new GZIPInputStream(inputStream);
-                                byteArrayOutputStream.close();
-                            } catch (IOException e2) {
-                                TbsLog.i(e2);
-                            }
-                            bArr = new byte[128];
-                            while (true) {
-                                i = inputStream.read(bArr);
-                                if (i != -1) {
-                                    break;
-                                    break;
-                                }
-                                TbsLog.i("HttpUtils", "getResponseFromConnection len is " + i);
-                                byteArrayOutputStream.write(bArr, 0, i);
-                            }
-                            byteArray = byteArrayOutputStream.toByteArray();
-                            if (byteArray.length == 7) {
-                                bArr2 = byteArray;
-                            } else if (z) {
-                                byte[] bArrC2 = h.a().c(byteArray);
-                                str2 = new String(bArrC2);
-                                bArr2 = bArrC2;
-                            } else {
-                                str2 = new String(h.b(byteArray, str));
-                                bArr2 = byteArray;
-                            }
-                            inputStream.close();
-                            byteArrayOutputStream2 = bArr2;
-                        } catch (Exception e3) {
-                            byteArrayOutputStream2 = byteArrayOutputStream;
-                            
-                            TbsLog.i(e3);
-                            if (byteArrayOutputStream2 != null) {
-                                byteArrayOutputStream2.close();
-                            }
-                            if (inputStream != null) {
-                                inputStream.close();
-                                byteArrayOutputStream2 = byteArrayOutputStream2;
-                            }
-                            TbsLog.i("HttpUtils", "getResponseFromConnection,response=" + str2 + ";isUseRSA=" + z);
-                            return str2;
-                        } catch (Throwable th) {
-                            byteArrayOutputStream2 = byteArrayOutputStream;
-                            
-                            if (byteArrayOutputStream2 != null) {
-                                try {
-                                    byteArrayOutputStream2.close();
-                                } catch (IOException e4) {
-                                    TbsLog.i(e4);
-                                }
-                            }
-                            if (inputStream == null) {
-                                throw th;
-                            }
-                            try {
-                                inputStream.close();
-                                throw th;
-                            } catch (IOException e5) {
-                                TbsLog.i(e5);
-                                throw th;
-                            }
-                        }
-                        byteArrayOutputStream = new ByteArrayOutputStream();
-                    } catch (Exception e6) {
-                    }
-                    inputStream = inflaterInputStream;
-                } catch (Exception e7) {
-                    inputStream = null;
-                } catch (Throwable th2) {
-                    
-                    inputStream = null;
-                }
-                TbsLog.i("HttpUtils", "getResponseFromConnection,response=" + str2 + ";isUseRSA=" + z);
-                return str2;
-            } catch (Throwable th3) {
+            inputStream = httpURLConnection.getInputStream();
+            String contentEncoding = httpURLConnection.getContentEncoding();
+            if (contentEncoding != null && contentEncoding.equalsIgnoreCase("gzip")) {
+                inputStream = new GZIPInputStream(inputStream);
+            } else if (contentEncoding != null && contentEncoding.equalsIgnoreCase("deflate")) {
+                inputStream = new InflaterInputStream(inputStream, new Inflater(true));
             }
-        } catch (IOException e8) {
-            TbsLog.i(e8);
+            byteArrayOutputStream = new ByteArrayOutputStream();
+            byte[] bArr = new byte[128];
+            while (true) {
+                int i = inputStream.read(bArr);
+                if (i == -1) {
+                    break;
+                }
+                TbsLog.i("HttpUtils", "getResponseFromConnection len is " + i);
+                byteArrayOutputStream.write(bArr, 0, i);
+            }
+            byte[] byteArray = byteArrayOutputStream.toByteArray();
+            if (byteArray.length != 7) {
+                str2 = z ? new String(h.a().c(byteArray)) : new String(h.b(byteArray, str));
+            }
+        } catch (Exception e) {
+            TbsLog.i(e);
+        } finally {
+            if (byteArrayOutputStream != null) {
+                try {
+                    byteArrayOutputStream.close();
+                } catch (IOException e2) {
+                    TbsLog.i(e2);
+                }
+            }
+            if (inputStream != null) {
+                try {
+                    inputStream.close();
+                } catch (IOException e3) {
+                    TbsLog.i(e3);
+                }
+            }
         }
+        TbsLog.i("HttpUtils", "getResponseFromConnection,response=" + str2 + ";isUseRSA=" + z);
+        return str2;
     }
 
     private static JSONObject b(O_0001 o_0001, Context context) {
@@ -335,7 +235,7 @@ public class b {
         String string;
         String str;
         com.tencent.smtt.utils.b.b(context, o_0001.f20O_0005);
-        o_0001.f26O_0014 = com.tencent.smtt.utils.b.a();
+        try { o_0001.f26O_0014 = com.tencent.smtt.utils.b.a(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         JSONObject jSONObjectB = null;
         if (a == null) {
             try {

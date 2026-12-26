@@ -209,7 +209,7 @@ public class Function extends Pointer {
             throw new IllegalArgumentException("Structure array must have non-zero length");
         }
         if (structureArr[0] == null) {
-            Structure.newInstance(componentType2).toArray(structureArr);
+            Structure.newInstance((Class<Structure>) componentType2).toArray(structureArr);
             return structureArr[0].getPointer();
         }
         Structure.autoWrite(structureArr);
@@ -350,7 +350,7 @@ public class Function extends Pointer {
         Object[] objArr2;
         FromNativeConverter fromNativeConverter;
         Class<?> clsNativeType;
-        FromNativeConverter fromNativeConverter2;
+        FromNativeConverter fromNativeConverter2 = null;
         FromNativeConverter fromNativeConverter3;
         FromNativeContext functionResultContext;
         Class<?> componentType;
@@ -427,7 +427,7 @@ public class Function extends Pointer {
                                     Class<?> componentType2 = obj.getClass().getComponentType();
                                     Structure[] structureArr = (Structure[]) obj;
                                     for (int i5 = 0; i5 < structureArr.length; i5++) {
-                                        structureArr[i5] = Structure.updateStructureByReference(componentType2, structureArr[i5], pointerArray.getPointer(Native.POINTER_SIZE * i5));
+                                        structureArr[i5] = Structure.updateStructureByReference((Class<Structure>) componentType2, structureArr[i5], pointerArray.getPointer(Native.POINTER_SIZE * i5));
                                     }
                                 }
                             }
@@ -490,7 +490,7 @@ public class Function extends Pointer {
                                         }
                                         if (Structure.class.isAssignableFrom(cls)) {
                                             if (Structure.ByValue.class.isAssignableFrom(cls)) {
-                                                Structure structureInvokeStructure = Native.invokeStructure(this, this.peer, i2, objArr, Structure.newInstance(cls));
+                                                Structure structureInvokeStructure = Native.invokeStructure(this, this.peer, i2, objArr, Structure.newInstance((Class<Structure>) cls));
                                                 structureInvokeStructure.autoRead();
                                                 return structureInvokeStructure;
                                             }

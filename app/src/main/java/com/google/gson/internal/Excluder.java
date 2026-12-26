@@ -76,7 +76,7 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
                 @Override // com.google.gson.TypeAdapter
                 public T read(JsonReader jsonReader) throws IOException {
                     if (!zExcludeClass2) {
-                        return delegate().read(jsonReader);
+                        try { return delegate().read(jsonReader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                     jsonReader.skipValue();
                     return null;
@@ -87,7 +87,7 @@ public final class Excluder implements TypeAdapterFactory, Cloneable {
                     if (zExcludeClass) {
                         jsonWriter.nullValue();
                     } else {
-                        delegate().write(jsonWriter, t);
+                        try { delegate().write(jsonWriter, t); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 }
             };

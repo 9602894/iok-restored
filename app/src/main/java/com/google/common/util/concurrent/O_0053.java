@@ -26,7 +26,7 @@ public class O_0053 extends AbstractExecutorService implements O_0035 {
 
     @Override // java.util.concurrent.ExecutorService
     public final boolean awaitTermination(long j, TimeUnit timeUnit) {
-        return this.f3782O_0001.awaitTermination(j, timeUnit);
+        try { return this.f3782O_0001.awaitTermination(j, timeUnit); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.util.concurrent.Executor

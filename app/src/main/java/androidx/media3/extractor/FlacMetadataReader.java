@@ -34,14 +34,14 @@ public final class FlacMetadataReader {
 
     public static boolean checkAndPeekStreamMarker(ExtractorInput extractorInput) {
         ParsableByteArray parsableByteArray = new ParsableByteArray(4);
-        extractorInput.peekFully(parsableByteArray.getData(), 0, 4);
+        try { extractorInput.peekFully(parsableByteArray.getData(), 0, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return parsableByteArray.readUnsignedInt() == 1716281667;
     }
 
     public static int getFrameStartMarker(ExtractorInput extractorInput) throws ParserException {
         extractorInput.resetPeekPosition();
         ParsableByteArray parsableByteArray = new ParsableByteArray(2);
-        extractorInput.peekFully(parsableByteArray.getData(), 0, 2);
+        try { extractorInput.peekFully(parsableByteArray.getData(), 0, 2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         int unsignedShort = parsableByteArray.readUnsignedShort();
         if ((unsignedShort >> 2) == SYNC_CODE) {
             extractorInput.resetPeekPosition();
@@ -65,14 +65,14 @@ public final class FlacMetadataReader {
         extractorInput.resetPeekPosition();
         long peekPosition = extractorInput.getPeekPosition();
         Metadata metadataPeekId3Metadata = peekId3Metadata(extractorInput, z);
-        extractorInput.skipFully((int) (extractorInput.getPeekPosition() - peekPosition));
+        try { extractorInput.skipFully((int) (extractorInput.getPeekPosition() - peekPosition)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return metadataPeekId3Metadata;
     }
 
     public static boolean readMetadataBlock(ExtractorInput extractorInput, FlacStreamMetadataHolder flacStreamMetadataHolder) {
         extractorInput.resetPeekPosition();
         ParsableBitArray parsableBitArray = new ParsableBitArray(new byte[4]);
-        extractorInput.peekFully(parsableBitArray.data, 0, 4);
+        try { extractorInput.peekFully(parsableBitArray.data, 0, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         boolean bit = parsableBitArray.readBit();
         int bits = parsableBitArray.readBits(7);
         int bits2 = parsableBitArray.readBits(24) + 4;
@@ -89,11 +89,11 @@ public final class FlacMetadataReader {
                 flacStreamMetadataHolder.flacStreamMetadata = flacStreamMetadata.copyWithVorbisComments(readVorbisCommentMetadataBlock(extractorInput, bits2));
             } else if (bits == 6) {
                 ParsableByteArray parsableByteArray = new ParsableByteArray(bits2);
-                extractorInput.readFully(parsableByteArray.getData(), 0, bits2);
+                try { extractorInput.readFully(parsableByteArray.getData(), 0, bits2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 parsableByteArray.skipBytes(4);
                 flacStreamMetadataHolder.flacStreamMetadata = flacStreamMetadata.copyWithPictureFrames(O_0027.of(PictureFrame.fromPictureBlock(parsableByteArray)));
             } else {
-                extractorInput.skipFully(bits2);
+                try { extractorInput.skipFully(bits2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return bit;
@@ -123,28 +123,28 @@ public final class FlacMetadataReader {
 
     private static FlacStreamMetadata readStreamInfoBlock(ExtractorInput extractorInput) {
         byte[] bArr = new byte[38];
-        extractorInput.readFully(bArr, 0, 38);
+        try { extractorInput.readFully(bArr, 0, 38); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return new FlacStreamMetadata(bArr, 4);
     }
 
     public static void readStreamMarker(ExtractorInput extractorInput) {
         ParsableByteArray parsableByteArray = new ParsableByteArray(4);
-        extractorInput.readFully(parsableByteArray.getData(), 0, 4);
+        try { extractorInput.readFully(parsableByteArray.getData(), 0, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (parsableByteArray.readUnsignedInt() != 1716281667) {
-            throw ParserException.createForMalformedContainer("Failed to read FLAC stream marker.", null);
+            try { throw ParserException.createForMalformedContainer("Failed to read FLAC stream marker.", null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
     private static List<String> readVorbisCommentMetadataBlock(ExtractorInput extractorInput, int i) {
         ParsableByteArray parsableByteArray = new ParsableByteArray(i);
-        extractorInput.readFully(parsableByteArray.getData(), 0, i);
+        try { extractorInput.readFully(parsableByteArray.getData(), 0, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         parsableByteArray.skipBytes(4);
-        return Arrays.asList(VorbisUtil.readVorbisCommentHeader(parsableByteArray, false, false).comments);
+        try { return Arrays.asList(VorbisUtil.readVorbisCommentHeader(parsableByteArray, false, false).comments); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static FlacStreamMetadata.SeekTable readSeekTableMetadataBlock(ExtractorInput extractorInput, int i) {
         ParsableByteArray parsableByteArray = new ParsableByteArray(i);
-        extractorInput.readFully(parsableByteArray.getData(), 0, i);
+        try { extractorInput.readFully(parsableByteArray.getData(), 0, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return readSeekTableMetadataBlock(parsableByteArray);
     }
 }

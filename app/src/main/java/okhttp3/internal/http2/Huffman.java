@@ -97,11 +97,11 @@ class Huffman {
             i += b;
             while (i >= 8) {
                 i -= 8;
-                bufferedSink.writeByte((int) (j >> i));
+                try { bufferedSink.writeByte((int) (j >> i)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         if (i > 0) {
-            bufferedSink.writeByte((int) ((j << (8 - i)) | ((long) (255 >>> i))));
+            try { bufferedSink.writeByte((int) ((j << (8 - i)) | ((long) (255 >>> i)))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

@@ -201,7 +201,7 @@ public final class PreloadMediaSource extends WrappingMediaSource {
             PreloadMediaPeriod preloadMediaPeriod = (PreloadMediaPeriod) mediaPeriod;
             try {
                 trackSelectorResultSelectTracks = PreloadMediaSource.this.trackSelector.selectTracks(PreloadMediaSource.this.rendererCapabilities, preloadMediaPeriod.getTrackGroups(), ((MediaPeriodKey) ((Pair) Assertions.checkNotNull(PreloadMediaSource.this.preloadingMediaPeriodAndKey)).second).mediaPeriodId, (Timeline) Assertions.checkNotNull(PreloadMediaSource.this.timeline));
-            } catch (ExoPlaybackException e) {
+            } catch (Exception e) {
                 Log.e(PreloadMediaSource.TAG, "Failed to select tracks", e);
                 trackSelectorResultSelectTracks = null;
             }

@@ -64,11 +64,11 @@ public abstract class MainController extends O_0001 {
             }
 
             public Frame getParentWindow() {
-                return MainController.this.getView();
+                return (Frame) MainController.this.getView();
             }
         };
         this.logController = o_0017;
-        JPanel view = o_0017.getView();
+        JPanel view = (JPanel) o_0017.getView();
         this.logPanel = view;
         view.setBorder(BorderFactory.createEmptyBorder(5, 0, 0, 0));
         O_0019 o_0019 = new O_0019() { // from class: org.fourthline.cling.support.shared.MainController.3

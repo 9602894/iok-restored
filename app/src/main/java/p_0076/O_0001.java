@@ -18,10 +18,11 @@ import com.google.common.collect.O_0078;
 import java.util.ArrayList;
 import java.util.List;
 import xyz.doikki.videoplayer.exo.ExoMediaPlayer;
+import android.content.Context;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0001 extends ExoMediaPlayer {
-    public O_0001(Context arg0) {}
+    public O_0001(Context arg0) { super(arg0); }
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */

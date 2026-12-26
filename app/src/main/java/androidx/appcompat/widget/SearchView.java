@@ -471,7 +471,7 @@ public class SearchView extends LinearLayoutCompat implements CollapsibleActionV
         @Override // android.view.TouchDelegate
         public boolean onTouchEvent(MotionEvent motionEvent) {
             boolean z;
-            boolean z2;
+            boolean z2 = false;
             int x = (int) motionEvent.getX();
             int y = (int) motionEvent.getY();
             int action = motionEvent.getAction();

@@ -130,7 +130,7 @@ public final class O_0016 {
             return this.f292O_0003.O_0007(o_0035O_0002, o_0013);
         } catch (Throwable th) {
             o_0006.release(list);
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

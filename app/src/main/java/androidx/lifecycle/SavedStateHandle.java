@@ -20,6 +20,7 @@ import java.util.Set;
 import kotlin.collections.O_0040;
 import kotlin.collections.O_0026;
 import kotlin.jvm.internal.O_0007;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class SavedStateHandle {
@@ -31,7 +32,7 @@ public final class SavedStateHandle {
     private final SavedStateRegistry.SavedStateProvider savedStateProvider;
     private final Map<String, SavedStateRegistry.SavedStateProvider> savedStateProviders;
     public static final Companion Companion = new Companion(null);
-    private static final Class<? extends Object>[] ACCEPTABLE_CLASSES = {Boolean.TYPE, boolean[].class, Double.TYPE, double[].class, Integer.TYPE, int[].class, Long.TYPE, long[].class, String.class, String[].class, Binder.class, Bundle.class, Byte.TYPE, byte[].class, Character.TYPE, char[].class, CharSequence.class, CharSequence[].class, ArrayList.class, Float.TYPE, float[].class, Parcelable.class, Parcelable[].class, Serializable.class, Short.TYPE, short[].class, SparseArray.class, Size.class, SizeF.class};
+    private static final Class<?>[] ACCEPTABLE_CLASSES = {Boolean.TYPE, boolean[].class, Double.TYPE, double[].class, Integer.TYPE, int[].class, Long.TYPE, long[].class, String.class, String[].class, Binder.class, Bundle.class, Byte.TYPE, byte[].class, Character.TYPE, char[].class, CharSequence.class, CharSequence[].class, ArrayList.class, Float.TYPE, float[].class, Parcelable.class, Parcelable[].class, Serializable.class, Short.TYPE, short[].class, SparseArray.class, Size.class, SizeF.class};
 
     public static final class Companion {
         public /* synthetic */ Companion(kotlin.jvm.internal.O_0005 o_0005) {
@@ -105,7 +106,7 @@ public final class SavedStateHandle {
         SavingStateLiveData<?> savingStateLiveData2 = this.liveDatas.get(str);
         SavingStateLiveData<?> savingStateLiveData3 = savingStateLiveData2 instanceof MutableLiveData ? savingStateLiveData2 : null;
         if (savingStateLiveData3 != null) {
-            return savingStateLiveData3;
+            return (MutableLiveData) savingStateLiveData3;
         }
         if (this.regular.containsKey(str)) {
             savingStateLiveData = new SavingStateLiveData<>(this, str, this.regular.get(str));
@@ -116,7 +117,7 @@ public final class SavedStateHandle {
             savingStateLiveData = new SavingStateLiveData<>(this, str);
         }
         this.liveDatas.put(str, savingStateLiveData);
-        return savingStateLiveData;
+        return (MutableLiveData) savingStateLiveData;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -136,7 +137,7 @@ public final class SavedStateHandle {
             mapO_0020 = Collections.singletonMap(next.getKey(), next.getValue());
             O_0007.O_0006(mapO_0020, "with(entries.iterator().…ingletonMap(key, value) }");
         }
-        for (Map.Entry entry : (Entry) mapO_0020.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (mapO_0020.entrySet())) {
             this$0.set((String) entry.getKey(), ((SavedStateRegistry.SavedStateProvider) entry.getValue()).saveState());
         }
         Set<String> setKeySet = this$0.regular.keySet();
@@ -235,7 +236,7 @@ public final class SavedStateHandle {
         SavingStateLiveData<?> savingStateLiveData = this.liveDatas.get(key);
         SavingStateLiveData<?> savingStateLiveData2 = savingStateLiveData instanceof MutableLiveData ? savingStateLiveData : null;
         if (savingStateLiveData2 != null) {
-            savingStateLiveData2.setValue(t);
+            ((SavingStateLiveData<T>) savingStateLiveData2).setValue(t);
         } else {
             this.regular.put(key, t);
         }

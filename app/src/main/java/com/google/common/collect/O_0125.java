@@ -251,7 +251,7 @@ public abstract class O_0125 extends O_0348 implements O_0098 {
                 Set setEntrySet = o_0098.entrySet();
                 O_0079 o_00793 = o_0151.f3541O_0001;
                 o_00793.O_0002(Math.max(o_00793.f3650O_0003, setEntrySet.size()));
-                for (O_0097 o_0097 : (O_0097) o_0098.entrySet()) {
+                for (O_0097 o_0097 : (Iterable<O_0097>) o_0098.entrySet()) {
                     o_0151.O_0006(o_0097.getCount(), o_0097.getElement());
                 }
             }

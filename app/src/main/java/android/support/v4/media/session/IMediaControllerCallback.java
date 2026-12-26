@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
+import android.os.RemoteException;
 import android.support.v4.media.MediaMetadataCompat;
 import android.text.TextUtils;
 import java.util.List;
@@ -45,7 +46,7 @@ public interface IMediaControllerCallback extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaControllerCallback
-            public void onCaptioningEnabledChanged(boolean z) {
+            public void onCaptioningEnabledChanged(boolean z) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(Stub.DESCRIPTOR);
@@ -57,7 +58,7 @@ public interface IMediaControllerCallback extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaControllerCallback
-            public void onEvent(String str, Bundle bundle) {
+            public void onEvent(String str, Bundle bundle) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(Stub.DESCRIPTOR);
@@ -75,7 +76,7 @@ public interface IMediaControllerCallback extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaControllerCallback
-            public void onExtrasChanged(Bundle bundle) {
+            public void onExtrasChanged(Bundle bundle) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(Stub.DESCRIPTOR);
@@ -92,7 +93,7 @@ public interface IMediaControllerCallback extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaControllerCallback
-            public void onMetadataChanged(MediaMetadataCompat mediaMetadataCompat) {
+            public void onMetadataChanged(MediaMetadataCompat mediaMetadataCompat) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(Stub.DESCRIPTOR);
@@ -109,7 +110,7 @@ public interface IMediaControllerCallback extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaControllerCallback
-            public void onPlaybackStateChanged(PlaybackStateCompat playbackStateCompat) {
+            public void onPlaybackStateChanged(PlaybackStateCompat playbackStateCompat) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(Stub.DESCRIPTOR);
@@ -126,7 +127,7 @@ public interface IMediaControllerCallback extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaControllerCallback
-            public void onQueueChanged(List<MediaSessionCompat.QueueItem> list) {
+            public void onQueueChanged(List<MediaSessionCompat.QueueItem> list) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(Stub.DESCRIPTOR);
@@ -138,7 +139,7 @@ public interface IMediaControllerCallback extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaControllerCallback
-            public void onQueueTitleChanged(CharSequence charSequence) {
+            public void onQueueTitleChanged(CharSequence charSequence) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(Stub.DESCRIPTOR);
@@ -155,7 +156,7 @@ public interface IMediaControllerCallback extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaControllerCallback
-            public void onRepeatModeChanged(int i) {
+            public void onRepeatModeChanged(int i) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(Stub.DESCRIPTOR);
@@ -167,7 +168,7 @@ public interface IMediaControllerCallback extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaControllerCallback
-            public void onSessionDestroyed() {
+            public void onSessionDestroyed() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(Stub.DESCRIPTOR);
@@ -178,7 +179,7 @@ public interface IMediaControllerCallback extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaControllerCallback
-            public void onSessionReady() {
+            public void onSessionReady() throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(Stub.DESCRIPTOR);
@@ -189,7 +190,7 @@ public interface IMediaControllerCallback extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaControllerCallback
-            public void onShuffleModeChanged(int i) {
+            public void onShuffleModeChanged(int i) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(Stub.DESCRIPTOR);
@@ -201,7 +202,7 @@ public interface IMediaControllerCallback extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaControllerCallback
-            public void onShuffleModeChangedRemoved(boolean z) {
+            public void onShuffleModeChangedRemoved(boolean z) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(Stub.DESCRIPTOR);
@@ -213,7 +214,7 @@ public interface IMediaControllerCallback extends IInterface {
             }
 
             @Override // android.support.v4.media.session.IMediaControllerCallback
-            public void onVolumeInfoChanged(ParcelableVolumeInfo parcelableVolumeInfo) {
+            public void onVolumeInfoChanged(ParcelableVolumeInfo parcelableVolumeInfo) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(Stub.DESCRIPTOR);
@@ -248,7 +249,7 @@ public interface IMediaControllerCallback extends IInterface {
         }
 
         @Override // android.os.Binder
-        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             if (i == 1598968902) {
                 parcel2.writeString(DESCRIPTOR);
                 return true;
@@ -312,29 +313,29 @@ public interface IMediaControllerCallback extends IInterface {
         }
     }
 
-    void onCaptioningEnabledChanged(boolean z);
+    void onCaptioningEnabledChanged(boolean z) throws RemoteException;
 
-    void onEvent(String str, Bundle bundle);
+    void onEvent(String str, Bundle bundle) throws RemoteException;
 
-    void onExtrasChanged(Bundle bundle);
+    void onExtrasChanged(Bundle bundle) throws RemoteException;
 
-    void onMetadataChanged(MediaMetadataCompat mediaMetadataCompat);
+    void onMetadataChanged(MediaMetadataCompat mediaMetadataCompat) throws RemoteException;
 
-    void onPlaybackStateChanged(PlaybackStateCompat playbackStateCompat);
+    void onPlaybackStateChanged(PlaybackStateCompat playbackStateCompat) throws RemoteException;
 
-    void onQueueChanged(List<MediaSessionCompat.QueueItem> list);
+    void onQueueChanged(List<MediaSessionCompat.QueueItem> list) throws RemoteException;
 
-    void onQueueTitleChanged(CharSequence charSequence);
+    void onQueueTitleChanged(CharSequence charSequence) throws RemoteException;
 
-    void onRepeatModeChanged(int i);
+    void onRepeatModeChanged(int i) throws RemoteException;
 
-    void onSessionDestroyed();
+    void onSessionDestroyed() throws RemoteException;
 
-    void onSessionReady();
+    void onSessionReady() throws RemoteException;
 
-    void onShuffleModeChanged(int i);
+    void onShuffleModeChanged(int i) throws RemoteException;
 
-    void onShuffleModeChangedRemoved(boolean z);
+    void onShuffleModeChangedRemoved(boolean z) throws RemoteException;
 
-    void onVolumeInfoChanged(ParcelableVolumeInfo parcelableVolumeInfo);
+    void onVolumeInfoChanged(ParcelableVolumeInfo parcelableVolumeInfo) throws RemoteException;
 }

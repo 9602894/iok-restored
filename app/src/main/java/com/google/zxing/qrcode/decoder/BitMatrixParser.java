@@ -19,7 +19,7 @@ final class BitMatrixParser {
     }
 
     private int copyBit(int i, int i2, int i3) {
-        return this.mirror ? this.bitMatrix.get(i2, i) : this.bitMatrix.get(i, i2) ? (i3 << 1) | 1 : i3 << 1;
+        return this.mirror ? (this.bitMatrix.get(i2, i) ? (i3 << 1) | 1 : i3 << 1) : (this.bitMatrix.get(i, i2) ? (i3 << 1) | 1 : i3 << 1);
     }
 
     public void mirror() {

@@ -83,7 +83,7 @@ public final class TeeAudioProcessor extends BaseAudioProcessor {
                 Log.w(TAG, "Error updating file size", e);
             }
             try {
-                randomAccessFile.close();
+                try { randomAccessFile.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             } finally {
                 this.randomAccessFile = null;
             }
@@ -122,7 +122,7 @@ public final class TeeAudioProcessor extends BaseAudioProcessor {
         public void flush(int i, int i2, int i3) {
             try {
                 reset();
-            } catch (IOException e) {
+            } catch (Exception e) {
                 Log.e(TAG, "Error resetting", e);
             }
             this.sampleRateHz = i;

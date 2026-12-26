@@ -9,6 +9,7 @@ import java.io.FileDescriptor;
 import java.util.Map;
 import tv.danmaku.ijk.media.player.misc.IMediaDataSource;
 import tv.danmaku.ijk.media.player.misc.ITrackInfo;
+import java.io.IOException;
 
 /* JADX INFO: loaded from: classes2.dex */
 public interface IMediaPlayer {
@@ -121,7 +122,7 @@ public interface IMediaPlayer {
 
     void setDataSource(FileDescriptor fileDescriptor) throws IOException;
 
-    void setDataSource(String str);
+    void setDataSource(String str) throws IOException;
 
     void setDataSource(IMediaDataSource iMediaDataSource);
 

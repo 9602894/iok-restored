@@ -96,120 +96,120 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
     public static long f3066O_0077;
 
     /* JADX INFO: renamed from: short, reason: not valid java name */
-    private static final short[] f7short;
+    private static short[] f7short;
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
-    public final LivePlayActivity f3067O_0001;
+    public LivePlayActivity f3067O_0001;
 
     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-    public final CustomRecyclerView f3068O_0002;
+    public CustomRecyclerView f3068O_0002;
 
     /* JADX INFO: renamed from: O_0003, reason: collision with root package name */
-    public final CustomRecyclerView f3069O_0003;
+    public CustomRecyclerView f3069O_0003;
 
     /* JADX INFO: renamed from: O_0006, reason: collision with root package name */
-    public final CustomRecyclerView f3070O_0006;
+    public CustomRecyclerView f3070O_0006;
 
     /* JADX INFO: renamed from: O_0005, reason: collision with root package name */
-    public final CustomRecyclerView f3071O_0005;
+    public CustomRecyclerView f3071O_0005;
 
     /* JADX INFO: renamed from: O_0009, reason: collision with root package name */
-    public final CustomRecyclerView f3072O_0009;
+    public CustomRecyclerView f3072O_0009;
 
     /* JADX INFO: renamed from: O_0008, reason: collision with root package name */
-    public final CustomRecyclerView f3073O_0008;
+    public CustomRecyclerView f3073O_0008;
 
     /* JADX INFO: renamed from: O_0010, reason: collision with root package name */
-    public final LinearLayout f3074O_0010;
+    public LinearLayout f3074O_0010;
 
     /* JADX INFO: renamed from: O_0007, reason: collision with root package name */
-    public final LinearLayout f3075O_0007;
+    public LinearLayout f3075O_0007;
 
     /* JADX INFO: renamed from: O_0012, reason: collision with root package name */
-    public final LinearLayout f3076O_0012;
+    public LinearLayout f3076O_0012;
 
     /* JADX INFO: renamed from: O_0014, reason: collision with root package name */
-    public final LinearLayout f3077O_0014;
+    public LinearLayout f3077O_0014;
 
     /* JADX INFO: renamed from: O_0013, reason: collision with root package name */
-    public final LinearLayout f3078O_0013;
+    public LinearLayout f3078O_0013;
 
     /* JADX INFO: renamed from: O_0004, reason: collision with root package name */
-    public final LinearLayout f3079O_0004;
+    public LinearLayout f3079O_0004;
 
     /* JADX INFO: renamed from: O_0011, reason: collision with root package name */
-    public final LinearLayout f3080O_0011;
+    public LinearLayout f3080O_0011;
 
     /* JADX INFO: renamed from: O_0015, reason: collision with root package name */
-    public final LinearLayout f3081O_0015;
+    public LinearLayout f3081O_0015;
 
     /* JADX INFO: renamed from: O_0016, reason: collision with root package name */
-    public final LinearLayout f3082O_0016;
+    public LinearLayout f3082O_0016;
 
     /* JADX INFO: renamed from: O_0017, reason: collision with root package name */
-    public final LinearLayout f3083O_0017;
+    public LinearLayout f3083O_0017;
 
     /* JADX INFO: renamed from: O_0022, reason: collision with root package name */
-    public final LinearLayout f3084O_0022;
+    public LinearLayout f3084O_0022;
 
     /* JADX INFO: renamed from: O_0018, reason: collision with root package name */
-    public final LinearLayout f3085O_0018;
+    public LinearLayout f3085O_0018;
 
     /* JADX INFO: renamed from: O_0021, reason: collision with root package name */
-    public final TextView f3086O_0021;
+    public TextView f3086O_0021;
 
     /* JADX INFO: renamed from: O_0019, reason: collision with root package name */
-    public final TextView f3087O_0019;
+    public TextView f3087O_0019;
 
     /* JADX INFO: renamed from: O_0020, reason: collision with root package name */
-    public final TextView f3088O_0020;
+    public TextView f3088O_0020;
 
     /* JADX INFO: renamed from: O_0025, reason: collision with root package name */
-    public final PopupWindow f3089O_0025;
+    public PopupWindow f3089O_0025;
 
     /* JADX INFO: renamed from: O_0031, reason: collision with root package name */
     public O_0084 f3090O_0031;
-    public final EditText O_0040;
+    public EditText O_0040;
 
     /* JADX INFO: renamed from: O_0026, reason: collision with root package name */
-    public final TextView f3091O_0026;
+    public TextView f3091O_0026;
 
     /* JADX INFO: renamed from: O_0028, reason: collision with root package name */
-    public final O_0113 f3092O_0028;
-    public final p_0037.O_0017 O_0029;
+    public O_0113 f3092O_0028;
+    public p_0037.O_0017 O_0029;
 
     /* JADX INFO: renamed from: O_0030, reason: collision with root package name */
-    public final p_0037.O_0021 f3093O_0030;
+    public p_0037.O_0021 f3093O_0030;
 
     /* JADX INFO: renamed from: O_0038, reason: collision with root package name */
-    public final p_0037.O_0025 f3094O_0038;
+    public p_0037.O_0025 f3094O_0038;
 
     /* JADX INFO: renamed from: O_0041, reason: collision with root package name */
-    public final p_0037.O_0030 f3095O_0041;
+    public p_0037.O_0030 f3095O_0041;
 
     /* JADX INFO: renamed from: O_0055, reason: collision with root package name */
-    public final p_0037.O_0026 f3096O_0055;
+    public p_0037.O_0026 f3096O_0055;
 
     /* JADX INFO: renamed from: O_0043, reason: collision with root package name */
     public p_0033.O_0009 f3097O_0043;
 
     /* JADX INFO: renamed from: O_0032, reason: collision with root package name */
-    public final Handler f3098O_0032;
+    public Handler f3098O_0032;
 
     /* JADX INFO: renamed from: O_0035, reason: collision with root package name */
-    public final View f3099O_0035;
+    public View f3099O_0035;
 
     /* JADX INFO: renamed from: O_0053, reason: collision with root package name */
-    public final long f3100O_0053;
+    public long f3100O_0053;
 
     /* JADX INFO: renamed from: O_0050, reason: collision with root package name */
     public TextView f3101O_0050;
 
     /* JADX INFO: renamed from: O_0061, reason: collision with root package name */
-    public final LinearLayout f3102O_0061;
+    public LinearLayout f3102O_0061;
 
     /* JADX INFO: renamed from: O_0083, reason: collision with root package name */
-    public final p_0023.O_0006 f3103O_0083;
+    public p_0023.O_0006 f3103O_0083;
 
     /* JADX INFO: renamed from: O_0045, reason: collision with root package name */
     public long f3104O_0045;
@@ -218,22 +218,22 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
     public boolean f3105O_0086;
 
     /* JADX INFO: renamed from: O_0057, reason: collision with root package name */
-    public final O_0010 f3106O_0057;
+    public O_0010 f3106O_0057;
 
     /* JADX INFO: renamed from: O_0070, reason: collision with root package name */
-    public final O_0010 f3107O_0070;
+    public O_0010 f3107O_0070;
 
     /* JADX INFO: renamed from: O_0084, reason: collision with root package name */
-    public final O_0010 f3108O_0084;
+    public O_0010 f3108O_0084;
 
     /* JADX INFO: renamed from: O_0075, reason: collision with root package name */
-    public final O_0010 f3109O_0075;
+    public O_0010 f3109O_0075;
 
     /* JADX INFO: renamed from: O_0051, reason: collision with root package name */
-    public final O_0010 f3110O_0051;
+    public O_0010 f3110O_0051;
 
     /* JADX INFO: renamed from: O_0071, reason: collision with root package name */
-    public final O_0010 f3111O_0071;
+    public O_0010 f3111O_0071;
 
     /* JADX WARN: Code duplicated, block: B:62:0x00ba A[SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:64:0x00b6 A[SYNTHETIC] */
@@ -1971,7 +1971,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
         boolean z;
         String str2;
         String str3;
-        String str4;
+        String str4 = null;
         String str5;
         ArrayList arrayList = null;
         p_0033.O_0005 o_0005 = null;
@@ -2247,7 +2247,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
     /* JADX WARN: Code duplicated, block: B:28:0x0055 A[SYNTHETIC] */
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0006. Please report as an issue. */
     public static void O_0031(View view, int i) {
-        String str;
+        String str = null;
         int iM552 = C0015.m552("ۢۢ۠");
         while (true) {
             switch (iM552) {
@@ -3067,7 +3067,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
     }
 
     public final void O_0008() {
-        String str;
+        String str = null;
         int iM552 = C0015.m552("ۦۥۡ");
         Handler handler = null;
         O_0010 o_0010 = null;
@@ -3840,7 +3840,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
     /* JADX WARN: Code duplicated, block: B:90:0x012e A[SYNTHETIC] */
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     public final void O_0011(int i, int i2, int i3) {
-        String str;
+        String str = null;
         String str2;
         String str3;
         LivePlayActivity livePlayActivity;
@@ -4002,7 +4002,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
         String str3;
         String str4;
         String str5;
-        String str6;
+        String str6 = null;
         String strM627;
         ArrayList arrayListO_0013 = null;
         p_0033.O_0009 o_00092 = null;
@@ -4333,7 +4333,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
         LinearLayout linearLayout;
         LinearLayout linearLayout2;
         int i3;
-        String str6;
+        String str6 = null;
         int i4;
         String str7;
         boolean z3;
@@ -6778,7 +6778,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0006. Please report as an issue. */
     @Override // android.view.View.OnFocusChangeListener
     public final void onFocusChange(View view, boolean z) {
-        String str;
+        String str = null;
         int iM552 = C0015.m552("۟ۧۡ");
         while (true) {
             switch (iM552) {

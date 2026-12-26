@@ -169,7 +169,7 @@ public final class DashMediaSource extends BaseMediaSource {
                 i++;
                 periodDurationUs = this.manifest.getPeriodDurationUs(i);
             }
-            Period period = this.manifest.getPeriod(i);
+            androidx.media3.exoplayer.dash.manifest.Period period = this.manifest.getPeriod(i);
             int adaptationSetIndex = period.getAdaptationSetIndex(2);
             return (adaptationSetIndex == -1 || (index = period.adaptationSets.get(adaptationSetIndex).representations.get(0).getIndex()) == null || index.getSegmentCount(periodDurationUs) == 0) ? j2 : (index.getTimeUs(index.getSegmentNum(j3, periodDurationUs)) + j2) - j3;
         }
@@ -426,11 +426,6 @@ public final class DashMediaSource extends BaseMediaSource {
         private UtcTimestampCallback() {
         }
 
-        // androidx.media3.exoplayer.upstream.Loader.Callback
-        public final /* synthetic */ void onLoadStarted(Loader.Loadable loadable, long j, long j2, int i) {
-            O_0007.O_0001(this, loadable, j, j2, i);
-        }
-
         @Override // androidx.media3.exoplayer.upstream.Loader.Callback
         public void onLoadCanceled(ParsingLoadable<Long> parsingLoadable, long j, long j2, boolean z) {
             DashMediaSource.this.onLoadCanceled(parsingLoadable, j, j2);
@@ -454,7 +449,7 @@ public final class DashMediaSource extends BaseMediaSource {
         /* JADX WARN: Can't rename method to resolve collision */
         @Override // androidx.media3.exoplayer.upstream.ParsingLoadable.Parser
         public Long parse(Uri uri, InputStream inputStream) {
-            return Long.valueOf(Util.parseXsDateTime(new BufferedReader(new InputStreamReader(inputStream)).readLine()));
+            try { return Long.valueOf(Util.parseXsDateTime(new BufferedReader(new InputStreamReader(inputStream)).readLine())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -744,7 +739,7 @@ public final class DashMediaSource extends BaseMediaSource {
     /* JADX WARN: Code duplicated, block: B:62:0x00d4  */
     /* JADX WARN: Code duplicated, block: B:65:0x00db  */
     private void updateLiveConfiguration(long j, long j2) {
-        long j3;
+        long j3 = 0;
         long jMin;
         long jUsToMs;
         long j4;
@@ -1024,7 +1019,7 @@ public final class DashMediaSource extends BaseMediaSource {
 
     @Override // androidx.media3.exoplayer.source.MediaSource
     public void maybeThrowSourceInfoRefreshError() {
-        this.manifestLoadErrorThrower.maybeThrowError();
+        try { this.manifestLoadErrorThrower.maybeThrowError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void onDashManifestPublishTimeExpired(long j) {
@@ -1260,20 +1255,16 @@ public final class DashMediaSource extends BaseMediaSource {
         this.refreshManifestRunnable = new Runnable() { // from class: androidx.media3.exoplayer.dash.O_0006
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ DashMediaSource f2547O_0002;
 
-            {
-                this.f2547O_0002 = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 switch (i) {
                     case 0:
-                        this.f2547O_0002.startLoadingManifest();
+                        DashMediaSource.this.startLoadingManifest();
                         break;
                     default:
-                        this.f2547O_0002.lambda$new$0();
+                        DashMediaSource.this.lambda$new$0();
                         break;
                 }
             }
@@ -1282,20 +1273,16 @@ public final class DashMediaSource extends BaseMediaSource {
         this.simulateManifestRefreshRunnable = new Runnable() { // from class: androidx.media3.exoplayer.dash.O_0006
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ DashMediaSource f2547O_0002;
 
-            {
-                this.f2547O_0002 = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 switch (i2) {
                     case 0:
-                        this.f2547O_0002.startLoadingManifest();
+                        DashMediaSource.this.startLoadingManifest();
                         break;
                     default:
-                        this.f2547O_0002.lambda$new$0();
+                        DashMediaSource.this.lambda$new$0();
                         break;
                 }
             }

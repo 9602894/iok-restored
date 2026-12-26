@@ -192,7 +192,8 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
                 return;
             }
             try {
-                int version = VersionTable.getVersion(this.databaseProvider.getReadableDatabase(), 0, this.name);
+                int version = 0;
+                try { version = VersionTable.getVersion(this.databaseProvider.getReadableDatabase(), 0, this.name); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 if (version != 3) {
                     SQLiteDatabase writableDatabase = this.databaseProvider.getWritableDatabase();
                     writableDatabase.beginTransactionNonExclusive();
@@ -209,12 +210,12 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
                         writableDatabase.endTransaction();
                     } catch (Throwable th) {
                         writableDatabase.endTransaction();
-                        throw th;
+                        try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 }
                 this.initialized = true;
             } catch (SQLException e) {
-                throw new DatabaseIOException(e);
+                try { throw new DatabaseIOException(e); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }
@@ -354,7 +355,6 @@ public final class DefaultDownloadIndex implements WritableDownloadIndex {
         } catch (SQLiteException e) {
             throw new DatabaseIOException(e);
         }
-        throw new DatabaseIOException(e);
     }
 
     @Override // androidx.media3.exoplayer.offline.DownloadIndex

@@ -19,7 +19,7 @@ public abstract class O_0008 extends O_0009 {
     @Override // p_0095.O_0009, p_0087.O_0004
     public final void O_0006(String str, O_0017 o_0017, p_0104.O_0002 o_0002, p_0104.O_0003 o_0003) {
         if (this.f1981O_0009 == null) {
-            O_0017(str, o_0017, o_0002, o_0003);
+            try { O_0017(str, o_0017, o_0002, o_0003); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
             O_0016(str, o_0017, o_0002, o_0003);
         }
@@ -42,7 +42,19 @@ public abstract class O_0008 extends O_0009 {
     }
 
     @Override // p_0095.O_0009, p_0095.O_0001, org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
-    public void doStart() throws Throwable {
+    public void doStart() throws Exception {
+        try {
+            doStartImpl();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Exception e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void doStartImpl() throws Throwable {
         ThreadLocal threadLocal = f1980O_0010;
         try {
             O_0008 o_0008 = (O_0008) threadLocal.get();

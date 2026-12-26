@@ -49,7 +49,7 @@ public final class JpegExtractor implements Extractor {
 
     @Override // androidx.media3.extractor.Extractor
     public int read(ExtractorInput extractorInput, PositionHolder positionHolder) {
-        return this.extractor.read(extractorInput, positionHolder);
+        try { return this.extractor.read(extractorInput, positionHolder); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.extractor.Extractor

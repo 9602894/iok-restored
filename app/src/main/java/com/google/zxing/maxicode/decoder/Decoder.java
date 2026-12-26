@@ -40,7 +40,7 @@ public final class Decoder {
     }
 
     public DecoderResult decode(BitMatrix bitMatrix) {
-        return decode(bitMatrix, null);
+        try { return decode(bitMatrix, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public DecoderResult decode(BitMatrix bitMatrix, Map<DecodeHintType, ?> map) throws ChecksumException, FormatException {

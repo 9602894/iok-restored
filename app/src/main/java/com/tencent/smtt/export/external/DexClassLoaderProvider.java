@@ -43,7 +43,7 @@ public class DexClassLoaderProvider extends DexClassLoader {
 
         @Override // dalvik.system.BaseDexClassLoader, java.lang.ClassLoader
         public Class<?> findClass(String str) {
-            return super.findClass(str);
+            try { return super.findClass(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // dalvik.system.BaseDexClassLoader, java.lang.ClassLoader
@@ -68,7 +68,7 @@ public class DexClassLoaderProvider extends DexClassLoader {
 
         @Override // java.lang.ClassLoader
         public Class<?> loadClass(String str, boolean z) {
-            return super.loadClass(str, z);
+            try { return super.loadClass(str, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -218,7 +218,7 @@ public class DexClassLoaderProvider extends DexClassLoader {
 
     @Override // dalvik.system.BaseDexClassLoader, java.lang.ClassLoader
     public Class<?> findClass(String str) {
-        return useSelfClassloader() ? super.findClass(str) : this.mClassLoader.findClass(str);
+        try { return useSelfClassloader() ? super.findClass(str) : this.mClassLoader.findClass(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // dalvik.system.BaseDexClassLoader, java.lang.ClassLoader
@@ -261,12 +261,12 @@ public class DexClassLoaderProvider extends DexClassLoader {
 
     @Override // java.lang.ClassLoader
     public Enumeration<URL> getResources(String str) {
-        return useSelfClassloader() ? super.getResources(str) : this.mClassLoader.getResources(str);
+        try { return useSelfClassloader() ? super.getResources(str) : this.mClassLoader.getResources(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.lang.ClassLoader
     public Class<?> loadClass(String str) {
-        return useSelfClassloader() ? super.loadClass(str) : this.mClassLoader.loadClass(str);
+        try { return useSelfClassloader() ? super.loadClass(str) : this.mClassLoader.loadClass(str); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.lang.ClassLoader
@@ -303,6 +303,6 @@ public class DexClassLoaderProvider extends DexClassLoader {
 
     @Override // java.lang.ClassLoader
     public Class<?> loadClass(String str, boolean z) {
-        return useSelfClassloader() ? super.loadClass(str, z) : this.mClassLoader.loadClass(str, z);
+        try { return useSelfClassloader() ? super.loadClass(str, z) : this.mClassLoader.loadClass(str, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

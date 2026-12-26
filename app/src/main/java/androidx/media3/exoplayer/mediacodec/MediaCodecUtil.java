@@ -328,7 +328,7 @@ public final class MediaCodecUtil {
             map.put(codecKey, o_0027CopyOf);
             return o_0027CopyOf;
         } catch (Throwable th) {
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -399,10 +399,10 @@ public final class MediaCodecUtil {
                                                 i2 = codecCount;
                                                 str = name;
                                                 if (Build.VERSION.SDK_INT <= 23 || arrayList.isEmpty()) {
-                                                    Log.e2(TAG, "Failed to query codec " + str + " (" + codecMimeType + ")");
+                                                    Log.e(TAG, "Failed to query codec " + str + " (" + codecMimeType + ")");
                                                     throw e2;
                                                 }
-                                                Log.e2(TAG, "Skipping codec " + str + " (failed to query capabilities)");
+                                                Log.e(TAG, "Skipping codec " + str + " (failed to query capabilities)");
                                                 i3 = i + 1;
                                                 codecKey2 = codecKey;
                                                 codecCount = i2;
@@ -425,7 +425,7 @@ public final class MediaCodecUtil {
                                                 } catch (Exception e3) {
                                                     if (Build.VERSION.SDK_INT <= 23) {
                                                     }
-                                                    Log.e3(TAG, "Failed to query codec " + str + " (" + codecMimeType + ")");
+                                                    Log.e(TAG, "Failed to query codec " + str + " (" + codecMimeType + ")");
                                                     throw e3;
                                                 }
                                             } catch (Exception e4) {
@@ -600,7 +600,7 @@ public final class MediaCodecUtil {
     public static /* synthetic */ int lambda$getDecoderInfosSortedByFullFormatSupport$1(Format format, MediaCodecInfo mediaCodecInfo) {
         try {
             return mediaCodecInfo.isFormatSupported(format) ? 1 : 0;
-        } catch (DecoderQueryException unused) {
+        } catch (Exception unused) {
             return -1;
         }
     }
@@ -646,7 +646,7 @@ public final class MediaCodecUtil {
     public static void warmDecoderInfoCache(String str, boolean z, boolean z2) {
         try {
             getDecoderInfos(str, z, z2);
-        } catch (DecoderQueryException e) {
+        } catch (Exception e) {
             Log.e(TAG, "Codec warming failed", e);
         }
     }

@@ -165,9 +165,10 @@ public final class O_0015 {
 
     public final boolean O_0009() {
         p_0024.O_0008 o_0008;
-        boolean z = O_0008() > 0;
+        boolean z = false;
+        try { z = O_0008() > 0; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         while (!O_0003() && (o_0008 = this.f4346O_0009) != null && ((p_0024.O_0001) o_0008).O_0020() > 0 && !this.f4353O_0004.O_0021()) {
-            z |= O_0008() > 0;
+            try { z |= O_0008() > 0; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return z;
     }
@@ -215,7 +216,7 @@ public final class O_0015 {
     	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
      */
     public final int O_0008() throws IOException {
-        IOException iOException;
+        IOException iOException = null;
         int iO_0001;
         int i;
         int i2;
@@ -224,7 +225,7 @@ public final class O_0015 {
         Object r8 = null;
         int i3;
         int i4;
-        long j;
+        long j = 0;
         long j2;
         int i5;
         int i6;
@@ -256,7 +257,7 @@ public final class O_0015 {
                         try {
                             ((p_0034.O_0005) o_0006).O_0006("filled {}/{}", Integer.valueOf(iO_0001), Integer.valueOf(((p_0024.O_0001) this.f4346O_0009).O_0020()));
                             iOException = null;
-                        } catch (IOException e) {
+                        } catch (Exception e) {
                             ((p_0034.O_0005) o_0006).O_0003(toString(), e);
                         }
                     } catch (IOException e2) {
@@ -276,7 +277,7 @@ public final class O_0015 {
                                     p_0024.O_0001 o_00013 = (p_0024.O_0001) o_0008O_0005;
                                     this.f4358O_0022 += (long) o_00013.O_0020();
                                     o_0025.O_0053(o_00013);
-                                    r10.O_0002(o_00013);
+                                    try { r10.O_0002(o_00013); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                                 } catch (O_0005 e3) {
                                 }
                             }
@@ -296,18 +297,14 @@ public final class O_0015 {
                                 this.f4354O_0011 = 0;
                             }
                             if (iOException != null) {
-                                throw iOException;
+                                throw iOException = null;
                             }
                             if (O_0003() || O_0006()) {
                                 return -1;
                             }
                             throw new p_0024.O_0017();
                         }
-                        i = 0;
-                        O_0005 o_0005 = e;
-                        this.f4352O_0013 = false;
-                        this.f4354O_0011 = 7;
-                        throw o_0005;
+                        return 0;
                     }
                     i = 1;
                     iO_0020 = ((p_0024.O_0001) this.f4346O_0009).O_0020();
@@ -357,7 +354,7 @@ public final class O_0015 {
                                             try {
                                                 this.f4351O_0014 = ((p_0024.O_0010) ((HashMap) O_0019.f4381O_0001.f232O_0002).get(o_0020)) == null ? -1 : 0;
                                                 this.f4354O_0011 = -12;
-                                            } catch (O_0005 e4) {
+                                            } catch (Exception e4) {
                                             }
                                         } else if (b2 < 32 && b2 >= 0) {
                                             throw new O_0005(TbsListener.ErrorCode.INFO_CODE_BASE);
@@ -521,7 +518,7 @@ public final class O_0015 {
                                                         b = b2;
                                                         if (iO_0017 == 5) {
                                                             var r7 = O_0013.f4329O_0005;
-                                                            o_0004 = r7.O_0018(o_0004);
+                                                            o_0004 = (p_0024.O_0001) r7.O_0018(o_0004);
                                                             if (2 == r7.O_0017(o_0004)) {
                                                                 this.f4357O_0017 = -2L;
                                                                 o_0004 = o_0004;
@@ -594,7 +591,7 @@ public final class O_0015 {
                                                     i2 = i12;
                                                     r8 = o_0004;
                                                 }
-                                                r10.O_0020(o_0008O_00184, r8);
+                                                r10.O_0020(o_0008O_00184, (p_0024.O_0008) r8);
                                                 o_0020.O_0038(o_0020.O_0018());
                                                 o_00202.O_0038(o_00202.O_0018());
                                                 this.f4350O_0012 = null;
@@ -624,7 +621,7 @@ public final class O_0015 {
                                                             if (o_0001.O_0008(o_0001.f1710O_0003) == 10) {
                                                                 this.f4355O_0015 = this.f4346O_0009.get();
                                                             }
-                                                        } catch (O_0005 e6) {
+                                                        } catch (Exception e6) {
                                                         }
                                                         break;
                                                     }
@@ -856,10 +853,6 @@ public final class O_0015 {
                             i = i;
                             i8 = 1;
                         }
-                        O_0005 o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1 = e;
-                        this.f4352O_0013 = false;
-                        this.f4354O_0011 = 7;
-                        throw o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1;
                     }
                 }
                 int i19 = this.f4351O_0014;
@@ -1062,6 +1055,7 @@ public final class O_0015 {
             }
         } catch (O_0005 e15) {
         }
+        return 0;
     }
 
     public final void O_0010() {

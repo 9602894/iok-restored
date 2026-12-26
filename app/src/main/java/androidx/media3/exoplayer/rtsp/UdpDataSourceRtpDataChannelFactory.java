@@ -26,7 +26,7 @@ final class UdpDataSourceRtpDataChannelFactory implements RtpDataChannel.Factory
             }
             udpDataSourceRtpDataChannel2.setRtcpChannel(udpDataSourceRtpDataChannel);
             return udpDataSourceRtpDataChannel2;
-        } catch (IOException e) {
+        } catch (Exception e) {
             DataSourceUtil.closeQuietly(udpDataSourceRtpDataChannel);
             DataSourceUtil.closeQuietly(udpDataSourceRtpDataChannel2);
             throw e;

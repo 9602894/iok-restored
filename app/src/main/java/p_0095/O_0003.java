@@ -88,8 +88,8 @@ public abstract class O_0003 extends O_0008 implements O_0018 {
 
     @Override // p_0095.O_0008
     public final void O_0016(String str, O_0017 o_0017, p_0104.O_0002 o_0002, p_0104.O_0003 o_0003) {
-        int size;
-        Object obj;
+        int size = 0;
+        Object obj = null;
         p_0065.O_0006 o_0006 = o_0017.f1914O_0010;
         boolean z = o_0017.f1912O_0009;
         o_0017.f1912O_0009 = false;
@@ -124,7 +124,7 @@ public abstract class O_0003 extends O_0008 implements O_0018 {
                     }
                 }
             }
-        } catch (org.eclipse.jetty.http.O_0005 e) {
+        } catch (Exception e) {
             ((p_0034.O_0005) f1963O_0025).O_0005(e);
             o_0017.f1916O_0012 = true;
             o_0003.O_0003(e.getStatus(), e.getReason());
@@ -414,11 +414,23 @@ public abstract class O_0003 extends O_0008 implements O_0018 {
                 O_0018(obj, str3);
             }
         }
-        super.doStart();
+        try { super.doStart(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0095.O_0008, p_0095.O_0009, p_0095.O_0001, org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
-    public final void doStart() throws Throwable {
+    public final void doStart() throws Exception {
+        try {
+            doStartImpl();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Exception e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void doStartImpl() throws Throwable {
         int i;
         this.f1978O_0020 = 0;
         String str = this.f1969O_0004;

@@ -291,7 +291,7 @@ public final class ObuParser {
         public static SequenceHeader parse(Obu obu) {
             try {
                 return new SequenceHeader(obu);
-            } catch (NotYetImplementedException unused) {
+            } catch (Exception unused) {
                 return null;
             }
         }

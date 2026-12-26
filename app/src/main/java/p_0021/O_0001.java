@@ -45,4 +45,9 @@ public final class O_0001 implements O_0021 {
         }
         return new O_0018(o_0012, new com.bumptech.glide.load.data.O_0014(o_0012, ((Integer) o_0013.O_0003(f547O_0002)).intValue()));
     }
+
+    @Override // p_0018.O_0021
+    public final boolean O_0001(Object obj) {
+        return obj instanceof O_0012;
+    }
 }

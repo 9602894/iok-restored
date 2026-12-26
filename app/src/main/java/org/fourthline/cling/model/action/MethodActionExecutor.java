@@ -88,7 +88,7 @@ public class MethodActionExecutor extends AbstractActionExecutor {
     @Override // org.fourthline.cling.model.action.AbstractActionExecutor
     public void execute(ActionInvocation<LocalService> actionInvocation, Object obj) throws Exception {
         Object objO_0031;
-        boolean z;
+        boolean z = false;
         ActionArgument<LocalService>[] outputArguments;
         Object[] objArrCreateInputArgumentValues = createInputArgumentValues(actionInvocation, this.method);
         if (!actionInvocation.getAction().hasOutputArguments()) {

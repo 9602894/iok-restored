@@ -256,7 +256,7 @@ public class KeyTrigger extends Key {
     /* JADX WARN: Code duplicated, block: B:58:0x00df  */
     public void conditionallyFire(float f, View view) {
         boolean z;
-        boolean z2;
+        boolean z2 = false;
         boolean z3;
         float f2;
         float f3;

@@ -6,6 +6,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import javax.annotation.CheckForNull;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class O_0029 implements O_0088 {
@@ -102,7 +103,7 @@ public abstract class O_0029 implements O_0088 {
     @CanIgnoreReturnValue
     public boolean putAll(O_0088 o_0088) {
         boolean zPut = false;
-        for (Map.Entry entry : (Entry) o_0088.entries()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) o_0088.entries()) {
             zPut |= put(entry.getKey(), entry.getValue());
         }
         return zPut;

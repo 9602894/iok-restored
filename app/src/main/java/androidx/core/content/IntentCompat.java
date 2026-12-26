@@ -77,7 +77,7 @@ public final class IntentCompat {
     @Nullable
     @SuppressLint({"ConcreteCollection", "NullableCollection"})
     public static <T> ArrayList<T> getParcelableArrayListExtra(@NonNull Intent intent, @Nullable String str, @NonNull Class<? extends T> cls) {
-        return Build.VERSION.SDK_INT >= 34 ? Api33Impl.getParcelableArrayListExtra(intent, str, cls) : intent.getParcelableArrayListExtra(str);
+        return Build.VERSION.SDK_INT >= 34 ? Api33Impl.getParcelableArrayListExtra(intent, str, cls) : (ArrayList<T>) intent.getParcelableArrayListExtra(str);
     }
 
     @Nullable

@@ -50,6 +50,7 @@ public class g {
             e2.printStackTrace();
             str2 = "rsaKey exception #1: " + e2;
         }
+        return null;
     }
 
     /* JADX WARN: Code duplicated, block: B:26:0x0052 A[Catch: all -> 0x0057, LOOP:0: B:24:0x004b->B:26:0x0052, LOOP_END, TryCatch #1 {all -> 0x0057, blocks: (B:23:0x0049, B:24:0x004b, B:26:0x0052, B:30:0x005e, B:32:0x006d), top: B:46:0x0049 }] */
@@ -57,93 +58,41 @@ public class g {
     /* JADX WARN: Code duplicated, block: B:32:0x006d A[Catch: all -> 0x0057, TRY_LEAVE, TryCatch #1 {all -> 0x0057, blocks: (B:23:0x0049, B:24:0x004b, B:26:0x0052, B:30:0x005e, B:32:0x006d), top: B:46:0x0049 }] */
     /* JADX WARN: Code duplicated, block: B:50:0x005c A[EDGE_INSN: B:50:0x005c->B:29:0x005c BREAK  A[LOOP:0: B:24:0x004b->B:26:0x0052], SYNTHETIC] */
     private static String a(HttpURLConnection httpURLConnection, a aVar, boolean z) {
-        ByteArrayOutputStream byteArrayOutputStream;
-        ByteArrayOutputStream byteArrayOutputStream2;
-        String str;
-        InputStream inflaterInputStream;
-        byte[] bArr;
-        int i;
-        String str2;
         InputStream inputStream = null;
+        ByteArrayOutputStream byteArrayOutputStream = null;
         try {
             int responseCode = httpURLConnection.getResponseCode();
             if (aVar != null) {
                 aVar.a(responseCode);
             }
-            if (responseCode == 200) {
-                InputStream inputStream2 = httpURLConnection.getInputStream();
-                String contentEncoding = httpURLConnection.getContentEncoding();
-                try {
-                    try {
-                        if (contentEncoding == null || !contentEncoding.equalsIgnoreCase("gzip")) {
-                            if (contentEncoding == null || !contentEncoding.equalsIgnoreCase("deflate")) {
-                                byteArrayOutputStream2 = new ByteArrayOutputStream();
-                                bArr = new byte[128];
-                                while (true) {
-                                    i = inputStream2.read(bArr);
-                                    if (i != -1) {
-                                        break;
-                                    }
-                                    byteArrayOutputStream2.write(bArr, 0, i);
-                                }
-                                if (z) {
-                                    str2 = new String(byteArrayOutputStream2.toByteArray(), "utf-8");
-                                } else {
-                                    str2 = new String(h.a().c(byteArrayOutputStream2.toByteArray()));
-                                }
-                                String str3 = str2;
-                                inputStream = inputStream2;
-                                str = str3;
-                            } else {
-                                inflaterInputStream = new InflaterInputStream(inputStream2, new Inflater(true));
-                            }
-                            try {
-                                th.printStackTrace();
-                                TbsLog.e("HttpUtil", "httpPost exception: " + th);
-                                return "[HttpError] " + th.getMessage();
-                            } finally {
-                                a(inputStream);
-                                a(byteArrayOutputStream);
-                            }
-                        }
-                        inflaterInputStream = new GZIPInputStream(inputStream2);
-                        bArr = new byte[128];
-                        while (true) {
-                            i = inputStream2.read(bArr);
-                            if (i != -1) {
-                                break;
-                                break;
-                            }
-                            byteArrayOutputStream2.write(bArr, 0, i);
-                        }
-                        if (z) {
-                            str2 = new String(byteArrayOutputStream2.toByteArray(), "utf-8");
-                        } else {
-                            str2 = new String(h.a().c(byteArrayOutputStream2.toByteArray()));
-                        }
-                        String str4 = str2;
-                        inputStream = inputStream2;
-                        str = str4;
-                    } catch (Throwable th) {
-                        inputStream = inputStream2;
-                        byteArrayOutputStream = byteArrayOutputStream2;
-                        
-                    }
-                    byteArrayOutputStream2 = new ByteArrayOutputStream();
-                } catch (Throwable th2) {
-                    inputStream = inputStream2;
-                    byteArrayOutputStream = null;
-                }
-                inputStream2 = inflaterInputStream;
-            } else {
-                byteArrayOutputStream2 = null;
-                str = null;
+            if (responseCode != 200) {
+                return null;
             }
+            inputStream = httpURLConnection.getInputStream();
+            String contentEncoding = httpURLConnection.getContentEncoding();
+            if (contentEncoding != null && contentEncoding.equalsIgnoreCase("gzip")) {
+                inputStream = new GZIPInputStream(inputStream);
+            } else if (contentEncoding != null && contentEncoding.equalsIgnoreCase("deflate")) {
+                inputStream = new InflaterInputStream(inputStream, new Inflater(true));
+            }
+            byteArrayOutputStream = new ByteArrayOutputStream();
+            byte[] bArr = new byte[128];
+            while (true) {
+                int i = inputStream.read(bArr);
+                if (i == -1) {
+                    break;
+                }
+                byteArrayOutputStream.write(bArr, 0, i);
+            }
+            return z ? new String(byteArrayOutputStream.toByteArray(), "utf-8")
+                    : new String(h.a().c(byteArrayOutputStream.toByteArray()));
+        } catch (Throwable th) {
+            th.printStackTrace();
+            TbsLog.e("HttpUtil", "httpPost exception: " + th);
+            return "[HttpError] " + th.getMessage();
+        } finally {
             a(inputStream);
-            a(byteArrayOutputStream2);
-            return str;
-        } catch (Throwable th3) {
-            byteArrayOutputStream = null;
+            a(byteArrayOutputStream);
         }
     }
 
@@ -169,6 +118,7 @@ public class g {
             }
         } catch (Exception e2) {
         }
+        return httpURLConnection;
     }
 
     private static void a(Closeable closeable) {

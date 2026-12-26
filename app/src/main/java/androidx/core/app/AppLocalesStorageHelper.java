@@ -63,7 +63,7 @@ public class AppLocalesStorageHelper {
                         } catch (IOException unused2) {
                         }
                     }
-                    throw th;
+                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             } catch (FileNotFoundException unused3) {
                 Log.w(TAG, "Storing App Locales : FileNotFoundException: Cannot open file androidx.appcompat.app.AppCompatDelegate.application_locales_record_file for writing ");
@@ -118,7 +118,7 @@ public class AppLocalesStorageHelper {
                         } catch (IOException unused3) {
                         }
                     }
-                    throw th;
+                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             } catch (FileNotFoundException unused4) {
                 return "";

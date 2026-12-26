@@ -42,4 +42,8 @@ public final class O_0005 implements O_0019, O_0010 {
                 return new O_0016(this.f483O_0002, 1);
         }
     }
+
+    @Override // p_0018.O_0010
+    public final void O_0003(Object obj) {
+    }
 }

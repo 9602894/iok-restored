@@ -159,11 +159,6 @@ public class O_0009 {
     }
 
     public String toString() {
-        return new kotlin.jvm.internal.O_0004(this) { // from class: kotlinx.coroutines.internal.O_0005
-            @Override // kotlin.jvm.internal.O_0004, kotlin.jvm.internal.O_0013
-            public Object get() {
-                return this.receiver.getClass().getSimpleName();
-            }
-        } + '@' + O_0026.O_0003(this);
+        return getClass().getSimpleName() + '@' + O_0026.O_0003(this);
     }
 }

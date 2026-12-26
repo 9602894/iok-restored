@@ -44,7 +44,7 @@ public final class ScatterMap$MapWrapper$keys$1<K, V> implements Set<K>, O_0001 
         if (elements.isEmpty()) {
             return true;
         }
-        Iterator<T> it = elements.iterator();
+        Iterator<?> it = elements.iterator();
         while (it.hasNext()) {
             if (!scatterMap.containsKey((K) it.next())) {
                 return false;
@@ -55,6 +55,11 @@ public final class ScatterMap$MapWrapper$keys$1<K, V> implements Set<K>, O_0001 
 
     public int getSize() {
         return this.this$0._size;
+    }
+
+    @Override
+    public int size() {
+        return getSize();
     }
 
     @Override // java.util.Set, java.util.Collection

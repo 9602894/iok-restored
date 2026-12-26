@@ -118,7 +118,7 @@ public class FontResourcesParserCompat {
     }
 
     @Nullable
-    public static FamilyResourceEntry parse(@NonNull XmlPullParser xmlPullParser, @NonNull Resources resources) {
+    public static FamilyResourceEntry parse(@NonNull XmlPullParser xmlPullParser, @NonNull Resources resources) throws XmlPullParserException, IOException {
         int next;
         do {
             next = xmlPullParser.next();

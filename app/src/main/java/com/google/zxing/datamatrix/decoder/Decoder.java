@@ -30,7 +30,7 @@ public final class Decoder {
     }
 
     public DecoderResult decode(boolean[][] zArr) {
-        return decode(BitMatrix.parse(zArr));
+        try { return decode(BitMatrix.parse(zArr)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public DecoderResult decode(BitMatrix bitMatrix) throws FormatException {
@@ -47,7 +47,7 @@ public final class Decoder {
             DataBlock dataBlock2 = dataBlocks[i];
             byte[] codewords = dataBlock2.getCodewords();
             int numDataCodewords2 = dataBlock2.getNumDataCodewords();
-            iCorrectErrors += correctErrors(codewords, numDataCodewords2);
+            try { iCorrectErrors += correctErrors(codewords, numDataCodewords2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             for (int i2 = 0; i2 < numDataCodewords2; i2++) {
                 bArr[(i2 * length) + i] = codewords[i2];
             }

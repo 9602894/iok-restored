@@ -1,6 +1,5 @@
 package android.support.v4.media;
 
-import p_0021.O_0003;
 import android.media.browse.MediaBrowser;
 import android.os.Parcel;
 import androidx.annotation.NonNull;
@@ -48,6 +47,6 @@ class MediaBrowserCompatApi23 {
     }
 
     public static void getItem(Object obj, String str, Object obj2) {
-        ((MediaBrowser) obj).getItem(str, O_0003.O_0018(obj2));
+        ((MediaBrowser) obj).getItem(str, (MediaBrowser.ItemCallback) obj2);
     }
 }

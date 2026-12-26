@@ -64,7 +64,7 @@ public final /* synthetic */ class O_0071 implements BiConsumer {
                 Function function3 = this.f3453O_0002;
                 Function function4 = (Function) this.f3454O_0003;
                 final Collection collection = ((O_0088) obj).get(function3.apply(obj2));
-                Stream streamO_0022 = androidx.media3.decoder.O_0001.O_0022(function4.apply(obj2));
+                Stream streamO_0022 = (Stream) function4.apply(obj2);
                 Objects.requireNonNull(collection);
                 streamO_0022.forEachOrdered(new Consumer() { // from class: com.google.common.collect.O_0076
                     @Override // java.util.function.Consumer

@@ -14,9 +14,9 @@ public class Md5Utils {
     /* JADX WARN: Code duplicated, block: B:49:0x004f A[EXC_TOP_SPLITTER, SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:53:0x005a A[EXC_TOP_SPLITTER, SYNTHETIC] */
     public static String getMD5(File file) throws Throwable {
-        FileInputStream fileInputStream;
+        FileInputStream fileInputStream = null;
         MessageDigest messageDigest;
-        byte[] bArr;
+        byte[] bArr = null;
         FileInputStream fileInputStream2 = null;
         try {
             try {
@@ -72,15 +72,12 @@ public class Md5Utils {
                 e5.printStackTrace();
             }
             return strA;
-        } catch (FileNotFoundException unused3) {
+        } catch (Exception unused3) {
             if (fileInputStream != null) {
                 fileInputStream.close();
             }
             return null;
-        } catch (IOException unused4) {
-            if (fileInputStream != null) {
-                fileInputStream.close();
-            }
+        }
             return null;
         } catch (Throwable th2) {
             fileInputStream2 = fileInputStream;

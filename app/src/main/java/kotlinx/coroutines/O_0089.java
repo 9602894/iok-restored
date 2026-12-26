@@ -4,7 +4,7 @@ package kotlinx.coroutines;
 public final class O_0089 extends O_0042 {
 
     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-    public final boolean f4121O_0002;
+    public boolean f4121O_0002;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public O_0089(O_0051 o_0051) {

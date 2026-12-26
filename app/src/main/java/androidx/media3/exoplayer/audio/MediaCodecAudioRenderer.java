@@ -79,7 +79,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         }
 
         public static void setAudioSinkPreferredDevice(AudioSink audioSink, @Nullable Object obj) {
-            audioSink.setPreferredDevice(androidx.media3.common.util.O_0008.O_0012(obj));
+            audioSink.setPreferredDevice((android.media.AudioDeviceInfo) obj);
         }
     }
 
@@ -187,7 +187,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
     }
 
     private int getAudioOffloadSupport(Format format) {
-        AudioOffloadSupport formatOffloadSupport = this.audioSink.getFormatOffloadSupport(format);
+        androidx.media3.exoplayer.audio.AudioOffloadSupport formatOffloadSupport = this.audioSink.getFormatOffloadSupport(format);
         if (!formatOffloadSupport.isFormatSupported) {
             return 0;
         }
@@ -626,7 +626,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
             if (getLastBufferInStreamPresentationTimeUs() != C.TIME_UNSET) {
                 this.nextBufferToWritePresentationTimeUs = getLastBufferInStreamPresentationTimeUs();
             }
-        } catch (AudioSink.WriteException e) {
+        } catch (Exception e) {
             throw createRendererException(e, e.format, e.isRecoverable, isBypassEnabled() ? 5003 : 5002);
         }
     }
@@ -706,7 +706,7 @@ public class MediaCodecAudioRenderer extends MediaCodecRenderer implements Media
         } else {
             z2 = zIsFormatSupported;
             z = true;
-            return null;
+            return 0;
         }
         int i4 = z2 ? 4 : 3;
         if (z2 && mediaCodecInfo.isSeamlessAdaptationSupported(format)) {

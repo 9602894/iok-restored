@@ -189,7 +189,7 @@ public class Direct {
     /* JADX WARN: Type inference failed for: r2v44 */
     /* JADX WARN: Type inference failed for: r2v7, types: [boolean, int] */
     public static boolean solveChain(ConstraintWidgetContainer constraintWidgetContainer, LinearSystem linearSystem, int i, int i2, ChainHead chainHead, boolean z, boolean z2, boolean z3) {
-        int i3;
+        int i3 = 0;
         int margin;
         ConstraintWidget constraintWidget;
         boolean z4;
@@ -292,10 +292,10 @@ public class Direct {
                         if (constraintWidget.getVisibility() == 8) {
                             if (i == 0) {
                                 constraintWidget.setFinalHorizontal(margin, margin);
-                                horizontalSolvingPass(r2, constraintWidget, constraintWidgetContainer.getMeasurer(), zIsRtl);
+                                horizontalSolvingPass(((Number) r2).intValue(), constraintWidget, constraintWidgetContainer.getMeasurer(), zIsRtl);
                             } else {
                                 constraintWidget.setFinalVertical(margin, margin);
-                                verticalSolvingPass(r2, constraintWidget, constraintWidgetContainer.getMeasurer());
+                                verticalSolvingPass(((Number) r2).intValue(), constraintWidget, constraintWidgetContainer.getMeasurer());
                             }
                             z5 = false;
                         } else {
@@ -379,10 +379,10 @@ public class Direct {
                     if (constraintWidget.getVisibility() == 8) {
                         if (i == 0) {
                             constraintWidget.setFinalHorizontal(margin, margin);
-                            horizontalSolvingPass(r2, constraintWidget, constraintWidgetContainer.getMeasurer(), zIsRtl);
+                            horizontalSolvingPass(((Number) r2).intValue(), constraintWidget, constraintWidgetContainer.getMeasurer(), zIsRtl);
                         } else {
                             constraintWidget.setFinalVertical(margin, margin);
-                            verticalSolvingPass(r2, constraintWidget, constraintWidgetContainer.getMeasurer());
+                            verticalSolvingPass(((Number) r2).intValue(), constraintWidget, constraintWidgetContainer.getMeasurer());
                         }
                         z5 = false;
                     } else {

@@ -118,7 +118,7 @@ class MotionConstrainedPoint implements Comparable<MotionConstrainedPoint> {
                         }
                         break;
                     }
-                    break;
+
             }
         }
     }

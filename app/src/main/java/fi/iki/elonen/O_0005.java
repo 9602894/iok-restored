@@ -183,7 +183,7 @@ public final class O_0005 {
     }
 
     public final void O_0002(O_0002 o_0002, ByteBuffer byteBuffer, HashMap map, HashMap map2) throws Throwable {
-        String strGroup;
+        String strGroup = null;
         String str = o_0002.f3960O_0006;
         try {
             int[] iArrO_0009 = O_0009(byteBuffer, str.getBytes());
@@ -416,92 +416,13 @@ public final class O_0005 {
                             O_0004.O_0006(outputStream);
                             throw new SocketException("NanoHttpd Shutdown");
                         }
-                    } catch (SocketTimeoutException e2) {
+                    } catch (Exception e2) {
                         throw e2;
                     } catch (IOException e3) {
                         O_0004.O_0003(O_0007.INTERNAL_ERROR, "text/plain", "SERVER INTERNAL ERROR: IOException: " + e3.getMessage()).O_0006(outputStream);
                         O_0004.O_0006(outputStream);
                     }
-                } catch (SocketException e4) {
-                    throw e4;
-                } catch (SSLException e5) {
-                    O_0004.O_0003(O_0007.INTERNAL_ERROR, "text/plain", "SSL PROTOCOL FAILURE: " + e5.getMessage()).O_0006(outputStream);
-                    O_0004.O_0006(outputStream);
-                }
-            } catch (O_0014 e6) {
-                O_0004.O_0003(e6.getStatus(), "text/plain", e6.getMessage()).O_0006(outputStream);
-                O_0004.O_0006(outputStream);
-            }
-        } catch (Throwable th) {
-            O_0004.O_0006(null);
-            o_0009.O_0013();
-            throw th;
-        }
-    }
-
-    public final HashMap O_0008() {
-        HashMap map = new HashMap();
-        for (String str : (String) this.f3972O_0010.keySet()) {
-            map.put(str, ((List) this.f3972O_0010.get(str)).get(0));
-        }
-        return map;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void O_0010(HashMap map) {
-        long j;
-        DataOutput randomAccessFile;
-        ByteArrayOutputStream byteArrayOutputStream;
-        ByteBuffer map2;
-        RandomAccessFile randomAccessFile2 = 0;
-        try {
-            if (this.f3973O_0007.containsKey("content-length")) {
-                j = Long.parseLong((String) this.f3973O_0007.get("content-length"));
-            } else {
-                int i = this.f3968O_0006;
-                int i2 = this.f3969O_0005;
-                j = i < i2 ? i2 - i : 0L;
-            }
-            if (j < 1024) {
-                byteArrayOutputStream = new ByteArrayOutputStream();
-                randomAccessFile = new DataOutputStream(byteArrayOutputStream);
-            } else {
-                try {
-                    p_0007.O_0009 o_0009 = this.f3965O_0001;
-                    O_0006 o_0006 = new O_0006((File) o_0009.f82O_0002);
-                    ((ArrayList) o_0009.f83O_0003).add(o_0006);
-                    randomAccessFile = new RandomAccessFile(o_0006.f3963O_0001.getAbsolutePath(), "rw");
-                    byteArrayOutputStream = null;
-                    randomAccessFile2 = randomAccessFile;
-                } catch (Exception e) {
-                    throw new Error(e);
-                }
-            }
-            byte[] bArr = new byte[512];
-            while (this.f3969O_0005 >= 0 && j > 0) {
-                int i3 = this.f3967O_0003.read(bArr, 0, (int) Math.min(j, 512L));
-                this.f3969O_0005 = i3;
-                j -= (long) i3;
-                if (i3 > 0) {
-                    randomAccessFile.write(bArr, 0, i3);
-                }
-            }
-            if (byteArrayOutputStream != null) {
-                map2 = ByteBuffer.wrap(byteArrayOutputStream.toByteArray(), 0, byteArrayOutputStream.size());
-            } else {
-                map2 = randomAccessFile2.getChannel().map(FileChannel.MapMode.READ_ONLY, 0L, randomAccessFile2.length());
-                randomAccessFile2.seek(0L);
-            }
-            if (O_0009.POST.equals(this.f3971O_0008)) {
-                O_0002 o_0002 = new O_0002((String) this.f3973O_0007.get("content-type"));
-                String str = o_0002.f3958O_0002;
-                if (!"multipart/form-data".equalsIgnoreCase(str)) {
-                    byte[] bArr2 = new byte[map2.remaining()];
-                    map2.get(bArr2);
-                    String strTrim = new String(bArr2, o_0002.O_0001()).trim();
-                    if ("application/x-www-form-urlencoded".equalsIgnoreCase(str)) {
-                        O_0003(strTrim, this.f3972O_0010);
-                    } else if (strTrim.length() != 0) {
+                } else if (strTrim.length() != 0) {
                         map.put("postData", strTrim);
                     }
                 } else {
@@ -516,7 +437,7 @@ public final class O_0005 {
             O_0004.O_0006(randomAccessFile2);
         } catch (Throwable th) {
             O_0004.O_0006(null);
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -553,5 +474,6 @@ public final class O_0005 {
             }
         } catch (Exception e2) {
         }
+        return null;
     }
 }

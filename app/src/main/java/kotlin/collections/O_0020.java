@@ -91,8 +91,23 @@ public final class O_0020 implements Set, Serializable, p_0119.O_0001 {
 
 
     // java.util.Set, java.util.Collection
-    public <T> T[] toArray(T[] array) {
+    public Object[] toArray(Object[] array) {
         kotlin.jvm.internal.O_0007.O_0005(array, "array");
-        return (T[]) kotlin.jvm.internal.O_0007.O_0012(this, array);
+        return (Object[]) kotlin.jvm.internal.O_0007.O_0012(this, array);
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public int size() {
+        return 0;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public boolean contains(Object element) {
+        return false;
+    }
+
+    @Override // java.util.Set, java.util.Collection
+    public boolean add(Object r2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

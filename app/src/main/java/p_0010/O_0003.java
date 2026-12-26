@@ -9,7 +9,7 @@ public final class O_0003 extends AndroidUpnpServiceConfiguration {
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
-    public final /* synthetic */ int f64O_0001;
+    public /* synthetic */ int f64O_0001;
 
     @Override // org.fourthline.cling.DefaultUpnpServiceConfiguration, org.fourthline.cling.UpnpServiceConfiguration
     public int getAliveIntervalMillis() {

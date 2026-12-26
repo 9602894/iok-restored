@@ -20,7 +20,7 @@ public abstract class EventListener {
         return new Factory() { // from class: okhttp3.EventListener.2
             @Override // okhttp3.EventListener.Factory
             public EventListener create(Call call) {
-                return EventListener.this;
+                return eventListener;
             }
         };
     }

@@ -408,11 +408,11 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
         }
 
         public void maybeThrowError(int i) {
-            ((SampleStream) Util.castNonNull(this.sampleStreams[i])).maybeThrowError();
+            try { ((SampleStream) Util.castNonNull(this.sampleStreams[i])).maybeThrowError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         public void maybeThrowPrepareError() {
-            this.actualMediaPeriod.maybeThrowPrepareError();
+            try { this.actualMediaPeriod.maybeThrowPrepareError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         public void onDownstreamFormatChanged(MediaPeriodImpl mediaPeriodImpl, MediaLoadData mediaLoadData) {
@@ -620,7 +620,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$setAdPlaybackStates$0(O_0049 o_0049, Timeline timeline) {
         AdPlaybackState adPlaybackState;
-        for (SharedMediaPeriod sharedMediaPeriod : (SharedMediaPeriod) this.mediaPeriods.values()) {
+        for (SharedMediaPeriod sharedMediaPeriod : (Iterable<SharedMediaPeriod>) (Iterable) (this.mediaPeriods.values())) {
             AdPlaybackState adPlaybackState2 = (AdPlaybackState) o_0049.get(sharedMediaPeriod.periodUid);
             if (adPlaybackState2 != null) {
                 sharedMediaPeriod.updateAdPlaybackState(adPlaybackState2);
@@ -697,7 +697,7 @@ public final class ServerSideAdInsertionMediaSource extends BaseMediaSource impl
 
     @Override // androidx.media3.exoplayer.source.MediaSource
     public void maybeThrowSourceInfoRefreshError() {
-        this.mediaSource.maybeThrowSourceInfoRefreshError();
+        try { this.mediaSource.maybeThrowSourceInfoRefreshError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.source.MediaSourceEventListener

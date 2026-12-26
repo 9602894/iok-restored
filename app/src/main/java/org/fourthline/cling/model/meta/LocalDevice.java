@@ -91,7 +91,7 @@ public class LocalDevice extends Device<DeviceIdentity, LocalDevice, LocalServic
 
     @Override // org.fourthline.cling.model.meta.Device
     public LocalDevice[] getEmbeddedDevices() {
-        D[] dArr = this.embeddedDevices;
+        LocalDevice[] dArr = this.embeddedDevices;
         return dArr != null ? (LocalDevice[]) dArr : new LocalDevice[0];
     }
 
@@ -109,7 +109,7 @@ public class LocalDevice extends Device<DeviceIdentity, LocalDevice, LocalServic
 
     @Override // org.fourthline.cling.model.meta.Device
     public LocalService[] getServices() {
-        S[] sArr = this.services;
+        LocalService[] sArr = this.services;
         return sArr != null ? (LocalService[]) sArr : new LocalService[0];
     }
 

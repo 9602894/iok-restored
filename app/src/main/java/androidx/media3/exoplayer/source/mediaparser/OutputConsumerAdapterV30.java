@@ -91,7 +91,7 @@ public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsume
 
         @Override // androidx.media3.common.DataReader
         public int read(byte[] bArr, int i, int i2) {
-            return O_0013.O_0007(Util.castNonNull(this.input)).read(bArr, i, i2);
+            try { return ((MediaParser.InputReader) Util.castNonNull(this.input)).read(bArr, i, i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -116,7 +116,7 @@ public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsume
         public SeekMap.SeekPoints getSeekPoints(long j) {
             Pair seekPoints = this.adaptedSeekMap.getSeekPoints(j);
             Object obj = seekPoints.first;
-            return obj == seekPoints.second ? new SeekMap.SeekPoints(asExoPlayerSeekPoint(O_0013.O_0012(obj))) : new SeekMap.SeekPoints(asExoPlayerSeekPoint(O_0013.O_0012(obj)), asExoPlayerSeekPoint(O_0013.O_0012(seekPoints.second)));
+            return obj == seekPoints.second ? new SeekMap.SeekPoints(asExoPlayerSeekPoint((MediaParser.SeekPoint) obj)) : new SeekMap.SeekPoints(asExoPlayerSeekPoint((MediaParser.SeekPoint) obj), asExoPlayerSeekPoint((MediaParser.SeekPoint) seekPoints.second));
         }
 
         @Override // androidx.media3.extractor.SeekMap
@@ -366,7 +366,7 @@ public final class OutputConsumerAdapterV30 implements MediaParser.OutputConsume
             trackOutputTrack = this.extractorOutput.track(i, -1);
             this.trackOutputs.set(i, trackOutputTrack);
         }
-        trackOutputTrack.sampleData((DataReader) this.scratchDataReaderAdapter, (int) inputReader.getLength(), true);
+        try { trackOutputTrack.sampleData((DataReader) this.scratchDataReaderAdapter, (int) inputReader.getLength(), true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // android.media.MediaParser.OutputConsumer

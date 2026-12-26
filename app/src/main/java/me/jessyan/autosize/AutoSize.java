@@ -134,7 +134,7 @@ public final class AutoSize {
     }
 
     public static void cancelAdapt(Activity activity) {
-        float f;
+        float f = 0;
         Preconditions.checkMainThread();
         float initXdpi = AutoSizeConfig.getInstance().getInitXdpi();
         int i = AnonymousClass1.$SwitchMap$me$jessyan$autosize$unit$Subunits[AutoSizeConfig.getInstance().getUnitsManager().getSupportSubunits().ordinal()];

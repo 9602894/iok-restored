@@ -27,4 +27,9 @@ public final class O_0042 extends O_0025 {
                 return O_0044.access$600(this.f3462O_0008, i);
         }
     }
+
+    @Override // com.google.common.collect.O_0025
+    public final Object O_0002(int i) {
+        return O_0001(i);
+    }
 }

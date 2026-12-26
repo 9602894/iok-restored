@@ -253,7 +253,7 @@ class LoaderManagerImpl extends LoaderManager {
             @Override // androidx.lifecycle.ViewModelProvider.Factory
             @NonNull
             public <T extends ViewModel> T create(@NonNull Class<T> cls) {
-                return new LoaderViewModel();
+                return (T) new LoaderViewModel();
             }
         };
         private SparseArrayCompat<LoaderInfo> mLoaders = new SparseArrayCompat<>();

@@ -74,7 +74,7 @@ public final class O_0006 implements com.bumptech.glide.load.data.O_0005 {
     }
 
     public final com.bumptech.glide.load.data.O_0005 O_0003() throws Throwable {
-        O_0018 o_0018O_0002;
+        O_0018 o_0018O_0002 = null;
         boolean zIsExternalStorageLegacy = Environment.isExternalStorageLegacy();
         Cursor cursor = null;
         Context context = this.f552O_0001;

@@ -17,7 +17,7 @@ public final class O_0002 extends kotlin.coroutines.O_0001 implements O_0012 {
     }
 
     public void O_0001(O_0004 o_0004, Throwable th) {
-        Method declaredMethod;
+        Method declaredMethod = null;
         int i = Build.VERSION.SDK_INT;
         if (26 > i || i >= 28) {
             return;
@@ -35,7 +35,8 @@ public final class O_0002 extends kotlin.coroutines.O_0001 implements O_0012 {
             }
             this._preHandler = declaredMethod;
         }
-        Object objInvoke = declaredMethod != null ? declaredMethod.invoke(null, null) : null;
+        Object objInvoke = null;
+        try { objInvoke = declaredMethod != null ? declaredMethod.invoke(null, null) : null; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         Thread.UncaughtExceptionHandler uncaughtExceptionHandler = objInvoke instanceof Thread.UncaughtExceptionHandler ? (Thread.UncaughtExceptionHandler) objInvoke : null;
         if (uncaughtExceptionHandler != null) {
             uncaughtExceptionHandler.uncaughtException(Thread.currentThread(), th);

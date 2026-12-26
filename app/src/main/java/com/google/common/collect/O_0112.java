@@ -108,9 +108,6 @@ public abstract class O_0112 extends O_0083 implements Serializable {
 
     @CanIgnoreReturnValue
     @DoNotCall("Always throws UnsupportedOperationException")
-    @Deprecated
-    /* JADX INFO: renamed from: replaceValues, reason: collision with other method in class */
-
     @Override // com.google.common.collect.O_0088
     public int size() {
         return this.size;

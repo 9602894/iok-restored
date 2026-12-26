@@ -290,7 +290,7 @@ public class DetailsOverviewRowPresenter extends RowPresenter {
 
     /* JADX WARN: Code duplicated, block: B:17:0x0065  */
     public void bindImageDrawable(ViewHolder viewHolder) {
-        boolean z;
+        boolean z = false;
         DetailsOverviewSharedElementHelper detailsOverviewSharedElementHelper;
         boolean z2;
         DetailsOverviewRow detailsOverviewRow = (DetailsOverviewRow) viewHolder.getRow();

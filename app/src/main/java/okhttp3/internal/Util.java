@@ -107,29 +107,29 @@ public final class Util {
     public static Charset bomAwareCharset(BufferedSource bufferedSource, Charset charset) {
         ByteString byteString = UTF_8_BOM;
         if (bufferedSource.rangeEquals(0L, byteString)) {
-            bufferedSource.skip(byteString.size());
+            try { bufferedSource.skip(byteString.size()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return UTF_8;
         }
         ByteString byteString2 = UTF_16_BE_BOM;
         if (bufferedSource.rangeEquals(0L, byteString2)) {
-            bufferedSource.skip(byteString2.size());
+            try { bufferedSource.skip(byteString2.size()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return UTF_16_BE;
         }
         ByteString byteString3 = UTF_16_LE_BOM;
         if (bufferedSource.rangeEquals(0L, byteString3)) {
-            bufferedSource.skip(byteString3.size());
+            try { bufferedSource.skip(byteString3.size()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return UTF_16_LE;
         }
         ByteString byteString4 = UTF_32_BE_BOM;
         if (bufferedSource.rangeEquals(0L, byteString4)) {
-            bufferedSource.skip(byteString4.size());
+            try { bufferedSource.skip(byteString4.size()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return UTF_32_BE;
         }
         ByteString byteString5 = UTF_32_LE_BOM;
         if (!bufferedSource.rangeEquals(0L, byteString5)) {
             return charset;
         }
-        bufferedSource.skip(byteString5.size());
+        try { bufferedSource.skip(byteString5.size()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return UTF_32_LE;
     }
 
@@ -288,7 +288,7 @@ public final class Util {
                     iDecodeHexDigit = decodeHexDigit(str.charAt(i));
                     if (iDecodeHexDigit == -1) {
                         break;
-                        break;
+
                     }
                     i3 = (i3 << 4) + iDecodeHexDigit;
                     i++;
@@ -356,7 +356,7 @@ public final class Util {
     public static boolean discard(Source source, int i, TimeUnit timeUnit) {
         try {
             return skipAll(source, i, timeUnit);
-        } catch (IOException unused) {
+        } catch (Exception unused) {
             return false;
         }
     }
@@ -498,8 +498,9 @@ public final class Util {
 
     public static boolean skipAll(Source source, int i, TimeUnit timeUnit) {
         long jNanoTime = System.nanoTime();
-        long jDeadlineNanoTime = source.timeout().hasDeadline() ? source.timeout().deadlineNanoTime() - jNanoTime : Long.MAX_VALUE;
-        source.timeout().deadlineNanoTime(Math.min(jDeadlineNanoTime, timeUnit.toNanos(i)) + jNanoTime);
+        long jDeadlineNanoTime = 0;
+        try { jDeadlineNanoTime = source.timeout().hasDeadline() ? source.timeout().deadlineNanoTime() - jNanoTime : Long.MAX_VALUE; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+        try { source.timeout().deadlineNanoTime(Math.min(jDeadlineNanoTime, timeUnit.toNanos(i)) + jNanoTime); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         try {
             Buffer buffer = new Buffer();
             while (source.read(buffer, 8192L) != -1) {
@@ -513,18 +514,18 @@ public final class Util {
             return true;
         } catch (InterruptedIOException unused) {
             if (jDeadlineNanoTime == Long.MAX_VALUE) {
-                source.timeout().clearDeadline();
+                try { source.timeout().clearDeadline(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 return false;
             }
-            source.timeout().deadlineNanoTime(jNanoTime + jDeadlineNanoTime);
+            try { source.timeout().deadlineNanoTime(jNanoTime + jDeadlineNanoTime); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return false;
         } catch (Throwable th) {
             if (jDeadlineNanoTime == Long.MAX_VALUE) {
-                source.timeout().clearDeadline();
+                try { source.timeout().clearDeadline(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             } else {
-                source.timeout().deadlineNanoTime(jNanoTime + jDeadlineNanoTime);
+                try { source.timeout().deadlineNanoTime(jNanoTime + jDeadlineNanoTime); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -588,7 +589,7 @@ public final class Util {
     }
 
     public static <T> List<T> immutableList(T... tArr) {
-        return Collections.unmodifiableList(Arrays.asList((Object[]) tArr.clone()));
+        return Collections.unmodifiableList(Arrays.asList((T[]) tArr.clone()));
     }
 
     public static void closeQuietly(Socket socket) {

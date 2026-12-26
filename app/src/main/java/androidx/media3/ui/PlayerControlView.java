@@ -83,7 +83,7 @@ public class PlayerControlView extends FrameLayout {
     private ComponentListener componentListener;
 
     @Nullable
-    private final Class<?> compositionPlayerClazz;
+    private Class<?> compositionPlayerClazz;
 
     @Nullable
     private Method compositionPlayerIsScrubbingModeEnabledMethod;
@@ -97,7 +97,7 @@ public class PlayerControlView extends FrameLayout {
     private TextView durationView;
 
     @Nullable
-    private final Class<?> exoplayerClazz;
+    private Class<?> exoplayerClazz;
     private long[] extraAdGroupTimesMs;
     private boolean[] extraPlayedAdGroups;
 
@@ -704,7 +704,7 @@ public class PlayerControlView extends FrameLayout {
             subSettingViewHolder.itemView.setOnClickListener(new View.OnClickListener() { // from class: androidx.media3.ui.O_0006
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
-                    PlayerControlView.this.lambda$onBindViewHolder$0(i, view);
+                    PlaybackSpeedAdapter.this.lambda$onBindViewHolder$0(i, view);
                 }
             });
         }
@@ -957,7 +957,7 @@ public class PlayerControlView extends FrameLayout {
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     PlayerControlView.TrackInformation trackInformation2 = trackInformation;
-                    PlayerControlView.this.lambda$onBindViewHolder$0(player, mediaTrackGroup, trackInformation2, view);
+                    TrackSelectionAdapter.this.lambda$onBindViewHolder$0(player, mediaTrackGroup, trackInformation2, view);
                 }
             });
         }
@@ -1887,38 +1887,40 @@ public class PlayerControlView extends FrameLayout {
     /* JADX WARN: Type inference failed for: r3v20 */
     /* JADX WARN: Type inference failed for: r3v21, types: [android.view.View, android.widget.TextView] */
     /* JADX WARN: Unreachable blocks removed: 1, instructions: 3 */
-    public PlayerControlView(Context context, @Nullable AttributeSet attributeSet, int i, @Nullable AttributeSet attributeSet2) throws Throwable {
-        PlayerControlView playerControlView;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        int i14;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        boolean z7;
-        int i15;
-        int i16;
-        boolean z8;
-        int i17;
-        int i18;
-        String str;
+    public PlayerControlView(Context context, @Nullable AttributeSet attributeSet, int i, @Nullable AttributeSet attributeSet2) {
+        super(context, attributeSet, i);
+        Class<?>[] clsArr = new Class<?>[]{Boolean.TYPE};
+        PlayerControlView playerControlView = null;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        int i5 = 0;
+        int i6 = 0;
+        int i7 = 0;
+        int i8 = 0;
+        int i9 = 0;
+        int i10 = 0;
+        int i11 = 0;
+        int i12 = 0;
+        int i13 = 0;
+        int i14 = 0;
+        boolean z = false;
+        boolean z2 = false;
+        boolean z3 = false;
+        boolean z4 = false;
+        boolean z5 = false;
+        boolean z6 = false;
+        boolean z7 = false;
+        int i15 = 0;
+        int i16 = 0;
+        boolean z8 = false;
+        int i17 = 0;
+        int i18 = 0;
+        String str = null;
         Method method;
         Method method2;
         Method method3;
-        Method method4;
+        Method method4 = null;
         Method method5;
         Class<?> cls;
         Method method6;
@@ -1952,8 +1954,7 @@ public class PlayerControlView extends FrameLayout {
         PopupWindow popupWindow;
         boolean z9;
         Method method8;
-        Method method9;
-        super(context, attributeSet, i);
+        Method method9 = null;
         int i21 = R.layout.exo_player_control_view;
         int i22 = R.drawable.exo_styled_controls_play;
         int i23 = R.drawable.exo_styled_controls_pause;
@@ -2098,11 +2099,11 @@ public class PlayerControlView extends FrameLayout {
                                     try {
                                         method2 = method;
                                         method3 = ExoPlayer.class.getMethod(str2, null);
-                                    } catch (ClassNotFoundException | NoSuchMethodException unused) {
+                                    } catch (Exception unused) {
                                         method2 = method;
                                         method3 = null;
                                     }
-                                } catch (ClassNotFoundException | NoSuchMethodException unused2) {
+                                } catch (Exception unused2) {
                                     method = null;
                                     method2 = method;
                                     method3 = null;
@@ -2110,8 +2111,7 @@ public class PlayerControlView extends FrameLayout {
                                     playerControlView.setScrubbingModeEnabledMethod = method2;
                                     playerControlView.isScrubbingModeEnabledMethod = method3;
                                     cls = Class.forName("androidx.media3.transformer.CompositionPlayer");
-                                    Class<?>[] clsArr = new Class[1];
-                                    clsArr[0] = Boolean.TYPE;
+                                    clsArr = new Class<?>[]{Boolean.TYPE};
                                     method9 = cls.getMethod(str, clsArr);
                                     method4 = null;
                                     r3 = 0;
@@ -2317,7 +2317,7 @@ public class PlayerControlView extends FrameLayout {
                             }
                             method7 = method9;
                             method6 = cls.getMethod(str2, null);
-                        } catch (ClassNotFoundException | NoSuchMethodException unused4) {
+                        } catch (Exception unused4) {
                             method5 = method9;
                             method6 = method4;
                             method7 = method5;
@@ -2326,7 +2326,7 @@ public class PlayerControlView extends FrameLayout {
                         method9 = cls.getMethod(str, clsArr);
                         method4 = null;
                         r3 = 0;
-                    } catch (ClassNotFoundException | NoSuchMethodException unused5) {
+                    } catch (Exception unused5) {
                         method8 = null;
                         method5 = method8;
                         method4 = method8;
@@ -2529,19 +2529,19 @@ public class PlayerControlView extends FrameLayout {
                         playerControlView2.addOnLayoutChangeListener(new O_0010(playerControlView2, 1));
                     }
                     clsArr[0] = Boolean.TYPE;
-                } catch (ClassNotFoundException unused6) {
+                } catch (Exception unused6) {
                     method8 = null;
-                } catch (NoSuchMethodException unused7) {
+                } catch (Exception unused7) {
                     method8 = null;
                 }
                 Class<?>[] clsArr2 = new Class[1];
-            } catch (ClassNotFoundException unused8) {
+            } catch (Exception unused8) {
                 method8 = null;
-            } catch (NoSuchMethodException unused9) {
+            } catch (Exception unused9) {
                 method8 = null;
             }
             cls = Class.forName("androidx.media3.transformer.CompositionPlayer");
-        } catch (ClassNotFoundException | NoSuchMethodException unused10) {
+        } catch (Exception unused10) {
             method4 = null;
             method5 = null;
             cls = null;

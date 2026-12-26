@@ -184,7 +184,8 @@ public final class RSSExpandedReader extends AbstractRSSReader {
     }
 
     public static Result constructResult(List<ExpandedPair> list) {
-        String information = AbstractExpandedDecoder.createDecoder(BitArrayBuilder.buildBitArray(list)).parseInformation();
+        String information = null;
+        try { information = AbstractExpandedDecoder.createDecoder(BitArrayBuilder.buildBitArray(list)).parseInformation(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         ResultPoint[] resultPoints = list.get(0).getFinderPattern().getResultPoints();
         ResultPoint[] resultPoints2 = ((ExpandedPair) O_0001.O_0003(list, 1)).getFinderPattern().getResultPoints();
         Result result = new Result(information, null, new ResultPoint[]{resultPoints[0], resultPoints[1], resultPoints2[0], resultPoints2[1]}, BarcodeFormat.RSS_EXPANDED);
@@ -284,7 +285,7 @@ public final class RSSExpandedReader extends AbstractRSSReader {
     /* JADX WARN: Code duplicated, block: B:24:0x0034 A[SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:9:0x0015  */
     private static boolean isValidSequence(List<ExpandedPair> list, boolean z) {
-        int i;
+        int i = 0;
         for (int[] iArr : FINDER_PATTERN_SEQUENCES) {
             int size = list.size();
             int length = iArr.length;
@@ -507,7 +508,7 @@ public final class RSSExpandedReader extends AbstractRSSReader {
             return constructResult(decodeRow2pairs(i, bitArray));
         } catch (NotFoundException unused) {
             this.startFromEven = true;
-            return constructResult(decodeRow2pairs(i, bitArray));
+            try { return constructResult(decodeRow2pairs(i, bitArray)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

@@ -136,7 +136,7 @@ public final class O_0022 implements ComponentCallbacks2, com.bumptech.glide.man
     public final synchronized void O_0014() {
         O_0021 o_0021 = this.f2883O_0006;
         o_0021.f2947O_0002 = true;
-        for (p_0038.O_0003 o_0003 : (O_0003) p_0032.O_0016.O_0005((Set) o_0021.f2948O_0003)) {
+        for (p_0038.O_0003 o_0003 : (Iterable<p_0038.O_0003>) (Iterable) (p_0032.O_0016.O_0005((Set) o_0021.f2948O_0003))) {
             if (o_0003.isRunning()) {
                 o_0003.pause();
                 ((HashSet) o_0021.f2949O_0006).add(o_0003);
@@ -147,7 +147,7 @@ public final class O_0022 implements ComponentCallbacks2, com.bumptech.glide.man
     public final synchronized void O_0013() {
         O_0021 o_0021 = this.f2883O_0006;
         o_0021.f2947O_0002 = false;
-        for (p_0038.O_0003 o_0003 : (O_0003) p_0032.O_0016.O_0005((Set) o_0021.f2948O_0003)) {
+        for (p_0038.O_0003 o_0003 : (Iterable<p_0038.O_0003>) (Iterable) (p_0032.O_0016.O_0005((Set) o_0021.f2948O_0003))) {
             if (!o_0003.O_0012() && !o_0003.isRunning()) {
                 o_0003.O_0007();
             }

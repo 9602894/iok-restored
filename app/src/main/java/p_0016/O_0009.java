@@ -18,4 +18,8 @@ public final class O_0009 extends O_0001 {
                 return new O_0014(this);
         }
     }
+
+    @Override // p_0100.O_0001
+    public final void O_0001() {
+    }
 }

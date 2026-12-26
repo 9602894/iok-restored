@@ -611,7 +611,7 @@ public final class TypeAdapters {
             @Override // com.google.gson.TypeAdapter
             public UUID read(JsonReader jsonReader) throws IOException {
                 if (jsonReader.peek() != JsonToken.NULL) {
-                    return UUID.fromString(jsonReader.nextString());
+                    return java.util.UUID.fromString(jsonReader.nextString());
                 }
                 jsonReader.nextNull();
                 return null;
@@ -623,18 +623,19 @@ public final class TypeAdapters {
             }
         };
         UUID = typeAdapter15;
-        UUID_FACTORY = newFactory(UUID.class, typeAdapter15);
+        UUID_FACTORY = newFactory(java.util.UUID.class, typeAdapter15);
         TIMESTAMP_FACTORY = new TypeAdapterFactory() { // from class: com.google.gson.internal.bind.TypeAdapters.22
             @Override // com.google.gson.TypeAdapterFactory
             public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
                 if (typeToken.getRawType() != Timestamp.class) {
                     return null;
                 }
-                final TypeAdapter<T> adapter = gson.getAdapter(Date.class);
+                final TypeAdapter<T> adapter = (TypeAdapter<T>) gson.getAdapter(Date.class);
                 return (TypeAdapter<T>) new TypeAdapter<Timestamp>() { // from class: com.google.gson.internal.bind.TypeAdapters.22.1
                     @Override // com.google.gson.TypeAdapter
                     public Timestamp read(JsonReader jsonReader) {
-                        Date date = (Date) adapter.read(jsonReader);
+                        Date date = null;
+                        try { date = (Date) adapter.read(jsonReader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                         if (date != null) {
                             return new Timestamp(date.getTime());
                         }
@@ -643,7 +644,7 @@ public final class TypeAdapters {
 
                     @Override // com.google.gson.TypeAdapter
                     public void write(JsonWriter jsonWriter, Timestamp timestamp) {
-                        adapter.write(jsonWriter, timestamp);
+                        try { adapter.write(jsonWriter, (T) timestamp); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 };
             }
@@ -838,7 +839,7 @@ public final class TypeAdapters {
             @Override // com.google.gson.TypeAdapterFactory
             public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken2) {
                 if (typeToken2.equals(typeToken)) {
-                    return typeAdapter;
+                    return (TypeAdapter) typeAdapter;
                 }
                 return null;
             }
@@ -851,7 +852,7 @@ public final class TypeAdapters {
             public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
                 Class<? super T> rawType = typeToken.getRawType();
                 if (rawType == cls || rawType == cls2) {
-                    return typeAdapter;
+                    return (TypeAdapter) typeAdapter;
                 }
                 return null;
             }
@@ -867,7 +868,7 @@ public final class TypeAdapters {
             @Override // com.google.gson.TypeAdapterFactory
             public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
                 if (cls.isAssignableFrom(typeToken.getRawType())) {
-                    return typeAdapter;
+                    return (TypeAdapter) typeAdapter;
                 }
                 return null;
             }
@@ -883,7 +884,7 @@ public final class TypeAdapters {
             @Override // com.google.gson.TypeAdapterFactory
             public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
                 if (typeToken.getRawType() == cls) {
-                    return typeAdapter;
+                    return (TypeAdapter) typeAdapter;
                 }
                 return null;
             }
@@ -900,7 +901,7 @@ public final class TypeAdapters {
             public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> typeToken) {
                 Class<? super T> rawType = typeToken.getRawType();
                 if (rawType == cls || rawType == cls2) {
-                    return typeAdapter;
+                    return (TypeAdapter) typeAdapter;
                 }
                 return null;
             }

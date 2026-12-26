@@ -38,7 +38,7 @@ public final class O_0010 implements O_0008 {
     public Object O_0006() {
         switch (this.f2900O_0001) {
             case 1:
-                return ((ParcelFileDescriptorRewinder$InternalRewinder) this.f2901O_0002).rewind();
+                try { return ((ParcelFileDescriptorRewinder$InternalRewinder) this.f2901O_0002).rewind(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             case 2:
                 return this.f2901O_0002;
             default:
@@ -49,7 +49,7 @@ public final class O_0010 implements O_0008 {
     }
 
     public ParcelFileDescriptor O_0005() {
-        return ((ParcelFileDescriptorRewinder$InternalRewinder) this.f2901O_0002).rewind();
+        try { return ((ParcelFileDescriptorRewinder$InternalRewinder) this.f2901O_0002).rewind(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public O_0010(InputStream inputStream, p_0016.O_0008 o_0008) {

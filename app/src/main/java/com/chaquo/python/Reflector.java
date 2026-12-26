@@ -78,6 +78,7 @@ public class Reflector {
             }
             superclass = this.klass;
         }
+        return null;
     }
 
     public static Reflector getInstance(Class<?> cls) {

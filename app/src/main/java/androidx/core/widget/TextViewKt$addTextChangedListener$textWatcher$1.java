@@ -14,9 +14,9 @@ public final class TextViewKt$addTextChangedListener$textWatcher$1 implements Te
 
     /* JADX WARN: Multi-variable type inference failed */
     public TextViewKt$addTextChangedListener$textWatcher$1(Function1<? super Editable, O_0013> function1, Function4<? super CharSequence, ? super Integer, ? super Integer, ? super Integer, O_0013> function4, Function4<? super CharSequence, ? super Integer, ? super Integer, ? super Integer, O_0013> function5) {
-        this.$afterTextChanged = function1;
-        this.$beforeTextChanged = function4;
-        this.$onTextChanged = function5;
+        this.$afterTextChanged = (Function1) function1;
+        this.$beforeTextChanged = (Function4) function4;
+        this.$onTextChanged = (Function4) function5;
     }
 
     @Override // android.text.TextWatcher

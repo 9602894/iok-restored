@@ -82,4 +82,9 @@ public final class O_0003 implements O_0011 {
         }
         return null;
     }
+
+    @Override // p_0004.O_0011
+    public final O_0035 O_0002(Object obj, int i, int i2, p_0004.O_0013 o_0013) {
+        return O_0003((Uri) obj, o_0013);
+    }
 }

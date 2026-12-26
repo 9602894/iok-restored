@@ -49,9 +49,11 @@ public final class LruCacheKt {
             super(4);
         }
 
-        public final void invoke(boolean z, Object obj, Object obj2, Object obj3) {
-            O_0007.O_0005(obj, "<anonymous parameter 1>");
-            O_0007.O_0005(obj2, "<anonymous parameter 2>");
+        @Override // kotlin.jvm.functions.Function4
+        public final O_0013 invoke(Object obj, Object obj2, Object obj3, Object obj4) {
+            O_0007.O_0005(obj2, "<anonymous parameter 1>");
+            O_0007.O_0005(obj3, "<anonymous parameter 2>");
+            return O_0013.f1681O_0001;
         }
 
     }
@@ -67,9 +69,9 @@ public final class LruCacheKt {
         /* JADX WARN: Multi-variable type inference failed */
         public AnonymousClass4(int i, Function2<? super K, ? super V, Integer> function2, Function1<? super K, ? extends V> function1, Function4<? super Boolean, ? super K, ? super V, ? super V, O_0013> function4) {
             super(i);
-            this.$sizeOf = function2;
-            this.$create = function1;
-            this.$onEntryRemoved = function4;
+            this.$sizeOf = (Function2) function2;
+            this.$create = (Function1) function1;
+            this.$onEntryRemoved = (Function4) function4;
         }
 
         @Override // androidx.collection.LruCache

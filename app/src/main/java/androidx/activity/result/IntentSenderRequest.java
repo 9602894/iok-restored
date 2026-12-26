@@ -130,6 +130,5 @@ public final class IntentSenderRequest implements Parcelable {
     public IntentSenderRequest(Parcel parcel) {
         this((IntentSender) parcel.readParcelable(IntentSender.class.getClassLoader()), (Intent) parcel.readParcelable(Intent.class.getClassLoader()), parcel.readInt(), parcel.readInt());
         O_0007.O_0005(parcel, "parcel");
-        O_0007.O_0002(parcelable);
     }
 }

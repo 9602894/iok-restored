@@ -31,7 +31,7 @@ public class BootReceiver extends BroadcastReceiver {
                 public final /* synthetic */ BootReceiver f1373O_0002;
 
                 {
-                    this.f1373O_0002 = this;
+                    this.f1373O_0002 = BootReceiver.this;
                 }
 
                 @Override // java.lang.Runnable
@@ -62,7 +62,7 @@ public class BootReceiver extends BroadcastReceiver {
                 public final /* synthetic */ BootReceiver f1373O_0002;
 
                 {
-                    this.f1373O_0002 = this;
+                    this.f1373O_0002 = BootReceiver.this;
                 }
 
                 @Override // java.lang.Runnable

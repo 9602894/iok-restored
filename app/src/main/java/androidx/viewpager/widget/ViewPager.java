@@ -918,7 +918,7 @@ public class ViewPager extends ViewGroup {
         View viewFindFocus = findFocus();
         if (viewFindFocus == this) {
             viewFindFocus = null;
-            return null;
+            return false;
         }
         if (viewFindFocus != null) {
             ViewParent parent = viewFindFocus.getParent();
@@ -1333,7 +1333,7 @@ public class ViewPager extends ViewGroup {
         if (ViewCompat.getImportantForAccessibility(this) == 0) {
             ViewCompat.setImportantForAccessibility(this, 1);
         }
-        ViewCompat.setOnApplyWindowInsetsListener(this, new OnApplyWindowInsetsListener() { // from class: androidx.viewpager.widget.ViewPager.4
+        ViewCompat.setOnApplyWindowInsetsListener(this, new androidx.core.view.OnApplyWindowInsetsListener() { // from class: androidx.viewpager.widget.ViewPager.4
             private final Rect mTempRect = new Rect();
 
             // androidx.core.view.OnApplyWindowInsetsListener
@@ -1518,10 +1518,10 @@ public class ViewPager extends ViewGroup {
     public void onLayout(boolean z, int i, int i2, int i3, int i4) {
         boolean z2;
         ItemInfo itemInfoInfoForChild;
-        int iMax;
-        int measuredWidth;
-        int iMax2;
-        int measuredHeight;
+        int iMax = 0;
+        int measuredWidth = 0;
+        int iMax2 = 0;
+        int measuredHeight = 0;
         int childCount = getChildCount();
         int i5 = i3 - i;
         int i6 = i4 - i2;
@@ -1649,7 +1649,7 @@ public class ViewPager extends ViewGroup {
     public void onMeasure(int i, int i2) {
         LayoutParams layoutParams;
         LayoutParams layoutParams2;
-        int i3;
+        int i3 = 0;
         int i4;
         int i5;
         setMeasuredDimension(View.getDefaultSize(0, i), View.getDefaultSize(0, i2));
@@ -1744,8 +1744,8 @@ public class ViewPager extends ViewGroup {
     /* JADX WARN: Code duplicated, block: B:22:0x0065  */
     @CallSuper
     public void onPageScrolled(int i, float f, int i2) {
-        int iMax;
-        int width;
+        int iMax = 0;
+        int width = 0;
         int left;
         if (this.mDecorChildCount > 0) {
             int scrollX = getScrollX();

@@ -93,14 +93,14 @@ public final class O_0001 implements O_0011 {
             }
         }
         try {
-            return O_0003(byteBuffer, i, i2, o_0003, o_0013);
+            try { return O_0003(byteBuffer, i, i2, o_0003, o_0013); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             this.f658O_0003.O_0006(o_0003);
         }
     }
 
     public final p_0031.O_0002 O_0003(ByteBuffer byteBuffer, int i, int i2, p_0013.O_0003 o_0003, O_0013 o_0013) throws Throwable {
-        Bitmap.Config config;
+        Bitmap.Config config = null;
         int i3 = p_0032.O_0012.f820O_0002;
         long jElapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
         int i4 = 2;
@@ -134,10 +134,6 @@ public final class O_0001 implements O_0011 {
                     Log.v("BufferGifDecoder", "Decoded GIF from stream in " + p_0032.O_0012.O_0001(jElapsedRealtimeNanos));
                 }
                 return o_0002;
-                if (Log.isLoggable("BufferGifDecoder", i4)) {
-                    Log.v("BufferGifDecoder", "Decoded GIF from stream in " + p_0032.O_0012.O_0001(jElapsedRealtimeNanos));
-                }
-                throw th;
             }
             if (Log.isLoggable("BufferGifDecoder", 2)) {
                 Log.v("BufferGifDecoder", "Decoded GIF from stream in " + p_0032.O_0012.O_0001(jElapsedRealtimeNanos));
@@ -146,5 +142,6 @@ public final class O_0001 implements O_0011 {
         } catch (Throwable th2) {
             i4 = 2;
         }
+        return null;
     }
 }

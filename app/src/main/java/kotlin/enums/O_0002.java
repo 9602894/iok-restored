@@ -4,17 +4,17 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.O_0012;
 
 /* JADX INFO: loaded from: classes2.dex */
-public final class O_0002 extends O_0012 implements Function0 {
-    final /* synthetic */ Enum<Object>[] $entries;
+public final class O_0002<E> extends O_0012 implements Function0<E[]> {
+    final /* synthetic */ E[] $entries;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public O_0002(Enum<Object>[] enumArr) {
+    public O_0002(E[] enumArr) {
         super(0);
         this.$entries = enumArr;
     }
 
     @Override // kotlin.jvm.functions.Function0
-    public final Enum<Object>[] invoke() {
+    public final E[] invoke() {
         return this.$entries;
     }
 }

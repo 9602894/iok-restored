@@ -35,7 +35,7 @@ public interface VideoFrameProcessor {
     public static final long RENDER_OUTPUT_FRAME_WITH_PRESENTATION_TIME = -3;
 
     public interface Factory {
-        VideoFrameProcessor create(Context context, DebugViewProvider debugViewProvider, ColorInfo colorInfo, boolean z, Executor executor, Listener listener);
+        VideoFrameProcessor create(Context context, DebugViewProvider debugViewProvider, ColorInfo colorInfo, boolean z, Executor executor, Listener listener) throws VideoFrameProcessingException;
     }
 
     @Target({ElementType.TYPE_USE})

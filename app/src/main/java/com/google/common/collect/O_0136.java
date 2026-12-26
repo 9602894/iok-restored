@@ -11,7 +11,7 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'NEXT_LOWER'
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX INFO: loaded from: classes2.dex */
-public final class O_0136 implements Comparable<O_0136>, java.io.Serializable {
+public abstract class O_0136 implements Comparable<O_0136>, java.io.Serializable {
     private final String name;
     private final int ordinal;
     private O_0136(String str, int i) { this.name = str; this.ordinal = i; }
@@ -57,7 +57,7 @@ public final class O_0136 implements Comparable<O_0136>, java.io.Serializable {
         f3691O_0001 = new O_0136[]{o_0136, o_01362, o_01363};
     }
 
-    public O_0136(String str, int i, O_0340 o_0340) {
+    public O_0136(String str, int i, Object o_0340) {
         this(str, i);
     }
 

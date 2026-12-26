@@ -105,7 +105,7 @@ public class ScrollingTabContainerView extends HorizontalScrollView implements A
             int[] iArr = {android.R.attr.background};
             this.BG_ATTRS = iArr;
             this.mTab = tab;
-            TintTypedArray tintTypedArrayObtainStyledAttributes = TintTypedArray.obtainStyledAttributes(context, null, iArr, i, 0);
+            TintTypedArray tintTypedArrayObtainStyledAttributes = TintTypedArray.obtainStyledAttributes(context, null, iArr, R.attr.actionBarTabStyle, 0);
             if (tintTypedArrayObtainStyledAttributes.hasValue(0)) {
                 setBackgroundDrawable(tintTypedArrayObtainStyledAttributes.getDrawable(0));
             }

@@ -76,6 +76,6 @@ public final class WebvttParserUtil {
             return;
         }
         parsableByteArray.setPosition(position);
-        throw ParserException.createForMalformedContainer("Expected WEBVTT. Got " + parsableByteArray.readLine(), null);
+        try { throw ParserException.createForMalformedContainer("Expected WEBVTT. Got " + parsableByteArray.readLine(), null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

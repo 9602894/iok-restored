@@ -133,7 +133,7 @@ class CachedContentIndex {
         }
 
         @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
-        public void load(HashMap<String, CachedContent> map, SparseArray<String> sparseArray) throws DatabaseIOException {
+        public void load(HashMap<String, CachedContent> map, SparseArray<String> sparseArray) throws IOException {
             Assertions.checkState(this.pendingUpdates.size() == 0);
             try {
                 if (VersionTable.getVersion(this.databaseProvider.getReadableDatabase(), 1, (String) Assertions.checkNotNull(this.hexUid)) != 1) {
@@ -188,7 +188,7 @@ class CachedContentIndex {
         }
 
         @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
-        public void storeFully(HashMap<String, CachedContent> map) throws DatabaseIOException, Throwable {
+        public void storeFully(HashMap<String, CachedContent> map) throws IOException {
             try {
                 SQLiteDatabase writableDatabase = this.databaseProvider.getWritableDatabase();
                 writableDatabase.beginTransactionNonExclusive();
@@ -209,7 +209,7 @@ class CachedContentIndex {
         }
 
         @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
-        public void storeIncremental(HashMap<String, CachedContent> map) throws DatabaseIOException, Throwable {
+        public void storeIncremental(HashMap<String, CachedContent> map) throws IOException {
             if (this.pendingUpdates.size() == 0) {
                 return;
             }
@@ -328,72 +328,48 @@ class CachedContentIndex {
             return new CachedContent(i2, utf, contentMetadata);
         }
 
-        private boolean readFile(HashMap<String, CachedContent> map, SparseArray<String> sparseArray) throws Throwable {
+        private boolean readFile(HashMap<String, CachedContent> map, SparseArray<String> sparseArray) {
             if (!this.atomicFile.exists()) {
                 return true;
             }
             DataInputStream dataInputStream = null;
             try {
                 BufferedInputStream bufferedInputStream = new BufferedInputStream(this.atomicFile.openRead());
-                DataInputStream dataInputStream2 = new DataInputStream(bufferedInputStream);
-                try {
-                    int i = dataInputStream2.readInt();
-                    if (i >= 0 && i <= 2) {
-                        if ((dataInputStream2.readInt() & 1) != 0) {
-                            if (this.cipher == null) {
-                                Util.closeQuietly(dataInputStream2);
-                                return false;
-                            }
-                            byte[] bArr = new byte[16];
-                            dataInputStream2.readFully(bArr);
-                            try {
-                                this.cipher.init(2, (Key) Util.castNonNull(this.secretKeySpec), new IvParameterSpec(bArr));
-                                dataInputStream2 = new DataInputStream(new CipherInputStream(bufferedInputStream, this.cipher));
-                            } catch (InvalidAlgorithmParameterException e) {
-                                throw new IllegalStateException(e);
-                            } catch (InvalidKeyException e2) {
-                                
-                                throw new IllegalStateException(e2);
-                            }
-                        } else if (this.encrypt) {
-                            this.changed = true;
-                        }
-                        int i2 = dataInputStream2.readInt();
-                        int iHashCachedContent = 0;
-                        for (int i3 = 0; i3 < i2; i3++) {
-                            CachedContent cachedContent = readCachedContent(i, dataInputStream2);
-                            map.put(cachedContent.key, cachedContent);
-                            sparseArray.put(cachedContent.id, cachedContent.key);
-                            iHashCachedContent += hashCachedContent(cachedContent, i);
-                        }
-                        int i4 = dataInputStream2.readInt();
-                        boolean z = dataInputStream2.read() == -1;
-                        if (i4 == iHashCachedContent && z) {
-                            Util.closeQuietly(dataInputStream2);
-                            return true;
-                        }
-                        Util.closeQuietly(dataInputStream2);
+                dataInputStream = new DataInputStream(bufferedInputStream);
+                int i = dataInputStream.readInt();
+                if (i < 0 || i > 2) {
+                    return false;
+                }
+                if ((dataInputStream.readInt() & 1) != 0) {
+                    if (this.cipher == null) {
                         return false;
                     }
-                    Util.closeQuietly(dataInputStream2);
-                    return false;
-                } catch (IOException unused) {
-                    dataInputStream = dataInputStream2;
-                    if (dataInputStream != null) {
-                        Util.closeQuietly(dataInputStream);
+                    byte[] bArr = new byte[16];
+                    dataInputStream.readFully(bArr);
+                    try {
+                        this.cipher.init(2, (Key) Util.castNonNull(this.secretKeySpec), new IvParameterSpec(bArr));
+                    } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
+                        throw new IllegalStateException(e);
                     }
-                    return false;
-                } catch (Throwable th) {
-                    
-                    dataInputStream = dataInputStream2;
-                    if (dataInputStream != null) {
-                        Util.closeQuietly(dataInputStream);
-                    }
-                    throw th;
+                    dataInputStream = new DataInputStream(new CipherInputStream(bufferedInputStream, this.cipher));
+                } else if (this.encrypt) {
+                    this.changed = true;
                 }
-            } catch (IOException unused2) {
-            } catch (Throwable th2) {
-                
+                int i2 = dataInputStream.readInt();
+                int iHashCachedContent = 0;
+                for (int i3 = 0; i3 < i2; i3++) {
+                    CachedContent cachedContent = readCachedContent(i, dataInputStream);
+                    map.put(cachedContent.key, cachedContent);
+                    sparseArray.put(cachedContent.id, cachedContent.key);
+                    iHashCachedContent += hashCachedContent(cachedContent, i);
+                }
+                int i4 = dataInputStream.readInt();
+                boolean z = dataInputStream.read() == -1;
+                return i4 == iHashCachedContent && z;
+            } catch (IOException unused) {
+                return false;
+            } finally {
+                Util.closeQuietly(dataInputStream);
             }
         }
 
@@ -413,51 +389,51 @@ class CachedContentIndex {
         	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.applyFieldType(FixTypesVisitor.java:309)
         	at jadx.core.dex.visitors.typeinference.FixTypesVisitor.visit(FixTypesVisitor.java:94)
          */
-        private void writeFile(HashMap<String, CachedContent> map) throws Throwable {
-            DataOutputStream dataOutputStream = null;
+        private void writeFile(HashMap<String, CachedContent> map) throws IOException {
+            OutputStream outputStreamStartWrite = this.atomicFile.startWrite();
+            ReusableBufferedOutputStream reusableBufferedOutputStream = this.bufferedOutputStream;
+            if (reusableBufferedOutputStream == null) {
+                reusableBufferedOutputStream = new ReusableBufferedOutputStream(outputStreamStartWrite);
+                this.bufferedOutputStream = reusableBufferedOutputStream;
+            } else {
+                reusableBufferedOutputStream.reset(outputStreamStartWrite);
+            }
+            DataOutputStream dataOutputStream = new DataOutputStream(reusableBufferedOutputStream);
             try {
-                OutputStream outputStreamStartWrite = this.atomicFile.startWrite();
-                ReusableBufferedOutputStream reusableBufferedOutputStream = this.bufferedOutputStream;
-                if (reusableBufferedOutputStream == null) {
-                    this.bufferedOutputStream = new ReusableBufferedOutputStream(outputStreamStartWrite);
-                } else {
-                    reusableBufferedOutputStream.reset(outputStreamStartWrite);
-                }
-                ReusableBufferedOutputStream reusableBufferedOutputStream2 = this.bufferedOutputStream;
-                DataOutputStream dataOutputStream2 = new DataOutputStream(reusableBufferedOutputStream2);
-                try {
-                    dataOutputStream2.writeInt(2);
-                    int iHashCachedContent = 0;
-                    dataOutputStream2.writeInt(this.encrypt ? 1 : 0);
-                    if (this.encrypt) {
-                        byte[] bArr = new byte[16];
-                        ((SecureRandom) Util.castNonNull(this.random)).nextBytes(bArr);
-                        dataOutputStream2.write(bArr);
-                        try {
-                            ((Cipher) Util.castNonNull(this.cipher)).init(1, (Key) Util.castNonNull(this.secretKeySpec), new IvParameterSpec(bArr));
-                            dataOutputStream2.flush();
-                            dataOutputStream2 = new DataOutputStream(new CipherOutputStream(reusableBufferedOutputStream2, this.cipher));
-                        } catch (InvalidAlgorithmParameterException e) {
-                            throw new IllegalStateException(e);
-                        } catch (InvalidKeyException e2) {
-                            
-                            throw new IllegalStateException(e2);
-                        }
+                dataOutputStream.writeInt(2);
+                int iHashCachedContent = 0;
+                dataOutputStream.writeInt(this.encrypt ? 1 : 0);
+                if (this.encrypt) {
+                    byte[] bArr = new byte[16];
+                    ((SecureRandom) Util.castNonNull(this.random)).nextBytes(bArr);
+                    dataOutputStream.write(bArr);
+                    try {
+                        ((Cipher) Util.castNonNull(this.cipher)).init(1, (Key) Util.castNonNull(this.secretKeySpec), new IvParameterSpec(bArr));
+                    } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
+                        throw new IllegalStateException(e);
                     }
-                    dataOutputStream2.writeInt(map.size());
-                    for (CachedContent cachedContent : map.values()) {
-                        writeCachedContent(cachedContent, dataOutputStream2);
-                        iHashCachedContent += hashCachedContent(cachedContent, 2);
-                    }
-                    dataOutputStream2.writeInt(iHashCachedContent);
-                    this.atomicFile.endWrite(dataOutputStream2);
-                    Util.closeQuietly(null);
-                } catch (Throwable th) {
-                    dataOutputStream = dataOutputStream2;
-                    Util.closeQuietly(dataOutputStream);
-                    throw th;
+                    dataOutputStream.flush();
+                    dataOutputStream = new DataOutputStream(new CipherOutputStream(reusableBufferedOutputStream, this.cipher));
                 }
-            } catch (Throwable th2) {
+                dataOutputStream.writeInt(map.size());
+                for (CachedContent cachedContent : map.values()) {
+                    writeCachedContent(cachedContent, dataOutputStream);
+                    iHashCachedContent += hashCachedContent(cachedContent, 2);
+                }
+                dataOutputStream.writeInt(iHashCachedContent);
+                this.atomicFile.endWrite(dataOutputStream);
+            } catch (Throwable th) {
+                Util.closeQuietly(dataOutputStream);
+                if (th instanceof IOException) {
+                    throw (IOException) th;
+                }
+                if (th instanceof RuntimeException) {
+                    throw (RuntimeException) th;
+                }
+                if (th instanceof Error) {
+                    throw (Error) th;
+                }
+                throw new IOException(th);
             }
         }
 
@@ -497,13 +473,13 @@ class CachedContentIndex {
         }
 
         @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
-        public void storeFully(HashMap<String, CachedContent> map) throws Throwable {
+        public void storeFully(HashMap<String, CachedContent> map) throws IOException {
             writeFile(map);
             this.changed = false;
         }
 
         @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
-        public void storeIncremental(HashMap<String, CachedContent> map) throws Throwable {
+        public void storeIncremental(HashMap<String, CachedContent> map) throws IOException {
             if (this.changed) {
                 storeFully(map);
             }
@@ -517,15 +493,15 @@ class CachedContentIndex {
 
         void initialize(long j);
 
-        void load(HashMap<String, CachedContent> map, SparseArray<String> sparseArray) throws DatabaseIOException;
+        void load(HashMap<String, CachedContent> map, SparseArray<String> sparseArray) throws IOException;
 
         void onRemove(CachedContent cachedContent, boolean z);
 
         void onUpdate(CachedContent cachedContent);
 
-        void storeFully(HashMap<String, CachedContent> map) throws Throwable;
+        void storeFully(HashMap<String, CachedContent> map) throws IOException;
 
-        void storeIncremental(HashMap<String, CachedContent> map) throws Throwable;
+        void storeIncremental(HashMap<String, CachedContent> map) throws IOException;
     }
 
     public CachedContentIndex(DatabaseProvider databaseProvider) {
@@ -642,7 +618,7 @@ class CachedContentIndex {
     }
 
     @WorkerThread
-    public void initialize(long j) {
+    public void initialize(long j) throws IOException {
         Storage storage;
         this.storage.initialize(j);
         Storage storage2 = this.previousStorage;
@@ -687,7 +663,7 @@ class CachedContentIndex {
     }
 
     @WorkerThread
-    public void store() {
+    public void store() throws IOException {
         this.storage.storeIncremental(this.keyToContent);
         int size = this.removedIds.size();
         for (int i = 0; i < size; i++) {

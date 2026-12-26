@@ -102,7 +102,7 @@ public abstract class O_0005 implements Serializable {
     }
 
     public Response execute() {
-        return getRawCall().execute();
+        try { return getRawCall().execute(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public abstract Request generateRequest(RequestBody requestBody);

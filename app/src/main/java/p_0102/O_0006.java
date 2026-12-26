@@ -24,7 +24,7 @@ public final class O_0006 extends Thread {
     @Override // java.lang.Thread, java.lang.Runnable
     public final void run() {
         p_0034.O_0006 o_0006 = f2056O_0002;
-        for (org.eclipse.jetty.util.component.O_0008 o_0008 : (O_0008) f2057O_0003.f2058O_0001) {
+        for (org.eclipse.jetty.util.component.O_0008 o_0008 : (Iterable<org.eclipse.jetty.util.component.O_0008>) (Iterable) (f2057O_0003.f2058O_0001)) {
             try {
                 if (o_0008.isStarted()) {
                     o_0008.stop();

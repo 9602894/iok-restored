@@ -3,6 +3,7 @@ package androidx.media3.exoplayer.hls;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.extractor.ExtractorInput;
 import androidx.media3.extractor.ExtractorOutput;
+import java.io.IOException;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi

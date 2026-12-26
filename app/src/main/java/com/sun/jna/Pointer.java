@@ -304,7 +304,7 @@ public class Pointer {
         if (Structure.ByReference.class.isAssignableFrom(cls)) {
             Pointer[] pointerArray = getPointerArray(j, structureArr.length);
             while (i < structureArr.length) {
-                structureArr[i] = Structure.updateStructureByReference(cls, structureArr[i], pointerArray[i]);
+                structureArr[i] = Structure.updateStructureByReference((Class<Structure>) cls, structureArr[i], pointerArray[i]);
                 i++;
             }
             return;

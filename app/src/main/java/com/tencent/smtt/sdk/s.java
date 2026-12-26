@@ -53,7 +53,7 @@ class s {
         sbO_0031.append(" dexOutPutDir is ");
         sbO_0031.append(str2);
         TbsLog.i("TbsWizard", sbO_0031.toString());
-        this.e = new DexLoader(str3, this.a, this.d, str2, QbSdk.o);
+        try { this.e = new DexLoader(str3, this.a, this.d, str2, QbSdk.o); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         System.currentTimeMillis();
         a(context);
         libwebp.loadWepLibraryIfNeed(context2, this.c);
@@ -80,7 +80,7 @@ class s {
 
     private int c(Context context) {
         int iIntValue;
-        String str;
+        String str = null;
         TbsLog.i("TbsWizard", "initTesRuntimeEnvironment callerContext is " + context + " mHostContext is " + this.b + " mDexLoader is " + this.e + " mtbsInstallLocation is " + this.c + " mDexOptPath is " + this.f);
         DexLoader dexLoader = this.e;
         Object objInvokeStaticMethod = dexLoader.invokeStaticMethod("com.tencent.tbs.tbsshell.TBSShell", "initTesRuntimeEnvironment", new Class[]{Context.class, Context.class, DexLoader.class, String.class, String.class, String.class, Integer.TYPE, String.class}, context, this.b, dexLoader, this.c, this.f, TbsConfig.TBS_SDK_VERSIONNAME, 44286, QbSdk.a());

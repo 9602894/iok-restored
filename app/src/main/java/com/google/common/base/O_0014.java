@@ -9,7 +9,7 @@ public final class O_0014 implements Serializable {
     private final O_0013 equivalence;
     private final Object reference;
 
-    public O_0014(O_0013 o_0013, Object obj, O_0008 o_0008) {
+    public O_0014(O_0013 o_0013, Object obj, Object o_0008) {
         o_0013.getClass();
         this.equivalence = o_0013;
         this.reference = obj;

@@ -75,7 +75,7 @@ final class UdpDataSourceRtpDataChannel implements RtpDataChannel {
 
     @Override // androidx.media3.datasource.DataSource
     public long open(DataSpec dataSpec) {
-        return this.dataSource.open(dataSpec);
+        try { return this.dataSource.open(dataSpec); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.common.DataReader

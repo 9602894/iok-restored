@@ -59,7 +59,7 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
             methodObtainFreezeMethod = obtainFreezeMethod(clsObtainFontFamily);
             methodObtainAbortCreationMethod = obtainAbortCreationMethod(clsObtainFontFamily);
             methodObtainCreateFromFamiliesWithDefaultMethod = obtainCreateFromFamiliesWithDefaultMethod(clsObtainFontFamily);
-        } catch (ClassNotFoundException | NoSuchMethodException e) {
+        } catch (Exception e) {
             Log.e(TAG, "Unable to collect necessary methods for class ".concat(e.getClass().getName()), e);
             clsObtainFontFamily = null;
             constructorObtainFontFamilyCtor = null;
@@ -140,7 +140,7 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
     @Nullable
     public Typeface createFromFontFamilyFilesResourceEntry(Context context, FontResourcesParserCompat.FontFamilyFilesResourceEntry fontFamilyFilesResourceEntry, Resources resources, int i) {
         if (!isFontFamilyPrivateAPIAvailable()) {
-            return super.createFromFontFamilyFilesResourceEntry(context, fontFamilyFilesResourceEntry, resources, i);
+            try { return super.createFromFontFamilyFilesResourceEntry(context, fontFamilyFilesResourceEntry, resources, i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         Object objNewFamily = newFamily();
         if (objNewFamily == null) {
@@ -250,17 +250,17 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
     }
 
     public Method obtainAbortCreationMethod(Class<?> cls) {
-        return cls.getMethod(ABORT_CREATION_METHOD, null);
+        try { return cls.getMethod(ABORT_CREATION_METHOD, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Method obtainAddFontFromAssetManagerMethod(Class<?> cls) {
         Class<?> cls2 = Integer.TYPE;
-        return cls.getMethod(ADD_FONT_FROM_ASSET_MANAGER_METHOD, AssetManager.class, String.class, cls2, Boolean.TYPE, cls2, cls2, cls2, FontVariationAxis[].class);
+        try { return cls.getMethod(ADD_FONT_FROM_ASSET_MANAGER_METHOD, AssetManager.class, String.class, cls2, Boolean.TYPE, cls2, cls2, cls2, FontVariationAxis[].class); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Method obtainAddFontFromBufferMethod(Class<?> cls) {
         Class<?> cls2 = Integer.TYPE;
-        return cls.getMethod(ADD_FONT_FROM_BUFFER_METHOD, ByteBuffer.class, cls2, FontVariationAxis[].class, cls2, cls2);
+        try { return cls.getMethod(ADD_FONT_FROM_BUFFER_METHOD, ByteBuffer.class, cls2, FontVariationAxis[].class, cls2, cls2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Method obtainCreateFromFamiliesWithDefaultMethod(Class<?> cls) throws NoSuchMethodException {
@@ -271,14 +271,14 @@ public class TypefaceCompatApi26Impl extends TypefaceCompatApi21Impl {
     }
 
     public Class<?> obtainFontFamily() {
-        return Class.forName(FONT_FAMILY_CLASS);
+        try { return Class.forName(FONT_FAMILY_CLASS); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Constructor<?> obtainFontFamilyCtor(Class<?> cls) {
-        return cls.getConstructor(null);
+        try { return cls.getConstructor(null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public Method obtainFreezeMethod(Class<?> cls) {
-        return cls.getMethod(FREEZE_METHOD, null);
+        try { return cls.getMethod(FREEZE_METHOD, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

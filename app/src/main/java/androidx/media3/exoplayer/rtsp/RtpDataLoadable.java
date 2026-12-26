@@ -59,7 +59,8 @@ final class RtpDataLoadable implements Loader.Loadable {
         }
         try {
             if (this.dataChannel == null) {
-                RtpDataChannel rtpDataChannelCreateAndOpenDataChannel = this.rtpDataChannelFactory.createAndOpenDataChannel(this.trackId);
+                RtpDataChannel rtpDataChannelCreateAndOpenDataChannel = null;
+                try { rtpDataChannelCreateAndOpenDataChannel = this.rtpDataChannelFactory.createAndOpenDataChannel(this.trackId); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 this.dataChannel = rtpDataChannelCreateAndOpenDataChannel;
                 this.playbackThreadHandler.post(new O_0002(this, rtpDataChannelCreateAndOpenDataChannel.getTransport(), this.dataChannel, 0));
                 this.extractorInput = new DefaultExtractorInput((DataReader) Assertions.checkNotNull(this.dataChannel), 0L, -1L);

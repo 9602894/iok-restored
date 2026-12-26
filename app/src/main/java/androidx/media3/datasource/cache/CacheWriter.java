@@ -161,7 +161,7 @@ public final class CacheWriter {
                     j4 = -1;
                 }
                 long j5 = this.nextPosition;
-                this.nextPosition = j5 + readBlockToCache(j5, j4);
+                try { this.nextPosition = j5 + readBlockToCache(j5, j4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }

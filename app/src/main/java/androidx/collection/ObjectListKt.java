@@ -91,7 +91,7 @@ public final class ObjectListKt {
     public static final <E> MutableObjectList<E> mutableObjectListOf(E... elements) {
         O_0007.O_0005(elements, "elements");
         MutableObjectList<E> mutableObjectList = new MutableObjectList<>(elements.length);
-        mutableObjectList.plusAssign((Object[]) elements);
+        mutableObjectList.plusAssign(elements);
         return mutableObjectList;
     }
 }

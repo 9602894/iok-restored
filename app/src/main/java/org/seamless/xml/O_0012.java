@@ -179,7 +179,7 @@ public abstract class O_0012 implements ErrorHandler, EntityResolver {
     }
 
     public O_0003 parse(URL url) {
-        return parse(url, true);
+        try { return parse(url, true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public String print(O_0003 o_0003) {
@@ -187,7 +187,7 @@ public abstract class O_0012 implements ErrorHandler, EntityResolver {
     }
 
     public String printHTML(Document document) {
-        return printHTML(document, 4, true, true);
+        try { return printHTML(document, 4, true, true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void removeIgnorableWSNodes(Element element) {
@@ -205,7 +205,8 @@ public abstract class O_0012 implements ErrorHandler, EntityResolver {
 
     @Override // org.xml.sax.EntityResolver
     public InputSource resolveEntity(String str, String str2) {
-        InputSource inputSource = str2.startsWith("file://") ? new InputSource(new FileInputStream(new File(URI.create(str2)))) : new InputSource(new ByteArrayInputStream(new byte[0]));
+        InputSource inputSource = null;
+        try { inputSource = str2.startsWith("file://") ? new InputSource(new FileInputStream(new File(URI.create(str2)))) : new InputSource(new ByteArrayInputStream(new byte[0])); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         inputSource.setPublicId(str);
         inputSource.setSystemId(str2);
         return inputSource;
@@ -335,7 +336,7 @@ public abstract class O_0012 implements ErrorHandler, EntityResolver {
     }
 
     public O_0003 parse(File file) {
-        return parse(file, true);
+        try { return parse(file, true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public String print(O_0003 o_0003, boolean z) {
@@ -372,11 +373,11 @@ public abstract class O_0012 implements ErrorHandler, EntityResolver {
 
     public String print(Document document, int i, boolean z) {
         removeIgnorableWSNodes(document.getDocumentElement());
-        return print(new DOMSource(document.getDocumentElement()), i, z);
+        try { return print(new DOMSource(document.getDocumentElement()), i, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public String print(String str, int i, boolean z) {
-        return print(new StreamSource(new StringReader(str)), i, z);
+        try { return print(new StreamSource(new StringReader(str)), i, z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public void validate(Document document) throws O_0013 {
@@ -385,7 +386,7 @@ public abstract class O_0012 implements ErrorHandler, EntityResolver {
 
     public O_0003 parse(String str, boolean z) {
         if (str != null) {
-            return parse(new InputSource(new StringReader(str)), z);
+            try { return parse(new InputSource(new StringReader(str)), z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw new IllegalArgumentException("Can't parse null string");
     }
@@ -429,7 +430,7 @@ public abstract class O_0012 implements ErrorHandler, EntityResolver {
     }
 
     public O_0003 parse(InputStream inputStream, boolean z) {
-        return parse(new InputSource(inputStream), z);
+        try { return parse(new InputSource(inputStream), z); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public O_0003 parse(InputSource inputSource, boolean z) throws O_0013 {

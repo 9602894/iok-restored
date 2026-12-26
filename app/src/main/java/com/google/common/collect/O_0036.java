@@ -86,10 +86,10 @@ public final class O_0036 extends O_0352 implements com.google.common.base.O_002
         while (it.hasNext()) {
             C next2 = it.next();
             next2.getClass();
-            next = (Comparable) O_0059.natural().min(next, next2);
+            next = O_0059.natural().min(next, next2);
             comparable = (Comparable) O_0059.natural().max(comparable, next2);
         }
-        return closed(next, comparable);
+        return closed(next, (C) comparable);
     }
 
     public static <C extends Comparable<?>> O_0036 greaterThan(C c) {
@@ -277,7 +277,7 @@ public final class O_0036 extends O_0352 implements com.google.common.base.O_002
 
     // com.google.common.base.O_0021
     @Deprecated
-    public boolean apply(Comparable comparable) {
-        return contains(comparable);
+    public boolean apply(Object obj) {
+        return contains((Comparable) obj);
     }
 }

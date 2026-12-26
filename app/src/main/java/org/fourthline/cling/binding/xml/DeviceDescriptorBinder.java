@@ -9,9 +9,9 @@ import org.w3c.dom.Document;
 public interface DeviceDescriptorBinder {
     Document buildDOM(Device device, RemoteClientInfo remoteClientInfo, Namespace namespace) throws DescriptorBindingException;
 
-    <T extends Device> T describe(T t, String str);
+    <T extends Device> T describe(T t, String str) throws org.fourthline.cling.model.ValidationException, DescriptorBindingException;
 
-    <T extends Device> T describe(T t, Document document);
+    <T extends Device> T describe(T t, Document document) throws org.fourthline.cling.model.ValidationException, DescriptorBindingException;
 
     String generate(Device device, RemoteClientInfo remoteClientInfo, Namespace namespace) throws DescriptorBindingException;
 }

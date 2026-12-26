@@ -66,6 +66,10 @@ public class ComponentDialog extends Dialog implements LifecycleOwner, OnBackPre
     /* JADX INFO: Access modifiers changed from: private */
     public static final void onBackPressedDispatcher$lambda$1(ComponentDialog this$0) {
         O_0007.O_0005(this$0, "this$0");
+        this$0.superOnBackPressed();
+    }
+
+    private void superOnBackPressed() {
         super.onBackPressed();
     }
 

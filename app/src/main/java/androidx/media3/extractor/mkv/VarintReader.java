@@ -58,7 +58,7 @@ final class VarintReader {
             return -2L;
         }
         if (i2 != 1) {
-            extractorInput.readFully(this.scratch, 1, i2 - 1);
+            try { extractorInput.readFully(this.scratch, 1, i2 - 1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         this.state = 0;
         return assembleVarint(this.scratch, this.length, z2);

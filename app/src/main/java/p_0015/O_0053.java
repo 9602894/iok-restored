@@ -77,7 +77,7 @@ public final class O_0053 implements O_0007, com.bumptech.glide.load.data.O_0006
             ArrayList arrayList = new ArrayList();
             Iterator it = o_0004O_0002.f2855O_0001.O_0001(cls).iterator();
             while (it.hasNext()) {
-                for (Class cls4 : (Class) o_0004O_0002.f2857O_0003.O_0022((Class) it.next(), cls2)) {
+                for (Class cls4 : (Iterable<Class>) (Iterable) (o_0004O_0002.f2857O_0003.O_0022((Class) it.next(), cls2))) {
                     if (!o_0004O_0002.f2860O_0009.O_0003(cls4, cls3).isEmpty() && !arrayList.contains(cls4)) {
                         arrayList.add(cls4);
                     }
@@ -105,7 +105,7 @@ public final class O_0053 implements O_0007, com.bumptech.glide.load.data.O_0006
                     O_0012 o_00122 = this.f379O_0002;
                     this.f385O_0010 = o_0021.O_0002(file, o_00122.f239O_0005, o_00122.f240O_0009, o_00122.f243O_0007);
                     if (this.f385O_0010 != null && this.f379O_0002.O_0003(this.f385O_0010.f514O_0003.O_0001()) != null) {
-                        this.f385O_0010.f514O_0003.O_0006(this.f379O_0002.f249O_0015, this);
+                        try { this.f385O_0010.f514O_0003.O_0006(this.f379O_0002.f249O_0015, this); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                         z = true;
                     }
                 }

@@ -178,7 +178,8 @@ public abstract class AbstractMediaItemPresenter extends RowPresenter {
                     return;
                 }
                 this.mMediaItemRowActions = actions;
-                for (final int size = this.mActionViewHolders.size(); size < actions.length; size++) {
+                for (int size = this.mActionViewHolders.size(); size < actions.length; size++) {
+                    final int actionIndex = size;
                     final Presenter.ViewHolder viewHolderOnCreateViewHolder = actionPresenter.onCreateViewHolder(getMediaItemActionsContainer());
                     getMediaItemActionsContainer().addView(viewHolderOnCreateViewHolder.view);
                     this.mActionViewHolders.add(viewHolderOnCreateViewHolder);
@@ -196,7 +197,7 @@ public abstract class AbstractMediaItemPresenter extends RowPresenter {
                                 BaseOnItemViewClickedListener onItemViewClickedListener = ViewHolder.this.getOnItemViewClickedListener();
                                 Presenter.ViewHolder viewHolder = viewHolderOnCreateViewHolder;
                                 ViewHolder viewHolder2 = ViewHolder.this;
-                                onItemViewClickedListener.onItemClicked(viewHolder, viewHolder2.mMediaItemRowActions[size], viewHolder2, viewHolder2.getRowObject());
+                                onItemViewClickedListener.onItemClicked(viewHolder, viewHolder2.mMediaItemRowActions[actionIndex], viewHolder2, viewHolder2.getRowObject());
                             }
                         }
                     });

@@ -91,7 +91,7 @@ public final class O_0004 extends O_0009 implements O_0031, Comparable {
                 O_0016();
             }
         } catch (Throwable th) {
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return this.f4443O_0014;
     }
@@ -122,7 +122,7 @@ public final class O_0004 extends O_0009 implements O_0031, Comparable {
                 this.f4442O_0012.getClass();
                 o_0009O_0004.service(o_0002, o_0003);
                 o_0017.f1908O_0002 = z;
-            } catch (O_0015 e) {
+            } catch (Exception e) {
                 O_0022(e);
                 throw this.f4447O_0015;
             }

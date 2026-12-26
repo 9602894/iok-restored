@@ -32,8 +32,8 @@ final class DefaultDateTypeAdapter implements JsonSerializer<Date>, JsonDeserial
                 } catch (ParseException e) {
                     throw new JsonSyntaxException(jsonElement.getAsString(), e);
                 }
-            } catch (ParseException unused2) {
-                return this.enUsFormat.parse(jsonElement.getAsString());
+            } catch (Exception unused2) {
+                try { return this.enUsFormat.parse(jsonElement.getAsString()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return date;

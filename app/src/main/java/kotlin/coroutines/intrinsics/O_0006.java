@@ -27,14 +27,18 @@ public final class O_0006 extends O_0008 {
                 throw new IllegalStateException("This coroutine had already completed");
             }
             this.label = 2;
-            p_0047.O_0001.O_0029(obj);
+            if (obj instanceof p_0048.O_0008) { throw throwUnchecked(((p_0048.O_0008) obj).exception); }
             return obj;
         }
         this.label = 1;
-        p_0047.O_0001.O_0029(obj);
+        if (obj instanceof p_0048.O_0008) { throw throwUnchecked(((p_0048.O_0008) obj).exception); }
         O_0007.O_0003(this.$this_createCoroutineUnintercepted$inlined, "null cannot be cast to non-null type kotlin.Function2<R of kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt.createCoroutineUnintercepted$lambda$1, kotlin.coroutines.Continuation<T of kotlin.coroutines.intrinsics.IntrinsicsKt__IntrinsicsJvmKt.createCoroutineUnintercepted$lambda$1>, kotlin.Any?>");
         Function2 function2 = this.$this_createCoroutineUnintercepted$inlined;
         O_0021.O_0001(2, function2);
         return function2.invoke(this.$receiver$inlined, this);
+    }
+
+    private static <E extends Throwable> RuntimeException throwUnchecked(Throwable th) throws E {
+        throw (E) th;
     }
 }

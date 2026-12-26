@@ -36,7 +36,7 @@ public final class DrmUtil {
         }
 
         public static boolean isMediaDrmResetException(@Nullable Throwable th) {
-            return androidx.media3.common.util.O_0008.O_0025(th);
+            return th instanceof android.media.MediaDrmResetException;
         }
     }
 

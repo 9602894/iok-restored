@@ -5,12 +5,16 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes2.dex */
 public class O_0173 {
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public AbstractMap f3534O_0001;
+
+    public O_0173() {
+    }
 
     public O_0173(int i) {
         if (i > 0) {
@@ -21,7 +25,7 @@ public class O_0173 {
     public final void O_0001(O_0173 o_0173) {
         AbstractMap abstractMap = o_0173.f3534O_0001;
         if (abstractMap != null) {
-            for (Map.Entry entry : (Entry) abstractMap.entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) abstractMap.entrySet()) {
                 O_0009(entry.getKey(), ((O_0128) entry.getValue()).O_0002());
             }
         }

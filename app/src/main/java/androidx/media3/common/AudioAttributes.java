@@ -166,7 +166,7 @@ public final class AudioAttributes {
 
     public AudioAttributesV21 getAudioAttributesV21() {
         if (this.audioAttributesV21 == null) {
-            this.audioAttributesV21 = new AudioAttributesV21();
+            this.audioAttributesV21 = new AudioAttributesV21(this);
         }
         return this.audioAttributesV21;
     }

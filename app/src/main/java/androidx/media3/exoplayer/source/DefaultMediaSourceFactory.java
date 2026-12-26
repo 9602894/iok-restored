@@ -112,7 +112,7 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
             return new ProgressiveMediaSource.Factory(factory, this.extractorsFactory);
         }
 
-        private O_0026 loadSupplier(int i) {
+        private O_0026 loadSupplier(int i) throws ClassNotFoundException {
             O_0026 o_0026;
             O_0026 o_0015;
             O_0026 o_00262;
@@ -127,7 +127,7 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
                 if (i != 1) {
                     if (i == 2) {
                         final Class clsAsSubclass = HlsMediaSource.Factory.class.asSubclass(MediaSource.Factory.class);
-                        o_00262 = new O_0026() { // from class: androidx.media3.exoplayer.source.O_0006
+                        o_0015 = new O_0026() { // from class: androidx.media3.exoplayer.source.O_0006
                             @Override // com.google.common.base.O_0026
                             public final Object get() {
                                 switch (i3) {
@@ -141,7 +141,7 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
                         };
                     } else if (i == 3) {
                         final Class clsAsSubclass2 = RtspMediaSource.Factory.class.asSubclass(MediaSource.Factory.class);
-                        o_0026 = new O_0026() { // from class: androidx.media3.exoplayer.source.O_0005
+                        o_0015 = new O_0026() { // from class: androidx.media3.exoplayer.source.O_0005
                             @Override // com.google.common.base.O_0026
                             public final Object get() {
                                 return DefaultMediaSourceFactory.access$000(clsAsSubclass2);
@@ -156,7 +156,7 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
                     this.mediaSourceFactorySuppliers.put(Integer.valueOf(i), o_0015);
                     return o_0015;
                 }
-                final Class<? extends U> clsAsSubclass3 = Class.forName("androidx.media3.exoplayer.smoothstreaming.SsMediaSource$Factory").asSubclass(MediaSource.Factory.class);
+                final Class<? extends MediaSource.Factory> clsAsSubclass3 = Class.forName("androidx.media3.exoplayer.smoothstreaming.SsMediaSource$Factory").asSubclass(MediaSource.Factory.class);
                 o_00262 = new O_0026() { // from class: androidx.media3.exoplayer.source.O_0006
                     @Override // com.google.common.base.O_0026
                     public final Object get() {
@@ -202,7 +202,7 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
             }
         }
 
-        public MediaSource.Factory getMediaSourceFactory(int i) {
+        public MediaSource.Factory getMediaSourceFactory(int i) throws ClassNotFoundException {
             MediaSource.Factory factory = this.mediaSourceFactories.get(Integer.valueOf(i));
             if (factory != null) {
                 return factory;
@@ -322,7 +322,7 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
 
         @Override // androidx.media3.extractor.Extractor
         public int read(ExtractorInput extractorInput, PositionHolder positionHolder) {
-            return extractorInput.skip(Integer.MAX_VALUE) == -1 ? -1 : 0;
+            try { return extractorInput.skip(Integer.MAX_VALUE) == -1 ? -1 : 0; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
 
         @Override // androidx.media3.extractor.Extractor
@@ -380,7 +380,7 @@ public final class DefaultMediaSourceFactory implements MediaSourceFactory {
         }
         DataSpec dataSpec = new DataSpec(adsConfiguration.adTagUri);
         Object obj = adsConfiguration.adsId;
-        return new AdsMediaSource(mediaSource, dataSpec, obj != null ? obj : O_0027.of((Uri) mediaItem.mediaId, mediaItem.localConfiguration.uri, adsConfiguration.adTagUri), this, adsLoader, adViewProvider, true);
+        return new AdsMediaSource(mediaSource, dataSpec, obj != null ? obj : O_0027.of(Uri.parse(mediaItem.mediaId), mediaItem.localConfiguration.uri, adsConfiguration.adTagUri), this, adsLoader, adViewProvider, true);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

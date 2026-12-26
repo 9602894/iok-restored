@@ -205,7 +205,7 @@ public class SimpleArrayMap<K, V> {
     }
 
     public int indexOfKey(Object k) {
-        return k == null ? indexOfNull() : indexOf(k, k.hashCode());
+        return k == null ? indexOfNull() : indexOf((K) k, k.hashCode());
     }
 
     public boolean isEmpty() {

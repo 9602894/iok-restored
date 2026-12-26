@@ -160,7 +160,7 @@ public class FontsContractCompat {
 
     @NonNull
     public static FontFamilyResult fetchFonts(@NonNull Context context, @Nullable CancellationSignal cancellationSignal, @NonNull FontRequest fontRequest) {
-        return FontProvider.getFontFamilyResult(context, fontRequest, cancellationSignal);
+        try { return FontProvider.getFontFamilyResult(context, fontRequest, cancellationSignal); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
@@ -174,7 +174,7 @@ public class FontsContractCompat {
     @Nullable
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
     public static ProviderInfo getProvider(@NonNull PackageManager packageManager, @NonNull FontRequest fontRequest, @Nullable Resources resources) {
-        return FontProvider.getProvider(packageManager, fontRequest, resources);
+        try { return FontProvider.getProvider(packageManager, fontRequest, resources); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})

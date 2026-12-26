@@ -414,7 +414,7 @@ public class ShortcutInfoCompat {
         ArrayList arrayList = new ArrayList(list.size());
         Iterator<ShortcutInfo> it = list.iterator();
         while (it.hasNext()) {
-            arrayList.add(new Builder(context, O_0001.O_0010(it.next())).build());
+            arrayList.add(new Builder(context, it.next()).build());
         }
         return arrayList;
     }

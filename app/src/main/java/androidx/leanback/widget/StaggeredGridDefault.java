@@ -261,7 +261,7 @@ final class StaggeredGridDefault extends StaggeredGrid {
 
     public int getRowMax(int i) {
         int i2;
-        StaggeredGrid.Location location;
+        StaggeredGrid.Location location = null;
         int i3 = this.mFirstVisibleIndex;
         if (i3 < 0) {
             return Integer.MIN_VALUE;
@@ -297,11 +297,11 @@ final class StaggeredGridDefault extends StaggeredGrid {
             i2 = location2.mSize;
         }
         return edge2 + i2;
-        return Integer.MIN_VALUE;
+
     }
 
     public int getRowMin(int i) {
-        StaggeredGrid.Location location;
+        StaggeredGrid.Location location = null;
         int i2;
         int i3 = this.mFirstVisibleIndex;
         if (i3 < 0) {
@@ -338,7 +338,7 @@ final class StaggeredGridDefault extends StaggeredGrid {
             i2 = location2.mSize;
         }
         return edge2 - i2;
-        return Integer.MAX_VALUE;
+
     }
 
     @Override // androidx.leanback.widget.StaggeredGrid

@@ -20,7 +20,7 @@ public abstract class UnsafeAllocator {
                     return new UnsafeAllocator() { // from class: com.google.gson.internal.UnsafeAllocator.1
                         @Override // com.google.gson.internal.UnsafeAllocator
                         public <T> T newInstance(Class<T> cls2) {
-                            return (T) method.invoke(obj, cls2);
+                            try { return (T) method.invoke(obj, cls2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                         }
                     };
                 } catch (Exception unused) {
@@ -40,17 +40,18 @@ public abstract class UnsafeAllocator {
                 return new UnsafeAllocator() { // from class: com.google.gson.internal.UnsafeAllocator.2
                     @Override // com.google.gson.internal.UnsafeAllocator
                     public <T> T newInstance(Class<T> cls2) {
-                        return (T) declaredMethod2.invoke(null, cls2, Integer.valueOf(iIntValue));
+                        try { return (T) declaredMethod2.invoke(null, cls2, Integer.valueOf(iIntValue)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     }
                 };
             }
         } catch (Exception unused3) {
-            final Method declaredMethod3 = ObjectInputStream.class.getDeclaredMethod("newInstance", Class.class, Class.class);
+            Method declaredMethod3 = null;
+            try { declaredMethod3 = ObjectInputStream.class.getDeclaredMethod("newInstance", Class.class, Class.class); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             declaredMethod3.setAccessible(true);
             return new UnsafeAllocator() { // from class: com.google.gson.internal.UnsafeAllocator.3
                 @Override // com.google.gson.internal.UnsafeAllocator
                 public <T> T newInstance(Class<T> cls2) {
-                    return (T) declaredMethod3.invoke(null, cls2, Object.class);
+                    try { return (T) declaredMethod3.invoke(null, cls2, Object.class); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             };
         }

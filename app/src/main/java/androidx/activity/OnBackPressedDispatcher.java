@@ -27,28 +27,30 @@ public final class OnBackPressedDispatcher<E> {
     private final O_0007 onBackPressedCallbacks;
 
     /* JADX INFO: renamed from: androidx.activity.OnBackPressedDispatcher$1, reason: invalid class name */
-    public static final class AnonymousClass1 extends O_0012 implements Function0<O_0013> {
+    public final class AnonymousClass1 extends O_0012 implements Function0<O_0013> {
         public AnonymousClass1() {
             super(0);
         }
 
 
         /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-        public final void invoke2() {
+        public final O_0013 invoke() {
             OnBackPressedDispatcher.this.updateBackInvokedCallbackState$activity_release();
+                    return O_0013.f1681O_0001;
         }
     }
 
     /* JADX INFO: renamed from: androidx.activity.OnBackPressedDispatcher$2, reason: invalid class name */
-    public static final class AnonymousClass2 extends O_0012 implements Function0<O_0013> {
+    public final class AnonymousClass2 extends O_0012 implements Function0<O_0013> {
         public AnonymousClass2() {
             super(0);
         }
 
 
         /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method */
-        public final void invoke2() {
+        public final O_0013 invoke() {
             OnBackPressedDispatcher.this.onBackPressed();
+                    return O_0013.f1681O_0001;
         }
     }
 
@@ -160,7 +162,7 @@ public final class OnBackPressedDispatcher<E> {
     }
 
     public OnBackPressedDispatcher() {
-        this(null, 1, 0 != 0 ? 1 : 0);
+        this(null, 1, (kotlin.jvm.internal.O_0005) null);
     }
 
     @MainThread

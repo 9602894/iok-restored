@@ -27,6 +27,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi
@@ -217,7 +218,7 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
         if (illegalMergeException != null) {
             throw illegalMergeException;
         }
-        super.maybeThrowSourceInfoRefreshError();
+        try { super.maybeThrowSourceInfoRefreshError(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // androidx.media3.exoplayer.source.CompositeMediaSource, androidx.media3.exoplayer.source.BaseMediaSource
@@ -232,7 +233,7 @@ public final class MergingMediaSource extends CompositeMediaSource<Integer> {
     public void releasePeriod(MediaPeriod mediaPeriod) {
         if (this.clipDurations) {
             ClippingMediaPeriod clippingMediaPeriod = (ClippingMediaPeriod) mediaPeriod;
-            for (Map.Entry entry : (Entry) this.clippedMediaPeriods.entries()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (this.clippedMediaPeriods.entries())) {
                 if (((ClippingMediaPeriod) entry.getValue()).equals(clippingMediaPeriod)) {
                     this.clippedMediaPeriods.remove(entry.getKey(), entry.getValue());
                     break;

@@ -15,10 +15,13 @@ import java.util.Arrays;
 import java.util.Date;
 import org.fourthline.cling.model.ServiceReference;
 import org.json.JSONObject;
+import com.github.tvbox.osc.ui.activity.LivePlayActivity;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0002 extends O_0003 implements View.OnClickListener {
-    public O_0002(LivePlayActivity arg0) {}
+    public O_0002(LivePlayActivity arg0) {
+        super(arg0);
+    }
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */

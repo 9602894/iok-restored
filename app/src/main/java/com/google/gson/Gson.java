@@ -59,7 +59,7 @@ public final class Gson {
         public T read(JsonReader jsonReader) {
             TypeAdapter<T> typeAdapter = this.delegate;
             if (typeAdapter != null) {
-                return typeAdapter.read(jsonReader);
+                try { return typeAdapter.read(jsonReader); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
             throw new IllegalStateException();
         }
@@ -77,7 +77,7 @@ public final class Gson {
             if (typeAdapter == null) {
                 throw new IllegalStateException();
             }
-            typeAdapter.write(jsonWriter, t);
+            try { typeAdapter.write(jsonWriter, t); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -196,7 +196,7 @@ public final class Gson {
         }
         FutureTypeAdapter<?> futureTypeAdapter = map.get(typeToken);
         if (futureTypeAdapter != null) {
-            return futureTypeAdapter;
+            return (TypeAdapter) futureTypeAdapter;
         }
         try {
             FutureTypeAdapter<?> futureTypeAdapter2 = new FutureTypeAdapter<>();
@@ -205,7 +205,7 @@ public final class Gson {
             while (it.hasNext()) {
                 TypeAdapter<T> typeAdapterCreate = it.next().create(this, typeToken);
                 if (typeAdapterCreate != null) {
-                    futureTypeAdapter2.setDelegate(typeAdapterCreate);
+                    futureTypeAdapter2.setDelegate((TypeAdapter) typeAdapterCreate);
                     this.typeTokenCache.put(typeToken, typeAdapterCreate);
                     map.remove(typeToken);
                     if (z) {
@@ -399,7 +399,7 @@ public final class Gson {
             jsonWriter.setLenient(zIsLenient);
             jsonWriter.setHtmlSafe(zIsHtmlSafe);
             jsonWriter.setSerializeNulls(serializeNulls);
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -412,7 +412,7 @@ public final class Gson {
                 try {
                     jsonReader.peek();
                     z = false;
-                    T t = getAdapter(TypeToken.get(type)).read(jsonReader);
+                    T t = (T) getAdapter(TypeToken.get(type)).read(jsonReader);
                     jsonReader.setLenient(zIsLenient);
                     return t;
                 } catch (EOFException e) {
@@ -429,7 +429,7 @@ public final class Gson {
             }
         } catch (Throwable th) {
             jsonReader.setLenient(zIsLenient);
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -475,7 +475,7 @@ public final class Gson {
                 jsonWriter.setLenient(zIsLenient);
                 jsonWriter.setHtmlSafe(zIsHtmlSafe);
                 jsonWriter.setSerializeNulls(serializeNulls);
-            } catch (IOException e) {
+            } catch (Exception e) {
                 throw new JsonIOException(e);
             }
         } catch (Throwable th) {

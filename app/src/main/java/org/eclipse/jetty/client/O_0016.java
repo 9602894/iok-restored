@@ -98,7 +98,7 @@ public abstract class O_0016 {
             if (o_0002 != null) {
                 try {
                     o_0002.O_0009();
-                } catch (IOException e) {
+                } catch (Exception e) {
                     ((p_0034.O_0005) LOG).O_0005(e);
                 }
             }
@@ -218,7 +218,7 @@ public abstract class O_0016 {
                 }
                 return null;
             } catch (Throwable th) {
-                throw th;
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }
@@ -579,7 +579,7 @@ public abstract class O_0016 {
                         if (zCompareAndSet) {
                         }
                         ((p_0034.O_0005) LOG).O_0006("setStatus {} {}", Integer.valueOf(i), this);
-                        return zCompareAndSet;
+                        return zCompareAndSet = null;
                     case 7:
                         if (i != 0) {
                             if (i != 4) {
@@ -595,7 +595,7 @@ public abstract class O_0016 {
                                 if (zCompareAndSet) {
                                 }
                                 ((p_0034.O_0005) LOG).O_0006("setStatus {} {}", Integer.valueOf(i), this);
-                                return zCompareAndSet;
+                                return zCompareAndSet = null;
                             }
                             synchronized (this) {
                                 z = this._onResponseCompleteDone;
@@ -743,14 +743,14 @@ public abstract class O_0016 {
                     default:
                         throw new AssertionError(i2 + " => " + i);
                 }
-            } catch (IOException e) {
+            } catch (Exception e) {
                 c = 3;
                 ((p_0034.O_0005) LOG).O_0016(e);
-                return c;
+                return (c != 0);
             }
-        } catch (IOException e2) {
+        } catch (Exception e2) {
             ((p_0034.O_0005) LOG).O_0016(e2);
-            return c;
+            return (c != 0);
         }
     }
 
@@ -794,7 +794,7 @@ public abstract class O_0016 {
                 try {
                     wait();
                 } catch (Throwable th) {
-                    throw th;
+                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
             i = this._status.get();

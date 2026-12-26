@@ -50,7 +50,17 @@ public final /* synthetic */ class O_0019 implements com.quickjs.O_0020, Interpo
     }
 
     @Override // p_0044.O_0009
-    public void O_0001(int i) throws Throwable {
+    public void O_0001(int i) {
+        try {
+            O_0001Impl(i);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private void O_0001Impl(int i) throws Throwable {
         switch (this.f1517O_0001) {
             case 12:
                 p_0037.O_0014 o_0014 = (p_0037.O_0014) this.f1518O_0002;

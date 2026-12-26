@@ -25,7 +25,7 @@ public final class O_0003 implements p_0004.O_0011 {
     public final O_0035 O_0002(Object obj, int i, int i2, p_0004.O_0013 o_0013) {
         switch (this.f580O_0001) {
             case 0:
-                return O_0003(p_0019.O_0001.O_0007(obj), i, i2, o_0013);
+                try { return O_0003(p_0019.O_0001.O_0007(obj), i, i2, o_0013); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             default:
                 return O_0006.O_0002(this.f581O_0002, ((p_0013.O_0006) obj).O_0002());
         }
@@ -42,5 +42,10 @@ public final class O_0003 implements p_0004.O_0011 {
     public O_0003(p_0016.O_0002 o_0002) {
         this.f580O_0001 = 1;
         this.f581O_0002 = o_0002;
+    }
+
+    @Override // p_0004.O_0011
+    public final boolean O_0001(Object obj, p_0004.O_0013 o_0013) {
+        return this.f580O_0001 == 0 ? obj instanceof ImageDecoder.Source : obj instanceof p_0013.O_0006;
     }
 }

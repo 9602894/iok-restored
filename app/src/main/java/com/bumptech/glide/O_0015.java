@@ -188,7 +188,7 @@ public final class O_0015 extends p_0038.O_0001 {
             o_0007.f776O_0006 = o_0003O_0086;
             o_00102 = o_0007;
         }
-        p_0038.O_0002 o_00022 = o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1;
+        p_0038.O_0002 o_00022 = (p_0038.O_0002) (Object) o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1;
         if (o_00022 == null) {
             return o_00102;
         }

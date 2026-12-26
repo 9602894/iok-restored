@@ -60,7 +60,6 @@ public final class VersionTable {
                 }
                 throw th;
             }
-            throw new DatabaseIOException(e);
         } catch (SQLException e) {
             throw new DatabaseIOException(e);
         }

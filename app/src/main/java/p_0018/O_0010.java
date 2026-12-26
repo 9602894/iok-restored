@@ -1,6 +1,7 @@
 package p_0018;
 
 import android.content.res.Resources;
+import java.io.IOException;
 
 /* JADX INFO: loaded from: classes.dex */
 public interface O_0010 {

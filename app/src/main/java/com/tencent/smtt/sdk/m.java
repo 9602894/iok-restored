@@ -75,7 +75,8 @@ class m {
         if (m == null) {
             m = new Handler(TbsHandlerThread.getInstance().getLooper()) { // from class: com.tencent.smtt.sdk.m.3
                 @Override // android.os.Handler
-                public void handleMessage(Message message) throws Throwable {
+                public void handleMessage(Message message) {
+                  try {
                     QbSdk.setTBSInstallingStatus(true);
                     int i2 = message.what;
                     if (i2 == 1) {
@@ -102,6 +103,9 @@ class m {
                         QbSdk.setTBSInstallingStatus(false);
                         super.handleMessage(message);
                     }
+                  } catch (Throwable th) {
+                    TbsLog.e("TbsInstaller", "handleMessage exception: " + th);
+                  }
                 }
             };
         }
@@ -365,7 +369,7 @@ class m {
     }
 
     public int d(Context context, int i2) {
-        return a(e(context, i2));
+        try { return a(e(context, i2)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public File e(Context context, int i2) {
@@ -613,7 +617,7 @@ class m {
             TbsLog.e("TbsInstaller", "TbsRenameLock.unlock exception: " + th7);
         }
         c();
-        throw th;
+        return 0;
     }
 
     public void l(Context context) {
@@ -686,7 +690,7 @@ class m {
 
     private boolean g(Context context, int i2) {
         File fileE;
-        boolean z;
+        boolean z = false;
         TbsLog.i("TbsInstaller", "TbsInstaller-doTbsDexOpt start - dirMode: " + i2);
         try {
             if (i2 != 0) {
@@ -728,6 +732,7 @@ class m {
             e.printStackTrace();
             TbsLogReport.getInstance(context).setInstallErrorCode(TbsListener.ErrorCode.DEXOPT_EXCEPTION, e.toString());
         }
+        return false;
     }
 
     public int a(boolean z, Context context) {
@@ -936,11 +941,12 @@ class m {
             QbSdk.a(context, "TbsInstaller::enableTbsCoreFromUnzip Exception: " + e);
             e.printStackTrace();
         }
+        return false;
     }
 
     public File a(Context context, int i2, boolean z) {
         String str;
-        String str2;
+        String str2 = null;
         File tbsFolderDir = QbSdk.getTbsFolderDir(context);
         switch (i2) {
             case 0:
@@ -1152,7 +1158,7 @@ class m {
                         bufferedInputStream = bufferedInputStream2;
                         try {
                             th.printStackTrace();
-                            return z;
+                            return z = null;
                         } finally {
                             if (bufferedInputStream != null) {
                                 try {
@@ -1271,7 +1277,7 @@ class m {
                 } catch (Throwable th3) {
                     bufferedInputStream = null;
                 }
-            } catch (IOException e5) {
+            } catch (Exception e5) {
             }
         }
     }
@@ -1360,9 +1366,9 @@ class m {
         File file;
         Throwable th;
         BufferedInputStream bufferedInputStream;
-        String str;
-        Properties properties;
-        boolean z;
+        String str = null;
+        Properties properties = null;
+        boolean z = false;
         boolean z2;
         TbsLogReport tbsLogReport;
         String str2;
@@ -1371,7 +1377,7 @@ class m {
         int i4;
         File file2;
         String str3;
-        BufferedInputStream bufferedInputStream2;
+        BufferedInputStream bufferedInputStream2 = null;
         TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-524);
         if (c(context2)) {
             return;
@@ -1581,7 +1587,7 @@ class m {
                                             }
                                             TbsLog.i("TbsInstaller", "TbsInstaller-copyTbsCoreInThread success!");
                                             TbsLog.i("TbsInstaller", "setTmpFolderCoreToRead call #04");
-                                            e5(context2, true);
+                                            e(context2, true);
                                             com.tencent.smtt.sdk.l.a(context2).a(i2, 1);
                                             if (this.j) {
                                                 tbsLogReport = TbsLogReport.getInstance(context2);
@@ -1643,7 +1649,7 @@ class m {
                                         }
                                         TbsLog.i("TbsInstaller", "TbsInstaller-copyTbsCoreInThread success!");
                                         TbsLog.i("TbsInstaller", "setTmpFolderCoreToRead call #04");
-                                        e6(context2, true);
+                                        e(context2, true);
                                         com.tencent.smtt.sdk.l.a(context2).a(i2, 1);
                                         if (this.j) {
                                             tbsLogReport = TbsLogReport.getInstance(context2);
@@ -1749,7 +1755,7 @@ class m {
                         FileUtil.a(file, false);
                         com.tencent.smtt.sdk.l.a(context2).a(0, -1);
                     } catch (Exception e9) {
-                        TbsLog.e8("TbsInstaller", "[TbsInstaller-copyTbsCoreInThread] delete dstTmpDir throws exception:" + e9.getMessage() + "," + e9.getCause());
+                        TbsLog.e("TbsInstaller", "[TbsInstaller-copyTbsCoreInThread] delete dstTmpDir throws exception:" + e9.getMessage() + "," + e9.getCause());
                     }
                 }
                 h.unlock();
@@ -1781,14 +1787,14 @@ class m {
     @TargetApi(11)
     public void b(Context context, String str, int i2) throws Throwable {
         int i3;
-        boolean z;
+        boolean z = false;
         m mVar;
         int iB;
         TbsLogReport tbsLogReport;
         int iQ;
         String str2;
         String strD;
-        boolean z2;
+        boolean z2 = false;
         TbsDownloadConfig.getInstance(context).setInstallInterruptCode(-501);
         if (c(context)) {
             TbsLog.i("TbsInstaller", "isTbsLocalInstalled --> no installation!", true);
@@ -2347,7 +2353,7 @@ class m {
                     }
                 } catch (Throwable th4) {
                     TbsLog.i("TbsInstaller", "TbsInstaller-unzipTbs done");
-                    throw th4;
+                    try { throw th4; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
             TbsLogReport.getInstance(context).setInstallErrorCode(TbsListener.ErrorCode.UNZIP_DIR_ERROR, "tmp unzip dir is null!");
@@ -2385,8 +2391,8 @@ class m {
         Properties properties;
         Exception e;
         BufferedInputStream bufferedInputStream;
-        BufferedInputStream bufferedInputStream2;
-        boolean z;
+        BufferedInputStream bufferedInputStream2 = null;
+        boolean z = false;
         boolean z2;
         TbsLog.i("TbsInstaller", "finalCheckForTbsCoreValidity - " + file + ", " + context);
         BufferedInputStream bufferedInputStream3 = null;

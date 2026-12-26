@@ -27,7 +27,7 @@ public class UDN {
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
-        } catch (UnsupportedEncodingException e2) {
+        } catch (Exception e2) {
             throw new RuntimeException(e2);
         }
     }

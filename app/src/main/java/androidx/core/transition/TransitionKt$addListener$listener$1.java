@@ -14,11 +14,11 @@ public final class TransitionKt$addListener$listener$1 implements Transition.Tra
 
     /* JADX WARN: Multi-variable type inference failed */
     public TransitionKt$addListener$listener$1(Function1<? super Transition, O_0013> function1, Function1<? super Transition, O_0013> function2, Function1<? super Transition, O_0013> function3, Function1<? super Transition, O_0013> function4, Function1<? super Transition, O_0013> function5) {
-        this.$onEnd = function1;
-        this.$onResume = function2;
-        this.$onPause = function3;
-        this.$onCancel = function4;
-        this.$onStart = function5;
+        this.$onEnd = (Function1) function1;
+        this.$onResume = (Function1) function2;
+        this.$onPause = (Function1) function3;
+        this.$onCancel = (Function1) function4;
+        this.$onStart = (Function1) function5;
     }
 
     @Override // android.transition.Transition.TransitionListener

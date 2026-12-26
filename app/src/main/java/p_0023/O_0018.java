@@ -1565,7 +1565,7 @@ public final class O_0018 {
     }
 
     public static void O_0050(int i) {
-        String str;
+        String str = null;
         int iMax = 0;
         int iM643 = C0016.m643("۠ۥۢ");
         while (true) {
@@ -1738,7 +1738,7 @@ public final class O_0018 {
     }
 
     public final int O_0003() {
-        String str;
+        String str = null;
         int i = 0;
         int iM552 = C0015.m552("ۢۢۦ");
         while (true) {
@@ -1877,7 +1877,7 @@ public final class O_0018 {
     }
 
     public final int O_0012() {
-        String str;
+        String str = null;
         int i = 0;
         int iM643 = C0016.m643("ۦۧۧ");
         while (true) {
@@ -1927,7 +1927,7 @@ public final class O_0018 {
     }
 
     public final int O_0013() {
-        String str;
+        String str = null;
         int i = 0;
         int iM552 = C0015.m552("ۣۨ");
         while (true) {
@@ -2472,7 +2472,7 @@ public final class O_0018 {
         String str;
         String str2;
         String str3;
-        String str4;
+        String str4 = null;
         int iM221 = C0014.m221("ۨۤۧ");
         String str5 = null;
         Object obj = null;

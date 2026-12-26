@@ -3,6 +3,7 @@ package androidx.media3.extractor.ts;
 import androidx.media3.common.util.ParsableByteArray;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.extractor.ExtractorOutput;
+import androidx.media3.common.ParserException;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi

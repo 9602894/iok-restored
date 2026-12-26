@@ -62,7 +62,8 @@ final class OpusReader extends StreamReader {
         }
         this.firstCommentHeaderSeen = true;
         parsableByteArray.skipBytes(bArr.length);
-        Metadata vorbisComments = VorbisUtil.parseVorbisComments(O_0027.copyOf(VorbisUtil.readVorbisCommentHeader(parsableByteArray, false, false).comments));
+        Metadata vorbisComments = null;
+        try { vorbisComments = VorbisUtil.parseVorbisComments(O_0027.copyOf(VorbisUtil.readVorbisCommentHeader(parsableByteArray, false, false).comments)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (vorbisComments == null) {
             return true;
         }

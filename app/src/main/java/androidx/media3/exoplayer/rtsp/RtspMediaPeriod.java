@@ -92,11 +92,6 @@ final class RtspMediaPeriod implements MediaPeriod {
         public void onLoadCanceled(RtpDataLoadable rtpDataLoadable, long j, long j2, boolean z) {
         }
 
-        // androidx.media3.exoplayer.upstream.Loader.Callback
-        public final /* synthetic */ void onLoadStarted(Loader.Loadable loadable, long j, long j2, int i) {
-            O_0007.O_0001(this, loadable, j, j2, i);
-        }
-
         @Override // androidx.media3.exoplayer.rtsp.RtspClient.PlaybackEventListener
         public void onPlaybackError(RtspMediaSource.RtspPlaybackException rtspPlaybackException) {
             if (!(rtspPlaybackException instanceof RtspMediaSource.RtspUdpUnsupportedTransportException) || RtspMediaPeriod.this.isUsingRtpTcp) {
@@ -236,7 +231,7 @@ final class RtspMediaPeriod implements MediaPeriod {
             this.loadable = new RtpDataLoadable(i, rtspMediaTrack, new RtpDataLoadable.EventListener() { // from class: androidx.media3.exoplayer.rtsp.O_0008
                 @Override // androidx.media3.exoplayer.rtsp.RtpDataLoadable.EventListener
                 public final void onTransportReady(String str, RtpDataChannel rtpDataChannel) {
-                    RtspMediaPeriod.this.lambda$new$0(str, rtpDataChannel);
+                    RtpLoadInfo.this.lambda$new$0(str, rtpDataChannel);
                 }
             }, new ExtractorOutputImpl(trackOutput), factory);
         }
@@ -581,7 +576,7 @@ final class RtspMediaPeriod implements MediaPeriod {
         this.callback = callback;
         try {
             this.rtspClient.start();
-        } catch (IOException e) {
+        } catch (Exception e) {
             this.preparationError = e;
             Util.closeQuietly(this.rtspClient);
         }

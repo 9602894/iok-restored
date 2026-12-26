@@ -62,7 +62,7 @@ public abstract class O_0017 extends JSObject implements Closeable {
             }
         }
         o_0017.O_0012();
-        super.close();
+        o_0017.closeDirect();
         o_0017.f3855O_0001.f3869O_0003._releaseContext(o_0017.f3856O_0002);
         QuickJS.f3866O_0006.remove(Long.valueOf(o_0017.f3856O_0002));
     }

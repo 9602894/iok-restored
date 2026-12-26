@@ -153,7 +153,7 @@ public final class HybridBinarizer extends GlobalHistogramBinarizer {
         int width = luminanceSource.getWidth();
         int height = luminanceSource.getHeight();
         if (width < 40 || height < 40) {
-            this.matrix = super.getBlackMatrix();
+            try { this.matrix = super.getBlackMatrix(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
             byte[] matrix = luminanceSource.getMatrix();
             int i = width >> 3;

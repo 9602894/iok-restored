@@ -104,7 +104,7 @@ public final class PendingIntentCompat {
             return new PendingIntent.OnFinished() { // from class: androidx.core.app.O_0006
                 @Override // android.app.PendingIntent.OnFinished
                 public final void onSendFinished(PendingIntent pendingIntent, Intent intent, int i, String str, Bundle bundle) {
-                    PendingIntentCompat.this.onSendFinished(pendingIntent, intent, i, str, bundle);
+                    GatedCallback.this.onSendFinished(pendingIntent, intent, i, str, bundle);
                 }
             };
         }
@@ -168,7 +168,7 @@ public final class PendingIntentCompat {
             } catch (Throwable th2) {
                 th.addSuppressed(th2);
             }
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -204,7 +204,7 @@ public final class PendingIntentCompat {
             } catch (Throwable th2) {
                 th.addSuppressed(th2);
             }
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

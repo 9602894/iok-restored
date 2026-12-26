@@ -177,7 +177,7 @@ public abstract class ActivityResultRegistry {
                 if (ActivityResultRegistry.this.mParsedPendingResults.containsKey(str)) {
                     Object obj = ActivityResultRegistry.this.mParsedPendingResults.get(str);
                     ActivityResultRegistry.this.mParsedPendingResults.remove(str);
-                    activityResultCallback.onActivityResult(obj);
+                    activityResultCallback.onActivityResult((O) obj);
                 }
                 ActivityResult activityResult = (ActivityResult) ActivityResultRegistry.this.mPendingResults.getParcelable(str);
                 if (activityResult != null) {
@@ -195,7 +195,7 @@ public abstract class ActivityResultRegistry {
             }
 
             @Override // androidx.activity.result.ActivityResultLauncher
-            public void launch(I i, @Nullable ActivityOptionsCompat activityOptionsCompat) throws Exception {
+            public void launch(I i, @Nullable ActivityOptionsCompat activityOptionsCompat) {
                 Integer num = ActivityResultRegistry.this.mKeyToRc.get(str);
                 if (num != null) {
                     ActivityResultRegistry.this.mLaunchedKeys.add(str);
@@ -232,7 +232,7 @@ public abstract class ActivityResultRegistry {
         }
         if (this.mPendingResults.containsKey(str)) {
             StringBuilder sbO_00312 = O_0001.O_0031("Dropping pending result for request ", str, ": ");
-            sbO_00312.append(this.mPendingResults.getParcelable(str));
+            sbO_00312.append((Object) this.mPendingResults.getParcelable(str));
             Log.w(LOG_TAG, sbO_00312.toString());
             this.mPendingResults.remove(str);
         }
@@ -255,7 +255,7 @@ public abstract class ActivityResultRegistry {
             if (!this.mLaunchedKeys.remove(str)) {
                 return true;
             }
-            activityResultCallback.onActivityResult(o);
+            ((ActivityResultCallback) activityResultCallback).onActivityResult(o);
             return true;
         }
         this.mPendingResults.remove(str);
@@ -271,7 +271,7 @@ public abstract class ActivityResultRegistry {
         if (this.mParsedPendingResults.containsKey(str)) {
             Object obj = this.mParsedPendingResults.get(str);
             this.mParsedPendingResults.remove(str);
-            activityResultCallback.onActivityResult(obj);
+            activityResultCallback.onActivityResult((O) obj);
         }
         ActivityResult activityResult = (ActivityResult) this.mPendingResults.getParcelable(str);
         if (activityResult != null) {
@@ -286,7 +286,7 @@ public abstract class ActivityResultRegistry {
             }
 
             @Override // androidx.activity.result.ActivityResultLauncher
-            public void launch(I i, @Nullable ActivityOptionsCompat activityOptionsCompat) throws Exception {
+            public void launch(I i, @Nullable ActivityOptionsCompat activityOptionsCompat) {
                 Integer num = ActivityResultRegistry.this.mKeyToRc.get(str);
                 if (num != null) {
                     ActivityResultRegistry.this.mLaunchedKeys.add(str);

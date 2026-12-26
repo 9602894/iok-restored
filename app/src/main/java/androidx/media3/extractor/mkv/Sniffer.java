@@ -12,7 +12,7 @@ final class Sniffer {
 
     private long readUint(ExtractorInput extractorInput) {
         int i = 0;
-        extractorInput.peekFully(this.scratch.getData(), 0, 1);
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         int i2 = this.scratch.getData()[0] & 255;
         if (i2 == 0) {
             return Long.MIN_VALUE;
@@ -24,7 +24,7 @@ final class Sniffer {
             i4++;
         }
         int i5 = i2 & (~i3);
-        extractorInput.peekFully(this.scratch.getData(), 1, i4);
+        try { extractorInput.peekFully(this.scratch.getData(), 1, i4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         while (i < i4) {
             i++;
             i5 = (this.scratch.getData()[i] & 255) + (i5 << 8);
@@ -40,7 +40,7 @@ final class Sniffer {
             j = length;
         }
         int i = (int) j;
-        extractorInput.peekFully(this.scratch.getData(), 0, 4);
+        try { extractorInput.peekFully(this.scratch.getData(), 0, 4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         long unsignedInt = this.scratch.readUnsignedInt();
         this.peekLength = 4;
         while (unsignedInt != 440786851) {
@@ -49,7 +49,7 @@ final class Sniffer {
             if (i2 == i) {
                 return false;
             }
-            extractorInput.peekFully(this.scratch.getData(), 0, 1);
+            try { extractorInput.peekFully(this.scratch.getData(), 0, 1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             unsignedInt = ((unsignedInt << 8) & (-256)) | ((long) (this.scratch.getData()[0] & 255));
         }
         long uint = readUint(extractorInput);
@@ -75,7 +75,7 @@ final class Sniffer {
             }
             if (uint2 != 0) {
                 int i4 = (int) uint2;
-                extractorInput.advancePeekPosition(i4);
+                try { extractorInput.advancePeekPosition(i4); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 this.peekLength += i4;
             }
         }

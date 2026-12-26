@@ -27,7 +27,7 @@ public class AnimationUtilsCompat {
     }
 
     private static Interpolator createInterpolatorFromXml(Context context, Resources resources, Resources.Theme theme, XmlPullParser xmlPullParser) throws XmlPullParserException, IOException {
-        Interpolator accelerateInterpolator;
+        Interpolator accelerateInterpolator = null;
         int depth = xmlPullParser.getDepth();
         Interpolator linearInterpolator = null;
         while (true) {

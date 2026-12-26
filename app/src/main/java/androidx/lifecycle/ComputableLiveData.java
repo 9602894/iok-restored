@@ -20,7 +20,7 @@ public abstract class ComputableLiveData<T> {
     public final Runnable refreshRunnable;
 
     public ComputableLiveData() {
-        this(null, 1, 0 != 0 ? 1 : 0);
+        this(null, 1, null);
     }
 
     @VisibleForTesting
@@ -96,16 +96,12 @@ public abstract class ComputableLiveData<T> {
     public ComputableLiveData(Executor executor) {
         O_0007.O_0005(executor, "executor");
         this.executor = executor;
-        LiveData<T> liveData = new LiveData<T>(this) { // from class: androidx.lifecycle.ComputableLiveData$_liveData$1
-            final /* synthetic */ ComputableLiveData<T> this$0;
+        LiveData<T> liveData = new LiveData<T>((T) this) { // from class: androidx.lifecycle.ComputableLiveData$_liveData$1
 
-            {
-                this.this$0 = this;
-            }
 
             @Override // androidx.lifecycle.LiveData
             public void onActive() {
-                this.this$0.getExecutor$lifecycle_livedata_release().execute(this.this$0.refreshRunnable);
+                ComputableLiveData.this.getExecutor$lifecycle_livedata_release().execute(ComputableLiveData.this.refreshRunnable);
             }
         };
         this._liveData = liveData;
@@ -116,20 +112,16 @@ public abstract class ComputableLiveData<T> {
         this.refreshRunnable = new Runnable() { // from class: androidx.lifecycle.O_0001
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ ComputableLiveData f2246O_0002;
 
-            {
-                this.f2246O_0002 = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 switch (i) {
                     case 0:
-                        ComputableLiveData.refreshRunnable$lambda$0(this.f2246O_0002);
+                        ComputableLiveData.refreshRunnable$lambda$0(ComputableLiveData.this);
                         break;
                     default:
-                        ComputableLiveData.invalidationRunnable$lambda$1(this.f2246O_0002);
+                        ComputableLiveData.invalidationRunnable$lambda$1(ComputableLiveData.this);
                         break;
                 }
             }
@@ -138,32 +130,23 @@ public abstract class ComputableLiveData<T> {
         this.invalidationRunnable = new Runnable() { // from class: androidx.lifecycle.O_0001
 
             /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-            public final /* synthetic */ ComputableLiveData f2246O_0002;
 
-            {
-                this.f2246O_0002 = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 switch (i2) {
                     case 0:
-                        ComputableLiveData.refreshRunnable$lambda$0(this.f2246O_0002);
+                        ComputableLiveData.refreshRunnable$lambda$0(ComputableLiveData.this);
                         break;
                     default:
-                        ComputableLiveData.invalidationRunnable$lambda$1(this.f2246O_0002);
+                        ComputableLiveData.invalidationRunnable$lambda$1(ComputableLiveData.this);
                         break;
                 }
             }
         };
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
     public /* synthetic */ ComputableLiveData(Executor executor, int i, kotlin.jvm.internal.O_0005 o_0005) {
-        if ((i & 1) != 0) {
-        this(executor);
-            executor = ArchTaskExecutor.getIOThreadExecutor();
-            O_0007.O_0006(executor, "getIOThreadExecutor()");
-        }
+        this((i & 1) != 0 ? ArchTaskExecutor.getIOThreadExecutor() : executor);
     }
 }

@@ -182,8 +182,8 @@ public class PrecomputedTextCompat implements Spannable {
     @RequiresApi(28)
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
     public PrecomputedText getPrecomputedText() {
-        if (O_0001.O_0019(this.mText)) {
-            return O_0001.O_0007(this.mText);
+        if (this.mText instanceof PrecomputedText) {
+            return (PrecomputedText) this.mText;
         }
         return null;
     }

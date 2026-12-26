@@ -46,17 +46,17 @@ public final class MonochromeRectangleDetector {
                         i6--;
                         if (i6 >= i3) {
                             break;
-                            break;
+
                         }
                         bitMatrix2 = this.image;
                         if (z) {
                             if (bitMatrix2.get(i6, i)) {
                                 break;
-                                break;
+
                             }
                         } else if (bitMatrix2.get(i, i6)) {
                             break;
-                            break;
+
                         }
                     }
                     int i9 = i8 - i6;
@@ -64,7 +64,7 @@ public final class MonochromeRectangleDetector {
                         break;
                     }
                     break;
-                    break;
+
                 }
                 i8--;
             } else if (bitMatrix3.get(i8, i)) {
@@ -102,17 +102,17 @@ public final class MonochromeRectangleDetector {
                         i5++;
                         if (i5 < i4) {
                             break;
-                            break;
+
                         }
                         bitMatrix = this.image;
                         if (z) {
                             if (bitMatrix.get(i5, i)) {
                                 break;
-                                break;
+
                             }
                         } else if (bitMatrix.get(i, i5)) {
                             break;
-                            break;
+
                         }
                     }
                     int i12 = i5 - i7;
@@ -120,7 +120,7 @@ public final class MonochromeRectangleDetector {
                         break;
                     }
                     break;
-                    break;
+
                 }
                 i7++;
             } else if (bitMatrix4.get(i7, i)) {

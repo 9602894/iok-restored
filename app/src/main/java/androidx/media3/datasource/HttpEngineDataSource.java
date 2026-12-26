@@ -30,6 +30,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executor;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 @RequiresExtension(extension = 31, version = 7)
@@ -103,7 +104,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         private int readTimeoutMs = 8000;
 
         public Factory(HttpEngine httpEngine, Executor executor) {
-            this.httpEngine = O_0002.O_0008(Assertions.checkNotNull(httpEngine));
+            this.httpEngine = Assertions.checkNotNull(httpEngine);
             this.executor = executor;
         }
 
@@ -210,7 +211,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
                 if (this.isClosed) {
                     return;
                 }
-                if (O_0002.O_0031(httpException) && O_0002.O_0010(httpException).getErrorCode() == 1) {
+                if ((httpException instanceof android.net.http.NetworkException) && ((android.net.http.NetworkException) httpException).getErrorCode() == 1) {
                     HttpEngineDataSource.this.exception = new UnknownHostException();
                 } else {
                     HttpEngineDataSource.this.exception = httpException;
@@ -272,7 +273,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
                 }
                 HttpEngineDataSource.this.currentUrlRequestWrapper = urlRequestWrapperBuildRequestWrapper;
                 HttpEngineDataSource.this.currentUrlRequestWrapper.start();
-            } catch (IOException e) {
+            } catch (Exception e) {
                 HttpEngineDataSource.this.exception = e;
             }
         }
@@ -341,7 +342,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
     @UnstableApi
     public HttpEngineDataSource(HttpEngine httpEngine, Executor executor, int i, int i2, int i3, boolean z, boolean z2, @Nullable String str, @Nullable HttpDataSource.RequestProperties requestProperties, @Nullable O_0021 o_0021, boolean z3) {
         super(true);
-        this.httpEngine = O_0002.O_0008(Assertions.checkNotNull(httpEngine));
+        this.httpEngine = Assertions.checkNotNull(httpEngine);
         this.executor = (Executor) Assertions.checkNotNull(executor);
         this.requestPriority = i;
         this.connectTimeoutMs = i2;
@@ -376,7 +377,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
         }
         map.putAll(this.requestProperties.getSnapshot());
         map.putAll(dataSpec.httpRequestHeaders);
-        for (Map.Entry entry : (Entry) map.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map.entrySet())) {
             directExecutorAllowed.addHeader((String) entry.getKey(), (String) entry.getValue());
         }
         if (dataSpec.httpBody != null && !map.containsKey("Content-Type")) {
@@ -400,7 +401,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
     /* JADX INFO: Access modifiers changed from: private */
     public UrlRequestWrapper buildRequestWrapper(DataSpec dataSpec) {
         UrlRequestCallback urlRequestCallback = new UrlRequestCallback();
-        return new UrlRequestWrapper(buildRequestBuilder(dataSpec, urlRequestCallback).build(), urlRequestCallback);
+        try { return new UrlRequestWrapper(buildRequestBuilder(dataSpec, urlRequestCallback).build(), urlRequestCallback); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static int copyByteBuffer(ByteBuffer byteBuffer, ByteBuffer byteBuffer2) {
@@ -445,16 +446,13 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
             if (!this.operation.block(this.readTimeoutMs)) {
                 throw new SocketTimeoutException();
             }
-        } catch (InterruptedException unused) {
+        } catch (Exception unused) {
             if (byteBuffer == this.readBuffer) {
                 this.readBuffer = null;
             }
             Thread.currentThread().interrupt();
             this.exception = new InterruptedIOException();
-        } catch (SocketTimeoutException e) {
-            if (byteBuffer == this.readBuffer) {
-                this.readBuffer = null;
-            }
+        }
             this.exception = new HttpDataSource.HttpDataSourceException(e, dataSpec, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT, 2);
         }
         IOException iOException = this.exception;
@@ -627,7 +625,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
                 if (!zBlockUntilConnectTimeout) {
                     throw new OpenException(new SocketTimeoutException(), dataSpec, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT, urlRequestWrapperBuildRequestWrapper.getStatus());
                 }
-                UrlResponseInfo urlResponseInfoO00000O000oo0oO0OOOoooo00ooOOOO0o0Ooo0Oo = O_0002.O_0004(Assertions.checkNotNull(this.responseInfo));
+                UrlResponseInfo urlResponseInfoO00000O000oo0oO0OOOoooo00ooOOOO0o0Ooo0Oo = Assertions.checkNotNull(this.responseInfo);
                 int httpStatusCode = urlResponseInfoO00000O000oo0oO0OOOoooo00ooOOOO0o0Ooo0Oo.getHttpStatusCode();
                 Map asMap = urlResponseInfoO00000O000oo0oO0OOOoooo00ooOOOO0o0Ooo0Oo.getHeaders().getAsMap();
                 long j = 0;
@@ -675,7 +673,7 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
                 transferStarted(dataSpec);
                 skipFully(j, dataSpec);
                 return this.bytesRemaining;
-            } catch (InterruptedException unused2) {
+            } catch (Exception unused2) {
                 Thread.currentThread().interrupt();
                 throw new OpenException(new InterruptedIOException(), dataSpec, 1004, -1);
             }

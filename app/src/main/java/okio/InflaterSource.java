@@ -24,7 +24,7 @@ public final class InflaterSource implements Source {
         }
         int remaining = i - this.inflater.getRemaining();
         this.bufferBytesHeldByInflater -= remaining;
-        this.source.skip(remaining);
+        try { this.source.skip(remaining); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okio.Source, java.io.Closeable, java.lang.AutoCloseable
@@ -34,7 +34,7 @@ public final class InflaterSource implements Source {
         }
         this.inflater.end();
         this.closed = true;
-        this.source.close();
+        try { this.source.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okio.Source
@@ -87,7 +87,8 @@ public final class InflaterSource implements Source {
         if (this.source.exhausted()) {
             return true;
         }
-        Segment segment = this.source.buffer().head;
+        Segment segment = null;
+        try { segment = this.source.buffer().head; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         int i = segment.limit;
         int i2 = segment.pos;
         int i3 = i - i2;
@@ -98,7 +99,7 @@ public final class InflaterSource implements Source {
 
     @Override // okio.Source
     public Timeout timeout() {
-        return this.source.timeout();
+        try { return this.source.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public InflaterSource(BufferedSource bufferedSource, Inflater inflater) {

@@ -8,6 +8,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.List;
 import org.checkerframework.dataflow.qual.SideEffectFree;
+import androidx.media3.common.ParserException;
 
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi

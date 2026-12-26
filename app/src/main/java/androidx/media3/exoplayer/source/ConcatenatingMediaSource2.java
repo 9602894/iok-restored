@@ -268,7 +268,7 @@ public final class ConcatenatingMediaSource2 extends CompositeMediaSource<Intege
         Timeline timeline;
         long j;
         Timeline.Period period;
-        boolean z;
+        boolean z = false;
         ConcatenatingMediaSource2 concatenatingMediaSource2 = this;
         Timeline.Window window = new Timeline.Window();
         Timeline.Period period2 = new Timeline.Period();

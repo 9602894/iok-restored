@@ -50,8 +50,8 @@ public final class IcyHeaders implements Metadata.Entry {
 
     @Nullable
     public static IcyHeaders parse(Map<String, List<String>> map) {
-        boolean z;
-        int i;
+        boolean z = false;
+        int i = 0;
         String str;
         String str2;
         String str3;

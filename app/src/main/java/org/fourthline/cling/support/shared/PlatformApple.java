@@ -30,7 +30,9 @@ public class PlatformApple {
                     O_0003 o_0003 = this.appController;
                     if (o_0003 != null) {
                         o_0003.dispose();
-                        this.appController.getView().dispose();
+                        if (this.appController.getView() instanceof java.awt.Window) {
+                            ((java.awt.Window) this.appController.getView()).dispose();
+                        }
                     }
                 } else {
                     objInvoke = method.invoke(this.object, objArr);
@@ -46,6 +48,6 @@ public class PlatformApple {
         System.setProperty("com.apple.mrj.application.apple.menu.about.name", str);
         System.setProperty("apple.awt.showGrowBox", "true");
         Class<?> cls = Class.forName("com.apple.eawt.Application");
-        cls.getDeclaredMethod("addApplicationListener", Class.forName("com.apple.eawt.ApplicationListener")).invoke(cls.newInstance(), AppListenerProxy.newInstance(Class.forName("com.apple.eawt.ApplicationAdapter").newInstance(), o_0003));
+        try { cls.getDeclaredMethod("addApplicationListener", Class.forName("com.apple.eawt.ApplicationListener")).invoke(cls.newInstance(), AppListenerProxy.newInstance(Class.forName("com.apple.eawt.ApplicationAdapter").newInstance(), o_0003)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

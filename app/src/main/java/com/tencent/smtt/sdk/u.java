@@ -96,7 +96,7 @@ class u {
     /* JADX WARN: Instruction removed from duplicated block: B:63:0x01c4, please report this as an issue */
     /* JADX WARN: Instruction removed from duplicated block: B:65:0x0209, please report this as an issue */
     public synchronized void a(Context context) {
-        Throwable th;
+        Throwable th = null;
         String str;
         String str2;
         if (!this.d || QbSdk.isEnableX5WithoutRestart()) {
@@ -121,7 +121,7 @@ class u {
                         if (!zA) {
                             sb.append("can not use X5 by x5corewizard return false");
                         }
-                    } catch (NoSuchMethodException unused) {
+                    } catch (Exception unused) {
                         this.c = true;
                         sb.append("NoSuchMethodException");
                     } catch (Throwable th2) {

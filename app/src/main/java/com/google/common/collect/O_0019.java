@@ -200,7 +200,7 @@ public abstract class O_0019 extends O_0029 implements Serializable {
         if (!it.hasNext()) {
             return removeAll(obj);
         }
-        Collection<? extends Object> collectionCreateCollection = (Collection) this.f3421O_0009.get(obj);
+        Collection<Object> collectionCreateCollection = (Collection<Object>) this.f3421O_0009.get(obj);
         if (collectionCreateCollection == null) {
             collectionCreateCollection = createCollection(obj);
             this.f3421O_0009.put(obj, collectionCreateCollection);

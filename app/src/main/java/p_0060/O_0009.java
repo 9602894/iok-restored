@@ -46,7 +46,7 @@ public final class O_0009 implements Runnable {
                     o_0009.O_0040(true);
                 }
             default:
-                for (p_0106.O_0009 o_00092 : ((p_0106.O_0012) this.f1088O_0003).f1802O_0012.keySet()) {
+                for (p_0106.O_0009 o_00092 : (Iterable<p_0106.O_0009>) (Iterable) (((p_0106.O_0012) this.f1088O_0003).f1802O_0012.keySet())) {
                     long j2 = this.f1087O_0002;
                     if (o_00092.f1786O_0031 && o_00092.f1762O_0009 > 0) {
                         long j3 = j2 - o_00092.f1785O_0025;

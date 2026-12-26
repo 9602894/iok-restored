@@ -38,7 +38,7 @@ public class AVTransportService<T extends AVTransport> extends AbstractAVTranspo
     final Class<? extends AVTransport> transportClass;
 
     public AVTransportService(Class<? extends AVTransportStateMachine> cls, Class<? extends AbstractState> cls2) {
-        this(cls, cls2, AVTransport.class);
+        this(cls, cls2, (Class) AVTransport.class);
     }
 
     public AVTransportStateMachine createStateMachine(UnsignedIntegerFourBytes unsignedIntegerFourBytes) {
@@ -244,7 +244,7 @@ public class AVTransportService<T extends AVTransport> extends AbstractAVTranspo
                 }
                 log.fine("Found transport control with ID '" + jLongValue + "'");
             } catch (Throwable th) {
-                throw th;
+                try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return aVTransportStateMachineCreateStateMachine;

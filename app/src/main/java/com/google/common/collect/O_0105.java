@@ -48,4 +48,24 @@ public final class O_0105 extends O_0067 implements Serializable {
     public BigInteger previous(BigInteger bigInteger) {
         return bigInteger.subtract(BigInteger.ONE);
     }
+
+    @Override // com.google.common.collect.O_0067
+    public long distance(Comparable comparable, Comparable comparable2) {
+        return distance((BigInteger) comparable, (BigInteger) comparable2);
+    }
+
+    @Override // com.google.common.collect.O_0067
+    public Comparable next(Comparable comparable) {
+        return next((BigInteger) comparable);
+    }
+
+    @Override // com.google.common.collect.O_0067
+    public Comparable offset(Comparable comparable, long j) {
+        return offset((BigInteger) comparable, j);
+    }
+
+    @Override // com.google.common.collect.O_0067
+    public Comparable previous(Comparable comparable) {
+        return previous((BigInteger) comparable);
+    }
 }

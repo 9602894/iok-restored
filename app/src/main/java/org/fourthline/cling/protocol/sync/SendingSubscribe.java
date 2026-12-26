@@ -85,7 +85,7 @@ public class SendingSubscribe extends SendingSync<OutgoingSubscribeRequestMessag
                 }
                 getUpnpService().getRegistry().unregisterPendingRemoteSubscription(this.subscription);
                 return incomingSubscribeResponseMessage;
-            } catch (RouterException unused) {
+            } catch (Exception unused) {
                 onSubscriptionFailure();
                 getUpnpService().getRegistry().unregisterPendingRemoteSubscription(this.subscription);
                 return null;

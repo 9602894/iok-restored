@@ -155,7 +155,7 @@ public final class LocaleListCompat {
     @RequiresApi(24)
     @Deprecated
     public static LocaleListCompat wrap(Object obj) {
-        return wrap(androidx.core.location.O_0001.O_0010(obj));
+        return wrap((LocaleList) obj);
     }
 
     public boolean equals(Object obj) {

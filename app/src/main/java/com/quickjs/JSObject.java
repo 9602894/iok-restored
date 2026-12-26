@@ -13,6 +13,14 @@ public class JSObject extends JSValue {
         super(o_0017, o_0017.f3855O_0001.f3869O_0003._initNewJSObject(o_0017.f3856O_0002));
     }
 
+    JSObject(O_0017 o_0017, JSValue jSValue) {
+        super(o_0017, jSValue);
+    }
+
+    public JSObject(O_0017 o_0017, long j, int i, double d, long j2) {
+        super(o_0017, j, i, d, j2);
+    }
+
     public static Object[] O_0002(Method method, JSArray jSArray) {
         int iO_0011 = jSArray.O_0011();
         Object[] objArr = new Object[iO_0011];

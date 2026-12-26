@@ -140,7 +140,7 @@ public final class MetadataRepo {
     public static MetadataRepo create(@NonNull Typeface typeface, @NonNull InputStream inputStream) {
         try {
             TraceCompat.beginSection(S_TRACE_CREATE_REPO);
-            return new MetadataRepo(typeface, MetadataListReader.read(inputStream));
+            try { return new MetadataRepo(typeface, MetadataListReader.read(inputStream)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             TraceCompat.endSection();
         }
@@ -160,7 +160,7 @@ public final class MetadataRepo {
     public static MetadataRepo create(@NonNull AssetManager assetManager, @NonNull String str) {
         try {
             TraceCompat.beginSection(S_TRACE_CREATE_REPO);
-            return new MetadataRepo(Typeface.createFromAsset(assetManager, str), MetadataListReader.read(assetManager, str));
+            try { return new MetadataRepo(Typeface.createFromAsset(assetManager, str), MetadataListReader.read(assetManager, str)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             TraceCompat.endSection();
         }

@@ -388,7 +388,7 @@ public final class Cookie {
                 try {
                     expires = parseExpires(strTrimSubstring4, 0, strTrimSubstring4.length());
                     z4 = true;
-                } catch (NumberFormatException | IllegalArgumentException unused) {
+                } catch (IllegalArgumentException unused) {
                 }
             } else if (strTrimSubstring3.equalsIgnoreCase("max-age")) {
                 maxAge = parseMaxAge(strTrimSubstring4);

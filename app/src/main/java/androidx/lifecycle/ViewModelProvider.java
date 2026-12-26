@@ -18,7 +18,7 @@ public class ViewModelProvider {
     private final ViewModelStore store;
 
     public interface Factory {
-        public static final Companion Companion = Companion.$$INSTANCE;
+        public static final Companion Companion = ViewModelProvider.Factory.Companion.$$INSTANCE;
 
         public static final class Companion {
             static final /* synthetic */ Companion $$INSTANCE = new Companion();
@@ -39,7 +39,7 @@ public class ViewModelProvider {
 
     public static class NewInstanceFactory implements Factory {
         public static final Companion Companion = new Companion(null);
-        public static final CreationExtras.Key<String> VIEW_MODEL_KEY = Companion.ViewModelKeyImpl.INSTANCE;
+        public static final CreationExtras.Key<String> VIEW_MODEL_KEY = new CreationExtras.Key<String>() {};
         private static NewInstanceFactory sInstance;
 
         public static final class Companion {
@@ -78,12 +78,12 @@ public class ViewModelProvider {
         }
 
         @Override // androidx.lifecycle.ViewModelProvider.Factory
-        public /* synthetic */ ViewModel create(Class cls, CreationExtras creationExtras) throws InvocationTargetException {
-            return O_0009.O_0002(this, cls, creationExtras);
+        public <T extends ViewModel> T create(Class<T> modelClass, CreationExtras extras) {
+            return (T) O_0009.O_0002(this, modelClass, extras);
         }
 
         @Override // androidx.lifecycle.ViewModelProvider.Factory
-        public <T extends ViewModel> T create(Class<T> modelClass) throws InvocationTargetException {
+        public <T extends ViewModel> T create(Class<T> modelClass) {
             O_0007.O_0005(modelClass, "modelClass");
             try {
                 T tNewInstance = modelClass.getDeclaredConstructor(null).newInstance(null);
@@ -95,6 +95,8 @@ public class ViewModelProvider {
                 throw new RuntimeException(p_0008.O_0001.O_0008(modelClass, "Cannot create an instance of "), e2);
             } catch (NoSuchMethodException e3) {
                 throw new RuntimeException(p_0008.O_0001.O_0008(modelClass, "Cannot create an instance of "), e3);
+            } catch (InvocationTargetException e4) {
+                throw new RuntimeException(p_0008.O_0001.O_0008(modelClass, "Cannot create an instance of "), e4);
             }
         }
     }
@@ -128,7 +130,7 @@ public class ViewModelProvider {
         private static AndroidViewModelFactory sInstance;
         private final Application application;
         public static final Companion Companion = new Companion(null);
-        public static final CreationExtras.Key<Application> APPLICATION_KEY = Companion.ApplicationKeyImpl.INSTANCE;
+        public static final CreationExtras.Key<Application> APPLICATION_KEY = new CreationExtras.Key<Application>() {};
 
         public static final class Companion {
 

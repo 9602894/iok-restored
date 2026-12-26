@@ -14,7 +14,7 @@ public final class TreeIterator<T> implements Iterator<T>, p_0119.O_0001 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public TreeIterator(Iterator<? extends T> it, Function1<? super T, ? extends Iterator<? extends T>> function1) {
-        this.getChildIterator = function1;
+        this.getChildIterator = (Function1) function1;
         this.iterator = it;
     }
 

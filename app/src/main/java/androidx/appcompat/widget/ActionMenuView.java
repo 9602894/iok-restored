@@ -214,8 +214,8 @@ public class ActionMenuView extends LinearLayoutCompat implements MenuBuilder.It
                 layoutParams.extraPixels = (int) (r14);
                 layoutParams.cellsUsed = (int) (r14);
                 layoutParams.expandable = (boolean) (r14);
-                ((LinearLayout.LayoutParams) layoutParams).leftMargin = r14;
-                ((LinearLayout.LayoutParams) layoutParams).rightMargin = r14;
+                ((LinearLayout.LayoutParams) layoutParams).leftMargin = ((Number) r14).intValue();
+                ((LinearLayout.LayoutParams) layoutParams).rightMargin = ((Number) r14).intValue();
                 layoutParams.preventEdgeOffset = z4 && ((ActionMenuItemView) childAt).hasText();
                 int iMeasureChildForCells = measureChildForCells(childAt, i8, layoutParams.isOverflowButton ? 1 : i6, childMeasureSpec, paddingBottom);
                 iMax2 = Math.max(iMax2, iMeasureChildForCells);

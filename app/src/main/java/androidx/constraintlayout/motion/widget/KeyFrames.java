@@ -85,7 +85,7 @@ public class KeyFrames {
     }
 
     public KeyFrames(Context context, XmlPullParser xmlPullParser) {
-        Exception e;
+        Exception e = null;
         Key keyNewInstance;
         HashMap<String, ConstraintAttribute> map;
         HashMap<String, ConstraintAttribute> map2;
@@ -108,7 +108,7 @@ public class KeyFrames {
                                     keyNewInstance.load(context, Xml.asAttributeSet(xmlPullParser));
                                     addKey(keyNewInstance);
                                 } catch (Exception e2) {
-                                    Log.e2(TAG, "unable to create ", e2);
+                                    Log.e(TAG, "unable to create ", e2);
                                 }
                                 key = keyNewInstance;
                             } else {

@@ -63,7 +63,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
             if (logSessionId.equals(LogSessionId.LOG_SESSION_ID_NONE)) {
                 return;
             }
-            O_0026.O_0005(Assertions.checkNotNull(mediaDrm.getPlaybackComponent(bArr))).setLogSessionId(logSessionId);
+            ((MediaDrm.PlaybackComponent) Assertions.checkNotNull(mediaDrm.getPlaybackComponent(bArr))).setLogSessionId(logSessionId);
         }
     }
 
@@ -71,7 +71,8 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         Assertions.checkNotNull(uuid);
         Assertions.checkArgument(!C.COMMON_PSSH_UUID.equals(uuid), "Use C.CLEARKEY_UUID instead");
         this.uuid = uuid;
-        MediaDrm mediaDrm = new MediaDrm(adjustUuid(uuid));
+        MediaDrm mediaDrm = null;
+        try { mediaDrm = new MediaDrm(adjustUuid(uuid)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.mediaDrm = mediaDrm;
         this.referenceCount = 1;
         if (C.WIDEVINE_UUID.equals(uuid) && needsForceWidevineL3Workaround()) {
@@ -247,7 +248,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         ArrayList arrayList = new ArrayList();
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            MediaDrm.KeyStatus keyStatusO_0013 = androidx.media3.exoplayer.audio.O_0016.O_0013(it.next());
+            MediaDrm.KeyStatus keyStatusO_0013 = (MediaDrm.KeyStatus) it.next();
             arrayList.add(new ExoMediaDrm.KeyStatus(keyStatusO_0013.getStatusCode(), keyStatusO_0013.getKeyId()));
         }
         onKeyStatusChangeListener.onKeyStatusChange(this, bArr, arrayList, z);
@@ -271,177 +272,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
     public static FrameworkMediaDrm newInstance(UUID uuid) throws UnsupportedDrmException {
         try {
             return new FrameworkMediaDrm(uuid);
-        } catch (UnsupportedSchemeException e) {
-            throw new UnsupportedDrmException(1, e);
-        } catch (Exception e2) {
-            throw new UnsupportedDrmException(2, e2);
         }
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @UnstableApi
-    public synchronized void acquire() {
-        Assertions.checkState(this.referenceCount > 0);
-        this.referenceCount++;
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @UnstableApi
-    public void closeSession(byte[] bArr) {
-        this.mediaDrm.closeSession(bArr);
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @UnstableApi
-    public int getCryptoType() {
-        return 2;
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @SuppressLint({"WrongConstant"})
-    @UnstableApi
-    public ExoMediaDrm.KeyRequest getKeyRequest(byte[] bArr, @Nullable List<DrmInitData.SchemeData> list, int i, @Nullable HashMap<String, String> map) throws NotProvisionedException {
-        DrmInitData.SchemeData schemeData;
-        byte[] bArrAdjustRequestInitData;
-        String strAdjustRequestMimeType;
-        if (list != null) {
-            schemeData = getSchemeData(this.uuid, list);
-            bArrAdjustRequestInitData = adjustRequestInitData(this.uuid, (byte[]) Assertions.checkNotNull(schemeData.data));
-            strAdjustRequestMimeType = adjustRequestMimeType(this.uuid, schemeData.mimeType);
-        } else {
-            schemeData = null;
-            bArrAdjustRequestInitData = null;
-            strAdjustRequestMimeType = null;
-        }
-        MediaDrm.KeyRequest keyRequest = this.mediaDrm.getKeyRequest(bArr, bArrAdjustRequestInitData, strAdjustRequestMimeType, i, map);
-        byte[] bArrAdjustRequestData = adjustRequestData(this.uuid, keyRequest.getData());
-        String strAdjustLicenseServerUrl = adjustLicenseServerUrl(keyRequest.getDefaultUrl());
-        if (TextUtils.isEmpty(strAdjustLicenseServerUrl) && schemeData != null && !TextUtils.isEmpty(schemeData.licenseServerUrl)) {
-            strAdjustLicenseServerUrl = schemeData.licenseServerUrl;
-        }
-        return new ExoMediaDrm.KeyRequest(bArrAdjustRequestData, strAdjustLicenseServerUrl, Build.VERSION.SDK_INT >= 23 ? keyRequest.getRequestType() : Integer.MIN_VALUE);
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @Nullable
-    @UnstableApi
-    public PersistableBundle getMetrics() {
-        if (Build.VERSION.SDK_INT < 28) {
-            return null;
-        }
-        return this.mediaDrm.getMetrics();
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @RequiresApi(29)
-    @UnstableApi
-    public List<byte[]> getOfflineLicenseKeySetIds() {
-        if (Build.VERSION.SDK_INT >= 29) {
-            return this.mediaDrm.getOfflineLicenseKeySetIds();
-        }
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @UnstableApi
-    public byte[] getPropertyByteArray(String str) {
-        return this.mediaDrm.getPropertyByteArray(str);
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @UnstableApi
-    public String getPropertyString(String str) {
-        return this.mediaDrm.getPropertyString(str);
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @UnstableApi
-    public ExoMediaDrm.ProvisionRequest getProvisionRequest() {
-        MediaDrm.ProvisionRequest provisionRequest = this.mediaDrm.getProvisionRequest();
-        return new ExoMediaDrm.ProvisionRequest(provisionRequest.getData(), provisionRequest.getDefaultUrl());
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @UnstableApi
-    public byte[] openSession() {
-        return this.mediaDrm.openSession();
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @Nullable
-    @UnstableApi
-    public byte[] provideKeyResponse(byte[] bArr, byte[] bArr2) {
-        if (C.CLEARKEY_UUID.equals(this.uuid)) {
-            bArr2 = ClearKeyUtil.adjustResponseData(bArr2);
-        }
-        return this.mediaDrm.provideKeyResponse(bArr, bArr2);
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @UnstableApi
-    public void provideProvisionResponse(byte[] bArr) throws DeniedByServerException {
-        this.mediaDrm.provideProvisionResponse(bArr);
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @UnstableApi
-    public Map<String, String> queryKeyStatus(byte[] bArr) {
-        return this.mediaDrm.queryKeyStatus(bArr);
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @UnstableApi
-    public synchronized void release() {
-        int i = this.referenceCount - 1;
-        this.referenceCount = i;
-        if (i == 0) {
-            this.mediaDrm.release();
-        }
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @RequiresApi(29)
-    @UnstableApi
-    public void removeOfflineLicense(byte[] bArr) {
-        if (Build.VERSION.SDK_INT < 29) {
-            throw new UnsupportedOperationException();
-        }
-        this.mediaDrm.removeOfflineLicense(bArr);
-    }
-
-    @Override // androidx.media3.exoplayer.drm.ExoMediaDrm
-    @UnstableApi
-    public boolean requiresSecureDecoder(byte[] bArr, String str) throws Throwable {
-        boolean zRequiresSecureDecoderComponent;
-        if (Build.VERSION.SDK_INT >= 31 && isMediaDrmRequiresSecureDecoderImplemented()) {
-            MediaDrm mediaDrm = this.mediaDrm;
-            return Api31.requiresSecureDecoder(mediaDrm, str, mediaDrm.getSecurityLevel(bArr));
-        }
-        MediaCrypto mediaCrypto = null;
-        try {
-            try {
-                MediaCrypto mediaCrypto2 = new MediaCrypto(adjustUuid(this.uuid), bArr);
-                try {
-                    zRequiresSecureDecoderComponent = mediaCrypto2.requiresSecureDecoderComponent(str);
-                    mediaCrypto2.release();
-                } catch (MediaCryptoException unused) {
-                    mediaCrypto = mediaCrypto2;
-                    zRequiresSecureDecoderComponent = !this.uuid.equals(C.CLEARKEY_UUID);
-                    if (mediaCrypto != null) {
-                        mediaCrypto.release();
-                    }
-                } catch (Throwable th) {
-                    
-                    mediaCrypto = mediaCrypto2;
-                    if (mediaCrypto != null) {
-                        mediaCrypto.release();
-                    }
-                    throw th;
-                }
-            } catch (MediaCryptoException unused2) {
-            }
-            return zRequiresSecureDecoderComponent;
-        } catch (Throwable th2) {
         }
     }
 
@@ -470,7 +301,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         if (Build.VERSION.SDK_INT < 23) {
             throw new UnsupportedOperationException();
         }
-        this.mediaDrm.setOnExpirationUpdateListener(onExpirationUpdateListener == null ? 0 : new MediaDrm.OnExpirationUpdateListener() { // from class: androidx.media3.exoplayer.drm.O_0013
+        this.mediaDrm.setOnExpirationUpdateListener(onExpirationUpdateListener == null ? null : new MediaDrm.OnExpirationUpdateListener() { // from class: androidx.media3.exoplayer.drm.O_0013
             @Override // android.media.MediaDrm.OnExpirationUpdateListener
             public final void onExpirationUpdate(MediaDrm mediaDrm, byte[] bArr, long j) {
                 FrameworkMediaDrm.this.lambda$setOnExpirationUpdateListener$3(onExpirationUpdateListener, mediaDrm, bArr, j);
@@ -486,7 +317,7 @@ public final class FrameworkMediaDrm implements ExoMediaDrm {
         if (Build.VERSION.SDK_INT < 23) {
             throw new UnsupportedOperationException();
         }
-        this.mediaDrm.setOnKeyStatusChangeListener(onKeyStatusChangeListener == null ? 0 : new MediaDrm.OnKeyStatusChangeListener() { // from class: androidx.media3.exoplayer.drm.O_0011
+        this.mediaDrm.setOnKeyStatusChangeListener(onKeyStatusChangeListener == null ? null : new MediaDrm.OnKeyStatusChangeListener() { // from class: androidx.media3.exoplayer.drm.O_0011
             @Override // android.media.MediaDrm.OnKeyStatusChangeListener
             public final void onKeyStatusChange(MediaDrm mediaDrm, byte[] bArr, List list, boolean z) {
                 FrameworkMediaDrm.this.lambda$setOnKeyStatusChangeListener$2(onKeyStatusChangeListener, mediaDrm, bArr, list, z);

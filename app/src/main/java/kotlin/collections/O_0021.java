@@ -142,9 +142,9 @@ public final class O_0021 implements List, Serializable, RandomAccess, p_0119.O_
     }
 
     // java.util.List, java.util.Collection
-    public <T> T[] toArray(T[] array) {
+    public Object[] toArray(Object[] array) {
         kotlin.jvm.internal.O_0007.O_0005(array, "array");
-        return (T[]) kotlin.jvm.internal.O_0007.O_0012(this, array);
+        return (Object[]) kotlin.jvm.internal.O_0007.O_0012(this, array);
     }
 
 
@@ -154,6 +154,41 @@ public final class O_0021 implements List, Serializable, RandomAccess, p_0119.O_
     }
 
     public boolean add(Void r2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public int size() {
+        return 0;
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public boolean contains(Object element) {
+        return false;
+    }
+
+    @Override // java.util.List
+    public int indexOf(Object element) {
+        return -1;
+    }
+
+    @Override // java.util.List
+    public int lastIndexOf(Object element) {
+        return -1;
+    }
+
+    @Override // java.util.List, java.util.Collection
+    public boolean add(Object r2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List
+    public void add(int i, Object r2) {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
+    }
+
+    @Override // java.util.List
+    public Void set(int i, Object r2) {
         throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

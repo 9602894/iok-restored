@@ -62,7 +62,7 @@ public final class O_0012 {
         o_0009.f2061O_0003 = o_0008;
         this.f1793O_0001 = o_0008;
         o_0008.f2065O_0002 = 0L;
-        this.f1795O_0003 = Selector.open();
+        try { this.f1795O_0003 = Selector.open(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.f1798O_0009 = System.currentTimeMillis() + ((long) O_0014.f1805O_0009);
     }
 
@@ -101,7 +101,7 @@ public final class O_0012 {
                     sSLEngineCreateSSLEngine.setUseClientMode(true);
                     sSLEngineCreateSSLEngine.beginHandshake();
                 } catch (Throwable th) {
-                    throw th;
+                    try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
             O_0018 o_0018 = new O_0018();
@@ -353,7 +353,7 @@ public final class O_0012 {
             }
         } catch (Throwable th4) {
             this.f1796O_0006 = null;
-            throw th4;
+            try { throw th4; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

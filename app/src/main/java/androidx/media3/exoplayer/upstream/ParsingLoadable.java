@@ -81,7 +81,7 @@ public final class ParsingLoadable<T> implements Loader.Loadable {
         DataSourceInputStream dataSourceInputStream = new DataSourceInputStream(this.dataSource, this.dataSpec);
         try {
             dataSourceInputStream.open();
-            this.result = this.parser.parse((Uri) Assertions.checkNotNull(this.dataSource.getUri()), dataSourceInputStream);
+            try { this.result = this.parser.parse((Uri) Assertions.checkNotNull(this.dataSource.getUri()), dataSourceInputStream); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         } finally {
             Util.closeQuietly(dataSourceInputStream);
         }

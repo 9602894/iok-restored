@@ -164,9 +164,8 @@ public final class O_0002 implements O_0005 {
     /* JADX WARN: Type inference failed for: r5v2 */
     /* JADX WARN: Type inference failed for: r6v1 */
     public InputStream O_0010() throws Throwable {
-        Cursor cursorO_0001;
-        Object r6 = null;
-        String string;
+        Cursor cursorO_0001 = null;
+        String string = null;
         boolean zIsEmpty;
         ContentResolver contentResolver;
         File file;
@@ -174,7 +173,6 @@ public final class O_0002 implements O_0005 {
         int iO_0013;
         Uri uri = (Uri) this.f208O_0002;
         O_0006 o_0006 = (O_0006) this.f209O_0003;
-        var r5 = 0;
         InputStream inputStreamOpenInputStream2 = null;
         try {
             try {
@@ -229,9 +227,9 @@ public final class O_0002 implements O_0005 {
                                     iO_0013 = -1;
                                 }
                             } catch (Throwable th) {
-                                if (0 != 0) {
+                                if (inputStreamOpenInputStream2 != null) {
                                     try {
-                                        r5.close();
+                                        inputStreamOpenInputStream2.close();
                                     } catch (IOException unused3) {
                                     }
                                 }
@@ -283,8 +281,8 @@ public final class O_0002 implements O_0005 {
                 cursorO_0001 = null;
             } catch (Throwable th2) {
                 
-                if (r5 != 0) {
-                    r5.close();
+                if (cursorO_0001 != null) {
+                    cursorO_0001.close();
                 }
                 throw th2;
             }
@@ -315,9 +313,8 @@ public final class O_0002 implements O_0005 {
             }
             return inputStreamOpenInputStream;
         } catch (Throwable th3) {
-            r5 = (int) (r6);
-            if (r5 != 0) {
-                r5.close();
+            if (cursorO_0001 != null) {
+                cursorO_0001.close();
             }
             throw th3;
         }

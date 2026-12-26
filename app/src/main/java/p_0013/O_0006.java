@@ -50,7 +50,7 @@ public final class O_0006 {
     public Bitmap f177O_0004;
 
     /* JADX INFO: renamed from: O_0011, reason: collision with root package name */
-    public final boolean f178O_0011;
+    public boolean f178O_0011;
 
     /* JADX INFO: renamed from: O_0015, reason: collision with root package name */
     public int f179O_0015;

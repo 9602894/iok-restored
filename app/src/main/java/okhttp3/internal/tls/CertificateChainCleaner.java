@@ -5,6 +5,7 @@ import java.security.cert.X509Certificate;
 import java.util.List;
 import javax.net.ssl.X509TrustManager;
 import okhttp3.internal.platform.Platform;
+import javax.net.ssl.SSLPeerUnverifiedException;
 
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class CertificateChainCleaner {

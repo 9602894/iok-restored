@@ -41,11 +41,12 @@ final class Util {
         return (short) (((s & 255) << 8) | ((65280 & s) >>> 8));
     }
 
-    public static void sneakyRethrow(Throwable th) throws Throwable {
-        sneakyThrow2(th);
+    public static void sneakyRethrow(Throwable th) {
+        Util.<RuntimeException>sneakyThrow2(th);
     }
 
-    private static <T extends Throwable> void sneakyThrow2(Throwable th) throws Throwable {
-        throw th;
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> void sneakyThrow2(Throwable th) throws T {
+        throw (T) th;
     }
 }

@@ -9,7 +9,7 @@ public final class ScatterSetKt {
     public static final <E> ScatterSet<E> emptyScatterSet() {
         MutableScatterSet<Object> mutableScatterSet = EmptyScatterSet;
         O_0007.O_0003(mutableScatterSet, "null cannot be cast to non-null type androidx.collection.ScatterSet<E of androidx.collection.ScatterSetKt.emptyScatterSet>");
-        return mutableScatterSet;
+        return (ScatterSet) mutableScatterSet;
     }
 
     public static final <E> MutableScatterSet<E> mutableScatterSetOf() {
@@ -19,7 +19,7 @@ public final class ScatterSetKt {
     public static final <E> ScatterSet<E> scatterSetOf() {
         MutableScatterSet<Object> mutableScatterSet = EmptyScatterSet;
         O_0007.O_0003(mutableScatterSet, "null cannot be cast to non-null type androidx.collection.ScatterSet<E of androidx.collection.ScatterSetKt.scatterSetOf>");
-        return mutableScatterSet;
+        return (ScatterSet) mutableScatterSet;
     }
 
     public static final <E> MutableScatterSet<E> mutableScatterSetOf(E e) {
@@ -65,7 +65,7 @@ public final class ScatterSetKt {
     public static final <E> MutableScatterSet<E> mutableScatterSetOf(E... elements) {
         O_0007.O_0005(elements, "elements");
         MutableScatterSet<E> mutableScatterSet = new MutableScatterSet<>(elements.length);
-        mutableScatterSet.plusAssign((Object[]) elements);
+        mutableScatterSet.plusAssign(elements);
         return mutableScatterSet;
     }
 }

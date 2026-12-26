@@ -316,7 +316,7 @@ class ActivityChooserModel extends DataSetObservable {
     }
 
     private void readHistoricalDataImpl() {
-        FileInputStream fileInputStreamOpenFileInput;
+        FileInputStream fileInputStreamOpenFileInput = null;
         try {
             try {
                 fileInputStreamOpenFileInput = this.mContext.openFileInput(this.mHistoryFileName);

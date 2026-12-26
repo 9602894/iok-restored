@@ -44,7 +44,7 @@ public class Common {
         linkedHashMap.put("3.11.6", SessionDescription.SUPPORTED_SDP_VERSION);
         linkedHashMap.put("3.12.1", SessionDescription.SUPPORTED_SDP_VERSION);
         PYTHON_VERSIONS_SHORT = new ArrayList();
-        for (String str : (String) linkedHashMap.keySet()) {
+        for (String str : (Iterable<String>) (Iterable) (linkedHashMap.keySet())) {
             PYTHON_VERSIONS_SHORT.add(str.substring(0, str.lastIndexOf(46)));
         }
     }
@@ -81,7 +81,6 @@ public class Common {
                         }
                         throw th;
                     }
-                    System.out.println("Warning: while reading /etc/paths: " + e);
                 }
                 bufferedReader.close();
             } catch (IOException e) {

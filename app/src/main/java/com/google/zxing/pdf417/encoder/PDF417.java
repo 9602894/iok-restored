@@ -82,10 +82,10 @@ public final class PDF417 {
     /* JADX WARN: Code duplicated, block: B:17:0x007b  */
     private void encodeLowLevel(CharSequence charSequence, int i, int i2, int i3, BarcodeMatrix barcodeMatrix) {
         int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
+        int i5 = 0;
+        int i6 = 0;
+        int i7 = 0;
+        int i8 = 0;
         int i9 = 0;
         for (int i10 = 0; i10 < i2; i10++) {
             int i11 = i10 % 3;

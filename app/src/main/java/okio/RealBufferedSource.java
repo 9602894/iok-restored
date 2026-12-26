@@ -32,7 +32,7 @@ final class RealBufferedSource implements BufferedSource {
             return;
         }
         this.closed = true;
-        this.source.close();
+        try { this.source.close(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.buffer.clear();
     }
 
@@ -41,7 +41,7 @@ final class RealBufferedSource implements BufferedSource {
         if (this.closed) {
             throw new IllegalStateException("closed");
         }
-        return this.buffer.exhausted() && this.source.read(this.buffer, 8192L) == -1;
+        try { return this.buffer.exhausted() && this.source.read(this.buffer, 8192L) == -1; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okio.BufferedSource
@@ -142,7 +142,7 @@ final class RealBufferedSource implements BufferedSource {
             long jCompleteSegmentByteCount = this.buffer.completeSegmentByteCount();
             if (jCompleteSegmentByteCount > 0) {
                 j += jCompleteSegmentByteCount;
-                sink.write(this.buffer, jCompleteSegmentByteCount);
+                try { sink.write(this.buffer, jCompleteSegmentByteCount); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         if (this.buffer.size() <= 0) {
@@ -150,7 +150,7 @@ final class RealBufferedSource implements BufferedSource {
         }
         long size = j + this.buffer.size();
         Buffer buffer = this.buffer;
-        sink.write(buffer, buffer.size());
+        try { sink.write(buffer, buffer.size()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return size;
     }
 
@@ -306,18 +306,18 @@ final class RealBufferedSource implements BufferedSource {
     public String readUtf8Line() {
         long jIndexOf = indexOf((byte) 10);
         if (jIndexOf != -1) {
-            return this.buffer.readUtf8Line(jIndexOf);
+            try { return this.buffer.readUtf8Line(jIndexOf); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         long j = this.buffer.size;
         if (j != 0) {
-            return readUtf8(j);
+            try { return readUtf8(j); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
         return null;
     }
 
     @Override // okio.BufferedSource
     public String readUtf8LineStrict() {
-        return readUtf8LineStrict(Long.MAX_VALUE);
+        try { return readUtf8LineStrict(Long.MAX_VALUE); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // okio.BufferedSource
@@ -329,12 +329,12 @@ final class RealBufferedSource implements BufferedSource {
         if (this.closed) {
             throw new IllegalStateException("closed");
         }
-        do {
+        try { do {
             buffer = this.buffer;
             if (buffer.size >= j) {
                 return true;
             }
-        } while (this.source.read(buffer, 8192L) != -1);
+        } while (this.source.read(buffer, 8192L) != -1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return false;
     }
 
@@ -350,7 +350,7 @@ final class RealBufferedSource implements BufferedSource {
         if (this.closed) {
             throw new IllegalStateException("closed");
         }
-        do {
+        try { do {
             int iSelectPrefix = this.buffer.selectPrefix(options, true);
             if (iSelectPrefix == -1) {
                 return -1;
@@ -359,7 +359,7 @@ final class RealBufferedSource implements BufferedSource {
                 this.buffer.skip(options.byteStrings[iSelectPrefix].size());
                 return iSelectPrefix;
             }
-        } while (this.source.read(this.buffer, 8192L) != -1);
+        } while (this.source.read(this.buffer, 8192L) != -1); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return -1;
     }
 
@@ -381,7 +381,7 @@ final class RealBufferedSource implements BufferedSource {
 
     @Override // okio.Source
     public Timeout timeout() {
-        return this.source.timeout();
+        try { return this.source.timeout(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public String toString() {

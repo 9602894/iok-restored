@@ -242,7 +242,7 @@ public final class ColorInfo {
     }
 
     public Builder buildUpon() {
-        return new Builder();
+        return new Builder(this);
     }
 
     public boolean equals(@Nullable Object obj) {

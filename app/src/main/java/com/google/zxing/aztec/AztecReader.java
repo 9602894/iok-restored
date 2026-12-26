@@ -20,7 +20,7 @@ import java.util.Map;
 public final class AztecReader implements Reader {
     @Override // com.google.zxing.Reader
     public Result decode(BinaryBitmap binaryBitmap) {
-        return decode(binaryBitmap, null);
+        try { return decode(binaryBitmap, null); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // com.google.zxing.Reader
@@ -36,14 +36,14 @@ public final class AztecReader implements Reader {
     public Result decode(BinaryBitmap binaryBitmap, Map<DecodeHintType, ?> map) throws NotFoundException, FormatException {
         ResultPoint[] points;
         int errorsCorrected;
-        int errorsCorrected2;
-        ResultPoint[] points2;
+        int errorsCorrected2 = 0;
+        ResultPoint[] points2 = null;
         FormatException formatException;
         ResultPoint[] resultPointArr;
         Result result;
         List<byte[]> byteSegments;
         String eCLevel;
-        ResultPointCallback resultPointCallback;
+        ResultPointCallback resultPointCallback = map == null ? null : (ResultPointCallback) map.get(DecodeHintType.NEED_RESULT_POINT_CALLBACK);
         Detector detector = new Detector(binaryBitmap.getBlackMatrix());
         DecoderResult decoderResultDecode = null;
         try {
@@ -56,19 +56,17 @@ public final class AztecReader implements Reader {
                     points2 = points;
                     formatException = null;
                     decoderResultDecode = new Decoder().decode(aztecDetectorResultDetect);
-                    e = null;
                 } catch (FormatException e) {
                     errorsCorrected2 = errorsCorrected;
                     points2 = points;
                     
-                    e = null;
-                } catch (NotFoundException e2) {
+                } catch (Exception e2) {
                     
                     errorsCorrected2 = errorsCorrected;
                     points2 = points;
                     formatException = null;
                 }
-            } catch (FormatException e3) {
+            } catch (Exception e3) {
                 
                 errorsCorrected = 0;
                 errorsCorrected2 = errorsCorrected;
@@ -110,23 +108,14 @@ public final class AztecReader implements Reader {
                 result.putMetadata(ResultMetadataType.ERRORS_CORRECTED, Integer.valueOf(decoderResultDecode.getErrorsCorrected().intValue() + i));
                 result.putMetadata(ResultMetadataType.SYMBOLOGY_IDENTIFIER, "]z" + decoderResultDecode.getSymbologyModifier());
                 return result;
-            } catch (NotFoundException e5) {
-                
-                errorsCorrected = 0;
-                errorsCorrected2 = errorsCorrected;
-                points2 = points;
-                formatException = null;
-                if (decoderResultDecode == null) {
-                    AztecDetectorResult aztecDetectorResultDetect3 = detector.detect(true);
-                    points2 = aztecDetectorResultDetect3.getPoints();
-                    errorsCorrected2 = aztecDetectorResultDetect3.getErrorsCorrected();
-                    decoderResultDecode = new Decoder().decode(aztecDetectorResultDetect3);
-                }
+            }
                 resultPointArr = points2;
                 int i2 = errorsCorrected2;
                 if (map != null) {
-                    while (i < r2) {
-                        resultPointCallback.foundPossibleResultPoint(resultPoint);
+                    if (resultPointCallback != null) {
+                        for (ResultPoint resultPoint : resultPointArr) {
+                            resultPointCallback.foundPossibleResultPoint(resultPoint);
+                        }
                     }
                 }
                 result = new Result(decoderResultDecode.getText(), decoderResultDecode.getRawBytes(), decoderResultDecode.getNumBits(), resultPointArr, BarcodeFormat.AZTEC, System.currentTimeMillis());
@@ -157,7 +146,7 @@ public final class AztecReader implements Reader {
         resultPointArr = points2;
         int i3 = errorsCorrected2;
         if (map != null && (resultPointCallback = (ResultPointCallback) map.get(DecodeHintType.NEED_RESULT_POINT_CALLBACK)) != null) {
-            while (i < r2) {
+            for (ResultPoint resultPoint : resultPointArr) {
                 resultPointCallback.foundPossibleResultPoint(resultPoint);
             }
         }

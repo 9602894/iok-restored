@@ -15,7 +15,7 @@ import org.fourthline.cling.model.ServiceReference;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0002 extends O_0008 {
-    public O_0002(URL arg0, URLConnection arg1) {}
+    public O_0002(URL arg0, URLConnection arg1) { super(arg0, arg1); }
 
 
     /* JADX INFO: renamed from: O_0012, reason: collision with root package name */
@@ -64,7 +64,7 @@ public final class O_0002 extends O_0008 {
 
     @Override // p_0120.O_0008, p_0120.O_0009
     public final InputStream O_0001() {
-        return new FileInputStream(this.f2002O_0007);
+        try { return new FileInputStream(this.f2002O_0007); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // p_0120.O_0008, p_0120.O_0009

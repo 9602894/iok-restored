@@ -108,7 +108,7 @@ public final class H262Reader implements ElementaryStreamReader {
     private static Pair<Format, Long> parseCsdBuffer(CsdBuffer csdBuffer, String str, String str2) {
         float f;
         int i;
-        float f2;
+        float f2 = 0;
         int i2;
         long j;
         double[] dArr;

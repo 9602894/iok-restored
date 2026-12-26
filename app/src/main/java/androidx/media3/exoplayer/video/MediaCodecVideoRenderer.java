@@ -301,7 +301,7 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
             }
             try {
                 MediaCodecVideoRenderer.this.onProcessedTunneledBuffer(j);
-            } catch (ExoPlaybackException e) {
+            } catch (Exception e) {
                 MediaCodecVideoRenderer.this.setPendingPlaybackException(e);
             }
         }
@@ -1966,7 +1966,7 @@ public class MediaCodecVideoRenderer extends MediaCodecRenderer implements Video
             }
         } else {
             z = true;
-            return null;
+            return 0;
         }
         int i3 = zIsFormatSupported ? 4 : 3;
         int i4 = mediaCodecInfo.isSeamlessAdaptationSupported(format) ? 16 : 8;

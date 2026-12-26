@@ -311,7 +311,7 @@ public final class LocationManagerCompat {
                     Runnable runnable = new Runnable() { // from class: androidx.core.location.O_0009
                         @Override // java.lang.Runnable
                         public final void run() {
-                            LocationManagerCompat.this.lambda$startTimeout$0();
+                            CancellableLocationListener.this.lambda$startTimeout$0();
                         }
                     };
                     this.mTimeoutRunnable = runnable;
@@ -474,20 +474,16 @@ public final class LocationManagerCompat {
                 executor.execute(new Runnable() { // from class: androidx.core.location.O_0012
 
                     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-                    public final /* synthetic */ LocationManagerCompat.GpsStatusTransport f2186O_0002;
 
-                    {
-                        this.f2186O_0002 = this;
-                    }
 
                     @Override // java.lang.Runnable
                     public final void run() {
                         switch (i2) {
                             case 0:
-                                this.f2186O_0002.lambda$onGpsStatusChanged$0(executor);
+                                GpsStatusTransport.this.lambda$onGpsStatusChanged$0(executor);
                                 break;
                             default:
-                                this.f2186O_0002.lambda$onGpsStatusChanged$1(executor);
+                                GpsStatusTransport.this.lambda$onGpsStatusChanged$1(executor);
                                 break;
                         }
                     }
@@ -499,20 +495,16 @@ public final class LocationManagerCompat {
                 executor.execute(new Runnable() { // from class: androidx.core.location.O_0012
 
                     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
-                    public final /* synthetic */ LocationManagerCompat.GpsStatusTransport f2186O_0002;
 
-                    {
-                        this.f2186O_0002 = this;
-                    }
 
                     @Override // java.lang.Runnable
                     public final void run() {
                         switch (i3) {
                             case 0:
-                                this.f2186O_0002.lambda$onGpsStatusChanged$0(executor);
+                                GpsStatusTransport.this.lambda$onGpsStatusChanged$0(executor);
                                 break;
                             default:
-                                this.f2186O_0002.lambda$onGpsStatusChanged$1(executor);
+                                GpsStatusTransport.this.lambda$onGpsStatusChanged$1(executor);
                                 break;
                         }
                     }
@@ -765,7 +757,7 @@ public final class LocationManagerCompat {
                 declaredMethod.setAccessible(true);
             }
             if (sRegisterGnssMeasurementsCallbackMethod == null) {
-                Method declaredMethod2 = LocationManager.class.getDeclaredMethod("registerGnssMeasurementsCallback", Class.forName("android.location.GnssRequest"), Executor.class, O_0001.O_0014());
+                Method declaredMethod2 = LocationManager.class.getDeclaredMethod("registerGnssMeasurementsCallback", Class.forName("android.location.GnssRequest"), Executor.class, GnssMeasurementsEvent.Callback.class);
                 sRegisterGnssMeasurementsCallbackMethod = declaredMethod2;
                 declaredMethod2.setAccessible(true);
             }
@@ -854,7 +846,7 @@ public final class LocationManagerCompat {
         SimpleArrayMap<GnssMeasurementsEvent.Callback, GnssMeasurementsEvent.Callback> simpleArrayMap = GnssListenersHolder.sGnssMeasurementListeners;
         synchronized (simpleArrayMap) {
             try {
-                GnssMeasurementsEvent.Callback callbackO_0005 = O_0001.O_0005(simpleArrayMap.remove(callback));
+                GnssMeasurementsEvent.Callback callbackO_0005 = simpleArrayMap.remove(callback);
                 if (callbackO_0005 != null) {
                     if (callbackO_0005 instanceof GnssMeasurementsTransport) {
                         ((GnssMeasurementsTransport) callbackO_0005).unregister();
@@ -973,7 +965,7 @@ public final class LocationManagerCompat {
             this.mExecutor.execute(new Runnable() { // from class: androidx.core.location.O_0004
                 @Override // java.lang.Runnable
                 public final void run() {
-                    LocationManagerCompat.this.lambda$onFlushComplete$2(i);
+                    LocationListenerTransport.this.lambda$onFlushComplete$2(i);
                 }
             });
         }
@@ -1010,7 +1002,7 @@ public final class LocationManagerCompat {
             this.mExecutor.execute(new Runnable() { // from class: androidx.core.location.O_0011
                 @Override // java.lang.Runnable
                 public final void run() {
-                    LocationManagerCompat.this.lambda$onStatusChanged$3(str, i, bundle);
+                    LocationListenerTransport.this.lambda$onStatusChanged$3(str, i, bundle);
                 }
             });
         }
@@ -1117,45 +1109,14 @@ public final class LocationManagerCompat {
                                         Thread.currentThread().interrupt();
                                     }
                                     return true;
-                                } catch (InterruptedException unused) {
-                                    nanos = jNanoTime - System.nanoTime();
-                                    z2 = true;
-                                } catch (ExecutionException e) {
-                                    
-                                    if (!(e.getCause() instanceof RuntimeException)) {
-                                        if (e.getCause() instanceof Error) {
-                                            throw ((Error) e.getCause());
-                                        }
-                                        throw new IllegalStateException(e);
-                                    }
+                                }
                                     throw ((RuntimeException) e.getCause());
-                                } catch (TimeoutException e2) {
-                                    throw new IllegalStateException(handler + " appears to be blocked, please run registerGnssStatusCallback() directly on a Looper thread or ensure the main Looper is not blocked by this thread", e2);
-                                } catch (Throwable th) {
-                                    
-                                    z = z2;
-                                    if (z) {
-                                        Thread.currentThread().interrupt();
-                                    }
+                                }
                                     throw th;
                                 }
-                            } catch (ExecutionException e3) {
-                                
-                                if (!(e3.getCause() instanceof RuntimeException)) {
-                                    if (e3.getCause() instanceof Error) {
-                                        throw ((Error) e3.getCause());
-                                    }
-                                    throw new IllegalStateException(e3);
-                                }
+                            }
                                 throw ((RuntimeException) e3.getCause());
-                            } catch (TimeoutException e4) {
-                                throw new IllegalStateException(handler + " appears to be blocked, please run registerGnssStatusCallback() directly on a Looper thread or ensure the main Looper is not blocked by this thread", e4);
-                            } catch (Throwable th2) {
-                                
-                                z = true;
-                                if (z) {
-                                    Thread.currentThread().interrupt();
-                                }
+                            }
                                 throw th2;
                             }
                         }

@@ -119,7 +119,8 @@ public final class WebvttExtractor implements Extractor {
         }
         byte[] bArr2 = this.sampleData;
         int i2 = this.sampleSize;
-        int i3 = extractorInput.read(bArr2, i2, bArr2.length - i2);
+        int i3 = 0;
+        try { i3 = extractorInput.read(bArr2, i2, bArr2.length - i2); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (i3 != -1) {
             int i4 = this.sampleSize + i3;
             this.sampleSize = i4;
@@ -142,12 +143,12 @@ public final class WebvttExtractor implements Extractor {
 
     @Override // androidx.media3.extractor.Extractor
     public boolean sniff(ExtractorInput extractorInput) {
-        extractorInput.peekFully(this.sampleData, 0, 6, false);
+        try { extractorInput.peekFully(this.sampleData, 0, 6, false); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.sampleDataWrapper.reset(this.sampleData, 6);
         if (WebvttParserUtil.isWebvttHeaderLine(this.sampleDataWrapper)) {
             return true;
         }
-        extractorInput.peekFully(this.sampleData, 6, 3, false);
+        try { extractorInput.peekFully(this.sampleData, 6, 3, false); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.sampleDataWrapper.reset(this.sampleData, 9);
         return WebvttParserUtil.isWebvttHeaderLine(this.sampleDataWrapper);
     }

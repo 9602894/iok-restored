@@ -611,7 +611,7 @@ public class DrawableContainerCompat extends Drawable implements Drawable.Callba
     /* JADX WARN: Code duplicated, block: B:23:0x006a A[ADDED_TO_REGION] */
     /* JADX WARN: Code duplicated, block: B:26:? A[ADDED_TO_REGION, RETURN, SYNTHETIC] */
     public void animate(boolean z) {
-        boolean z2;
+        boolean z2 = false;
         Drawable drawable;
         long j;
         boolean z3 = true;

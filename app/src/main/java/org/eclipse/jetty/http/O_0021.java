@@ -380,7 +380,7 @@ public class O_0021 {
                     }
                     i4 = i6;
                     break;
-                    break;
+
                 case 6:
                     if (c2 != '/') {
                         i4 = i6;

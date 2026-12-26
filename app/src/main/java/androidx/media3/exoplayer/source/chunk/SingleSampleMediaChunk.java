@@ -55,7 +55,7 @@ public final class SingleSampleMediaChunk extends BaseMediaChunk {
             this.loadCompleted = true;
         } catch (Throwable th) {
             DataSourceUtil.closeQuietly(this.dataSource);
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

@@ -213,7 +213,8 @@ public final class SntpClient {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static long loadNtpTimeOffsetMs() {
-        DatagramSocket datagramSocket = new DatagramSocket();
+        DatagramSocket datagramSocket = null;
+        try { datagramSocket = new DatagramSocket(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         try {
             datagramSocket.setSoTimeout(getTimeoutMs());
             InetAddress[] allByName = InetAddress.getAllByName(getNtpHost());
@@ -263,7 +264,7 @@ public final class SntpClient {
             } catch (Throwable th2) {
                 th.addSuppressed(th2);
             }
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

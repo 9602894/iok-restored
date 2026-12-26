@@ -201,7 +201,7 @@ public final class PublicSuffixDatabase {
             this.readCompleteLatch.countDown();
         } catch (Throwable th) {
             Util.closeQuietly(bufferedSourceBuffer);
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -212,15 +212,7 @@ public final class PublicSuffixDatabase {
                 try {
                     readTheList();
                     break;
-                } catch (InterruptedIOException unused) {
-                    Thread.interrupted();
-                    z = true;
-                } catch (IOException e) {
-                    Platform.get().log(5, "Failed to read public suffix list", e);
-                    if (z) {
-                        Thread.currentThread().interrupt();
-                        return;
-                    }
+                }
                     return;
                 }
             } catch (Throwable th) {

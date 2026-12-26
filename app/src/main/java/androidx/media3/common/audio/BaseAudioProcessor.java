@@ -30,7 +30,7 @@ public abstract class BaseAudioProcessor implements AudioProcessor {
     @Override // androidx.media3.common.audio.AudioProcessor
     public final AudioProcessor.AudioFormat configure(AudioProcessor.AudioFormat audioFormat) {
         this.pendingInputAudioFormat = audioFormat;
-        this.pendingOutputAudioFormat = onConfigure(audioFormat);
+        try { this.pendingOutputAudioFormat = onConfigure(audioFormat); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         return isActive() ? this.pendingOutputAudioFormat : AudioProcessor.AudioFormat.NOT_SET;
     }
 

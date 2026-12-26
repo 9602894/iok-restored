@@ -87,7 +87,6 @@ public class m implements Runnable {
         } else if (this.d != null) {
             c();
         }
-        throw th;
     }
 
     public void c() {
@@ -170,7 +169,11 @@ public class m implements Runnable {
         } else {
             randomAccessFile = this.c;
             if (randomAccessFile != null) {
-                randomAccessFile.close();
+                try {
+                    randomAccessFile.close();
+                } catch (Exception e3) {
+                    e3.printStackTrace();
+                }
                 this.c = null;
                 handler = i;
                 if (handler != null) {
@@ -189,6 +192,5 @@ public class m implements Runnable {
                 }
             }
         }
-        throw th;
     }
 }

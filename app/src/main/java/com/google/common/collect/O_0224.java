@@ -6,7 +6,7 @@ import javax.annotation.CheckForNull;
 public final class O_0224 extends O_0190 {
     final /* synthetic */ O_0181 this$0;
 
-    public O_0224(O_0181 o_0181, O_0356 o_0356) {
+    public O_0224(O_0181 o_0181, Object o_0356) {
         this.this$0 = o_0181;
     }
 

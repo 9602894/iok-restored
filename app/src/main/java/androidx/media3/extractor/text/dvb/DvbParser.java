@@ -288,9 +288,9 @@ public final class DvbParser implements SubtitleParser {
     /* JADX WARN: Code duplicated, block: B:33:0x0083 A[LOOP:0: B:3:0x0009->B:33:0x0083, LOOP_END] */
     /* JADX WARN: Code duplicated, block: B:34:0x0082 A[SYNTHETIC] */
     private static int paint2BitPixelCodeString(ParsableBitArray parsableBitArray, int[] iArr, @Nullable byte[] bArr, int i, int i2, @Nullable Paint paint, Canvas canvas) {
-        int i3;
-        int bits;
-        int bits2;
+        int i3 = 0;
+        int bits = 0;
+        int bits2 = 0;
         int i4 = i;
         boolean z = false;
         while (true) {
@@ -373,8 +373,8 @@ public final class DvbParser implements SubtitleParser {
     /* JADX WARN: Code duplicated, block: B:37:0x008f A[SYNTHETIC] */
     private static int paint4BitPixelCodeString(ParsableBitArray parsableBitArray, int[] iArr, @Nullable byte[] bArr, int i, int i2, @Nullable Paint paint, Canvas canvas) {
         int i3;
-        int bits;
-        int bits2;
+        int bits = 0;
+        int bits2 = 0;
         int i4 = i;
         boolean z = false;
         while (true) {
@@ -490,8 +490,8 @@ public final class DvbParser implements SubtitleParser {
     }
 
     private static void paintPixelDataSubBlock(byte[] bArr, int[] iArr, int i, int i2, int i3, @Nullable Paint paint, Canvas canvas) {
-        byte[] bArr2;
-        byte[] bArr3;
+        byte[] bArr2 = null;
+        byte[] bArr3 = null;
         ParsableBitArray parsableBitArray = new ParsableBitArray(bArr);
         int iPaint2BitPixelCodeString = i2;
         int i4 = i3;
@@ -641,7 +641,7 @@ public final class DvbParser implements SubtitleParser {
     }
 
     private static ObjectData parseObjectData(ParsableBitArray parsableBitArray) {
-        byte[] bArr;
+        byte[] bArr = null;
         int bits = parsableBitArray.readBits(16);
         parsableBitArray.skipBits(4);
         int bits2 = parsableBitArray.readBits(2);

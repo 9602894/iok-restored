@@ -184,7 +184,7 @@ public interface HttpDataSource extends DataSource {
 
     @Override // androidx.media3.datasource.DataSource
     @UnstableApi
-    void close();
+    void close() throws IOException;
 
     @UnstableApi
     int getResponseCode();

@@ -4,6 +4,7 @@ import android.os.Binder;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
+import android.os.RemoteException;
 import androidx.annotation.RestrictTo;
 
 /* JADX INFO: loaded from: classes.dex */
@@ -42,7 +43,7 @@ public interface IUnusedAppRestrictionsBackportService extends IInterface {
             }
 
             @Override // androidx.core.app.unusedapprestrictions.IUnusedAppRestrictionsBackportService
-            public void isPermissionRevocationEnabledForApp(IUnusedAppRestrictionsBackportCallback iUnusedAppRestrictionsBackportCallback) {
+            public void isPermissionRevocationEnabledForApp(IUnusedAppRestrictionsBackportCallback iUnusedAppRestrictionsBackportCallback) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain();
                 try {
                     parcelObtain.writeInterfaceToken(IUnusedAppRestrictionsBackportService.DESCRIPTOR);
@@ -72,7 +73,7 @@ public interface IUnusedAppRestrictionsBackportService extends IInterface {
         }
 
         @Override // android.os.Binder
-        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
             String str = IUnusedAppRestrictionsBackportService.DESCRIPTOR;
             if (i >= 1 && i <= 16777215) {
                 parcel.enforceInterface(str);
@@ -89,5 +90,5 @@ public interface IUnusedAppRestrictionsBackportService extends IInterface {
         }
     }
 
-    void isPermissionRevocationEnabledForApp(IUnusedAppRestrictionsBackportCallback iUnusedAppRestrictionsBackportCallback);
+    void isPermissionRevocationEnabledForApp(IUnusedAppRestrictionsBackportCallback iUnusedAppRestrictionsBackportCallback) throws RemoteException;
 }

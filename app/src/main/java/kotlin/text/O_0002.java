@@ -44,7 +44,7 @@ public final class O_0002 implements Iterator, p_0119.O_0001 {
     /* JADX WARN: Code duplicated, block: B:17:0x0073  */
     /* JADX WARN: Code duplicated, block: B:9:0x001c  */
     public final void O_0001() {
-        p_0048.O_0005 o_0005;
+        p_0048.O_0005 o_0005 = null;
         int i = this.f4048O_0003;
         if (i < 0) {
             this.f4046O_0001 = 0;

@@ -129,7 +129,7 @@ public class PlaybackTransportControlGlue<T extends PlayerAdapter> extends Playb
             getHost().setControlsOverlayAutoHideEnabled(z);
         }
         PlaybackControlsRow.PlayPauseAction playPauseAction = this.mPlayPauseAction;
-        if (playPauseAction == null || playPauseAction.getIndex() == z) {
+        if (playPauseAction == null || playPauseAction.getIndex() == (z ? 1 : 0)) {
             return;
         }
         this.mPlayPauseAction.setIndex(z ? 1 : 0);

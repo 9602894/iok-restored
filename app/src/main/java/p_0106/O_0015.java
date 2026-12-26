@@ -105,7 +105,7 @@ public final class O_0015 extends p_0024.O_0006 implements O_0001 {
                     o_0005.O_0011("onInputShutdown failed", th);
                     try {
                         o_0011.close();
-                    } catch (IOException e) {
+                    } catch (Exception e) {
                         o_0005.O_0014(e);
                     }
                 }
@@ -130,7 +130,7 @@ public final class O_0015 extends p_0024.O_0006 implements O_0001 {
             } else {
                 o_0011.O_0013();
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             ((p_0034.O_0005) o_0006).O_0016(e);
             super.O_0006(j);
         }
@@ -165,7 +165,7 @@ public final class O_0015 extends p_0024.O_0006 implements O_0001 {
         int i;
         boolean z;
         int iO_0019;
-        boolean z2;
+        boolean z2 = false;
         p_0024.O_0008 o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo003 = o000000oOo0oOOOOoO0ooooo0oOOoO00Oo0Oo001;
         boolean z3 = false;
         synchronized (this) {
@@ -279,7 +279,7 @@ public final class O_0015 extends p_0024.O_0006 implements O_0001 {
                                         }
                                         throw th;
                                     }
-                                } catch (IOException e2) {
+                                } catch (Exception e2) {
                                     this.f1726O_0002.close();
                                     throw e2;
                                 }
@@ -312,6 +312,7 @@ public final class O_0015 extends p_0024.O_0006 implements O_0001 {
                 throw th5;
             }
         }
+        return false;
     }
 
     public final void O_0008() {
@@ -415,7 +416,7 @@ public final class O_0015 extends p_0024.O_0006 implements O_0001 {
                 }
                 return z;
             } catch (Throwable th2) {
-                throw th2;
+                try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
     }
@@ -495,7 +496,7 @@ public final class O_0015 extends p_0024.O_0006 implements O_0001 {
                     z = false;
                 }
             } catch (Throwable th2) {
-                throw th2;
+                try { throw th2; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         return z;

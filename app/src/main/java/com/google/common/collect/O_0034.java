@@ -80,7 +80,7 @@ public class O_0034 extends O_0112 implements O_0252 {
                 o_0027AsImmutableList = o_0066.O_0002();
             } else {
                 o_0066.f3510O_0003 = true;
-                Arrays.sort(o_0066.f3508O_0001, 0, o_0066.f3509O_0002, comparator);
+                Arrays.sort(o_0066.f3508O_0001, 0, o_0066.f3509O_0002, (Comparator) comparator);
                 o_0027AsImmutableList = O_0027.asImmutableList(o_0066.f3508O_0001, o_0066.f3509O_0002);
             }
             o_0093.O_0003(key, o_0027AsImmutableList);
@@ -192,18 +192,6 @@ public class O_0034 extends O_0112 implements O_0252 {
         this.f3514O_0009 = o_0034O_0008;
         return o_0034O_0008;
     }
-
-    @Override // com.google.common.collect.O_0112
-    @CanIgnoreReturnValue
-    @DoNotCall("Always throws UnsupportedOperationException")
-    @Deprecated
-    /* JADX INFO: renamed from: replaceValues */
-
-    @Override // com.google.common.collect.O_0112
-    @CanIgnoreReturnValue
-    @DoNotCall("Always throws UnsupportedOperationException")
-    @Deprecated
-    /* JADX INFO: renamed from: replaceValues */
 
     @Override // com.google.common.collect.O_0112, com.google.common.collect.O_0088
     public O_0027 get(Object obj) {

@@ -24,7 +24,8 @@ public final class FilteringManifestParser<T extends FilterableManifest<T>> impl
 
     @Override // androidx.media3.exoplayer.upstream.ParsingLoadable.Parser
     public T parse(Uri uri, InputStream inputStream) {
-        T t = this.parser.parse(uri, inputStream);
+        T t = null;
+        try { t = this.parser.parse(uri, inputStream); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         List<StreamKey> list = this.streamKeys;
         return (list == null || list.isEmpty()) ? t : (T) t.copy(this.streamKeys);
     }

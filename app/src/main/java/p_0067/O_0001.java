@@ -4,10 +4,11 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.view.View;
+import android.content.Context;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0001 extends View {
-    public O_0001(Context arg0, Object arg1, int arg2) {}
+    public O_0001(Context arg0, Object arg1, int arg2) { super(arg0, (android.util.AttributeSet) arg1, arg2); }
 
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */

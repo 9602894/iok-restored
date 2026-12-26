@@ -89,7 +89,7 @@ public final class BitmapCompat {
         Bitmap bitmap2;
         int i3;
         Rect rect2;
-        Bitmap bitmapCreateBitmap;
+        Bitmap bitmapCreateBitmap = null;
         if (i <= 0 || i2 <= 0) {
             throw new IllegalArgumentException("dstW and dstH must be > 0!");
         }

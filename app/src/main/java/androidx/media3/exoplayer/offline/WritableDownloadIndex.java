@@ -2,6 +2,7 @@ package androidx.media3.exoplayer.offline;
 
 import androidx.annotation.WorkerThread;
 import androidx.media3.common.util.UnstableApi;
+import androidx.media3.database.DatabaseIOException;
 
 /* JADX INFO: loaded from: classes.dex */
 @WorkerThread

@@ -13,7 +13,7 @@ public final class O_0289 extends O_0059 implements Serializable {
     }
 
     // com.google.common.collect.O_0059
-    public <S extends Comparable<?>> O_0059 reverse() {
+    public <S> O_0059 reverse() {
         return O_0059.natural();
     }
 
@@ -22,7 +22,9 @@ public final class O_0289 extends O_0059 implements Serializable {
     }
 
     // java.util.Comparator
-    public int compare(Comparable<?> comparable, Comparable<?> comparable2) {
+    public int compare(Object obj, Object obj2) {
+        Comparable comparable = (Comparable) obj;
+        Comparable comparable2 = (Comparable) obj2;
         comparable.getClass();
         if (comparable == comparable2) {
             return 0;
@@ -31,42 +33,42 @@ public final class O_0289 extends O_0059 implements Serializable {
     }
 
     // com.google.common.collect.O_0059
-    public <E extends Comparable<?>> E max(E e, E e2) {
+    public <E> E max(E e, E e2) {
         return (E) O_0205.INSTANCE.min(e, e2);
     }
 
     // com.google.common.collect.O_0059
-    public <E extends Comparable<?>> E min(E e, E e2) {
+    public <E> E min(E e, E e2) {
         return (E) O_0205.INSTANCE.max(e, e2);
     }
 
     // com.google.common.collect.O_0059
-    public <E extends Comparable<?>> E max(E e, E e2, E e3, E... eArr) {
+    public <E> E max(E e, E e2, E e3, E... eArr) {
         return (E) O_0205.INSTANCE.min(e, e2, e3, eArr);
     }
 
     // com.google.common.collect.O_0059
-    public <E extends Comparable<?>> E min(E e, E e2, E e3, E... eArr) {
+    public <E> E min(E e, E e2, E e3, E... eArr) {
         return (E) O_0205.INSTANCE.max(e, e2, e3, eArr);
     }
 
     // com.google.common.collect.O_0059
-    public <E extends Comparable<?>> E max(Iterator<E> it) {
+    public <E> E max(Iterator<E> it) {
         return (E) O_0205.INSTANCE.min(it);
     }
 
     // com.google.common.collect.O_0059
-    public <E extends Comparable<?>> E min(Iterator<E> it) {
+    public <E> E min(Iterator<E> it) {
         return (E) O_0205.INSTANCE.max(it);
     }
 
     // com.google.common.collect.O_0059
-    public <E extends Comparable<?>> E max(Iterable<E> iterable) {
+    public <E> E max(Iterable<E> iterable) {
         return (E) O_0205.INSTANCE.min(iterable);
     }
 
     // com.google.common.collect.O_0059
-    public <E extends Comparable<?>> E min(Iterable<E> iterable) {
+    public <E> E min(Iterable<E> iterable) {
         return (E) O_0205.INSTANCE.max(iterable);
     }
 }

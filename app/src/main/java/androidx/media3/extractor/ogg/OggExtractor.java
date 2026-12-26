@@ -40,7 +40,7 @@ public class OggExtractor implements Extractor {
         if (oggPageHeader.populate(extractorInput, true) && (oggPageHeader.type & 2) == 2) {
             int iMin = Math.min(oggPageHeader.bodySize, 8);
             ParsableByteArray parsableByteArray = new ParsableByteArray(iMin);
-            extractorInput.peekFully(parsableByteArray.getData(), 0, iMin);
+            try { extractorInput.peekFully(parsableByteArray.getData(), 0, iMin); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             if (FlacReader.verifyBitstreamType(resetPosition(parsableByteArray))) {
                 this.streamReader = new FlacReader();
             } else if (VorbisReader.verifyBitstreamType(resetPosition(parsableByteArray))) {
@@ -102,7 +102,7 @@ public class OggExtractor implements Extractor {
     public boolean sniff(ExtractorInput extractorInput) {
         try {
             return sniffInternal(extractorInput);
-        } catch (ParserException unused) {
+        } catch (Exception unused) {
             return false;
         }
     }

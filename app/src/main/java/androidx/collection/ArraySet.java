@@ -182,6 +182,11 @@ public final class ArraySet<E> implements Collection<E>, Set<E>, O_0001 {
         return this._size;
     }
 
+    @Override
+    public int size() {
+        return getSize();
+    }
+
     public final int get_size$collection() {
         return this._size;
     }

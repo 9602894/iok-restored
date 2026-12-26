@@ -484,7 +484,7 @@ public class BaseCardView extends FrameLayout {
     @Override // android.widget.FrameLayout, android.view.View
     public void onMeasure(int i, int i2) {
         int measuredHeight;
-        int measuredHeight2;
+        int measuredHeight2 = 0;
         float f;
         float f2;
         boolean z = false;

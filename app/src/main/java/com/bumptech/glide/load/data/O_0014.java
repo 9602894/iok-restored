@@ -10,6 +10,7 @@ import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Map;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0014 implements O_0005 {
@@ -110,7 +111,7 @@ public final class O_0014 implements O_0005 {
         }
         try {
             HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
-            for (Map.Entry entry : (Entry) map.entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map.entrySet())) {
                 httpURLConnection.addRequestProperty((String) entry.getKey(), (String) entry.getValue());
             }
             int i2 = this.f2908O_0002;

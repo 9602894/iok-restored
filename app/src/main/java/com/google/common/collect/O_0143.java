@@ -41,7 +41,7 @@ public final class O_0143 extends O_0077 {
     }
 
     // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public boolean containsAll(Collection<?> collection) {
+    public boolean containsAll(Collection collection) {
         return O_0039.O_0014(this, collection);
     }
 
@@ -162,5 +162,18 @@ public final class O_0143 extends O_0077 {
     @Override // com.google.common.collect.O_0077, com.google.common.collect.O_0072
     public O_0077 tailSetImpl(Comparable comparable, boolean z) {
         return O_0002(O_0036.downTo(comparable, O_0045.forBoolean(z)));
+    }
+    @Override // com.google.common.collect.O_0072
+    public O_0072 headSetImpl(Object obj, boolean z) {
+        return headSetImpl((Comparable) obj, z);
+    }
+
+    @Override // com.google.common.collect.O_0072
+    public O_0072 tailSetImpl(Object obj, boolean z) {
+        return tailSetImpl((Comparable) obj, z);
+    }
+    @Override // com.google.common.collect.O_0072
+    public O_0072 subSetImpl(Object obj, boolean z, Object obj2, boolean z2) {
+        return subSetImpl((Comparable) obj, z, (Comparable) obj2, z2);
     }
 }

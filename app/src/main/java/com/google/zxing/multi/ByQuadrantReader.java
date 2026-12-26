@@ -45,26 +45,30 @@ public final class ByQuadrantReader implements Reader {
             try {
                 try {
                     try {
-                        return this.delegate.decode(binaryBitmap.crop(0, 0, width, height), map);
-                    } catch (NotFoundException unused) {
-                        Result resultDecode = this.delegate.decode(binaryBitmap.crop(width, 0, width, height), map);
+                        try { return this.delegate.decode(binaryBitmap.crop(0, 0, width, height), map); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
+                    } catch (Exception unused) {
+                        Result resultDecode = null;
+                        try { resultDecode = this.delegate.decode(binaryBitmap.crop(width, 0, width, height), map); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                         makeAbsolute(resultDecode.getResultPoints(), width, 0);
                         return resultDecode;
                     }
-                } catch (NotFoundException unused2) {
-                    Result resultDecode2 = this.delegate.decode(binaryBitmap.crop(0, height, width, height), map);
+                } catch (Exception unused2) {
+                    Result resultDecode2 = null;
+                    try { resultDecode2 = this.delegate.decode(binaryBitmap.crop(0, height, width, height), map); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                     makeAbsolute(resultDecode2.getResultPoints(), 0, height);
                     return resultDecode2;
                 }
-            } catch (NotFoundException unused3) {
-                Result resultDecode3 = this.delegate.decode(binaryBitmap.crop(width, height, width, height), map);
+            } catch (Exception unused3) {
+                Result resultDecode3 = null;
+                try { resultDecode3 = this.delegate.decode(binaryBitmap.crop(width, height, width, height), map); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 makeAbsolute(resultDecode3.getResultPoints(), width, height);
                 return resultDecode3;
             }
-        } catch (NotFoundException unused4) {
+        } catch (Exception unused4) {
             int i = width / 2;
             int i2 = height / 2;
-            Result resultDecode4 = this.delegate.decode(binaryBitmap.crop(i, i2, width, height), map);
+            Result resultDecode4 = null;
+            try { resultDecode4 = this.delegate.decode(binaryBitmap.crop(i, i2, width, height), map); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             makeAbsolute(resultDecode4.getResultPoints(), i, i2);
             return resultDecode4;
         }

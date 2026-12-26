@@ -56,6 +56,7 @@ public class s {
         } catch (Throwable th) {
             TbsLog.i("TbsUtils", "stack is " + Log.getStackTraceString(th));
         }
+        return null;
     }
 
     public static void a(Context context, Bundle bundle) {

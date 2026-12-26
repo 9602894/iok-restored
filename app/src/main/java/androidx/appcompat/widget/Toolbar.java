@@ -1067,7 +1067,7 @@ public class Toolbar extends ViewGroup implements MenuHost {
     @Override // android.view.ViewGroup, android.view.View
     public void onLayout(boolean z, int i, int i2, int i3, int i4) {
         int iLayoutChildLeft;
-        int iLayoutChildRight;
+        int iLayoutChildRight = 0;
         int iMax;
         int iMin;
         boolean zShouldLayout;
@@ -1077,12 +1077,12 @@ public class Toolbar extends ViewGroup implements MenuHost {
         TextView textView2;
         LayoutParams layoutParams;
         LayoutParams layoutParams2;
-        boolean z2;
+        boolean z2 = false;
         int i5;
         int i6;
         int paddingTop;
         int i7;
-        int i8;
+        int i8 = 0;
         int i9;
         int i10;
         int i11;
@@ -1096,10 +1096,10 @@ public class Toolbar extends ViewGroup implements MenuHost {
         int i18;
         int size;
         int iLayoutChildLeft2;
-        int i19;
+        int i19 = 0;
         int i20;
         int size2;
-        int i21;
+        int i21 = 0;
         int i22;
         int i23;
         int size3;

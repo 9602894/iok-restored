@@ -56,7 +56,7 @@ public abstract class SimpleSubtitleDecoder extends SimpleDecoder<SubtitleInputB
             subtitleOutputBuffer.setContent(subtitleInputBuffer.timeUs, decode(byteBuffer.array(), byteBuffer.limit(), z), subtitleInputBuffer.subsampleOffsetUs);
             subtitleOutputBuffer.shouldBeSkipped = false;
             return null;
-        } catch (SubtitleDecoderException e) {
+        } catch (Exception e) {
             return e;
         }
     }

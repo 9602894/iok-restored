@@ -453,7 +453,7 @@ public final class MediaControllerCompat {
 
     @RequiresApi(23)
     public static class MediaControllerImplApi23 extends MediaControllerImplApi21 {
-        public MediaControllerImplApi23(Context context, MediaSessionCompat.Token token) {
+        public MediaControllerImplApi23(Context context, MediaSessionCompat.Token token) throws RemoteException {
             super(context, token);
         }
 
@@ -469,7 +469,7 @@ public final class MediaControllerCompat {
 
     @RequiresApi(24)
     public static class MediaControllerImplApi24 extends MediaControllerImplApi23 {
-        public MediaControllerImplApi24(Context context, MediaSessionCompat.Token token) {
+        public MediaControllerImplApi24(Context context, MediaSessionCompat.Token token) throws RemoteException {
             super(context, token);
         }
 
@@ -1771,7 +1771,7 @@ public final class MediaControllerCompat {
         return this.mImpl.getMediaController();
     }
 
-    public MediaControllerCompat(Context context, @NonNull MediaSessionCompat.Token token) {
+    public MediaControllerCompat(Context context, @NonNull MediaSessionCompat.Token token) throws RemoteException {
         if (token != null) {
             this.mToken = token;
             int i = Build.VERSION.SDK_INT;

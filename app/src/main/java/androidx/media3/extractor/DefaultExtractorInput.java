@@ -62,7 +62,8 @@ public final class DefaultExtractorInput implements ExtractorInput {
         if (Thread.interrupted()) {
             throw new InterruptedIOException();
         }
-        int i4 = this.dataReader.read(bArr, i + i3, i2 - i3);
+        int i4 = 0;
+        try { i4 = this.dataReader.read(bArr, i + i3, i2 - i3); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         if (i4 != -1) {
             return i3 + i4;
         }

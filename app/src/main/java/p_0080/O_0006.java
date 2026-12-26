@@ -14,6 +14,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.logging.Level;
 import org.greenrobot.eventbus.android.AndroidComponentsImpl;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes2.dex */
 public final class O_0006 {
@@ -324,7 +325,7 @@ public final class O_0006 {
         if (com.bumptech.glide.O_0003.O_0013()) {
             try {
                 AndroidComponentsImpl androidComponentsImpl = AndroidComponentsImpl.f4509O_0003;
-            } catch (ClassNotFoundException unused) {
+            } catch (Exception unused) {
                 throw new RuntimeException("It looks like you are using EventBus on Android, make sure to add the \"eventbus\" Android library to your dependencies.");
             }
         }
@@ -454,7 +455,7 @@ public final class O_0006 {
                 }
                 return;
             }
-            for (Map.Entry entry : (Entry) concurrentHashMap.entrySet()) {
+            for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (concurrentHashMap.entrySet())) {
                 if (cls.isAssignableFrom((Class) entry.getKey()) && (value = entry.getValue()) != null) {
                     O_0007(o_0015, value, o_0007 == null || Looper.getMainLooper() == Looper.myLooper());
                 }

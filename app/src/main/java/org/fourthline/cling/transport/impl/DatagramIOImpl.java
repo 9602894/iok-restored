@@ -117,7 +117,7 @@ public class DatagramIOImpl implements DatagramIO<DatagramIOConfigurationImpl> {
             } catch (Exception e2) {
                 log.log(Level.SEVERE, "Exception sending datagram to: " + datagramPacket.getAddress() + ": " + e2, (Throwable) e2);
             }
-        } catch (SocketException unused) {
+        } catch (Exception unused) {
             log.fine("Socket closed, aborting datagram send to: " + datagramPacket.getAddress());
         }
     }

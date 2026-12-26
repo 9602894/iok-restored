@@ -35,7 +35,7 @@ public final class O_0043 {
             for (int i3 = 0; i3 < size; i3++) {
                 try {
                     o_0035O_0001 = ((O_0016) list2.get(i3)).O_0001(i, i2, o_0009, o_0013, o_0008);
-                } catch (O_0041 e) {
+                } catch (Exception e) {
                     list.add(e);
                 }
                 if (o_0035O_0001 != null) {
@@ -49,7 +49,7 @@ public final class O_0043 {
             throw new O_0041(this.f372O_0003, new ArrayList(list));
         } catch (Throwable th) {
             o_0006.release(list);
-            throw th;
+            try { throw th; } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

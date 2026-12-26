@@ -308,7 +308,8 @@ public final class WavExtractor implements Extractor {
             int i2;
             long j2 = j;
             while (j2 > 0 && (i = this.pendingOutputBytes) < (i2 = this.targetSampleSizeBytes)) {
-                int iSampleData = this.trackOutput.sampleData((DataReader) extractorInput, (int) Math.min(i2 - i, j2), true);
+                int iSampleData = 0;
+                try { iSampleData = this.trackOutput.sampleData((DataReader) extractorInput, (int) Math.min(i2 - i, j2), true); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 if (iSampleData == -1) {
                     j2 = 0;
                 } else {
@@ -346,13 +347,13 @@ public final class WavExtractor implements Extractor {
         Assertions.checkState(extractorInput.getPosition() == 0);
         int i = this.dataStartPosition;
         if (i != -1) {
-            extractorInput.skipFully(i);
+            try { extractorInput.skipFully(i); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             this.state = 4;
         } else {
             if (!WavHeaderReader.checkFileType(extractorInput)) {
                 throw ParserException.createForMalformedContainer("Unsupported or unrecognized wav file type.", null);
             }
-            extractorInput.skipFully((int) (extractorInput.getPeekPosition() - extractorInput.getPosition()));
+            try { extractorInput.skipFully((int) (extractorInput.getPeekPosition() - extractorInput.getPosition())); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             this.state = 1;
         }
     }

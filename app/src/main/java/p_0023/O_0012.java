@@ -35,13 +35,13 @@ public final class O_0012 extends com.quickjs.O_0017 {
                 if (jSObject.isUndefined()) {
                     str = null;
                 } else {
-                    JSObject jSObject2 = (JSObject) jSObject.O_0001(O_0021.JS_OBJECT, "module");
+                    JSObject jSObject2 = (JSObject) jSObject.O_0001(com.quickjs.O_0021.JS_OBJECT, "module");
                     if (jSObject2.isUndefined()) {
                         str = null;
                     } else {
-                        jSObject2.context.O_0014();
+                        jSObject2.getContext().O_0014();
                         if (jSObject2.getContext().f3855O_0001.f3869O_0003._contains(jSObject2.getContextPtr(), jSObject2, TbsVideoCacheTask.KEY_VIDEO_CACHE_PARAM_FILENAME)) {
-                            str = (String) jSObject2.O_0001(O_0021.STRING, TbsVideoCacheTask.KEY_VIDEO_CACHE_PARAM_FILENAME);
+                            str = (String) jSObject2.O_0001(com.quickjs.O_0021.STRING, TbsVideoCacheTask.KEY_VIDEO_CACHE_PARAM_FILENAME);
                         } else {
                             str = null;
                         }
@@ -57,14 +57,14 @@ public final class O_0012 extends com.quickjs.O_0017 {
                         throw new RuntimeException("'moduleName' script is null");
                     }
                     String strO00000O00oOOo000000OOOo00OOOo0OooOO00OO1 = p_0023.O_0012.O_0011(null, strO_0011);
-                    jSObject3 = (JSObject) o_0012.O_0004(O_0021.UNKNOWN, "(function () {var module = { exports: {}, children: [] }; #CODE ; return module;})();".replace("#CODE", strO_0015), strO00000O00oOOo000000OOOo00OOOo0OooOO00OO1);
+                    jSObject3 = (JSObject) o_0012.O_0004(com.quickjs.O_0021.UNKNOWN, "(function () {var module = { exports: {}, children: [] }; #CODE ; return module;})();".replace("#CODE", strO_0015), strO00000O00oOOo000000OOOo00OOOo0OooOO00OO1);
                     jSObject3.O_0009(strO00000O00oOOo000000OOOo00OOOo0OooOO00OO1, TtmlNode.ATTR_ID);
                     jSObject3.O_0009(strO00000O00oOOo000000OOOo00OOOo0OooOO00OO1, TbsVideoCacheTask.KEY_VIDEO_CACHE_PARAM_FILENAME);
                     if (strO00000O00oOOo000000OOOo00OOOo0OooOO00OO1 != null) {
                         map.put(strO00000O00oOOo000000OOOo00OOOo0OooOO00OO1, jSObject3);
                     }
                 }
-                return jSObject3.O_0001(O_0021.UNKNOWN, "exports");
+                return jSObject3.O_0001(com.quickjs.O_0021.UNKNOWN, "exports");
             }
         }, "require");
     }

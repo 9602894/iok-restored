@@ -53,14 +53,14 @@ public final class O_0031 implements Comparable<O_0031>, java.io.Serializable {
                 kotlinx.coroutines.internal.O_0001.O_0002(com.bumptech.glide.O_0006.O_0012(com.bumptech.glide.O_0006.O_0009(function1, completion)), p_0048.O_0010.m1constructorimpl(o_0013), null);
                 return;
             } catch (Throwable th) {
-                completion.resumeWith(p_0048.O_0010.m1constructorimpl(p_0047.O_0001.O_0006(th)));
+                try { completion.resumeWith(p_0048.O_0010.m1constructorimpl(p_0047.O_0001.O_0006(th))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 throw th;
             }
         }
         if (i == 2) {
             kotlin.jvm.internal.O_0007.O_0005(function1, "<this>");
             kotlin.jvm.internal.O_0007.O_0005(completion, "completion");
-            com.bumptech.glide.O_0006.O_0012(com.bumptech.glide.O_0006.O_0009(function1, completion)).resumeWith(p_0048.O_0010.m1constructorimpl(o_0013));
+            try { com.bumptech.glide.O_0006.O_0012(com.bumptech.glide.O_0006.O_0009(function1, completion)).resumeWith(p_0048.O_0010.m1constructorimpl(o_0013)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return;
         }
         if (i != 3) {
@@ -85,7 +85,7 @@ public final class O_0031 implements Comparable<O_0031>, java.io.Serializable {
                 throw th2;
             }
         } catch (Throwable th3) {
-            completion.resumeWith(p_0048.O_0010.m1constructorimpl(p_0047.O_0001.O_0006(th3)));
+            try { completion.resumeWith(p_0048.O_0010.m1constructorimpl(p_0047.O_0001.O_0006(th3))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 
@@ -103,7 +103,7 @@ public final class O_0031 implements Comparable<O_0031>, java.io.Serializable {
         if (i == 2) {
             kotlin.jvm.internal.O_0007.O_0005(function2, "<this>");
             kotlin.jvm.internal.O_0007.O_0005(completion, "completion");
-            com.bumptech.glide.O_0006.O_0012(com.bumptech.glide.O_0006.O_0008(function2, r, completion)).resumeWith(p_0048.O_0010.m1constructorimpl(p_0048.O_0013.f1681O_0001));
+            try { com.bumptech.glide.O_0006.O_0012(com.bumptech.glide.O_0006.O_0008(function2, r, completion)).resumeWith(p_0048.O_0010.m1constructorimpl(p_0048.O_0013.f1681O_0001)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return;
         }
         if (i != 3) {
@@ -128,7 +128,7 @@ public final class O_0031 implements Comparable<O_0031>, java.io.Serializable {
                 throw th;
             }
         } catch (Throwable th2) {
-            completion.resumeWith(p_0048.O_0010.m1constructorimpl(p_0047.O_0001.O_0006(th2)));
+            try { completion.resumeWith(p_0048.O_0010.m1constructorimpl(p_0047.O_0001.O_0006(th2))); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

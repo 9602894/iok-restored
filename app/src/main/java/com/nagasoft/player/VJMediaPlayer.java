@@ -120,7 +120,7 @@ public class VJMediaPlayer {
     public void setDisplay(SurfaceHolder surfaceHolder) {
         try {
             SetSurface(surfaceHolder.getSurface());
-        } catch (IOException unused) {
+        } catch (Exception unused) {
         }
     }
 
@@ -138,7 +138,7 @@ public class VJMediaPlayer {
                 public void run() {
                     try {
                         VJMediaPlayer.this.Play();
-                    } catch (IOException unused) {
+                    } catch (Exception unused) {
                         VJMediaPlayer.this.mPlaying = false;
                     }
                 }

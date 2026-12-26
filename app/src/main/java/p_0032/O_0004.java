@@ -33,7 +33,7 @@ public final class O_0004 extends FilterInputStream {
     @Override // java.io.FilterInputStream, java.io.InputStream
     public final int available() {
         int i = this.f826O_0001;
-        return i == Integer.MIN_VALUE ? super.available() : Math.min(i, super.available());
+        try { return i == Integer.MIN_VALUE ? super.available() : Math.min(i, super.available()); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     @Override // java.io.FilterInputStream, java.io.InputStream
@@ -54,7 +54,7 @@ public final class O_0004 extends FilterInputStream {
 
     @Override // java.io.FilterInputStream, java.io.InputStream
     public final synchronized void reset() {
-        super.reset();
+        try { super.reset(); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         this.f826O_0001 = Integer.MIN_VALUE;
     }
 

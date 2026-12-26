@@ -240,10 +240,10 @@ public final class AppCompatDrawableManager {
                 /* JADX WARN: Code duplicated, block: B:26:0x0067 A[RETURN] */
                 @Override // androidx.appcompat.widget.ResourceManagerInternal.ResourceManagerHooks
                 public boolean tintDrawableUsingColorFilter(@NonNull Context context, int i, @NonNull Drawable drawable) {
-                    PorterDuff.Mode mode;
+                    PorterDuff.Mode mode = null;
                     int i2;
-                    int iRound;
-                    boolean z;
+                    int iRound = 0;
+                    boolean z = false;
                     Drawable drawableMutate;
                     PorterDuff.Mode mode2 = AppCompatDrawableManager.DEFAULT_MODE;
                     if (!arrayContains(this.COLORFILTER_TINT_COLOR_CONTROL_NORMAL, i)) {

@@ -11,7 +11,7 @@ public final class O_0002 extends AndroidUpnpServiceImpl.Binder implements O_000
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public O_0002(DLNARendererService dLNARendererService) {
-        super();
+        dLNARendererService.super();
         this.f100O_0001 = dLNARendererService;
     }
 }

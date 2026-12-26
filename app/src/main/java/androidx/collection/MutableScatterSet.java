@@ -48,7 +48,7 @@ public final class MutableScatterSet<E> extends ScatterSet<E> {
 
         @Override // androidx.collection.ScatterSet.SetWrapper, java.util.Set, java.util.Collection
         public boolean remove(Object obj) {
-            return MutableScatterSet.this.remove(obj);
+            return MutableScatterSet.this.remove((E) obj);
         }
 
         @Override // androidx.collection.ScatterSet.SetWrapper, java.util.Set, java.util.Collection

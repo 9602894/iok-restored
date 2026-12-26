@@ -643,7 +643,7 @@ public final class MediaItem {
         }
 
         public Builder buildUpon() {
-            return new Builder();
+            return new Builder(this);
         }
 
         public boolean equals(@Nullable Object obj) {
@@ -894,7 +894,7 @@ public final class MediaItem {
         }
 
         public Builder buildUpon() {
-            return new Builder();
+            return new Builder(this);
         }
 
         public boolean equals(@Nullable Object obj) {
@@ -1053,7 +1053,7 @@ public final class MediaItem {
         }
 
         public Builder buildUpon() {
-            return new Builder();
+            return new Builder(this);
         }
 
         public boolean equals(@Nullable Object obj) {
@@ -1311,7 +1311,7 @@ public final class MediaItem {
         }
 
         public Builder buildUpon() {
-            return new Builder();
+            return new Builder(this);
         }
 
         public boolean equals(@Nullable Object obj) {
@@ -1433,7 +1433,7 @@ public final class MediaItem {
     }
 
     public Builder buildUpon() {
-        return new Builder();
+        return new Builder(this);
     }
 
     public boolean equals(@Nullable Object obj) {
@@ -1577,7 +1577,7 @@ public final class MediaItem {
         }
 
         public Builder buildUpon() {
-            return new Builder();
+            return new Builder(this);
         }
 
         public boolean equals(@Nullable Object obj) {

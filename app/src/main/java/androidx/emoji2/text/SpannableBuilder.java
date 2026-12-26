@@ -195,7 +195,7 @@ public final class SpannableBuilder extends SpannableStringBuilder {
         WatcherWrapper[] watcherWrapperArr = (WatcherWrapper[]) super.getSpans(i, i2, WatcherWrapper.class);
         T[] tArr = (T[]) ((Object[]) Array.newInstance((Class<?>) cls, watcherWrapperArr.length));
         for (int i3 = 0; i3 < watcherWrapperArr.length; i3++) {
-            tArr[i3] = watcherWrapperArr[i3].mObject;
+            tArr[i3] = (T) watcherWrapperArr[i3].mObject;
         }
         return tArr;
     }

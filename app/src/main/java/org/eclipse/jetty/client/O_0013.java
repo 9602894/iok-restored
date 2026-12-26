@@ -172,7 +172,7 @@ public final class O_0013 {
         if (z) {
             try {
                 o_0002.O_0009();
-            } catch (IOException e) {
+            } catch (Exception e) {
                 ((p_0034.O_0005) f4240O_0011).O_0014(e);
             }
         }

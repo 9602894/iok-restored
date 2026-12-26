@@ -22,6 +22,7 @@ import org.fourthline.cling.model.ServiceReference;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import java.util.Map.Entry;
 
 /* JADX INFO: loaded from: classes.dex */
 public final class O_0008 extends SQLiteOpenHelper {
@@ -35,12 +36,16 @@ public final class O_0008 extends SQLiteOpenHelper {
     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
     public final LruCache f1382O_0002;
 
-    /* JADX WARN: Code duplicated, block: B:13:0x0059  */
     public O_0008(Context context) {
+        super(context, O_0008DbPath(), (SQLiteDatabase.CursorFactory) null, 1);
+        this.f1381O_0001 = new ReentrantLock();
+        this.f1382O_0002 = new LruCache((int) ((Runtime.getRuntime().maxMemory() / 8) / 1024));
+    }
+
+    private static String O_0008DbPath() {
         String strO_0015;
         if (((Boolean) Hawk.get("EPG缓存路径", Boolean.valueOf(O_0018.O_0004().f1491O_0042))).booleanValue()) {
             String str = O_0001.f1327O_0003;
-            String str2 = LoginActivity.f3027O_0010;
             File file = new File(str);
             if (file.canRead() && file.canWrite()) {
                 StringBuilder sb = new StringBuilder();
@@ -49,7 +54,6 @@ public final class O_0008 extends SQLiteOpenHelper {
                 strO_0015 = p_0008.O_0001.O_0015(sb, O_0001.f1336O_0013, "/epgCache/tv_epg.db");
                 File parentFile = new File(strO_0015).getParentFile();
                 if (parentFile != null && !parentFile.exists()) {
-        super(context, strO_0015, (SQLiteDatabase.CursorFactory) null, 1);
                     parentFile.mkdirs();
                 }
             } else {
@@ -58,8 +62,7 @@ public final class O_0008 extends SQLiteOpenHelper {
         } else {
             strO_0015 = "tv_epg.db";
         }
-        this.f1381O_0001 = new ReentrantLock();
-        this.f1382O_0002 = new LruCache((int) ((Runtime.getRuntime().maxMemory() / 8) / 1024));
+        return strO_0015;
     }
 
     public static JSONObject O_0002(String str, String str2, ArrayList arrayList) throws JSONException {
@@ -86,14 +89,14 @@ public final class O_0008 extends SQLiteOpenHelper {
         if (set != null && !set.isEmpty()) {
             return set;
         }
-        for (Map.Entry entry : (Entry) map.entrySet()) {
+        for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map.entrySet())) {
             String str2 = (String) entry.getKey();
             if (str.contains(str2) || str2.contains(str)) {
                 return (Set) entry.getValue();
             }
         }
-        for (Map.Entry entry2 : (Entry) map.entrySet()) {
-            for (String str3 : (Set) entry2.getValue()) {
+        for (Map.Entry entry2 : (Iterable<Map.Entry>) (Iterable) (map.entrySet())) {
+            for (String str3 : (Iterable<String>) (Iterable) ((Set) entry2.getValue())) {
                 if (str.contains(str3) || str3.contains(str)) {
                     return (Set) entry2.getValue();
                 }
@@ -140,7 +143,7 @@ public final class O_0008 extends SQLiteOpenHelper {
             try {
                 writableDatabase.beginTransaction();
                 int i = 0;
-                for (Map.Entry entry : (Entry) map2.entrySet()) {
+                for (Map.Entry entry : (Iterable<Map.Entry>) (Iterable) (map2.entrySet())) {
                     String[] strArrSplit = ((String) entry.getKey()).split("_");
                     if (strArrSplit.length >= 2) {
                         String str = strArrSplit[0];
@@ -180,6 +183,7 @@ public final class O_0008 extends SQLiteOpenHelper {
         } catch (Throwable th2) {
             writableDatabase = null;
         }
+        return 0;
     }
 
     public final boolean O_0009(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3) {

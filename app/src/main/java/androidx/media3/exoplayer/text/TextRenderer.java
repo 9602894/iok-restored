@@ -207,7 +207,7 @@ public final class TextRenderer extends BaseRenderer implements Handler.Callback
             ((SubtitleDecoder) Assertions.checkNotNull(this.subtitleDecoder)).setPositionUs(j);
             try {
                 this.nextSubtitle = ((SubtitleDecoder) Assertions.checkNotNull(this.subtitleDecoder)).dequeueOutputBuffer();
-            } catch (SubtitleDecoderException e) {
+            } catch (Exception e) {
                 handleDecoderError(e);
                 return;
             }
@@ -294,7 +294,7 @@ public final class TextRenderer extends BaseRenderer implements Handler.Callback
                 } else if (source == -3) {
                     return;
                 }
-            } catch (SubtitleDecoderException e2) {
+            } catch (Exception e2) {
                 handleDecoderError(e2);
                 return;
             }
@@ -354,7 +354,7 @@ public final class TextRenderer extends BaseRenderer implements Handler.Callback
         try {
             maybeThrowStreamError();
             return true;
-        } catch (IOException unused) {
+        } catch (Exception unused) {
             return false;
         }
     }

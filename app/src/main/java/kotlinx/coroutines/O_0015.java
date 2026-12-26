@@ -3,7 +3,7 @@ package kotlinx.coroutines;
 import kotlin.jvm.functions.Function2;
 
 /* JADX INFO: loaded from: classes2.dex */
-public final class O_0015 extends kotlin.jvm.internal.O_0012 implements Function2 {
+public final class O_0015 extends kotlin.jvm.internal.O_0012 implements Function2<kotlin.coroutines.O_0004, kotlin.coroutines.O_0012, kotlin.coroutines.O_0004> {
     final /* synthetic */ boolean $isNewCoroutine;
     final /* synthetic */ kotlin.jvm.internal.O_0017 $leftoverContext;
 

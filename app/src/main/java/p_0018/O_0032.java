@@ -28,6 +28,6 @@ public final class O_0032 implements O_0021 {
     @Override // p_0018.O_0021
     public final O_0018 O_0002(Object obj, int i, int i2, p_0004.O_0013 o_0013) {
         Uri uri = (Uri) obj;
-        return new O_0018(new p_0043.O_0002(uri), this.f544O_0001.O_0005(uri));
+        return new O_0018(new p_0043.O_0002(uri), ((O_0043) this.f544O_0001).O_0005(uri));
     }
 }

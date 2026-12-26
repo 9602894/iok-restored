@@ -118,7 +118,7 @@ public class ChildProcessService extends Service {
                     }
                     throw th2;
                 }
-            } catch (RemoteException e2) {
+            } catch (Exception e2) {
             }
             throw new RuntimeException(th);
         } catch (Throwable th3) {
@@ -147,7 +147,7 @@ public class ChildProcessService extends Service {
                 a(intent, new IllegalArgumentException("installationDirectory: " + stringExtra + ", dexFile: " + stringExtra2 + ", className: " + stringExtra3));
                 return null;
             } catch (Throwable th) {
-                a(intent, th);
+                try { a(intent, th); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
                 return null;
             }
         }

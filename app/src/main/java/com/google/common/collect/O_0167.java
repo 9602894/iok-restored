@@ -14,7 +14,7 @@ jadx.core.utils.exceptions.JadxRuntimeException: Init of enum field 'KEY' uses e
  */
 /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
 /* JADX INFO: loaded from: classes2.dex */
-public final class O_0167 implements Comparable<O_0167>, java.io.Serializable, com.google.common.base.O_0004 {
+public abstract class O_0167 implements Comparable<O_0167>, java.io.Serializable, com.google.common.base.O_0004 {
     private final String name;
     private final int ordinal;
     private O_0167(String str, int i) { this.name = str; this.ordinal = i; }
@@ -34,8 +34,8 @@ public final class O_0167 implements Comparable<O_0167>, java.io.Serializable, c
         O_0167 o_0167 = new O_0167(str, i) { // from class: com.google.common.collect.O_0360
             // com.google.common.collect.O_0167, com.google.common.base.O_0004
             @CheckForNull
-            public Object apply(Map.Entry<?, ?> entry) {
-                return entry.getKey();
+            public Object apply(Object obj) {
+                return ((Map.Entry<?, ?>) obj).getKey();
             }
         };
         KEY = o_0167;
@@ -44,8 +44,8 @@ public final class O_0167 implements Comparable<O_0167>, java.io.Serializable, c
         O_0167 o_01672 = new O_0167(str2, i2) { // from class: com.google.common.collect.O_0361
             // com.google.common.collect.O_0167, com.google.common.base.O_0004
             @CheckForNull
-            public Object apply(Map.Entry<?, ?> entry) {
-                return entry.getValue();
+            public Object apply(Object obj) {
+                return ((Map.Entry<?, ?>) obj).getValue();
             }
         };
         VALUE = o_01672;

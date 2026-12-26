@@ -92,10 +92,10 @@ public final class OfflineLicenseHelper {
                     return drmSession;
                 }
                 throw ((DrmSession.DrmSessionException) o0000O0oOoO0oOoO0oO0oOo0000OO00oO00Oo0O1.get());
-            } catch (InterruptedException | ExecutionException e) {
+            } catch (Exception e) {
                 throw new IllegalStateException(e);
             }
-        } catch (InterruptedException | ExecutionException e2) {
+        } catch (Exception e2) {
             throw new IllegalStateException(e2);
         }
     }
@@ -109,7 +109,7 @@ public final class OfflineLicenseHelper {
                 byte[] bArr2 = (byte[]) Assertions.checkNotNull((byte[]) o_0045.get());
                 releaseManagerOnHandlerThread();
                 return bArr2;
-            } catch (InterruptedException | ExecutionException e) {
+            } catch (Exception e) {
                 throw new IllegalStateException(e);
             }
         } catch (Throwable th) {
@@ -197,7 +197,7 @@ public final class OfflineLicenseHelper {
         this.handler.post(new O_0003(this, o_0045, 1));
         try {
             o_0045.get();
-        } catch (InterruptedException | ExecutionException e) {
+        } catch (Exception e) {
             throw new IllegalStateException(e);
         }
     }
@@ -218,14 +218,14 @@ public final class OfflineLicenseHelper {
                 try {
                     pair = (Pair) o_0045.get();
                     releaseManagerOnHandlerThread();
-                } catch (InterruptedException | ExecutionException e) {
+                } catch (Exception e) {
                     throw new IllegalStateException(e);
                 }
             } catch (Throwable th) {
                 releaseManagerOnHandlerThread();
                 throw th;
             }
-        } catch (DrmSession.DrmSessionException e2) {
+        } catch (Exception e2) {
             if (e2.getCause() instanceof KeysExpiredException) {
                 return Pair.create(0L, 0L);
             }

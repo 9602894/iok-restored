@@ -45,7 +45,7 @@ public final class MutableScatterMap$MutableMapWrapper$values$1<V, K> implements
         if (elements.isEmpty()) {
             return true;
         }
-        Iterator<T> it = elements.iterator();
+        Iterator<?> it = elements.iterator();
         while (it.hasNext()) {
             if (!mutableScatterMap.containsValue((V) it.next())) {
                 return false;
@@ -56,6 +56,11 @@ public final class MutableScatterMap$MutableMapWrapper$values$1<V, K> implements
 
     public int getSize() {
         return this.this$0._size;
+    }
+
+    @Override
+    public int size() {
+        return getSize();
     }
 
     @Override // java.util.Collection

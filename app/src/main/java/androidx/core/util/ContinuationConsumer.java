@@ -18,7 +18,7 @@ final class ContinuationConsumer<T> extends AtomicBoolean implements java.util.f
     @Override // java.util.function.Consumer
     public void accept(T t) {
         if (compareAndSet(false, true)) {
-            this.continuation.resumeWith(O_0010.m1constructorimpl(t));
+            try { this.continuation.resumeWith(O_0010.m1constructorimpl(t)); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 

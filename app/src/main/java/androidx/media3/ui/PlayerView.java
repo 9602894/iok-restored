@@ -508,7 +508,7 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
             handler.post(new Runnable() { // from class: androidx.media3.ui.O_0011
                 @Override // java.lang.Runnable
                 public final void run() {
-                    PlayerView.this.lambda$postRegister$1(surfaceView, runnable);
+                    SurfaceSyncGroupCompatV34.this.lambda$postRegister$1(surfaceView, runnable);
                 }
             });
         }
@@ -1369,6 +1369,7 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
     }
 
     public PlayerView(Context context, @Nullable AttributeSet attributeSet, int i) {
+        super(context, attributeSet, i);
         int i2;
         boolean z;
         int i3;
@@ -1384,13 +1385,12 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
         int i10;
         boolean z5;
         boolean z6;
-        AnonymousClass1 anonymousClass1;
+        Object anonymousClass1;
         boolean z7;
         Class<ExoPlayer> cls;
         Object objNewProxyInstance;
         Method method;
-        boolean z8;
-        super(context, attributeSet, i);
+        boolean z8 = false;
         ComponentListener componentListener = new ComponentListener();
         this.componentListener = componentListener;
         this.mainLooperHandler = new Handler(Looper.getMainLooper());
@@ -1549,7 +1549,7 @@ public class PlayerView extends FrameLayout implements AdViewProvider {
                     return PlayerView.this.lambda$new$0(obj, method2, objArr);
                 }
             });
-        } catch (ClassNotFoundException | NoSuchMethodException unused) {
+        } catch (Exception unused) {
             cls = null;
             objNewProxyInstance = null;
             method = null;

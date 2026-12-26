@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Set;
 
 /* JADX INFO: loaded from: classes2.dex */
-public class O_0001 implements Map {
+public class O_0001 implements Map<String, List<String>> {
     static final byte CR = 13;
     static final byte LF = 10;
     final Map<String, List<String>> map;
@@ -123,7 +123,7 @@ public class O_0001 implements Map {
         return this.map.keySet();
     }
 
-    // java.util.Map
+    @Override // java.util.Map
     public void putAll(Map<? extends String, ? extends List<String>> map) {
         for (Map.Entry<? extends String, ? extends List<String>> entry : map.entrySet()) {
             put(entry.getKey(), (List) entry.getValue());
@@ -209,13 +209,13 @@ public class O_0001 implements Map {
         return this.map.get(O_0001((String) obj));
     }
 
-    // java.util.Map
-    public List put(String str, List list) {
+    @Override // java.util.Map
+    public List<String> put(String str, List<String> list) {
         return this.map.put(O_0001(str), list);
     }
 
     @Override // java.util.Map
-    public List remove(Object obj) {
+    public List<String> remove(Object obj) {
         return this.map.remove(O_0001((String) obj));
     }
 

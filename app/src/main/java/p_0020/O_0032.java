@@ -52,7 +52,17 @@ public final class O_0032 implements p_0004.O_0011 {
     }
 
     @Override // p_0004.O_0011
-    public final O_0035 O_0002(Object obj, int i, int i2, p_0004.O_0013 o_0013) throws Throwable {
+    public final O_0035 O_0002(Object obj, int i, int i2, p_0004.O_0013 o_0013) {
+        try {
+            return O_0002Impl(obj, i, i2, o_0013);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable th) {
+            throw new RuntimeException(th);
+        }
+    }
+
+    private O_0035 O_0002Impl(Object obj, int i, int i2, p_0004.O_0013 o_0013) throws Throwable {
         MediaMetadataRetriever mediaMetadataRetriever;
         int i3;
         long jLongValue = ((Long) o_0013.O_0003(f640O_0006)).longValue();
@@ -105,6 +115,7 @@ public final class O_0032 implements p_0004.O_0011 {
             mediaMetadataRetriever = mediaMetadataRetriever2;
             i3 = 29;
         }
+        return null;
     }
 
     /* JADX WARN: Code duplicated, block: B:52:0x00e5  */

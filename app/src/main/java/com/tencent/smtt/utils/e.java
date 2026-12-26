@@ -377,7 +377,7 @@ public class e implements Closeable {
         } catch (Throwable th) {
             sb = new StringBuilder("checkElfFile Throwable: ");
             sb.append(th);
-            Log.th("ELF", sb.toString());
+            Log.e("ELF", sb.toString());
             return true;
         }
     }

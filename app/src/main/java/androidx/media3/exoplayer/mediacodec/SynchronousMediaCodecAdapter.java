@@ -33,37 +33,23 @@ public final class SynchronousMediaCodecAdapter implements MediaCodecAdapter {
         /* JADX WARN: Type inference failed for: r0v3 */
         @Override // androidx.media3.exoplayer.mediacodec.MediaCodecAdapter.Factory
         @SuppressLint({"WrongConstant"})
-        public MediaCodecAdapter createAdapter(MediaCodecAdapter.Configuration configuration) throws Throwable {
-            MediaCodec mediaCodec = 0;
-            mediaCodec = 0;
+        public MediaCodecAdapter createAdapter(MediaCodecAdapter.Configuration configuration) throws Exception {
+            MediaCodec mediaCodec = null;
             try {
-                MediaCodec mediaCodecCreateCodec = createCodec(configuration);
-                try {
-                    TraceUtil.beginSection("configureCodec");
-                    Surface surface = configuration.surface;
-                    mediaCodecCreateCodec.configure(configuration.mediaFormat, surface, configuration.crypto, (surface == null && configuration.codecInfo.detachedSurfaceSupported && Build.VERSION.SDK_INT >= 35) ? 8 : 0);
-                    TraceUtil.endSection();
-                    TraceUtil.beginSection("startCodec");
-                    mediaCodecCreateCodec.start();
-                    TraceUtil.endSection();
-                    return new SynchronousMediaCodecAdapter(mediaCodecCreateCodec, configuration.loudnessCodecController);
-                } catch (IOException e) {
-                    mediaCodec = mediaCodecCreateCodec;
-                    if (mediaCodec != null) {
-                        mediaCodec.release();
-                    }
-                    throw e;
-                } catch (RuntimeException e2) {
-                    
-                    mediaCodec = mediaCodecCreateCodec;
-                    if (mediaCodec != null) {
-                        mediaCodec.release();
-                    }
-                    throw e2;
+                mediaCodec = createCodec(configuration);
+                TraceUtil.beginSection("configureCodec");
+                Surface surface = configuration.surface;
+                mediaCodec.configure(configuration.mediaFormat, surface, configuration.crypto, (surface == null && configuration.codecInfo.detachedSurfaceSupported && Build.VERSION.SDK_INT >= 35) ? 8 : 0);
+                TraceUtil.endSection();
+                TraceUtil.beginSection("startCodec");
+                mediaCodec.start();
+                TraceUtil.endSection();
+                return new SynchronousMediaCodecAdapter(mediaCodec, configuration.loudnessCodecController);
+            } catch (IOException | RuntimeException e) {
+                if (mediaCodec != null) {
+                    mediaCodec.release();
                 }
-            } catch (IOException e3) {
-            } catch (RuntimeException e4) {
-                
+                throw e;
             }
         }
 

@@ -35,7 +35,7 @@ public abstract class O_0001 {
     public static final void O_0002(kotlin.coroutines.O_0008 o_0008, Object obj, Function1 function1) {
         Object o_0014;
         if (!(o_0008 instanceof O_0003)) {
-            o_0008.resumeWith(obj);
+            try { o_0008.resumeWith(obj); } catch (Exception __wrapE) { throw new RuntimeException(__wrapE); }
             return;
         }
         O_0003 o_0003 = (O_0003) o_0008;
@@ -113,7 +113,7 @@ public abstract class O_0001 {
         boolean z;
         long j4;
         long j5;
-        String str2;
+        String str2 = null;
         Long lValueOf;
         int iDigit;
         long j6;
