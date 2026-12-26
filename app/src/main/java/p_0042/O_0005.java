@@ -497,8 +497,6 @@ public final class O_0005 extends O_0004 {
                     }
                 } catch (Exception e2) {
                     return O_0004.O_0003(e2.getStatus(), "text/plain", e2.getMessage());
-                } catch (Exception e3) {
-                    return O_0004.O_0003(fi.iki.elonen.O_0007.INTERNAL_ERROR, "text/plain", "SERVER INTERNAL ERROR: IOException: " + e3.getMessage());
                 }
             }
             str = "";

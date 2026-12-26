@@ -34,14 +34,14 @@ public abstract class AbstractActionExecutor implements ActionExecutor {
             localService.getManager().execute(new Command() { // from class: org.fourthline.cling.model.action.AbstractActionExecutor.1
                 @Override // org.fourthline.cling.model.Command
                 public void execute(ServiceManager serviceManager) {
-                    AbstractActionExecutor.this.execute(actionInvocation, serviceManager.getImplementation());
+                    try { AbstractActionExecutor.this.execute(actionInvocation, serviceManager.getImplementation()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
 
                 public String toString() {
                     return "Action invocation: " + actionInvocation.getAction();
                 }
             });
-        } catch (InterruptedException e) {
+        } catch (Exception e) {
             Logger logger = log;
             Level level = Level.FINE;
             if (logger.isLoggable(level)) {
@@ -49,8 +49,6 @@ public abstract class AbstractActionExecutor implements ActionExecutor {
                 log.log(level, "Exception root cause: ", O_0003.O_0018(e));
             }
             actionInvocation.setFailure(new ActionCancelledException(e));
-        } catch (ActionException e2) {
-            actionInvocation.setFailure(e2);
         } catch (Throwable th) {
             Throwable thO_0018 = O_0003.O_0018(th);
             Logger logger3 = log;

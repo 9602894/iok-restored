@@ -1918,14 +1918,14 @@ public class PlayerControlView extends FrameLayout {
         int i18 = 0;
         String str = null;
         Method method;
-        Method method2;
-        Method method3;
+        Method method2 = null;
+        Method method3 = null;
         Method method4 = null;
         Method method5;
         Class<?> cls;
-        Method method6;
+        Method method6 = null;
         Object r3 = null;
-        Method method7;
+        Method method7 = null;
         ImageView imageView;
         View viewFindViewById;
         View viewFindViewById2;
@@ -2531,13 +2531,9 @@ public class PlayerControlView extends FrameLayout {
                     clsArr[0] = Boolean.TYPE;
                 } catch (Exception unused6) {
                     method8 = null;
-                } catch (Exception unused7) {
-                    method8 = null;
                 }
                 Class<?>[] clsArr2 = new Class[1];
             } catch (Exception unused8) {
-                method8 = null;
-            } catch (Exception unused9) {
                 method8 = null;
             }
             cls = Class.forName("androidx.media3.transformer.CompositionPlayer");

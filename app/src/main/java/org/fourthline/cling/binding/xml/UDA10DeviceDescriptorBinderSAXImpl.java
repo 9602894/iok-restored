@@ -533,9 +533,7 @@ public class UDA10DeviceDescriptorBinderSAXImpl extends UDA10DeviceDescriptorBin
             o_0016.parse(new InputSource(new StringReader(str.trim())));
             return (D) mutableDevice.build(d);
         } catch (Exception e) {
-            throw e;
-        } catch (Exception e2) {
-            throw new DescriptorBindingException("Could not parse device descriptor: " + e2.toString(), e2);
+            try { throw e; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
     }
 }

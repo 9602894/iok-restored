@@ -40,7 +40,7 @@ final class VarintReader {
         return this.length;
     }
 
-    public long readUnsignedVarint(ExtractorInput extractorInput, boolean z, boolean z2, int i) {
+    public long readUnsignedVarint(ExtractorInput extractorInput, boolean z, boolean z2, int i) throws IOException {
         if (this.state == 0) {
             if (!extractorInput.readFully(this.scratch, 0, 1, z)) {
                 return -1L;

@@ -170,7 +170,7 @@ class AndroidPlatform extends Platform {
     private boolean api23IsCleartextTrafficPermitted(String str, Class<?> cls, Object obj) {
         try {
             try { return ((Boolean) cls.getMethod("isCleartextTrafficPermitted", null).invoke(obj, null)).booleanValue(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
-        } catch (NoSuchMethodException unused) {
+        } catch (Exception unused) {
             return super.isCleartextTrafficPermitted(str);
         }
     }
@@ -178,7 +178,7 @@ class AndroidPlatform extends Platform {
     private boolean api24IsCleartextTrafficPermitted(String str, Class<?> cls, Object obj) {
         try {
             try { return ((Boolean) cls.getMethod("isCleartextTrafficPermitted", String.class).invoke(obj, str)).booleanValue(); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
-        } catch (NoSuchMethodException unused) {
+        } catch (Exception unused) {
             return api23IsCleartextTrafficPermitted(str, cls, obj);
         }
     }

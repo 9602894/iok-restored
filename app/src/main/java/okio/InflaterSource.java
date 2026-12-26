@@ -76,7 +76,7 @@ public final class InflaterSource implements Source {
         throw new EOFException("source exhausted prematurely");
     }
 
-    public final boolean refill() {
+    public final boolean refill() throws IOException {
         if (!this.inflater.needsInput()) {
             return false;
         }

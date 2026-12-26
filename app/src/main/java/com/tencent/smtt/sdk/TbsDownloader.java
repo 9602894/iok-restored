@@ -1136,7 +1136,7 @@ public class TbsDownloader {
                     tbsLogInfo.setFailDetail(string2);
                     TbsLogReport.getInstance(c).eventReport(TbsLogReport.EventType.TYPE_DOWNLOAD, tbsLogInfo);
                 }
-                return z3 = null;
+                return z3;
             }
             string = "needSendRequest  true  #1";
             TbsLog.i(LOGTAG, string);

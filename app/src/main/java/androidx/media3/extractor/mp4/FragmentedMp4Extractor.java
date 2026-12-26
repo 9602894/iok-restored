@@ -1058,7 +1058,7 @@ public class FragmentedMp4Extractor implements Extractor {
         enterReadingAtomHeaderState();
     }
 
-    private boolean readAtomHeader(ExtractorInput extractorInput) throws ParserException {
+    private boolean readAtomHeader(ExtractorInput extractorInput) throws ParserException, IOException {
         if (this.atomHeaderBytesRead == 0) {
             if (!extractorInput.readFully(this.atomHeader.getData(), 0, 8, true)) {
                 return false;

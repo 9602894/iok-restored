@@ -179,10 +179,8 @@ public final class O_0012 extends p_0095.O_0008 {
                             if (o_0004 != null) {
                                 o_0017.f1916O_0012 = true;
                             }
-                        } catch (p_0024.O_0017 e) {
+                        } catch (Exception e) {
                             throw e;
-                        } catch (O_0018 e2) {
-                            throw e2;
                         }
                     } catch (p_0062.O_0001 e3) {
                         throw e3;

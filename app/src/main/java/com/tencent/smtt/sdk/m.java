@@ -1158,7 +1158,7 @@ class m {
                         bufferedInputStream = bufferedInputStream2;
                         try {
                             th.printStackTrace();
-                            return z = null;
+                            return z;
                         } finally {
                             if (bufferedInputStream != null) {
                                 try {

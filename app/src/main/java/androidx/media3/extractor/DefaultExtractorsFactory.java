@@ -96,8 +96,6 @@ public final class DefaultExtractorsFactory implements ExtractorsFactory {
                 } catch (Exception unused) {
                     this.extensionLoaded.set(true);
                     return this.extractorConstructor;
-                } catch (Exception e) {
-                    throw new RuntimeException("Error instantiating extension", e);
                 }
             }
         }

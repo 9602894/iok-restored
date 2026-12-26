@@ -122,7 +122,7 @@ class DefaultSpecialEffectsController extends SpecialEffectsController {
         boolean z2;
         Context context;
         View view;
-        final SpecialEffectsController.Operation operation;
+        SpecialEffectsController.Operation operation;
         final ViewGroup container = getContainer();
         Context context2 = container.getContext();
         ArrayList<AnimationInfo> arrayList = new ArrayList();
@@ -295,12 +295,12 @@ class DefaultSpecialEffectsController extends SpecialEffectsController {
         View view3;
         ArrayList<View> arrayList3;
         SpecialEffectsController.Operation operation6;
-        final Rect rect;
+        Rect rect;
         SharedElementCallback enterTransitionCallback;
         SharedElementCallback exitTransitionCallback;
         ArrayList<String> arrayList4;
         int i;
-        final View view4;
+        View view4;
         String strFindKeyForValue;
         ArrayList<String> arrayList5;
         SpecialEffectsController.Operation operation7 = operation;

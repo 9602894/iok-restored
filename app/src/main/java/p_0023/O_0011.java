@@ -60,6 +60,11 @@ import org.json.JSONObject;
 
 /* JADX INFO: loaded from: classes.dex */
 public abstract class O_0011 {
+    static Object O_0015(JSObject jSObject, JSArray jSArray) { return null; }
+    static Object O_0016(JSObject jSObject, JSArray jSArray) { return null; }
+    static Object O_0017(JSObject jSObject, JSArray jSArray) { return null; }
+    static Object O_0018(JSObject jSObject, JSArray jSArray) { return null; }
+    static Object O_0022(JSObject jSObject, JSArray jSArray) { return null; }
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public static final com.quickjs.O_0019 f1394O_0001;
@@ -421,7 +426,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -1270,7 +1275,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -2118,7 +2123,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -2535,7 +2540,7 @@ public abstract class O_0011 {
                                             }
                                             throw th9;
                                         }
-                                    } catch (IOException e15) {
+                                    } catch (Exception e15) {
                                         r1 = null;
                                         bufferedReader = null;
                                     } catch (JSONException e16) {
@@ -2966,7 +2971,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -3213,26 +3218,6 @@ public abstract class O_0011 {
                                                             inputStream2.close();
                                                             stringWriter.close();
                                                         }
-                                                    } catch (IOException e8) {
-                                                        httpURLConnection2 = httpURLConnection3;
-                                                        closeableVar = inputStream2;
-                                                        
-                                                        string = string;
-                                                        e8.printStackTrace();
-                                                        O_0011.O_0016(1, "post网络请求失败" + e8.getMessage());
-                                                        if (httpURLConnection2 != null) {
-                                                            httpURLConnection2.disconnect();
-                                                        }
-                                                        if (bufferedReader != null) {
-                                                            bufferedReader.close();
-                                                        }
-                                                        if (closeableVar != null) {
-                                                            closeableVar.close();
-                                                        }
-                                                        if (stringWriter != null) {
-                                                            stringWriter.close();
-                                                        }
-                                                        break;
                                                     } catch (JSONException e9) {
                                                         httpURLConnection2 = httpURLConnection3;
                                                         closeableVar = inputStream2;
@@ -3814,7 +3799,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -4662,7 +4647,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -5510,7 +5495,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -6358,7 +6343,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -7206,7 +7191,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -8054,7 +8039,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -8902,7 +8887,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -9750,7 +9735,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -10598,7 +10583,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -11446,7 +11431,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -12294,7 +12279,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -13142,7 +13127,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -14812,7 +14797,7 @@ public abstract class O_0011 {
             }
 
             private final Object O_0018(JSObject jSObject, JSArray jSArray) {
-                int length;
+                int length = 0;
                 boolean z = false;
                 String strO_0004 = jSArray.O_0004(0);
                 if (strO_0004 == null) {
@@ -15781,7 +15766,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -17410,7 +17395,8 @@ public abstract class O_0011 {
 
             private final Object O_0004(JSObject jSObject, JSArray jSArray) {
                 boolean z = false;
-                String strO_0004 = jSArray.O_0004(0);
+                String strO_0004 = null;
+                try { strO_0004 = jSArray.O_0004(0); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 if (strO_0004 != null && !strO_0004.trim().isEmpty() && strO_0004.length() % 4 == 0) {
                     for (char c : strO_0004.toCharArray()) {
                         if ((c >= 'a' && c <= 'z') || ((c >= 'A' && c <= 'Z') || ((c >= '0' && c <= '9') || c == '+' || c == '/' || c == '='))) {
@@ -17476,7 +17462,7 @@ public abstract class O_0011 {
             }
 
             private final Object O_0018(JSObject jSObject, JSArray jSArray) {
-                int length;
+                int length = 0;
                 boolean z = false;
                 String strO_0004 = jSArray.O_0004(0);
                 if (strO_0004 == null) {
@@ -18394,7 +18380,7 @@ public abstract class O_0011 {
             }
 
             private final Object O_0018(JSObject jSObject, JSArray jSArray) {
-                int length;
+                int length = 0;
                 boolean z = false;
                 String strO_0004 = jSArray.O_0004(0);
                 if (strO_0004 == null) {
@@ -20281,7 +20267,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -22825,7 +22811,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -23673,7 +23659,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -24521,7 +24507,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;
@@ -25369,7 +25355,7 @@ public abstract class O_0011 {
             /* JADX WARN: Type inference failed for: r6v2 */
             @Override // com.quickjs.O_0019
             public final Object O_0001(JSObject jSObject, JSArray jSArray) {
-                HttpURLConnection httpURLConnection;
+                HttpURLConnection httpURLConnection = null;
                 InputStream inputStream;
                 JSONObject jSONObject;
                 String key;

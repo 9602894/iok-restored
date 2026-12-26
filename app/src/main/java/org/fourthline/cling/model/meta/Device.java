@@ -257,7 +257,7 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device<DI, D, 
     }
 
     public Device(DI di, DeviceType deviceType, DeviceDetails deviceDetails, Icon[] iconArr, S[] sArr) {
-        this(di, null, deviceType, deviceDetails, iconArr, sArr, null);
+        try { this(di, null, deviceType, deviceDetails, iconArr, sArr, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public D[] findDevices(ServiceType serviceType) {
@@ -286,7 +286,7 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device<DI, D, 
     }
 
     public Device(DI di, DeviceType deviceType, DeviceDetails deviceDetails, Icon[] iconArr, S[] sArr, D[] dArr) {
-        this(di, null, deviceType, deviceDetails, iconArr, sArr, dArr);
+        try { this(di, null, deviceType, deviceDetails, iconArr, sArr, dArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     public S findService(ServiceType serviceType) {

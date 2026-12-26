@@ -43,10 +43,8 @@ public final class O_0008 implements Runnable {
                         while (o_0014.isRunning()) {
                             try {
                                 o_0012.O_0003();
-                            } catch (IOException e) {
+                            } catch (Exception e) {
                                 ((p_0034.O_0005) O_0014.f1804O_0005).O_0014(e);
-                            } catch (Exception e2) {
-                                ((p_0034.O_0005) O_0014.f1804O_0005).O_0016(e2);
                             }
                             break;
                         }
@@ -91,7 +89,7 @@ public final class O_0008 implements Runnable {
                                         }
                                         break;
                                     }
-                                    return;
+
                                 }
                                 try {
                                     try {

@@ -104,7 +104,7 @@ public final class Util {
         return assertionError;
     }
 
-    public static Charset bomAwareCharset(BufferedSource bufferedSource, Charset charset) {
+    public static Charset bomAwareCharset(BufferedSource bufferedSource, Charset charset) throws IOException {
         ByteString byteString = UTF_8_BOM;
         if (bufferedSource.rangeEquals(0L, byteString)) {
             try { bufferedSource.skip(byteString.size()); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }

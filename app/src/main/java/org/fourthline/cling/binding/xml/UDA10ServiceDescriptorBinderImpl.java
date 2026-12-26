@@ -327,8 +327,6 @@ public class UDA10ServiceDescriptorBinderImpl implements ServiceDescriptorBinder
             return (S) buildInstance(s, mutableService);
         } catch (Exception e) {
             throw e;
-        } catch (Exception e2) {
-            throw new DescriptorBindingException("Could not parse service DOM: " + e2.toString(), e2);
         }
     }
 

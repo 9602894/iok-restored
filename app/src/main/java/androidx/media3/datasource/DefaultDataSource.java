@@ -152,8 +152,6 @@ public final class DefaultDataSource implements DataSource {
                 addListenersToDataSource(dataSource);
             } catch (Exception unused) {
                 Log.w(TAG, "Attempting to play RTMP stream without depending on the RTMP extension");
-            } catch (Exception e) {
-                throw new RuntimeException("Error instantiating RTMP extension", e);
             }
             if (this.rtmpDataSource == null) {
                 this.rtmpDataSource = this.baseDataSource;

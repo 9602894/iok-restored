@@ -116,14 +116,6 @@ public class CustomSupport {
                                             Log.e(TAG, sbO_00313.toString());
                                             e3.printStackTrace();
                                             return;
-                                        } catch (Exception e4) {
-                                            
-                                            StringBuilder sbO_00314 = O_0001.O_0031("no method ", str3, " on View \"");
-                                            sbO_00314.append(Debug.getName(view));
-                                            sbO_00314.append(str2);
-                                            Log.e(TAG, sbO_00314.toString());
-                                            e4.printStackTrace();
-                                            return;
                                         }
                                     } catch (Exception e5) {
                                         str = "\"";
@@ -150,7 +142,7 @@ public class CustomSupport {
                 }
             } catch (Exception e10) {
             }
-        } catch (InvocationTargetException e11) {
+        } catch (Exception e11) {
             e11.printStackTrace();
         }
     }

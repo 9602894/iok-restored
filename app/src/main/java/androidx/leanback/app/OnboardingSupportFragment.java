@@ -158,7 +158,7 @@ public abstract class OnboardingSupportFragment extends Fragment {
         if (j > 0) {
             animatorSet.setStartDelay(j);
         }
-        return animatorSet = null;
+        return animatorSet;
     }
 
     private LayoutInflater getThemeInflater(LayoutInflater layoutInflater) {

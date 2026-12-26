@@ -250,14 +250,14 @@ class ProfileTranscoder {
         return bitSet.get(methodFlagBitmapIndex(4, i, i2)) ? i3 | 4 : i3;
     }
 
-    public static byte[] readHeader(@NonNull InputStream inputStream, @NonNull byte[] bArr) {
+    public static byte[] readHeader(@NonNull InputStream inputStream, @NonNull byte[] bArr) throws IOException {
         if (Arrays.equals(bArr, Encoding.read(inputStream, bArr.length))) {
             try { return Encoding.read(inputStream, ProfileVersion.V010_P.length); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         }
         throw Encoding.error("Invalid magic");
     }
 
-    private static void readHotMethodRegion(@NonNull InputStream inputStream, @NonNull DexProfileData dexProfileData) {
+    private static void readHotMethodRegion(@NonNull InputStream inputStream, @NonNull DexProfileData dexProfileData) throws IOException {
         int iAvailable = 0;
         try { iAvailable = inputStream.available() - dexProfileData.hotMethodRegionSize; } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         int uInt16 = 0;
@@ -313,7 +313,7 @@ class ProfileTranscoder {
     }
 
     @NonNull
-    private static DexProfileData[] readMetadataForNBody(@NonNull InputStream inputStream, int i, DexProfileData[] dexProfileDataArr) {
+    private static DexProfileData[] readMetadataForNBody(@NonNull InputStream inputStream, int i, DexProfileData[] dexProfileDataArr) throws IOException {
         if (inputStream.available() == 0) {
             return new DexProfileData[0];
         }
@@ -362,7 +362,7 @@ class ProfileTranscoder {
     }
 
     @NonNull
-    private static DexProfileData[] readMetadataV002Body(@NonNull InputStream inputStream, @NonNull byte[] bArr, int i, DexProfileData[] dexProfileDataArr) {
+    private static DexProfileData[] readMetadataV002Body(@NonNull InputStream inputStream, @NonNull byte[] bArr, int i, DexProfileData[] dexProfileDataArr) throws IOException {
         if (inputStream.available() == 0) {
             return new DexProfileData[0];
         }
@@ -435,7 +435,7 @@ class ProfileTranscoder {
     }
 
     @NonNull
-    private static DexProfileData[] readUncompressedBody(@NonNull InputStream inputStream, @NonNull String str, int i) {
+    private static DexProfileData[] readUncompressedBody(@NonNull InputStream inputStream, @NonNull String str, int i) throws IOException {
         if (inputStream.available() == 0) {
             return new DexProfileData[0];
         }

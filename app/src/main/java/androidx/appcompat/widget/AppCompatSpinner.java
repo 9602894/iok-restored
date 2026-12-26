@@ -826,7 +826,7 @@ public class AppCompatSpinner extends Spinner implements TintableBackgroundView 
     }
 
     public AppCompatSpinner(@NonNull Context context, @Nullable AttributeSet attributeSet, int i, int i2) {
-        this(context, attributeSet, i, i2, null);
+        try { this(context, attributeSet, i, i2, null); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     /* JADX WARN: Code duplicated, block: B:33:0x0070 A[DONT_INVERT] */

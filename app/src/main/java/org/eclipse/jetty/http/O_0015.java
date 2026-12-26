@@ -278,7 +278,7 @@ public final class O_0015 {
                                     this.f4358O_0022 += (long) o_00013.O_0020();
                                     o_0025.O_0053(o_00013);
                                     try { r10.O_0002(o_00013); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
-                                } catch (O_0005 e3) {
+                                } catch (Exception e3) {
                                 }
                             }
                             int i11 = this.f4354O_0011;

@@ -207,7 +207,7 @@ public final class HlsPlaylistParser implements ParsingLoadable.Parser<HlsPlayli
             return true;
         }
 
-        public String next() {
+        public String next() throws IOException {
             if (!hasNext()) {
                 throw new NoSuchElementException();
             }

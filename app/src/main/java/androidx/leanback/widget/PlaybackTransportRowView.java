@@ -53,7 +53,7 @@ public class PlaybackTransportRowView extends LinearLayout {
                             childAt = getChildAt(iIndexOfChild2);
                         }
                     } while (!childAt.hasFocusable());
-                    return childAt = null;
+                    return childAt;
                 }
                 if ((i == 17 || i == 66) && (getFocusedChild() instanceof ViewGroup)) {
                     return FocusFinder.getInstance().findNextFocus((ViewGroup) getFocusedChild(), view, i);

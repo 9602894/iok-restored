@@ -304,7 +304,7 @@ public abstract class DecoderVideoRenderer extends BaseRenderer {
         maybeRenotifyRenderedFirstFrame();
     }
 
-    private boolean processOutputBuffer(long j, long j2) {
+    private boolean processOutputBuffer(long j, long j2) throws ExoPlaybackException {
         if (this.initialPositionUs == C.TIME_UNSET) {
             this.initialPositionUs = j;
         }

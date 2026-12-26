@@ -302,7 +302,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         this.bypassSampleBufferPending = true;
     }
 
-    private boolean bypassRender(long j, long j2) {
+    private boolean bypassRender(long j, long j2) throws ExoPlaybackException {
         Assertions.checkState(!this.outputStreamEnded);
         if (this.bypassBatchBuffer.hasSamples()) {
             BatchBuffer batchBuffer = this.bypassBatchBuffer;
@@ -829,7 +829,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         return stackTrace.length > 0 && stackTrace[0].getClassName().equals("android.media.MediaCodec");
     }
 
-    private void maybeInitCodecWithFallback(@Nullable MediaCrypto mediaCrypto, boolean z) throws DecoderInitializationException {
+    private void maybeInitCodecWithFallback(@Nullable MediaCrypto mediaCrypto, boolean z) throws DecoderInitializationException, ExoPlaybackException {
         Format format = (Format) Assertions.checkNotNull(this.inputFormat);
         if (this.availableCodecInfos == null) {
             try {
@@ -1126,7 +1126,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
     }
 
     /* JADX WARN: Code duplicated, block: B:29:0x004f  */
-    public final void maybeInitCodecOrBypass() {
+    public final void maybeInitCodecOrBypass() throws ExoPlaybackException {
         Format format;
         boolean z;
         if (this.codec != null || this.bypassEnabled || (format = this.inputFormat) == null) {
@@ -1193,7 +1193,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
     /* JADX WARN: Code duplicated, block: B:46:0x00b7  */
     @Nullable
     @CallSuper
-    public DecoderReuseEvaluation onInputFormatChanged(FormatHolder formatHolder) {
+    public DecoderReuseEvaluation onInputFormatChanged(FormatHolder formatHolder) throws ExoPlaybackException {
         int i;
         boolean z = true;
         this.waitingForFirstSampleInFormat = true;

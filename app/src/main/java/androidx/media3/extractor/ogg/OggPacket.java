@@ -41,7 +41,7 @@ final class OggPacket {
         return this.packetArray;
     }
 
-    public boolean populate(ExtractorInput extractorInput) {
+    public boolean populate(ExtractorInput extractorInput) throws ParserException {
         int i;
         Assertions.checkState(extractorInput != null);
         if (this.populated) {

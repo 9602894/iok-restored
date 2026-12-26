@@ -26,7 +26,7 @@ public final class OggPageHeader {
     public final int[] laces = new int[255];
     private final ParsableByteArray scratch = new ParsableByteArray(255);
 
-    public boolean populate(ExtractorInput extractorInput, boolean z) throws ParserException {
+    public boolean populate(ExtractorInput extractorInput, boolean z) throws ParserException, EOFException {
         reset();
         this.scratch.reset(27);
         if (!ExtractorUtil.peekFullyQuietly(extractorInput, this.scratch.getData(), 0, 27, z) || this.scratch.readUnsignedInt() != 1332176723) {
@@ -75,7 +75,7 @@ public final class OggPageHeader {
         return skipToNextPage(extractorInput, -1L);
     }
 
-    public boolean skipToNextPage(ExtractorInput extractorInput, long j) {
+    public boolean skipToNextPage(ExtractorInput extractorInput, long j) throws EOFException {
         Assertions.checkArgument(extractorInput.getPosition() == extractorInput.getPeekPosition());
         this.scratch.reset(4);
         while (true) {

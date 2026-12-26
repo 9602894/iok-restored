@@ -508,7 +508,7 @@ public class JsonReader implements Closeable {
         }
     }
 
-    private int peekKeyword() {
+    private int peekKeyword() throws IOException {
         String str;
         String str2;
         int i;
@@ -552,7 +552,7 @@ public class JsonReader implements Closeable {
     /* JADX WARN: Code duplicated, block: B:87:0x00e0  */
     /* JADX WARN: Code duplicated, block: B:89:0x00e5  */
     /* JADX WARN: Code duplicated, block: B:94:0x00ec  */
-    private int peekNumber() {
+    private int peekNumber() throws IOException {
         char c;
         char[] cArr = this.buffer;
         int i = this.pos;
@@ -784,7 +784,7 @@ public class JsonReader implements Closeable {
         throw syntaxError("Unterminated string");
     }
 
-    private boolean skipTo(String str) {
+    private boolean skipTo(String str) throws IOException {
         while (true) {
             if (str.length() + this.pos > this.limit && !fillBuffer(str.length())) {
                 return false;
@@ -804,7 +804,7 @@ public class JsonReader implements Closeable {
         }
     }
 
-    private void skipToEndOfLine() {
+    private void skipToEndOfLine() throws IOException {
         char c;
         do {
             if (this.pos >= this.limit && !fillBuffer(1)) {

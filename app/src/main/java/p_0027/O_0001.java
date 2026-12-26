@@ -26,7 +26,7 @@ public final class O_0001 extends p_0066.O_0001 implements Runnable, O_0011 {
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public O_0001(O_0002 o_0002, Socket socket) {
-        super(socket, o_0002.f1844O_0007);
+        try { super(socket, o_0002.f1844O_0007); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.f1956O_0013 = o_0002;
         this.f1954O_0012 = new O_0014(o_0002, this, o_0002.f1838O_0003);
         this.f1955O_0014 = socket;
@@ -99,7 +99,7 @@ public final class O_0001 extends p_0066.O_0001 implements Runnable, O_0011 {
                         } catch (IOException e) {
                             ((O_0005) O_0002.f1957O_0020).O_0014(e);
                         }
-                    } catch (SocketException e2) {
+                    } catch (Exception e2) {
                         ((O_0005) O_0002.f1957O_0020).O_0003("EOF", e2);
                         try {
                             close();
@@ -124,28 +124,6 @@ public final class O_0001 extends p_0066.O_0001 implements Runnable, O_0011 {
                                 this.f1955O_0014.close();
                             } catch (IOException e4) {
                                 ((O_0005) O_0002.f1957O_0020).O_0014(e4);
-                            }
-                        }
-                    } catch (Exception e6) {
-                        ((O_0005) O_0002.f1957O_0020).O_0014(e6);
-                        O_0002.O_0016(this.f1956O_0013, this.f1954O_0012);
-                        synchronized (this.f1956O_0013.f1959O_0021) {
-                            this.f1956O_0013.f1959O_0021.remove(this);
-                            try {
-                                if (this.f1955O_0014.isClosed()) {
-                                    return;
-                                }
-                                long jCurrentTimeMillis3 = System.currentTimeMillis();
-                                int i3 = this.f1753O_0003;
-                                this.f1955O_0014.setSoTimeout(i3);
-                                while (this.f1955O_0014.getInputStream().read() >= 0 && System.currentTimeMillis() - jCurrentTimeMillis3 < i3) {
-                                }
-                                if (this.f1955O_0014.isClosed()) {
-                                    return;
-                                }
-                                this.f1955O_0014.close();
-                            } catch (IOException e7) {
-                                ((O_0005) O_0002.f1957O_0020).O_0014(e7);
                             }
                         }
                     }

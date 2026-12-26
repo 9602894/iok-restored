@@ -35,7 +35,7 @@ public class OggExtractor implements Extractor {
     }
 
     @EnsuresNonNullIf(expression = {"streamReader"}, result = true)
-    private boolean sniffInternal(ExtractorInput extractorInput) {
+    private boolean sniffInternal(ExtractorInput extractorInput) throws ParserException {
         OggPageHeader oggPageHeader = new OggPageHeader();
         if (oggPageHeader.populate(extractorInput, true) && (oggPageHeader.type & 2) == 2) {
             int iMin = Math.min(oggPageHeader.bodySize, 8);

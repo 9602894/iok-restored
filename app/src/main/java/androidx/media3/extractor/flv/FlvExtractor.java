@@ -85,7 +85,7 @@ public final class FlvExtractor implements Extractor {
     }
 
     @RequiresNonNull({"extractorOutput"})
-    private boolean readFlvHeader(ExtractorInput extractorInput) {
+    private boolean readFlvHeader(ExtractorInput extractorInput) throws IOException {
         if (!extractorInput.readFully(this.headerBuffer.getData(), 0, 9, true)) {
             return false;
         }
@@ -121,7 +121,7 @@ public final class FlvExtractor implements Extractor {
         } else {
             if (i != 9 || this.videoReader == null) {
                 if (i != 18 || this.outputSeekMap) {
-                    extractorInput.skipFully(this.tagDataSize);
+                    try { extractorInput.skipFully(this.tagDataSize); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                     zConsume = false;
                     z = false;
                 } else {
@@ -163,7 +163,7 @@ public final class FlvExtractor implements Extractor {
         return z;
     }
 
-    private boolean readTagHeader(ExtractorInput extractorInput) {
+    private boolean readTagHeader(ExtractorInput extractorInput) throws IOException {
         if (!extractorInput.readFully(this.tagHeaderBuffer.getData(), 0, 11, true)) {
             return false;
         }

@@ -44,7 +44,7 @@ public abstract class AbstractPeeringConnectionManagerService extends Connection
     public abstract ConnectionInfo createConnection(int i, int i2, ServiceReference serviceReference, ConnectionInfo.Direction direction, ProtocolInfo protocolInfo);
 
     public synchronized int createConnectionWithPeer(ServiceReference serviceReference, ControlPoint controlPoint, final Service service, final ProtocolInfo protocolInfo, final ConnectionInfo.Direction direction) {
-        final int newConnectionId;
+        int newConnectionId;
         newConnectionId = getNewConnectionId();
         log.fine("Creating new connection ID " + newConnectionId + " with peer: " + service);
         final boolean[] zArr = new boolean[1];

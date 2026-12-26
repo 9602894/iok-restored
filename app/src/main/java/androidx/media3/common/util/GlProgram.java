@@ -183,7 +183,7 @@ public final class GlProgram {
     }
 
     public GlProgram(Context context, String str, String str2) {
-        this(Util.loadAsset(context, str), Util.loadAsset(context, str2));
+        try { this(Util.loadAsset(context, str), Util.loadAsset(context, str2)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 
     private static void addShader(int i, int i2, String str) throws GlUtil.GlException {

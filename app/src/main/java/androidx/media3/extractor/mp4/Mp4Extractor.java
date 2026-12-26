@@ -457,7 +457,7 @@ public final class Mp4Extractor implements Extractor, SeekMap {
         }
     }
 
-    private boolean readAtomHeader(ExtractorInput extractorInput) throws ParserException {
+    private boolean readAtomHeader(ExtractorInput extractorInput) throws ParserException, IOException {
         Mp4Box.ContainerBox containerBoxPeek;
         if (this.atomHeaderBytesRead == 0) {
             if (!extractorInput.readFully(this.atomHeader.getData(), 0, 8, true)) {

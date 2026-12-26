@@ -86,7 +86,7 @@ class RequestExecutor {
 
         @Override // java.lang.Runnable
         public void run() {
-            final T tCall;
+            T tCall;
             try {
                 tCall = this.mCallable.call();
             } catch (Exception unused) {

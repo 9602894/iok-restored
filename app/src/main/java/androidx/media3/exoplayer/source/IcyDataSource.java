@@ -31,7 +31,7 @@ final class IcyDataSource implements DataSource {
         this.bytesUntilMetadata = i;
     }
 
-    private boolean readMetadata() {
+    private boolean readMetadata() throws AssetDataSource.AssetDataSourceException, ContentDataSource.ContentDataSourceException, DataSourceException, FileDataSource.FileDataSourceException, IOException, RawResourceDataSource.RawResourceDataSourceException, UdpDataSource.UdpDataSourceException {
         if (this.upstream.read(this.metadataLengthByteHolder, 0, 1) == -1) {
             return false;
         }

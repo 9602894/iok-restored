@@ -281,7 +281,7 @@ public class NetworkAddressFactoryImpl implements NetworkAddressFactory {
         return false;
     }
 
-    public boolean isUsableNetworkInterface(NetworkInterface networkInterface) {
+    public boolean isUsableNetworkInterface(NetworkInterface networkInterface) throws SocketException {
         if (!networkInterface.isUp()) {
             log.finer("Skipping network interface (down): " + networkInterface.getDisplayName());
             return false;

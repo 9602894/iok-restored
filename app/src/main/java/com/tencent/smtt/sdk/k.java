@@ -302,7 +302,7 @@ class k {
             this.A = false;
             this.z.sendMessageDelayed(this.z.obtainMessage(TbsListener.ErrorCode.STARTDOWNLOAD_API_LEVEL_BELOW_FROYO, null), 120000L);
         }
-        return z = null;
+        return z;
     }
 
     public void b() {

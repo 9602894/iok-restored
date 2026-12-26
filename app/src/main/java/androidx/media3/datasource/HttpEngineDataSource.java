@@ -446,17 +446,12 @@ public final class HttpEngineDataSource extends BaseDataSource implements HttpDa
             if (!this.operation.block(this.readTimeoutMs)) {
                 throw new SocketTimeoutException();
             }
-        } catch (InterruptedException unused) {
+        } catch (Exception unused) {
             if (byteBuffer == this.readBuffer) {
                 this.readBuffer = null;
             }
             Thread.currentThread().interrupt();
             this.exception = new InterruptedIOException();
-        } catch (SocketTimeoutException e) {
-            if (byteBuffer == this.readBuffer) {
-                this.readBuffer = null;
-            }
-            this.exception = new HttpDataSource.HttpDataSourceException(e, dataSpec, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT, 2);
         }
         IOException iOException = this.exception;
         if (iOException != null) {

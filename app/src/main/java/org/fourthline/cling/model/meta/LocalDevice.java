@@ -219,12 +219,12 @@ public class LocalDevice extends Device<DeviceIdentity, LocalDevice, LocalServic
     }
 
     public LocalDevice(DeviceIdentity deviceIdentity, UDAVersion uDAVersion, DeviceType deviceType, DeviceDetails deviceDetails, Icon[] iconArr, LocalService[] localServiceArr, LocalDevice[] localDeviceArr) {
-        super(deviceIdentity, uDAVersion, deviceType, deviceDetails, iconArr, localServiceArr, localDeviceArr);
+        try { super(deviceIdentity, uDAVersion, deviceType, deviceDetails, iconArr, localServiceArr, localDeviceArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.deviceDetailsProvider = null;
     }
 
     public LocalDevice(DeviceIdentity deviceIdentity, UDAVersion uDAVersion, DeviceType deviceType, DeviceDetailsProvider deviceDetailsProvider, Icon[] iconArr, LocalService[] localServiceArr, LocalDevice[] localDeviceArr) {
-        super(deviceIdentity, uDAVersion, deviceType, null, iconArr, localServiceArr, localDeviceArr);
+        try { super(deviceIdentity, uDAVersion, deviceType, null, iconArr, localServiceArr, localDeviceArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.deviceDetailsProvider = deviceDetailsProvider;
     }
 }

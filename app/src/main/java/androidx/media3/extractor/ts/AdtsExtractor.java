@@ -55,7 +55,7 @@ public final class AdtsExtractor implements Extractor {
         this(0);
     }
 
-    private void calculateAverageFrameSize(ExtractorInput extractorInput) throws ParserException {
+    private void calculateAverageFrameSize(ExtractorInput extractorInput) throws ParserException, IOException {
         if (this.hasCalculatedAverageFrameSize) {
             return;
         }

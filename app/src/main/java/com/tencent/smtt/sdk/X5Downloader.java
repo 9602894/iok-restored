@@ -623,7 +623,7 @@ public abstract class X5Downloader implements ProgressListener {
         this.t.setReadTimeout(this.r);
     }
 
-    private boolean a(boolean z) {
+    private boolean a(boolean z) throws Exception, Throwable {
         Exception exc = null;
         boolean zRenameTo;
         File file = z ? this.f : this.e;

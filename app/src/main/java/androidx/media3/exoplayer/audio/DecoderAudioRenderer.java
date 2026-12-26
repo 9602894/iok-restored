@@ -635,12 +635,6 @@ public abstract class DecoderAudioRenderer<T extends Decoder<DecoderInputBuffer,
                 Log.e(TAG, "Audio codec error", e3);
                 this.eventDispatcher.audioCodecError(e3);
                 throw createRendererException(e3, this.inputFormat, PlaybackException.ERROR_CODE_DECODING_FAILED);
-            } catch (Exception e4) {
-                throw createRendererException(e4, e4.format, 5001);
-            } catch (Exception e5) {
-                throw createRendererException(e5, e5.format, e5.isRecoverable, 5001);
-            } catch (Exception e6) {
-                throw createRendererException(e6, e6.format, e6.isRecoverable, 5002);
             }
         }
     }

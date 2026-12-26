@@ -579,7 +579,7 @@ public final class GridLayoutManager extends RecyclerView.LayoutManager {
     private int getAdjustedPrimaryAlignedScrollDistance(int i, View view, View view2) {
         int subPositionByView = getSubPositionByView(view, view2);
         if (subPositionByView == 0) {
-            return i = null;
+            return i;
         }
         LayoutParams layoutParams = (LayoutParams) view.getLayoutParams();
         return i + (layoutParams.getAlignMultiple()[subPositionByView] - layoutParams.getAlignMultiple()[0]);

@@ -149,6 +149,6 @@ public class RemoteDevice extends Device<RemoteDeviceIdentity, RemoteDevice, Rem
     }
 
     public RemoteDevice(RemoteDeviceIdentity remoteDeviceIdentity, UDAVersion uDAVersion, DeviceType deviceType, DeviceDetails deviceDetails, Icon[] iconArr, RemoteService[] remoteServiceArr, RemoteDevice[] remoteDeviceArr) {
-        super(remoteDeviceIdentity, uDAVersion, deviceType, deviceDetails, iconArr, remoteServiceArr, remoteDeviceArr);
+        try { super(remoteDeviceIdentity, uDAVersion, deviceType, deviceDetails, iconArr, remoteServiceArr, remoteDeviceArr); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

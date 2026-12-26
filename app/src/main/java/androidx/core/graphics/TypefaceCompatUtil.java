@@ -44,7 +44,7 @@ public class TypefaceCompatUtil {
     }
 
     @Nullable
-    public static ByteBuffer copyToDirectBuffer(@NonNull Context context, @NonNull Resources resources, int i) {
+    public static ByteBuffer copyToDirectBuffer(@NonNull Context context, @NonNull Resources resources, int i) throws Throwable {
         File tempFile = getTempFile(context);
         if (tempFile == null) {
             return null;

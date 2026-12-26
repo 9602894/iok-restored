@@ -220,7 +220,7 @@ public class MttLoader {
         if (browserInfo.ver >= j2) {
             return true;
         }
-        return z = null;
+        return z;
     }
 
     public static boolean isSupportQBScheme(Context context) {

@@ -61,7 +61,7 @@ public final class O_0009 extends O_0002 implements p_0024.O_0005, p_0024.O_0011
     public boolean O_0040;
 
     public O_0009(SocketChannel socketChannel, O_0012 o_0012, SelectionKey selectionKey, int i) {
-        super(socketChannel, i);
+        try { super(socketChannel, i); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         this.f1772O_0012 = System.getProperty("os.name").toLowerCase(Locale.ENGLISH).contains("win");
         this.f1776O_0011 = new p_0015.O_0001(this, 12);
         this.f1781O_0018 = true;

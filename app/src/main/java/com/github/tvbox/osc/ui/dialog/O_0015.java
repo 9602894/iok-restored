@@ -1184,7 +1184,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
         String str3;
         String str4;
         String str5;
-        String str6;
+        String str6 = null;
         int iM657 = C0017.m657("ۤۡۦ");
         ArrayList arrayList = null;
         int i2 = 0;
@@ -1684,7 +1684,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
         Date time;
         String str4;
         String str5;
-        String str6;
+        String str6 = null;
         String str7;
         int iM152 = C0013.m152("ۨۡ۟");
         ArrayList arrayList = null;
@@ -2318,7 +2318,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
         ArrayList arrayListO_0013;
         String str5;
         int i6;
-        String str6;
+        String str6 = null;
         String str7;
         String str8;
         int i7;
@@ -3154,7 +3154,7 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
         String str4;
         String str5;
         int i4;
-        String str6;
+        String str6 = null;
         int i5;
         Integer num2;
         String str7;

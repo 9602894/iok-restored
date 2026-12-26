@@ -45,7 +45,7 @@ public final class Sniffer {
     /* JADX WARN: Code duplicated, block: B:81:0x0128  */
     /* JADX WARN: Code duplicated, block: B:83:0x012b A[RETURN] */
     @Nullable
-    private static SniffFailure sniffInternal(ExtractorInput extractorInput, boolean z, boolean z2) {
+    private static SniffFailure sniffInternal(ExtractorInput extractorInput, boolean z, boolean z2) throws IOException {
         boolean z3 = false;
         long j;
         int i;

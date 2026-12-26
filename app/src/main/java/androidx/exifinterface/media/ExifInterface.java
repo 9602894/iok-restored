@@ -1659,7 +1659,7 @@ public class ExifInterface {
         throw new UnsupportedOperationException("Method not decompiled: androidx.exifinterface.media.ExifInterface.getJpegAttributes(androidx.exifinterface.media.ExifInterface$ByteOrderedDataInputStream, int, int):void");
     }
 
-    private int getMimeType(BufferedInputStream bufferedInputStream) throws IOException {
+    private int getMimeType(BufferedInputStream bufferedInputStream) throws IOException, Throwable {
         bufferedInputStream.mark(5000);
         byte[] bArr = new byte[5000];
         bufferedInputStream.read(bArr);
@@ -2432,38 +2432,38 @@ public class ExifInterface {
         }
         if (!this.mIsExifDataOnly) {
             BufferedInputStream bufferedInputStream = new BufferedInputStream(inputStream, 5000);
-            this.mMimeType = getMimeType(bufferedInputStream);
+            try { this.mMimeType = getMimeType(bufferedInputStream); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             inputStream = bufferedInputStream;
         }
         if (shouldSupportSeek(this.mMimeType)) {
             SeekableByteOrderedDataInputStream seekableByteOrderedDataInputStream = new SeekableByteOrderedDataInputStream(inputStream);
             if (this.mIsExifDataOnly) {
-                getStandaloneAttributes(seekableByteOrderedDataInputStream);
+                try { getStandaloneAttributes(seekableByteOrderedDataInputStream); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             } else {
                 int i2 = this.mMimeType;
                 if (i2 == 12) {
-                    getHeifAttributes(seekableByteOrderedDataInputStream);
+                    try { getHeifAttributes(seekableByteOrderedDataInputStream); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 } else if (i2 == 7) {
-                    getOrfAttributes(seekableByteOrderedDataInputStream);
+                    try { getOrfAttributes(seekableByteOrderedDataInputStream); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 } else if (i2 == 10) {
-                    getRw2Attributes(seekableByteOrderedDataInputStream);
+                    try { getRw2Attributes(seekableByteOrderedDataInputStream); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 } else {
-                    getRawAttributes(seekableByteOrderedDataInputStream);
+                    try { getRawAttributes(seekableByteOrderedDataInputStream); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
                 }
             }
-            seekableByteOrderedDataInputStream.seek(this.mOffsetToExifData);
-            setThumbnailData(seekableByteOrderedDataInputStream);
+            try { seekableByteOrderedDataInputStream.seek(this.mOffsetToExifData); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
+            try { setThumbnailData(seekableByteOrderedDataInputStream); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } else {
             ByteOrderedDataInputStream byteOrderedDataInputStream = new ByteOrderedDataInputStream(inputStream);
             int i3 = this.mMimeType;
             if (i3 == 4) {
-                getJpegAttributes(byteOrderedDataInputStream, 0, 0);
+                try { getJpegAttributes(byteOrderedDataInputStream, 0, 0); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             } else if (i3 == 13) {
-                getPngAttributes(byteOrderedDataInputStream);
+                try { getPngAttributes(byteOrderedDataInputStream); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             } else if (i3 == 9) {
-                getRafAttributes(byteOrderedDataInputStream);
+                try { getRafAttributes(byteOrderedDataInputStream); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             } else if (i3 == 14) {
-                getWebpAttributes(byteOrderedDataInputStream);
+                try { getWebpAttributes(byteOrderedDataInputStream); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
             }
         }
         addDefaultValuesForCompatibility();
@@ -2598,7 +2598,7 @@ public class ExifInterface {
     /* JADX WARN: Instruction removed from duplicated block: B:52:0x013a, please report this as an issue */
     /* JADX WARN: Instruction removed from duplicated block: B:69:0x01c0, please report this as an issue */
     /* JADX WARN: Instruction removed from duplicated block: B:99:0x0249, please report this as an issue */
-    private void readImageFileDirectory(SeekableByteOrderedDataInputStream seekableByteOrderedDataInputStream, int i) throws IOException {
+    private void readImageFileDirectory(SeekableByteOrderedDataInputStream seekableByteOrderedDataInputStream, int i) throws IOException, Throwable {
         short s = 0;
         long j = 0;
         boolean z = false;
@@ -3753,9 +3753,9 @@ public class ExifInterface {
             return i;
         }
         try {
-            return exifAttribute.getIntValue(this.mExifByteOrder);
+            try { return exifAttribute.getIntValue(this.mExifByteOrder); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         } catch (NumberFormatException unused) {
-            return i = null;
+            return i;
         }
     }
 
@@ -4629,7 +4629,7 @@ public class ExifInterface {
     }
 
     /* JADX WARN: Code duplicated, block: B:19:0x0062  */
-    public ExifInterface(@NonNull InputStream inputStream, int i) {
+    public ExifInterface(@NonNull InputStream inputStream, int i) throws IOException {
         ExifTag[][] exifTagArr = EXIF_TAGS;
         this.mAttributes = new HashMap[exifTagArr.length];
         this.mAttributesOffsets = new HashSet(exifTagArr.length);

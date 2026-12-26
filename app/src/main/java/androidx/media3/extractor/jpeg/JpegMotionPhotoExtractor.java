@@ -120,7 +120,7 @@ final class JpegMotionPhotoExtractor implements Extractor {
         this.state = 2;
     }
 
-    private void sniffMotionPhotoVideo(ExtractorInput extractorInput) {
+    private void sniffMotionPhotoVideo(ExtractorInput extractorInput) throws IOException {
         if (!extractorInput.peekFully(this.scratch.getData(), 0, 1, true)) {
             endReading();
             return;

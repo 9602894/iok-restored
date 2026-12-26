@@ -442,7 +442,7 @@ class ELFAnalyser {
         }
     }
 
-    private void runDetection() {
+    private void runDetection() throws IOException {
         RandomAccessFile randomAccessFile = null;
         try { randomAccessFile = new RandomAccessFile(this.filename, "r"); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
         try {

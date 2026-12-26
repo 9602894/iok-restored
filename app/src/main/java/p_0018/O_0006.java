@@ -40,7 +40,7 @@ public final class O_0006 implements com.bumptech.glide.load.data.O_0005 {
             case 0:
                 try {
                     try { o_0006.O_0009(p_0032.O_0003.O_0001((File) this.f481O_0002)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
-                } catch (IOException e) {
+                } catch (Exception e) {
                     if (Log.isLoggable("ByteBufferFileLoader", 3)) {
                         Log.d("ByteBufferFileLoader", "Failed to obtain ByteBuffer for file", e);
                     }

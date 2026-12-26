@@ -295,7 +295,7 @@ public final class StreamAllocation {
                 this.codec = httpCodecNewCodec;
             }
             return httpCodecNewCodec;
-        } catch (IOException e) {
+        } catch (Exception e) {
             throw new RouteException(e);
         }
     }

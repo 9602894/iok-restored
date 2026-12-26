@@ -96,7 +96,7 @@ public final class O_0001 extends org.eclipse.jetty.util.component.O_0001 {
     /* JADX WARN: Type inference failed for: r2v4 */
     /* JADX WARN: Type inference failed for: r2v5 */
     /* JADX WARN: Type inference failed for: r3v2, types: [java.security.KeyStore] */
-    public static KeyStore O_0014(ByteArrayInputStream byteArrayInputStream, String str) throws IOException, NoSuchAlgorithmException, CertificateException {
+    public static KeyStore O_0014(ByteArrayInputStream byteArrayInputStream, String str) throws IOException, NoSuchAlgorithmException, CertificateException, KeyStoreException {
         if (byteArrayInputStream == null) {
             return null;
         }

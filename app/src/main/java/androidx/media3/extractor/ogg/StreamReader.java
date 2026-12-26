@@ -79,7 +79,7 @@ abstract class StreamReader {
     }
 
     @RequiresNonNull({"trackOutput"})
-    private int readHeadersAndUpdateState(ExtractorInput extractorInput) {
+    private int readHeadersAndUpdateState(ExtractorInput extractorInput) throws ParserException {
         if (!readHeaders(extractorInput)) {
             return -1;
         }

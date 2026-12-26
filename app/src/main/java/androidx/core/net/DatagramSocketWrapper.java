@@ -90,6 +90,6 @@ class DatagramSocketWrapper extends Socket {
     }
 
     public DatagramSocketWrapper(DatagramSocket datagramSocket, FileDescriptor fileDescriptor) {
-        super(new DatagramSocketImplWrapper(datagramSocket, fileDescriptor));
+        try { super(new DatagramSocketImplWrapper(datagramSocket, fileDescriptor)); } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }
     }
 }

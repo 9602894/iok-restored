@@ -124,7 +124,7 @@ public class SelfDestructiveThread {
         post(new Runnable() { // from class: androidx.core.provider.SelfDestructiveThread.2
             @Override // java.lang.Runnable
             public void run() {
-                final Object objCall;
+                Object objCall;
                 try {
                     objCall = callable.call();
                 } catch (Exception unused) {

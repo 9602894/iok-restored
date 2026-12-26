@@ -101,7 +101,7 @@ public final class PDF417ScanningDecoder {
                         break;
                     }
                     if (Math.abs(i3 - i6) > 2) {
-                        return i3 = null;
+                        return i3;
                     }
                     i6 += i5;
                 }

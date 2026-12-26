@@ -116,7 +116,7 @@ class TypefaceCompatBaseImpl {
         return null;
     }
 
-    public Typeface createFromInputStream(Context context, InputStream inputStream) {
+    public Typeface createFromInputStream(Context context, InputStream inputStream) throws Throwable {
         File tempFile = TypefaceCompatUtil.getTempFile(context);
         if (tempFile == null) {
             return null;
@@ -134,7 +134,7 @@ class TypefaceCompatBaseImpl {
     }
 
     @Nullable
-    public Typeface createFromResourcesFontFile(Context context, Resources resources, int i, String str, int i2) {
+    public Typeface createFromResourcesFontFile(Context context, Resources resources, int i, String str, int i2) throws Throwable {
         File tempFile = TypefaceCompatUtil.getTempFile(context);
         if (tempFile == null) {
             return null;

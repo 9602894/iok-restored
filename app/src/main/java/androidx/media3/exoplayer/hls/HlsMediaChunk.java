@@ -281,8 +281,6 @@ final class HlsMediaChunk extends MediaChunk {
                 this.timestampAdjuster.sharedInitializeOrWait(this.isPrimaryTimestampSource, this.startTimeUs, this.timestampAdjusterInitializationTimeoutMs);
             } catch (Exception unused) {
                 throw new InterruptedIOException();
-            } catch (Exception e) {
-                throw new IOException(e);
             }
         }
         DefaultExtractorInput defaultExtractorInput = new DefaultExtractorInput(dataSource, dataSpec.position, jOpen);
