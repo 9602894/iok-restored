@@ -1543,7 +1543,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
         String str25 = null;
         int __smDbg = 0;
         while (true) {
-            if (++__smDbg <= 300 || __smDbg % 1000000 == 0) {
+            if (++__smDbg <= 300) {
                 Log.e("SMDBG", "init #" + __smDbg + " state=" + iM152
                         + " f2=" + C0013.f2 + " f3=" + C0014.f3 + " f6=" + C0015.f6
                         + " f9=" + C0016.f9 + " f10=" + C0017.f10);
