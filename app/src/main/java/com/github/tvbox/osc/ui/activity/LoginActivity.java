@@ -1597,100 +1597,10 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۤۦ, reason: not valid java name and contains not printable characters */
     public static short[] m501() {
-        String str;
-        String str2;
-        String str3;
-        int iM643 = C0016.m643("ۤۤ۠");
-        short[] sArr = null;
-        short[] sArr2 = null;
-        while (true) {
-            switch (iM643) {
-                case 56290:
-                    if (C0017.f10 > 0) {
-                        str3 = "ۨۡۡ";
-                        iM643 = C0015.m552(str3);
-                    } else {
-                        str = "ۣۧۢ";
-                        iM643 = C0015.m552(str);
-                    }
-                    break;
-                case 56358:
-                    str = "ۡۡۡ";
-                    sArr2 = sArr;
-                    iM643 = C0015.m552(str);
-                    break;
-                case 1746971:
-                case 1755399:
-                    if (C0015.m553() >= 0) {
-                        C0013.f2 = 66;
-                        str3 = "ۦۨۢ";
-                    } else {
-                        str3 = "ۡۡۡ";
-                    }
-                    iM643 = C0015.m552(str3);
-                    break;
-                case 1748673:
-                    return sArr2;
-                case 1748766:
-                    sArr = f5short;
-                    iM643 = (C0015.f6 / C0014.f3) + 56359;
-                    break;
-                case 1749822:
-                    if (C0013.m114() <= 0) {
-                        C0016.f9 = 78;
-                        str2 = "ۨۡ۠";
-                    } else {
-                        str2 = "۟ۨۤ";
-                    }
-                    iM643 = C0013.m152(str2);
-                    break;
-                case 1750624:
-                    if (C0014.f3 <= 0) {
-                        C0016.f9 = 85;
-                        iM643 = C0016.m643("ۣ۟ۨ");
-                    } else {
-                        iM643 = (C0016.f9 % C0017.f10) + 1751206;
-                    }
-                    break;
-                case 1751648:
-                    if (C0017.m696() > 0) {
-                        if (C0016.f9 - (C0014.f3 * (-325)) <= 0) {
-                            C0014.f3 = 81;
-                            iM643 = C0015.m552("۟ۨۤ");
-                        } else {
-                            iM643 = (C0016.f9 - C0017.f10) + 1749145;
-                        }
-                    } else if (C0017.f10 > 0) {
-                        str = "ۣۧۢ";
-                        iM643 = C0015.m552(str);
-                    } else {
-                        str3 = "ۨۡۡ";
-                        iM643 = C0015.m552(str3);
-                    }
-                    break;
-                case 1754659:
-                    if (C0014.m223() <= 0) {
-                        iM643 = C0013.m152("ۣۢ۟");
-                        sArr2 = null;
-                    } else {
-                        str = "ۣۢۧ";
-                        sArr2 = null;
-                        iM643 = C0015.m552(str);
-                    }
-                    break;
-                case 1755400:
-                    if ((C0017.f10 | (C0017.f10 + 8663)) <= 0) {
-                        C0013.f2 = 68;
-                        iM643 = C0014.m221("۟ۡ");
-                    } else {
-                        str3 = "ۧۨۤ";
-                        iM643 = C0015.m552(str3);
-                    }
-                    break;
-                default:
-                    return sArr2;
-            }
-        }
+        // Encrypted-string table getter. The decompiled state
+        // machine could return null (observed: App.onCreate NPE
+        // in emulator smoke test), so return the table directly.
+        return f5short;
     }
 
     /* JADX WARN: Code duplicated, block: B:42:0x0058 A[SYNTHETIC] */

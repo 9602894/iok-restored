@@ -973,87 +973,10 @@ public class App extends MultiDexApplication implements Runnable {
 
     /* JADX INFO: renamed from: ۟ۤ۟ۢۧ, reason: not valid java name and contains not printable characters */
     public static short[] m57() {
-        String str;
-        short[] sArr = null;
-        short[] sArr2 = null;
-        int iM221 = C0014.m221("ۢ۟۠");
-        while (true) {
-            switch (iM221) {
-                case 56414:
-                case 1748803:
-                    if (C0013.f2 >= 0) {
-                        iM221 = C0015.m552("۠ۤ۠");
-                    } else {
-                        iM221 = C0015.f6 + C0015.f6 + 1756922;
-                        continue;
-                    }
-                    break;
-                case 1748678:
-                    if ((C0017.f10 ^ (C0017.f10 | (-1185))) >= 0) {
-                        C0015.m553();
-                        iM221 = C0013.m152("ۧۨۥ");
-                    } else {
-                        iM221 = (C0017.f10 / C0013.f2) + 1749573;
-                        continue;
-                    }
-                    break;
-                case 1749571:
-                    if (C0013.m114() > 0) {
-                        iM221 = C0017.m696() <= 0 ? C0015.m552("ۤۤۡ") : (C0017.f10 | C0016.f9) ^ 1751482;
-                    }
-                    break;
-                case 1751557:
-                    short[] sArr3 = f1short;
-                    iM221 = 1754566 + (C0014.f3 / C0013.f2);
-                    sArr = sArr3;
-                    continue;
-                case 1751588:
-                    if (C0014.f3 - (C0013.f2 + 3) <= 0) {
-                        C0015.m553();
-                        iM221 = C0017.m657("ۦ۠ۡ");
-                    } else {
-                        iM221 = C0015.m552("ۣۡ");
-                        continue;
-                    }
-                    break;
-                case 1751649:
-                    if ((C0014.f3 ^ (C0015.f6 - 8377)) >= 0) {
-                        C0013.f2 = 25;
-                        sArr2 = null;
-                        iM221 = C0016.m643("ۡۥۧ");
-                    } else {
-                        sArr2 = null;
-                        iM221 = (C0015.f6 | C0016.f9) ^ (-1751073);
-                        continue;
-                    }
-                    break;
-                case 1751681:
-                    if ((C0016.f9 ^ (C0017.f10 / (-8867))) <= 0) {
-                        C0013.f2 = 31;
-                        str = "ۢ۟۠";
-                    } else {
-                        str = "ۤۤۡ";
-                    }
-                    iM221 = C0014.m221(str);
-                    continue;
-                case 1753447:
-                    break;
-                case 1754565:
-                    sArr2 = sArr;
-                    iM221 = (C0017.f10 ^ C0015.f6) + 1755424;
-                    continue;
-                case 1755372:
-                    return sArr2;
-                default:
-                    continue;
-            }
-            if (C0014.m223() <= 0) {
-                C0015.f6 = 52;
-                iM221 = C0014.m221("ۦۨۦ");
-            } else {
-                iM221 = (C0013.f2 | C0015.f6) ^ (-1751938);
-            }
-        }
+        // Encrypted-string table getter. The decompiled state
+        // machine could return null (observed: App.onCreate NPE
+        // in emulator smoke test), so return the table directly.
+        return f1short;
     }
 
     /* JADX INFO: renamed from: ۣ۟ۤ۠ۢ, reason: not valid java name and contains not printable characters */

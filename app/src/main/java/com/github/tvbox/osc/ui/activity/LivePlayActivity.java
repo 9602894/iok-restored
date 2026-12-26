@@ -8469,74 +8469,10 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۥۡۡۨ, reason: not valid java name and contains not printable characters */
     public static short[] m359() {
-        String str;
-        short[] sArr = null;
-        short[] sArr2 = null;
-        int iM221 = C0014.m221("ۨ۟");
-        while (true) {
-            switch (iM221) {
-                case 56475:
-                case 1754384:
-                    if ((C0013.f2 | (C0017.f10 + 7568)) >= 0) {
-                        str = "ۡۤ۠";
-                        iM221 = C0017.m657(str);
-                    } else {
-                        iM221 = (C0013.f2 / C0017.f10) + 1750755;
-                    }
-                    break;
-                case 56567:
-                    if (C0017.m696() < 0) {
-                        iM221 = (C0017.f10 * C0016.f9) ^ 2051104;
-                    } else if (C0017.f10 - (C0013.f2 - 2250) <= 0) {
-                        C0016.f9 = 68;
-                        iM221 = C0013.m152("ۢ۟ۧ");
-                    } else {
-                        iM221 = (C0013.f2 ^ C0015.f6) ^ 1751874;
-                    }
-                    break;
-                case 1748615:
-                    sArr2 = null;
-                    iM221 = (C0017.f10 | C0017.f10) + 1750673;
-                    break;
-                case 1749578:
-                    if (C0014.f3 <= 0) {
-                        C0016.f9 = 62;
-                        iM221 = C0017.m657("۟ۥۢ");
-                    } else {
-                        iM221 = C0014.f3 + C0017.f10 + 55183;
-                    }
-                    break;
-                case 1750755:
-                    return sArr2;
-                case 1751494:
-                    iM221 = C0017.m657("ۧ۟ۨ");
-                    break;
-                case 1751501:
-                    short[] sArr3 = f4short;
-                    if ((C0014.f3 | (C0015.f6 ^ (-2326))) <= 0) {
-                        C0015.m553();
-                    }
-                    iM221 = C0014.m221("ۥۨۤ");
-                    sArr = sArr3;
-                    break;
-                case 1752737:
-                    if (C0017.f10 - (C0014.f3 - 9549) <= 0) {
-                        C0013.f2 = 60;
-                    }
-                    sArr2 = sArr;
-                    iM221 = C0014.m221("ۣۦۦ");
-                    break;
-                case 1754530:
-                    str = "ۡ۟ۥ";
-                    iM221 = C0017.m657(str);
-                    break;
-                case 1755556:
-                    iM221 = (C0017.f10 * C0016.f9) ^ 2051104;
-                    break;
-                default:
-                    return sArr2;
-            }
-        }
+        // Encrypted-string table getter. The decompiled state
+        // machine could return null (observed: App.onCreate NPE
+        // in emulator smoke test), so return the table directly.
+        return f4short;
     }
 
     /* JADX WARN: Code duplicated, block: B:53:0x0042 A[SYNTHETIC] */
