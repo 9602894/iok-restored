@@ -1,4 +1,5 @@
 package org.fourthline.cling.model.meta;
+import org.fourthline.cling.model.ValidationException;
 
 import java.net.URI;
 import java.net.URL;

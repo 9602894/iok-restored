@@ -1,4 +1,5 @@
 package androidx.media3.extractor.flv;
+import java.io.IOException;
 
 import p_0023.O_0004;
 import androidx.media3.common.C;
@@ -143,7 +144,7 @@ public final class FlvExtractor implements Extractor {
                 }
                 this.bytesToNextTagHeader = 4;
                 this.state = 2;
-                return z = null;
+                return z;
             }
             ensureReadyForMediaOutput();
             zConsume = this.videoReader.consume(prepareTagData(extractorInput), currentTimestampUs);

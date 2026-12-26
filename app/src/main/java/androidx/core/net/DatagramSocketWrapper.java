@@ -1,4 +1,5 @@
 package androidx.core.net;
+import java.net.SocketException;
 
 import java.io.FileDescriptor;
 import java.io.InputStream;

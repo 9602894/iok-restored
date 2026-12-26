@@ -28905,7 +28905,7 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
 
 
 
-        O_0022 o_0022M197 = C0014.m197(this);
+
         int i4 = 1740;
         while (true) {
             i4 ^= 1757;

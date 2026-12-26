@@ -1,4 +1,5 @@
 package androidx.media3.extractor.ogg;
+import androidx.media3.common.ParserException;
 
 import androidx.media3.common.util.Assertions;
 import androidx.media3.common.util.ParsableByteArray;

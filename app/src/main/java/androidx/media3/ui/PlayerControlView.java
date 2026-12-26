@@ -1495,7 +1495,7 @@ public class PlayerControlView extends FrameLayout {
 
 
 
-                j = C.TIME_UNSET;
+
             }
             jMsToUs = j2;
         }

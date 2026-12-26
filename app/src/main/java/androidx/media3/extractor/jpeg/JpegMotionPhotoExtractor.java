@@ -1,4 +1,5 @@
 package androidx.media3.extractor.jpeg;
+import java.io.IOException;
 
 import androidx.annotation.Nullable;
 import androidx.media3.common.C;

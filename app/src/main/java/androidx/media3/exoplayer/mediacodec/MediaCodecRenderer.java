@@ -519,7 +519,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
             }
             resetOutputBuffer();
             if (!z3) {
-                return z2 = null;
+                return z2;
             }
             processEndOfStream();
         }

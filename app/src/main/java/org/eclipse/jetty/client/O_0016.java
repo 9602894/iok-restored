@@ -579,7 +579,7 @@ public abstract class O_0016 {
                         if (zCompareAndSet) {
                         }
                         ((p_0034.O_0005) LOG).O_0006("setStatus {} {}", Integer.valueOf(i), this);
-                        return zCompareAndSet = null;
+                        return zCompareAndSet;
                     case 7:
                         if (i != 0) {
                             if (i != 4) {
@@ -595,7 +595,7 @@ public abstract class O_0016 {
                                 if (zCompareAndSet) {
                                 }
                                 ((p_0034.O_0005) LOG).O_0006("setStatus {} {}", Integer.valueOf(i), this);
-                                return zCompareAndSet = null;
+                                return zCompareAndSet;
                             }
                             synchronized (this) {
                                 z = this._onResponseCompleteDone;

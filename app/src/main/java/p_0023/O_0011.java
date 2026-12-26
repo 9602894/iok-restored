@@ -10185,8 +10185,6 @@ public abstract class O_0011 {
                             } catch (Exception e20) {
                                 e20.printStackTrace();
                                 return new JSObject(context2, null);
-                            } catch (JSONException unused) {
-                                return new JSObject(context2, null);
                             }
                         }
                         throw null;
@@ -11032,8 +11030,6 @@ public abstract class O_0011 {
                                 }
                             } catch (Exception e20) {
                                 e20.printStackTrace();
-                                return new JSObject(context2, null);
-                            } catch (JSONException unused) {
                                 return new JSObject(context2, null);
                             }
                         }
@@ -11881,8 +11877,6 @@ public abstract class O_0011 {
                             } catch (Exception e20) {
                                 e20.printStackTrace();
                                 return new JSObject(context2, null);
-                            } catch (JSONException unused) {
-                                return new JSObject(context2, null);
                             }
                         }
                         throw null;
@@ -12728,8 +12722,6 @@ public abstract class O_0011 {
                                 }
                             } catch (Exception e20) {
                                 e20.printStackTrace();
-                                return new JSObject(context2, null);
-                            } catch (JSONException unused) {
                                 return new JSObject(context2, null);
                             }
                         }
@@ -13577,8 +13569,6 @@ public abstract class O_0011 {
                             } catch (Exception e20) {
                                 e20.printStackTrace();
                                 return new JSObject(context2, null);
-                            } catch (JSONException unused) {
-                                return new JSObject(context2, null);
                             }
                         }
                         throw null;
@@ -14425,8 +14415,6 @@ public abstract class O_0011 {
                             } catch (Exception e20) {
                                 e20.printStackTrace();
                                 return new JSObject(context2, null);
-                            } catch (JSONException unused) {
-                                return new JSObject(context2, null);
                             }
                         }
                         throw null;
@@ -15161,7 +15149,7 @@ public abstract class O_0011 {
                                                             }
                                                             break;
                                                         }
-                                                        throw th7;
+
                                                     }
                                                     return string2;
                                                 }
@@ -15171,7 +15159,7 @@ public abstract class O_0011 {
                                                 closeableVar = inputStream2;
                                                 
                                                 string = string;
-                                            } catch (JSONException e12) {
+                                            } catch (Exception e12) {
                                                 bufferedReader = null;
                                                 httpURLConnection2 = httpURLConnection3;
                                                 closeableVar = inputStream2;
@@ -15204,7 +15192,7 @@ public abstract class O_0011 {
                                                 stringWriter.close();
                                             }
                                             return string2;
-                                        } catch (JSONException e14) {
+                                        } catch (Exception e14) {
                                             
                                             bufferedReader = null;
                                             writer0 = stringWriter;
@@ -20562,8 +20550,6 @@ public abstract class O_0011 {
                             } catch (Exception e20) {
                                 e20.printStackTrace();
                                 return new JSObject(context2, null);
-                            } catch (JSONException unused) {
-                                return new JSObject(context2, null);
                             }
                         }
                         throw null;
@@ -22212,7 +22198,7 @@ public abstract class O_0011 {
                                     closeableVar = null;
                                     stringWriter = null;
                                     bufferedReader = null;
-                                } catch (JSONException e18) {
+                                } catch (Exception e18) {
                                     
                                     closeableVar = null;
                                     stringWriter = null;

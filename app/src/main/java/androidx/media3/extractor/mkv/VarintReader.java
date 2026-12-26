@@ -1,4 +1,5 @@
 package androidx.media3.extractor.mkv;
+import java.io.IOException;
 
 import androidx.media3.extractor.ExtractorInput;
 

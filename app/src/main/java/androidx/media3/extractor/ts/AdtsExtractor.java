@@ -1,4 +1,5 @@
 package androidx.media3.extractor.ts;
+import java.io.IOException;
 
 import androidx.media3.common.C;
 import androidx.media3.common.MimeTypes;

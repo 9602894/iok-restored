@@ -1,4 +1,11 @@
 package androidx.media3.exoplayer.source;
+import androidx.media3.datasource.FileDataSource;
+import androidx.media3.datasource.ContentDataSource;
+import androidx.media3.datasource.AssetDataSource;
+import androidx.media3.datasource.DataSourceException;
+import java.io.IOException;
+import androidx.media3.datasource.UdpDataSource;
+import androidx.media3.datasource.RawResourceDataSource;
 
 import android.net.Uri;
 import androidx.annotation.Nullable;

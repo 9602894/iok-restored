@@ -790,7 +790,7 @@ public class LegacyPlayerControlView extends FrameLayout {
 
 
 
-                j2 = 0;
+
             }
             j = j3;
         }
