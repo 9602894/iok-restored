@@ -1,7 +1,3 @@
-# Generated from res/values/public.xml: pin resource IDs to the
-# original APK values so the decompiled R.java constants (54 R
-# classes) match the built resource table. aapt2 ignores
-# public.xml IDs, hence --stable-ids.
 com.player.ku9pz:anim/abc_grow_fade_in_from_bottom = 0x7f010002
 com.player.ku9pz:anim/abc_popup_enter = 0x7f010003
 com.player.ku9pz:anim/abc_popup_exit = 0x7f010004
