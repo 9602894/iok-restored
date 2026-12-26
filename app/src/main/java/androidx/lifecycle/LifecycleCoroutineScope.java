@@ -14,7 +14,7 @@ public abstract class LifecycleCoroutineScope implements O_0020 {
 
     /* JADX INFO: renamed from: androidx.lifecycle.LifecycleCoroutineScope$launchWhenCreated$1, reason: invalid class name */
     @p_0081.O_0005(c = "androidx.lifecycle.LifecycleCoroutineScope$launchWhenCreated$1", f = "Lifecycle.kt", l = {337}, m = "invokeSuspend")
-    public static final class AnonymousClass1 extends O_0007 implements Function2<O_0020, O_0008, Object> {
+    public final class AnonymousClass1 extends O_0007 implements Function2<O_0020, O_0008, Object> {
         final /* synthetic */ Function2<O_0020, O_0008, Object> $block;
         int label;
 
@@ -22,7 +22,7 @@ public abstract class LifecycleCoroutineScope implements O_0020 {
         /* JADX WARN: Multi-variable type inference failed */
         public AnonymousClass1(Function2<? super O_0020, ? super O_0008, ? extends Object> function2, O_0008 o_0008) {
             super(2, o_0008);
-            this.$block = function2;
+            this.$block = (Function2<O_0020, O_0008, Object>) function2;
         }
 
         @Override // p_0081.O_0001
@@ -31,7 +31,7 @@ public abstract class LifecycleCoroutineScope implements O_0020 {
         }
 
         @Override // p_0081.O_0001
-        public final Object invokeSuspend(Object obj) throws Throwable {
+        public final Object invokeSuspend(Object obj) {
             kotlin.coroutines.intrinsics.O_0001 o_0001 = kotlin.coroutines.intrinsics.O_0001.COROUTINE_SUSPENDED;
             int i = this.label;
             if (i == 0) {
@@ -59,7 +59,7 @@ public abstract class LifecycleCoroutineScope implements O_0020 {
 
     /* JADX INFO: renamed from: androidx.lifecycle.LifecycleCoroutineScope$launchWhenResumed$1, reason: invalid class name and case insensitive filesystem */
     @p_0081.O_0005(c = "androidx.lifecycle.LifecycleCoroutineScope$launchWhenResumed$1", f = "Lifecycle.kt", l = {375}, m = "invokeSuspend")
-    public static final class C00411 extends O_0007 implements Function2<O_0020, O_0008, Object> {
+    public final class C00411 extends O_0007 implements Function2<O_0020, O_0008, Object> {
         final /* synthetic */ Function2<O_0020, O_0008, Object> $block;
         int label;
 
@@ -67,7 +67,7 @@ public abstract class LifecycleCoroutineScope implements O_0020 {
         /* JADX WARN: Multi-variable type inference failed */
         public C00411(Function2<? super O_0020, ? super O_0008, ? extends Object> function2, O_0008 o_0008) {
             super(2, o_0008);
-            this.$block = function2;
+            this.$block = (Function2<O_0020, O_0008, Object>) function2;
         }
 
         @Override // p_0081.O_0001
@@ -76,7 +76,7 @@ public abstract class LifecycleCoroutineScope implements O_0020 {
         }
 
         @Override // p_0081.O_0001
-        public final Object invokeSuspend(Object obj) throws Throwable {
+        public final Object invokeSuspend(Object obj) {
             kotlin.coroutines.intrinsics.O_0001 o_0001 = kotlin.coroutines.intrinsics.O_0001.COROUTINE_SUSPENDED;
             int i = this.label;
             if (i == 0) {
@@ -104,7 +104,7 @@ public abstract class LifecycleCoroutineScope implements O_0020 {
 
     /* JADX INFO: renamed from: androidx.lifecycle.LifecycleCoroutineScope$launchWhenStarted$1, reason: invalid class name and case insensitive filesystem */
     @p_0081.O_0005(c = "androidx.lifecycle.LifecycleCoroutineScope$launchWhenStarted$1", f = "Lifecycle.kt", l = {356}, m = "invokeSuspend")
-    public static final class C00421 extends O_0007 implements Function2<O_0020, O_0008, Object> {
+    public final class C00421 extends O_0007 implements Function2<O_0020, O_0008, Object> {
         final /* synthetic */ Function2<O_0020, O_0008, Object> $block;
         int label;
 
@@ -112,7 +112,7 @@ public abstract class LifecycleCoroutineScope implements O_0020 {
         /* JADX WARN: Multi-variable type inference failed */
         public C00421(Function2<? super O_0020, ? super O_0008, ? extends Object> function2, O_0008 o_0008) {
             super(2, o_0008);
-            this.$block = function2;
+            this.$block = (Function2<O_0020, O_0008, Object>) function2;
         }
 
         @Override // p_0081.O_0001
@@ -121,7 +121,7 @@ public abstract class LifecycleCoroutineScope implements O_0020 {
         }
 
         @Override // p_0081.O_0001
-        public final Object invokeSuspend(Object obj) throws Throwable {
+        public final Object invokeSuspend(Object obj) {
             kotlin.coroutines.intrinsics.O_0001 o_0001 = kotlin.coroutines.intrinsics.O_0001.COROUTINE_SUSPENDED;
             int i = this.label;
             if (i == 0) {

@@ -21,7 +21,7 @@ public final class LifecycleCoroutineScopeImpl extends LifecycleCoroutineScope i
 
     /* JADX INFO: renamed from: androidx.lifecycle.LifecycleCoroutineScopeImpl$register$1, reason: invalid class name */
     @p_0081.O_0005(c = "androidx.lifecycle.LifecycleCoroutineScopeImpl$register$1", f = "Lifecycle.kt", l = {}, m = "invokeSuspend")
-    public static final class AnonymousClass1 extends O_0007 implements Function2<O_0020, O_0008, Object> {
+    public final class AnonymousClass1 extends O_0007 implements Function2<O_0020, O_0008, Object> {
         private /* synthetic */ Object L$0;
         int label;
 
@@ -37,7 +37,7 @@ public final class LifecycleCoroutineScopeImpl extends LifecycleCoroutineScope i
         }
 
         @Override // p_0081.O_0001
-        public final Object invokeSuspend(Object obj) throws Throwable {
+        public final Object invokeSuspend(Object obj) {
             if (this.label != 0) {
                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
             }

@@ -24,7 +24,7 @@ import org.fourthline.cling.model.types.ServiceType;
 import org.fourthline.cling.model.types.UDN;
 
 /* JADX INFO: loaded from: classes2.dex */
-public abstract class Device<DI extends DeviceIdentity, D extends Device, S extends Service> implements Validatable {
+public abstract class Device<DI extends DeviceIdentity, D extends Device<DI, D, S>, S extends Service> implements Validatable {
     private static final Logger log = Logger.getLogger(Device.class.getName());
     private final DeviceDetails details;
     protected final D[] embeddedDevices;
@@ -60,7 +60,7 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device, S exte
             return null;
         }
         for (Device device : d.getEmbeddedDevices()) {
-            D d2 = (D) find(udn, device);
+            D d2 = (D) find(udn, (D) device);
             if (d2 != null) {
                 return d2;
             }
@@ -71,11 +71,11 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device, S exte
     public abstract D findDevice(UDN udn);
 
     public D[] findDevices(DeviceType deviceType) {
-        return (D[]) toDeviceArray(find(deviceType, this));
+        return (D[]) toDeviceArray(find(deviceType, (D) this));
     }
 
     public D[] findEmbeddedDevices() {
-        return (D[]) toDeviceArray(findEmbeddedDevices(this));
+        return (D[]) toDeviceArray(findEmbeddedDevices((D) this));
     }
 
     public Icon[] findIcons() {
@@ -92,7 +92,7 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device, S exte
     }
 
     public S findService(ServiceId serviceId) {
-        Collection<S> collectionFindServices = findServices(null, serviceId, this);
+        Collection<S> collectionFindServices = findServices(null, serviceId, (D) this);
         if (collectionFindServices.size() == 1) {
             return collectionFindServices.iterator().next();
         }
@@ -100,7 +100,7 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device, S exte
     }
 
     public ServiceType[] findServiceTypes() {
-        Collection<S> collectionFindServices = findServices(null, null, this);
+        Collection<S> collectionFindServices = findServices(null, null, (D) this);
         HashSet hashSet = new HashSet();
         Iterator<S> it = collectionFindServices.iterator();
         while (it.hasNext()) {
@@ -110,7 +110,7 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device, S exte
     }
 
     public S[] findServices() {
-        return (S[]) toServiceArray(findServices(null, null, this));
+        return (S[]) toServiceArray(findServices(null, null, (D) this));
     }
 
     public DeviceDetails getDetails() {
@@ -261,7 +261,7 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device, S exte
     }
 
     public D[] findDevices(ServiceType serviceType) {
-        return (D[]) toDeviceArray(find(serviceType, this));
+        return (D[]) toDeviceArray(find(serviceType, (D) this));
     }
 
     public Collection<D> findEmbeddedDevices(D d) {
@@ -271,14 +271,14 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device, S exte
         }
         if (d.hasEmbeddedDevices()) {
             for (Device device : d.getEmbeddedDevices()) {
-                hashSet.addAll(findEmbeddedDevices(device));
+                hashSet.addAll(findEmbeddedDevices((D) device));
             }
         }
         return hashSet;
     }
 
     public S[] findServices(ServiceType serviceType) {
-        return (S[]) toServiceArray(findServices(serviceType, null, this));
+        return (S[]) toServiceArray(findServices(serviceType, null, (D) this));
     }
 
     public DeviceDetails getDetails(RemoteClientInfo remoteClientInfo) {
@@ -290,7 +290,7 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device, S exte
     }
 
     public S findService(ServiceType serviceType) {
-        Collection<S> collectionFindServices = findServices(serviceType, null, this);
+        Collection<S> collectionFindServices = findServices(serviceType, null, (D) this);
         if (collectionFindServices.size() > 0) {
             return collectionFindServices.iterator().next();
         }
@@ -383,7 +383,7 @@ public abstract class Device<DI extends DeviceIdentity, D extends Device, S exte
         }
         if (d.hasEmbeddedDevices()) {
             for (Device device : d.getEmbeddedDevices()) {
-                hashSet.addAll(find(deviceType, device));
+                hashSet.addAll(find(deviceType, (D) device));
             }
         }
         return hashSet;
