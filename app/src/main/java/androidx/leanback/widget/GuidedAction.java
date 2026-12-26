@@ -117,18 +117,18 @@ public class GuidedAction extends Action {
 
         public B autoSaveRestoreEnabled(boolean z) {
             setFlags(z ? 64 : 0, 64);
-            return this;
+            return (B) this;
         }
 
         public B autofillHints(String... strArr) {
             this.mAutofillHints = strArr;
-            return this;
+            return (B) this;
         }
 
         public B checkSetId(int i) {
             this.mCheckSetId = i;
             if (this.mEditable == 0) {
-                return this;
+                return (B) this;
             }
             throw new IllegalArgumentException("Editable actions cannot also be in check sets");
         }
@@ -136,7 +136,7 @@ public class GuidedAction extends Action {
         public B checked(boolean z) {
             setFlags(z ? 1 : 0, 1);
             if (this.mEditable == 0) {
-                return this;
+                return (B) this;
             }
             throw new IllegalArgumentException("Editable actions cannot also be checked");
         }
@@ -161,17 +161,17 @@ public class GuidedAction extends Action {
                 this.mId = -9L;
                 this.mTitle = this.mContext.getString(android.R.string.cancel);
             }
-            return this;
+            return (B) this;
         }
 
         public B description(CharSequence charSequence) {
             this.mDescription = charSequence;
-            return this;
+            return (B) this;
         }
 
         public B descriptionEditInputType(int i) {
             this.mDescriptionEditInputType = i;
-            return this;
+            return (B) this;
         }
 
         public B descriptionEditable(boolean z) {
@@ -179,33 +179,33 @@ public class GuidedAction extends Action {
                 if (this.mEditable == 2) {
                     this.mEditable = 0;
                 }
-                return this;
+                return (B) this;
             }
             this.mEditable = 2;
             if (isChecked() || this.mCheckSetId != 0) {
                 throw new IllegalArgumentException("Editable actions cannot also be checked");
             }
-            return this;
+            return (B) this;
         }
 
         public B descriptionInputType(int i) {
             this.mDescriptionInputType = i;
-            return this;
+            return (B) this;
         }
 
         public B editDescription(CharSequence charSequence) {
             this.mEditDescription = charSequence;
-            return this;
+            return (B) this;
         }
 
         public B editInputType(int i) {
             this.mEditInputType = i;
-            return this;
+            return (B) this;
         }
 
         public B editTitle(CharSequence charSequence) {
             this.mEditTitle = charSequence;
-            return this;
+            return (B) this;
         }
 
         public B editable(boolean z) {
@@ -213,23 +213,23 @@ public class GuidedAction extends Action {
                 if (this.mEditable == 1) {
                     this.mEditable = 0;
                 }
-                return this;
+                return (B) this;
             }
             this.mEditable = 1;
             if (isChecked() || this.mCheckSetId != 0) {
                 throw new IllegalArgumentException("Editable actions cannot also be checked");
             }
-            return this;
+            return (B) this;
         }
 
         public B enabled(boolean z) {
             setFlags(z ? 16 : 0, 16);
-            return this;
+            return (B) this;
         }
 
         public B focusable(boolean z) {
             setFlags(z ? 32 : 0, 32);
-            return this;
+            return (B) this;
         }
 
         public Context getContext() {
@@ -241,23 +241,23 @@ public class GuidedAction extends Action {
                 if (this.mEditable == 3) {
                     this.mEditable = 0;
                 }
-                return this;
+                return (B) this;
             }
             this.mEditable = 3;
             if (isChecked() || this.mCheckSetId != 0) {
                 throw new IllegalArgumentException("Editable actions cannot also be checked");
             }
-            return this;
+            return (B) this;
         }
 
         public B hasNext(boolean z) {
             setFlags(z ? 4 : 0, 4);
-            return this;
+            return (B) this;
         }
 
         public B icon(Drawable drawable) {
             this.mIcon = drawable;
-            return this;
+            return (B) this;
         }
 
         @Deprecated
@@ -267,52 +267,52 @@ public class GuidedAction extends Action {
 
         public B id(long j) {
             this.mId = j;
-            return this;
+            return (B) this;
         }
 
         public B infoOnly(boolean z) {
             setFlags(z ? 8 : 0, 8);
-            return this;
+            return (B) this;
         }
 
         public B inputType(int i) {
             this.mInputType = i;
-            return this;
+            return (B) this;
         }
 
         public B intent(Intent intent) {
             this.mIntent = intent;
-            return this;
+            return (B) this;
         }
 
         public B multilineDescription(boolean z) {
             setFlags(z ? 2 : 0, 2);
-            return this;
+            return (B) this;
         }
 
         public B subActions(List<GuidedAction> list) {
             this.mSubActions = list;
-            return this;
+            return (B) this;
         }
 
         public B title(CharSequence charSequence) {
             this.mTitle = charSequence;
-            return this;
+            return (B) this;
         }
 
         public B description(@StringRes int i) {
             this.mDescription = getContext().getString(i);
-            return this;
+            return (B) this;
         }
 
         public B editDescription(@StringRes int i) {
             this.mEditDescription = getContext().getString(i);
-            return this;
+            return (B) this;
         }
 
         public B editTitle(@StringRes int i) {
             this.mEditTitle = getContext().getString(i);
-            return this;
+            return (B) this;
         }
 
         public B icon(@DrawableRes int i) {
@@ -321,7 +321,7 @@ public class GuidedAction extends Action {
 
         public B title(@StringRes int i) {
             this.mTitle = getContext().getString(i);
-            return this;
+            return (B) this;
         }
     }
 

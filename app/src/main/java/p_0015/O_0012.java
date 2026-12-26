@@ -71,7 +71,7 @@ public final class O_0012 {
             ArrayList arrayListO_0002 = O_0002();
             int size = arrayListO_0002.size();
             for (int i = 0; i < size; i++) {
-                O_0018.O_0018 o_0018 = (O_0018.O_0018) arrayListO_0002.get(i);
+                p_0018.O_0018 o_0018 = (p_0018.O_0018) arrayListO_0002.get(i);
                 if (!arrayList.contains(o_0018.f512O_0001)) {
                     arrayList.add(o_0018.f512O_0001);
                 }
@@ -99,7 +99,7 @@ public final class O_0012 {
             List listO_0008 = this.f237O_0003.O_0002().O_0008(this.f238O_0006);
             int size = listO_0008.size();
             for (int i = 0; i < size; i++) {
-                O_0018.O_0018 o_0018O_0002 = ((p_0018.O_0021) listO_0008.get(i)).O_0002(this.f238O_0006, this.f239O_0005, this.f240O_0009, this.f243O_0007);
+                p_0018.O_0018 o_0018O_0002 = ((p_0018.O_0021) listO_0008.get(i)).O_0002(this.f238O_0006, this.f239O_0005, this.f240O_0009, this.f243O_0007);
                 if (o_0018O_0002 != null) {
                     arrayList.add(o_0018O_0002);
                 }

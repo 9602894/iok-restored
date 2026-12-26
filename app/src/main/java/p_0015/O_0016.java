@@ -83,7 +83,7 @@ public final class O_0016 {
                     z = false;
                     break;
                 }
-                if (((O_0018.O_0018) arrayListO_0002.get(i3)).f512O_0001.equals(o_0010)) {
+                if (((p_0018.O_0018) arrayListO_0002.get(i3)).f512O_0001.equals(o_0010)) {
                     z = true;
                     break;
                 }

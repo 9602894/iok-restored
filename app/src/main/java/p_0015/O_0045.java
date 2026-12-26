@@ -25,7 +25,7 @@ public final class O_0045 implements O_0007, O_0010 {
     public volatile Object f403O_0005;
 
     /* JADX INFO: renamed from: O_0009, reason: collision with root package name */
-    public volatile O_0018.O_0018 f404O_0009;
+    public volatile p_0018.O_0018 f404O_0009;
 
     /* JADX INFO: renamed from: O_0008, reason: collision with root package name */
     public volatile O_0009 f405O_0008;
@@ -65,7 +65,7 @@ public final class O_0045 implements O_0007, O_0010 {
             ArrayList arrayListO_0002 = this.f399O_0001.O_0002();
             int i = this.f401O_0003;
             this.f401O_0003 = i + 1;
-            this.f404O_0009 = (O_0018.O_0018) arrayListO_0002.get(i);
+            this.f404O_0009 = (p_0018.O_0018) arrayListO_0002.get(i);
             if (this.f404O_0009 != null && (this.f399O_0001.f250O_0016.O_0001(this.f404O_0009.f514O_0003.getDataSource()) || this.f399O_0001.O_0003(this.f404O_0009.f514O_0003.O_0001()) != null)) {
                 this.f404O_0009.f514O_0003.O_0006(this.f399O_0001.f249O_0015, new p_0007.O_0009((O_0010) this, (Object) this.f404O_0009, 2));
                 z = true;
@@ -121,7 +121,7 @@ public final class O_0045 implements O_0007, O_0010 {
 
     @Override // p_0015.O_0007
     public final void cancel() {
-        O_0018.O_0018 o_0018 = this.f404O_0009;
+        p_0018.O_0018 o_0018 = this.f404O_0009;
         if (o_0018 != null) {
             o_0018.f514O_0003.cancel();
         }

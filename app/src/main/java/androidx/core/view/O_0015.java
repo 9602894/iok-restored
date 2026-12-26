@@ -19,4 +19,7 @@ public abstract /* synthetic */ class O_0015 {
         return new AccessibilityNodeInfo.TouchDelegateInfo(map);
     }
 
+    public static /* synthetic */ ContentCaptureSession O_0014(Object obj) {
+        return (ContentCaptureSession) obj;
+    }
 }

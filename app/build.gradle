@@ -90,5 +90,6 @@ dependencies {
     compileOnly 'com.google.j2objc:j2objc-annotations:3.0.0'
     compileOnly 'org.jetbrains.kotlin:kotlin-annotations-jvm:2.0.21'
     // Compile-time stubs for hidden Android runtime classes (sun.net.*).
+    compileOnly 'org.conscrypt:conscrypt-android:2.5.2'
     compileOnly files('libs/compile-stubs.jar')
 }

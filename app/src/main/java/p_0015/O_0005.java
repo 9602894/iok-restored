@@ -28,7 +28,7 @@ public final class O_0005 implements O_0007, com.bumptech.glide.load.data.O_0006
     public int f226O_0008;
 
     /* JADX INFO: renamed from: O_0010, reason: collision with root package name */
-    public volatile O_0018.O_0018 f227O_0010;
+    public volatile p_0018.O_0018 f227O_0010;
 
     /* JADX INFO: renamed from: O_0007, reason: collision with root package name */
     public File f228O_0007;
@@ -90,7 +90,7 @@ public final class O_0005 implements O_0007, com.bumptech.glide.load.data.O_0006
 
     @Override // p_0015.O_0007
     public final void cancel() {
-        O_0018.O_0018 o_0018 = this.f227O_0010;
+        p_0018.O_0018 o_0018 = this.f227O_0010;
         if (o_0018 != null) {
             o_0018.f514O_0003.cancel();
         }
