@@ -144,7 +144,7 @@ public interface MediaSource {
     boolean isSingleWindow();
 
     @UnstableApi
-    void maybeThrowSourceInfoRefreshError();
+    void maybeThrowSourceInfoRefreshError() throws IllegalClippingException, IllegalMergeException;
 
     @UnstableApi
     @Deprecated

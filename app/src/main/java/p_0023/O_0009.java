@@ -19,7 +19,7 @@ public final class O_0009 {
     /* JADX INFO: renamed from: O_0002, reason: collision with root package name */
     public static final HashMap f1379O_0002 = new HashMap();
 
-    public static void O_0001(ArrayList arrayList, Date date) {
+    public static void O_0001(ArrayList arrayList, Date date) throws Throwable {
         if (arrayList.isEmpty()) {
             return;
         }

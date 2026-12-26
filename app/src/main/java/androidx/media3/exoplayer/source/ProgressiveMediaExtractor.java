@@ -21,9 +21,9 @@ public interface ProgressiveMediaExtractor {
 
     long getCurrentInputPosition();
 
-    void init(DataReader dataReader, Uri uri, Map<String, List<String>> map, long j, long j2, ExtractorOutput extractorOutput);
+    void init(DataReader dataReader, Uri uri, Map<String, List<String>> map, long j, long j2, ExtractorOutput extractorOutput) throws UnrecognizedInputFormatException, IOException;
 
-    int read(PositionHolder positionHolder);
+    int read(PositionHolder positionHolder) throws IOException;
 
     void release();
 

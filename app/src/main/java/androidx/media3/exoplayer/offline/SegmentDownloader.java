@@ -320,7 +320,7 @@ public abstract class SegmentDownloader<M extends FilterableManifest<M>> impleme
         }, z);
     }
 
-    public abstract List<Segment> getSegments(DataSource dataSource, M m, boolean z);
+    public abstract List<Segment> getSegments(DataSource dataSource, M m, boolean z) throws IOException;
 
     @Override // androidx.media3.exoplayer.offline.Downloader
     public final void remove() {

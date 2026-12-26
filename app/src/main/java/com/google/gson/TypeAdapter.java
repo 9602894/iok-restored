@@ -28,7 +28,7 @@ public abstract class TypeAdapter<T> {
     public final TypeAdapter<T> nullSafe() {
         return new TypeAdapter<T>() { // from class: com.google.gson.TypeAdapter.1
             @Override // com.google.gson.TypeAdapter
-            public T read(JsonReader jsonReader) throws IOException {
+            public T read(JsonReader jsonReader) throws IOException, IllegalAccessException {
                 if (jsonReader.peek() != JsonToken.NULL) {
                     return (T) TypeAdapter.this.read(jsonReader);
                 }
@@ -37,7 +37,7 @@ public abstract class TypeAdapter<T> {
             }
 
             @Override // com.google.gson.TypeAdapter
-            public void write(JsonWriter jsonWriter, T t) throws IOException {
+            public void write(JsonWriter jsonWriter, T t) throws IOException, IllegalAccessException {
                 if (t == null) {
                     jsonWriter.nullValue();
                 } else {

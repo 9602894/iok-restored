@@ -6,7 +6,7 @@ import androidx.media3.extractor.ExtractorInput;
 interface EbmlReader {
     void init(EbmlProcessor ebmlProcessor);
 
-    boolean read(ExtractorInput extractorInput);
+    boolean read(ExtractorInput extractorInput) throws ParserException;
 
     void reset();
 }

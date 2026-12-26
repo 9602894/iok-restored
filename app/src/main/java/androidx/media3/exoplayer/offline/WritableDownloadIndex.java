@@ -7,15 +7,15 @@ import androidx.media3.common.util.UnstableApi;
 @WorkerThread
 @UnstableApi
 public interface WritableDownloadIndex extends DownloadIndex {
-    void putDownload(Download download);
+    void putDownload(Download download) throws DatabaseIOException;
 
-    void removeDownload(String str);
+    void removeDownload(String str) throws DatabaseIOException;
 
-    void setDownloadingStatesToQueued();
+    void setDownloadingStatesToQueued() throws DatabaseIOException;
 
-    void setStatesToRemoving();
+    void setStatesToRemoving() throws DatabaseIOException;
 
-    void setStopReason(int i);
+    void setStopReason(int i) throws DatabaseIOException;
 
     void setStopReason(String str, int i);
 }

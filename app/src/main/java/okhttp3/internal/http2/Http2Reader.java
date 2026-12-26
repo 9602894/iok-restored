@@ -90,7 +90,7 @@ final class Http2Reader implements Closeable {
 
         void alternateService(int i, String str, ByteString byteString, String str2, int i2, long j);
 
-        void data(boolean z, int i, BufferedSource bufferedSource, int i2);
+        void data(boolean z, int i, BufferedSource bufferedSource, int i2) throws IOException;
 
         void goAway(int i, ErrorCode errorCode, ByteString byteString);
 

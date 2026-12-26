@@ -15,7 +15,7 @@ public interface HlsMediaChunkExtractor {
 
     void onTruncatedSegmentParsed();
 
-    boolean read(ExtractorInput extractorInput);
+    boolean read(ExtractorInput extractorInput) throws IOException;
 
     HlsMediaChunkExtractor recreate();
 }

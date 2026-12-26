@@ -39,22 +39,22 @@ class MetadataListReader {
         }
 
         @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
-        public int readTag() {
+        public int readTag() throws IOException {
             return this.mByteBuffer.getInt();
         }
 
         @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
-        public long readUnsignedInt() {
+        public long readUnsignedInt() throws IOException {
             return MetadataListReader.toUnsignedInt(this.mByteBuffer.getInt());
         }
 
         @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
-        public int readUnsignedShort() {
+        public int readUnsignedShort() throws IOException {
             return MetadataListReader.toUnsignedShort(this.mByteBuffer.getShort());
         }
 
         @Override // androidx.emoji2.text.MetadataListReader.OpenTypeReader
-        public void skip(int i) {
+        public void skip(int i) throws IOException {
             ByteBuffer byteBuffer = this.mByteBuffer;
             byteBuffer.position(byteBuffer.position() + i);
         }

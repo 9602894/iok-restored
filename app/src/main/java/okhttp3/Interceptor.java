@@ -29,5 +29,5 @@ public interface Interceptor {
         int writeTimeoutMillis();
     }
 
-    Response intercept(Chain chain);
+    Response intercept(Chain chain) throws IOException, ProtocolException, Exception;
 }

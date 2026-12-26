@@ -27,7 +27,7 @@ public final class ParsingLoadable<T> implements Loader.Loadable {
     public final int type;
 
     public interface Parser<T> {
-        T parse(Uri uri, InputStream inputStream);
+        T parse(Uri uri, InputStream inputStream) throws java.io.IOException;
     }
 
     public ParsingLoadable(DataSource dataSource, Uri uri, int i, Parser<? extends T> parser) {

@@ -15,7 +15,7 @@ public interface RtpPayloadReader {
         RtpPayloadReader createPayloadReader(RtpPayloadFormat rtpPayloadFormat);
     }
 
-    void consume(ParsableByteArray parsableByteArray, long j, int i, boolean z);
+    void consume(ParsableByteArray parsableByteArray, long j, int i, boolean z) throws ParserException;
 
     void createTracks(ExtractorOutput extractorOutput, int i);
 

@@ -16,7 +16,7 @@ public interface LoaderErrorThrower {
         }
     }
 
-    void maybeThrowError();
+    void maybeThrowError() throws java.io.IOException;
 
-    void maybeThrowError(int i);
+    void maybeThrowError(int i) throws java.io.IOException;
 }

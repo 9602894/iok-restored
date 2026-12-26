@@ -742,7 +742,7 @@ public abstract class O_0001 {
         }
     }
 
-    public abstract void O_0002(p_0024.O_0001 o_0001);
+    public abstract void O_0002(p_0024.O_0001 o_0001) throws Throwable;
 
     public abstract int O_0005(O_0031 o_0031);
 

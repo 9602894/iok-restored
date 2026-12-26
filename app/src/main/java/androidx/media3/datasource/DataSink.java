@@ -10,9 +10,9 @@ public interface DataSink {
         DataSink createDataSink();
     }
 
-    void close();
+    void close() throws IOException, CacheDataSinkException;
 
-    void open(DataSpec dataSpec);
+    void open(DataSpec dataSpec) throws CacheDataSinkException;
 
-    void write(byte[] bArr, int i, int i2);
+    void write(byte[] bArr, int i, int i2) throws CacheDataSinkException;
 }

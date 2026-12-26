@@ -78,7 +78,7 @@ public class ViewModelProvider {
         }
 
         @Override // androidx.lifecycle.ViewModelProvider.Factory
-        public /* synthetic */ ViewModel create(Class cls, CreationExtras creationExtras) {
+        public /* synthetic */ ViewModel create(Class cls, CreationExtras creationExtras) throws InvocationTargetException {
             return O_0009.O_0002(this, cls, creationExtras);
         }
 

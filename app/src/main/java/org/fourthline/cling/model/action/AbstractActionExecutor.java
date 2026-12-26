@@ -24,7 +24,7 @@ public abstract class AbstractActionExecutor implements ActionExecutor {
     }
 
     @Override // org.fourthline.cling.model.action.ActionExecutor
-    public void execute(final ActionInvocation<LocalService> actionInvocation) {
+    public void execute(final ActionInvocation<LocalService> actionInvocation) throws Exception, ActionException {
         log.fine("Invoking on local service: " + actionInvocation);
         LocalService localService = (LocalService) actionInvocation.getAction().getService();
         try {

@@ -35,7 +35,7 @@ public abstract class ForwardingSink implements Sink {
     }
 
     @Override // okio.Sink
-    public void write(Buffer buffer, long j) {
+    public void write(Buffer buffer, long j) throws EOFException {
         this.delegate.write(buffer, j);
     }
 }

@@ -41,7 +41,7 @@ public class O_0008 extends O_0009 {
     }
 
     @Override // p_0120.O_0009
-    public synchronized InputStream O_0001() {
+    public synchronized InputStream O_0001() throws FileNotFoundException {
         if (!O_0005()) {
             throw new IOException("Invalid resource");
         }

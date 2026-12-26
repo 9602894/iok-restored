@@ -64,7 +64,7 @@ public interface AudioProcessor {
         }
     }
 
-    AudioFormat configure(AudioFormat audioFormat);
+    AudioFormat configure(AudioFormat audioFormat) throws UnhandledAudioFormatException;
 
     void flush();
 

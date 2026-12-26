@@ -154,7 +154,7 @@ public class UDA10DeviceDescriptorBinderSAXImpl extends UDA10DeviceDescriptorBin
             super(i, null, null);
         }
 
-        public void endElement(Descriptor.Device.ELEMENT element) {
+        public void endElement(Descriptor.Device.ELEMENT element) throws SAXException {
         }
 
         public boolean isLastElement(Descriptor.Device.ELEMENT element) {

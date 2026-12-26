@@ -72,7 +72,7 @@ public abstract class BaseAudioProcessor implements AudioProcessor {
         return this.inputEnded && this.outputBuffer == AudioProcessor.EMPTY_BUFFER;
     }
 
-    public AudioProcessor.AudioFormat onConfigure(AudioProcessor.AudioFormat audioFormat) {
+    public AudioProcessor.AudioFormat onConfigure(AudioProcessor.AudioFormat audioFormat) throws UnhandledAudioFormatException {
         return AudioProcessor.AudioFormat.NOT_SET;
     }
 

@@ -63,5 +63,5 @@ public abstract class AbstractExpandedDecoder {
         return this.information;
     }
 
-    public abstract String parseInformation();
+    public abstract String parseInformation() throws NotFoundException;
 }

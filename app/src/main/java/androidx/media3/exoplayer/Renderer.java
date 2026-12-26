@@ -98,7 +98,7 @@ public interface Renderer extends PlayerMessage.Target {
 
     void release();
 
-    void render(long j, long j2);
+    void render(long j, long j2) throws ExoPlaybackException;
 
     void replaceStream(Format[] formatArr, SampleStream sampleStream, long j, long j2, MediaSource.MediaPeriodId mediaPeriodId);
 

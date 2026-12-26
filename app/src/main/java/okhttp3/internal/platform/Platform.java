@@ -125,7 +125,7 @@ public class Platform {
     public void configureSslSocketFactory(SSLSocketFactory sSLSocketFactory) {
     }
 
-    public void configureTlsExtensions(SSLSocket sSLSocket, @Nullable String str, List<Protocol> list) {
+    public void configureTlsExtensions(SSLSocket sSLSocket, @Nullable String str, List<Protocol> list) throws IOException {
     }
 
     public void connectSocket(Socket socket, InetSocketAddress inetSocketAddress, int i) throws IOException {

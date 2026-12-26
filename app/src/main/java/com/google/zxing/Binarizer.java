@@ -13,9 +13,9 @@ public abstract class Binarizer {
 
     public abstract Binarizer createBinarizer(LuminanceSource luminanceSource);
 
-    public abstract BitMatrix getBlackMatrix();
+    public abstract BitMatrix getBlackMatrix() throws NotFoundException;
 
-    public abstract BitArray getBlackRow(int i, BitArray bitArray);
+    public abstract BitArray getBlackRow(int i, BitArray bitArray) throws NotFoundException;
 
     public final int getHeight() {
         return this.source.getHeight();

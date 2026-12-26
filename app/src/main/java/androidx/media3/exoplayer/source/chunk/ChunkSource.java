@@ -15,7 +15,7 @@ public interface ChunkSource {
 
     int getPreferredQueueSize(long j, List<? extends MediaChunk> list);
 
-    void maybeThrowError();
+    void maybeThrowError() throws IOException;
 
     void onChunkLoadCompleted(Chunk chunk);
 

@@ -71,7 +71,7 @@ public abstract class RunnableFutureTask<R, E extends Exception> implements Runn
     }
 
     @UnknownNull
-    public abstract R doWork();
+    public abstract R doWork() throws InterruptedIOException;
 
     @Override // java.util.concurrent.Future
     @UnknownNull

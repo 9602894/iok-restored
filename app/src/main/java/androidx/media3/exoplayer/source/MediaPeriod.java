@@ -35,7 +35,7 @@ public interface MediaPeriod extends SequenceableLoader {
     @Override // androidx.media3.exoplayer.source.SequenceableLoader
     boolean isLoading();
 
-    void maybeThrowPrepareError();
+    void maybeThrowPrepareError() throws IOException, ParserException, IllegalClippingException;
 
     void prepare(Callback callback, long j);
 

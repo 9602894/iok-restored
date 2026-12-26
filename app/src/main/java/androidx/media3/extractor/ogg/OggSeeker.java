@@ -9,7 +9,7 @@ interface OggSeeker {
     @Nullable
     SeekMap createSeekMap();
 
-    long read(ExtractorInput extractorInput);
+    long read(ExtractorInput extractorInput) throws IOException;
 
     void startSeek(long j);
 }

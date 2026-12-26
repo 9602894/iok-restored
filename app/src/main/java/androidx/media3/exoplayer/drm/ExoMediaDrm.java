@@ -152,7 +152,7 @@ public interface ExoMediaDrm {
 
     int getCryptoType();
 
-    KeyRequest getKeyRequest(byte[] bArr, @Nullable List<DrmInitData.SchemeData> list, int i, @Nullable HashMap<String, String> map);
+    KeyRequest getKeyRequest(byte[] bArr, @Nullable List<DrmInitData.SchemeData> list, int i, @Nullable HashMap<String, String> map) throws NotProvisionedException;
 
     @Nullable
     PersistableBundle getMetrics();
@@ -165,12 +165,12 @@ public interface ExoMediaDrm {
 
     ProvisionRequest getProvisionRequest();
 
-    byte[] openSession();
+    byte[] openSession() throws MediaDrmException;
 
     @Nullable
     byte[] provideKeyResponse(byte[] bArr, byte[] bArr2);
 
-    void provideProvisionResponse(byte[] bArr);
+    void provideProvisionResponse(byte[] bArr) throws DeniedByServerException;
 
     Map<String, String> queryKeyStatus(byte[] bArr);
 
@@ -178,7 +178,7 @@ public interface ExoMediaDrm {
 
     void removeOfflineLicense(byte[] bArr);
 
-    boolean requiresSecureDecoder(byte[] bArr, String str);
+    boolean requiresSecureDecoder(byte[] bArr, String str) throws Throwable;
 
     void restoreKeys(byte[] bArr, byte[] bArr2);
 

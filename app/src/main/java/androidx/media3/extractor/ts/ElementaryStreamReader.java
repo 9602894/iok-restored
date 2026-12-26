@@ -7,7 +7,7 @@ import androidx.media3.extractor.ExtractorOutput;
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi
 public interface ElementaryStreamReader {
-    void consume(ParsableByteArray parsableByteArray);
+    void consume(ParsableByteArray parsableByteArray) throws ParserException;
 
     void createTracks(ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator);
 

@@ -29,7 +29,7 @@ public interface Extractor {
 
     void init(ExtractorOutput extractorOutput);
 
-    int read(ExtractorInput extractorInput, PositionHolder positionHolder);
+    int read(ExtractorInput extractorInput, PositionHolder positionHolder) throws ParserException;
 
     void release();
 

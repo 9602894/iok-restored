@@ -30,7 +30,7 @@ public interface SampleStream {
 
     boolean isReady();
 
-    void maybeThrowError();
+    void maybeThrowError() throws SampleQueueMappingException, RtspPlaybackException, IOException;
 
     int readData(FormatHolder formatHolder, DecoderInputBuffer decoderInputBuffer, int i);
 

@@ -31,7 +31,7 @@ public final class O_0003 extends p_0065.O_0012 {
     /* JADX INFO: renamed from: O_0007, reason: collision with root package name */
     public final /* synthetic */ O_0009 f1860O_0007;
 
-    public O_0003(O_0009 o_0009) {
+    public O_0003(O_0009 o_0009) throws IOException {
         this.f1860O_0007 = o_0009;
         this.f1853O_0002 = o_0009;
         this.f1854O_0003 = o_0009.f1875O_0013;

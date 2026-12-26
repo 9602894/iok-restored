@@ -58,7 +58,7 @@ public abstract class O_0009 extends org.eclipse.jetty.util.component.O_0001 {
     }
 
     @Override // org.eclipse.jetty.util.component.O_0001
-    public void doStart() throws O_0015 {
+    public void doStart() throws O_0015, Exception {
         String str;
         p_0034.O_0006 o_0006 = f4409O_0007;
         if (this.f4411O_0002 == null && ((str = this.f4413O_0006) == null || str.equals(""))) {

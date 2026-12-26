@@ -65,7 +65,7 @@ abstract class StreamReader {
     }
 
     @EnsuresNonNullIf(expression = {"setupData.format"}, result = true)
-    private boolean readHeaders(ExtractorInput extractorInput) {
+    private boolean readHeaders(ExtractorInput extractorInput) throws ParserException {
         while (this.oggPacket.populate(extractorInput)) {
             this.lengthOfReadPacket = extractorInput.getPosition() - this.payloadStartPosition;
             if (!readHeaders(this.oggPacket.getPayload(), this.payloadStartPosition, this.setupData)) {

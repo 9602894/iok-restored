@@ -79,7 +79,7 @@ public interface VideoSink {
     }
 
     public interface VideoFrameHandler {
-        void render(long j);
+        void render(long j) throws VideoSinkException;
 
         void skip();
     }
@@ -105,7 +105,7 @@ public interface VideoSink {
 
     boolean handleInputFrame(long j, VideoFrameHandler videoFrameHandler);
 
-    boolean initialize(Format format);
+    boolean initialize(Format format) throws VideoSinkException;
 
     boolean isEnded();
 

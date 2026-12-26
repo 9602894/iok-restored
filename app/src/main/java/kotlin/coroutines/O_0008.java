@@ -4,5 +4,5 @@ package kotlin.coroutines;
 public interface O_0008 {
     O_0004 getContext();
 
-    void resumeWith(Object obj);
+    void resumeWith(Object obj) throws Throwable;
 }

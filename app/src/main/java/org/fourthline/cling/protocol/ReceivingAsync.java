@@ -58,7 +58,7 @@ public abstract class ReceivingAsync<M extends UpnpMessage> implements Runnable 
         return "(" + getClass().getSimpleName() + ")";
     }
 
-    public boolean waitBeforeExecution() {
+    public boolean waitBeforeExecution() throws InterruptedException {
         return true;
     }
 }

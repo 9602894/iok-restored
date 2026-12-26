@@ -8,5 +8,5 @@ public interface O_0010 {
 
     Object O_0002(Resources resources, int i, Resources.Theme theme);
 
-    void O_0003(Object obj);
+    void O_0003(Object obj) throws IOException;
 }

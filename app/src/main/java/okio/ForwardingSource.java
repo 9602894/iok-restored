@@ -21,7 +21,7 @@ public abstract class ForwardingSource implements Source {
     }
 
     @Override // okio.Source
-    public long read(Buffer buffer, long j) {
+    public long read(Buffer buffer, long j) throws IOException {
         return this.delegate.read(buffer, j);
     }
 

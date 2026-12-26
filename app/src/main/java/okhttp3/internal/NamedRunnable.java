@@ -8,7 +8,7 @@ public abstract class NamedRunnable implements Runnable {
         this.name = Util.format(str, objArr);
     }
 
-    public abstract void execute();
+    public abstract void execute() throws Throwable;
 
     @Override // java.lang.Runnable
     public final void run() {

@@ -72,7 +72,7 @@ public abstract class O_0009 {
         }
     }
 
-    public abstract InputStream O_0001();
+    public abstract InputStream O_0001() throws FileNotFoundException;
 
     public abstract long O_0002();
 

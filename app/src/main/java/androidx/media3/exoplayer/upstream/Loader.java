@@ -260,7 +260,7 @@ public final class Loader implements LoaderErrorThrower {
     public interface Loadable {
         void cancelLoad();
 
-        void load();
+        void load() throws IOException;
     }
 
     public interface ReleaseCallback {

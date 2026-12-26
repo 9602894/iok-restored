@@ -4,7 +4,7 @@ package p_0024;
 public interface O_0016 {
     void O_0001(int i);
 
-    int O_0002(O_0008 o_0008);
+    int O_0002(O_0008 o_0008) throws IOException;
 
     void O_0003();
 
@@ -32,7 +32,7 @@ public interface O_0016 {
 
     void close();
 
-    void flush();
+    void flush() throws IOException;
 
     int getLocalPort();
 

@@ -208,7 +208,7 @@ public abstract class BaseRenderer implements Renderer, RendererCapabilities {
     public void onInit() {
     }
 
-    public void onPositionReset(long j, boolean z) {
+    public void onPositionReset(long j, boolean z) throws ExoPlaybackException {
     }
 
     public void onRelease() {

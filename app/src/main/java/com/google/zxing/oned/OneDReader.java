@@ -116,7 +116,7 @@ public abstract class OneDReader implements Reader {
         return decode(binaryBitmap, null);
     }
 
-    public abstract Result decodeRow(int i, BitArray bitArray, Map<DecodeHintType, ?> map);
+    public abstract Result decodeRow(int i, BitArray bitArray, Map<DecodeHintType, ?> map) throws NotFoundException, ChecksumException, FormatException;
 
     @Override // com.google.zxing.Reader
     public void reset() {

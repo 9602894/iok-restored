@@ -12,7 +12,7 @@ public abstract class ActivityResultLauncher<I> {
     @NonNull
     public abstract ActivityResultContract<I, ?> getContract();
 
-    public void launch(@SuppressLint({"UnknownNullness"}) I i) {
+    public void launch(@SuppressLint({"UnknownNullness"}) I i) throws Exception {
         launch(i, null);
     }
 

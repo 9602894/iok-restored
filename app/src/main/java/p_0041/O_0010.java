@@ -10,7 +10,7 @@ public interface O_0010 extends com.bumptech.glide.manager.O_0007 {
 
     void O_0003(Object obj);
 
-    void O_0006(p_0038.O_0010 o_0010);
+    void O_0006(p_0038.O_0010 o_0010) throws Throwable;
 
     void O_0005(Drawable drawable);
 

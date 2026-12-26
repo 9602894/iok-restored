@@ -114,7 +114,7 @@ public interface IMediaPlayer {
 
     void setAudioStreamType(int i);
 
-    void setDataSource(Context context, Uri uri);
+    void setDataSource(Context context, Uri uri) throws IOException;
 
     @TargetApi(14)
     void setDataSource(Context context, Uri uri, Map<String, String> map);

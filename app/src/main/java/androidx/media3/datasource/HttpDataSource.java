@@ -195,11 +195,11 @@ public interface HttpDataSource extends DataSource {
 
     @Override // androidx.media3.datasource.DataSource
     @UnstableApi
-    long open(DataSpec dataSpec);
+    long open(DataSpec dataSpec) throws HttpDataSourceException;
 
     @Override // androidx.media3.common.DataReader
     @UnstableApi
-    int read(byte[] bArr, int i, int i2);
+    int read(byte[] bArr, int i, int i2) throws HttpDataSourceException;
 
     @UnstableApi
     void setRequestProperty(String str, String str2);

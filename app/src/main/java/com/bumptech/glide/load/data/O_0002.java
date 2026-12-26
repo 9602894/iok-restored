@@ -86,11 +86,11 @@ public abstract class O_0002 implements O_0005 {
         }
     }
 
-    public abstract void O_0009(Object obj);
+    public abstract void O_0009(Object obj) throws IOException;
 
     public abstract Object O_0008(AssetManager assetManager, String str);
 
-    public abstract Object O_0010(Uri uri, ContentResolver contentResolver);
+    public abstract Object O_0010(Uri uri, ContentResolver contentResolver) throws FileNotFoundException;
 
     @Override // com.bumptech.glide.load.data.O_0005
     public final void cancel() {

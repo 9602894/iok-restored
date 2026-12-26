@@ -206,7 +206,7 @@ public abstract class CompositeMediaSource<T> extends BaseMediaSource {
 
     @Override // androidx.media3.exoplayer.source.MediaSource
     @CallSuper
-    public void maybeThrowSourceInfoRefreshError() {
+    public void maybeThrowSourceInfoRefreshError() throws IllegalClippingException, IllegalMergeException {
         Iterator<MediaSourceAndListener<T>> it = this.childSources.values().iterator();
         while (it.hasNext()) {
             it.next().mediaSource.maybeThrowSourceInfoRefreshError();

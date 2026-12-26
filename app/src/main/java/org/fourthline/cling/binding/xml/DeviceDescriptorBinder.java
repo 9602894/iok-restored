@@ -7,11 +7,11 @@ import org.w3c.dom.Document;
 
 /* JADX INFO: loaded from: classes2.dex */
 public interface DeviceDescriptorBinder {
-    Document buildDOM(Device device, RemoteClientInfo remoteClientInfo, Namespace namespace);
+    Document buildDOM(Device device, RemoteClientInfo remoteClientInfo, Namespace namespace) throws DescriptorBindingException;
 
     <T extends Device> T describe(T t, String str);
 
     <T extends Device> T describe(T t, Document document);
 
-    String generate(Device device, RemoteClientInfo remoteClientInfo, Namespace namespace);
+    String generate(Device device, RemoteClientInfo remoteClientInfo, Namespace namespace) throws DescriptorBindingException;
 }

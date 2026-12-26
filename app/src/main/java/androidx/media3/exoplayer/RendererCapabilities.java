@@ -80,7 +80,7 @@ public interface RendererCapabilities {
 
     void setListener(Listener listener);
 
-    int supportsFormat(Format format);
+    int supportsFormat(Format format) throws androidx.media3.exoplayer.ExoPlaybackException;
 
     int supportsMixedMimeTypeAdaptation();
 }

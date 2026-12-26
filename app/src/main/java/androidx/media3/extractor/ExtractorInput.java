@@ -6,7 +6,7 @@ import androidx.media3.common.util.UnstableApi;
 /* JADX INFO: loaded from: classes.dex */
 @UnstableApi
 public interface ExtractorInput extends DataReader {
-    void advancePeekPosition(int i);
+    void advancePeekPosition(int i) throws InterruptedIOException;
 
     boolean advancePeekPosition(int i, boolean z);
 
@@ -16,16 +16,16 @@ public interface ExtractorInput extends DataReader {
 
     long getPosition();
 
-    int peek(byte[] bArr, int i, int i2);
+    int peek(byte[] bArr, int i, int i2) throws InterruptedIOException;
 
     void peekFully(byte[] bArr, int i, int i2);
 
     boolean peekFully(byte[] bArr, int i, int i2, boolean z);
 
     @Override // androidx.media3.common.DataReader
-    int read(byte[] bArr, int i, int i2);
+    int read(byte[] bArr, int i, int i2) throws InterruptedIOException;
 
-    void readFully(byte[] bArr, int i, int i2);
+    void readFully(byte[] bArr, int i, int i2) throws InterruptedIOException;
 
     boolean readFully(byte[] bArr, int i, int i2, boolean z);
 
@@ -33,9 +33,9 @@ public interface ExtractorInput extends DataReader {
 
     <E extends Throwable> void setRetryPosition(long j, E e);
 
-    int skip(int i);
+    int skip(int i) throws InterruptedIOException;
 
-    void skipFully(int i);
+    void skipFully(int i) throws InterruptedIOException;
 
     boolean skipFully(int i, boolean z);
 }

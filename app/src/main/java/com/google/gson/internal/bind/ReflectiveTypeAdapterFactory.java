@@ -35,7 +35,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
         private final ObjectConstructor<T> constructor;
 
         @Override // com.google.gson.TypeAdapter
-        public T read(JsonReader jsonReader) throws IOException {
+        public T read(JsonReader jsonReader) throws IOException, IllegalAccessException {
             if (jsonReader.peek() == JsonToken.NULL) {
                 jsonReader.nextNull();
                 return null;
@@ -61,7 +61,7 @@ public final class ReflectiveTypeAdapterFactory implements TypeAdapterFactory {
         }
 
         @Override // com.google.gson.TypeAdapter
-        public void write(JsonWriter jsonWriter, T t) throws IOException {
+        public void write(JsonWriter jsonWriter, T t) throws IOException, IllegalAccessException {
             if (t == null) {
                 jsonWriter.nullValue();
                 return;

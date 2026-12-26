@@ -61,9 +61,9 @@ public interface HlsPlaylistTracker {
 
     boolean isSnapshotValid(Uri uri);
 
-    void maybeThrowPlaylistRefreshError(Uri uri);
+    void maybeThrowPlaylistRefreshError(Uri uri) throws IOException;
 
-    void maybeThrowPrimaryPlaylistRefreshError();
+    void maybeThrowPrimaryPlaylistRefreshError() throws IOException;
 
     void refreshPlaylist(Uri uri);
 

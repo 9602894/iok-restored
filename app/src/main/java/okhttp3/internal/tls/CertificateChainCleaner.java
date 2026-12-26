@@ -12,7 +12,7 @@ public abstract class CertificateChainCleaner {
         return Platform.get().buildCertificateChainCleaner(x509TrustManager);
     }
 
-    public abstract List<Certificate> clean(List<Certificate> list, String str);
+    public abstract List<Certificate> clean(List<Certificate> list, String str) throws SSLPeerUnverifiedException;
 
     public static CertificateChainCleaner get(X509Certificate... x509CertificateArr) {
         return new BasicCertificateChainCleaner(new BasicTrustRootIndex(x509CertificateArr));

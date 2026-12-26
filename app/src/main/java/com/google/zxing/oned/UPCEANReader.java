@@ -123,7 +123,7 @@ public abstract class UPCEANReader extends OneDReader {
         return findGuardPattern(bitArray, i, false, START_END_PATTERN);
     }
 
-    public abstract int decodeMiddle(BitArray bitArray, int[] iArr, StringBuilder sb);
+    public abstract int decodeMiddle(BitArray bitArray, int[] iArr, StringBuilder sb) throws NotFoundException;
 
     @Override // com.google.zxing.oned.OneDReader
     public Result decodeRow(int i, BitArray bitArray, Map<DecodeHintType, ?> map) {

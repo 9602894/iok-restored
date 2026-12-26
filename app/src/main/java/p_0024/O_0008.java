@@ -9,7 +9,7 @@ public interface O_0008 extends Cloneable {
 
     int O_0002(int i, int i2, int i3, byte[] bArr);
 
-    void O_0003(OutputStream outputStream);
+    void O_0003(OutputStream outputStream) throws IOException;
 
     boolean O_0006(O_0008 o_0008);
 
@@ -27,7 +27,7 @@ public interface O_0008 extends Cloneable {
 
     void O_0014(int i, byte b);
 
-    int O_0013(InputStream inputStream, int i);
+    int O_0013(InputStream inputStream, int i) throws IOException;
 
     int O_0011(int i, O_0008 o_0008);
 

@@ -248,7 +248,7 @@ public final class O_0011 implements p_0004.O_0008 {
     }
 
     @Override // p_0004.O_0008
-    public final ImageHeaderParser$ImageType O_0002(InputStream inputStream) {
+    public final ImageHeaderParser$ImageType O_0002(InputStream inputStream) throws Throwable {
         return O_0009(new p_0050.O_0001(inputStream, 8));
     }
 

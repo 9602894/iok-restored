@@ -27,7 +27,7 @@ public abstract class O_0008 extends O_0009 {
 
     public abstract void O_0016(String str, O_0017 o_0017, p_0104.O_0002 o_0002, p_0104.O_0003 o_0003);
 
-    public abstract void O_0017(String str, O_0017 o_0017, p_0104.O_0002 o_0002, p_0104.O_0003 o_0003);
+    public abstract void O_0017(String str, O_0017 o_0017, p_0104.O_0002 o_0002, p_0104.O_0003 o_0003) throws Throwable;
 
     public final void O_0022(String str, O_0017 o_0017, p_0104.O_0002 o_0002, p_0104.O_0003 o_0003) {
         O_0008 o_0008 = this.f1982O_0008;
@@ -42,7 +42,7 @@ public abstract class O_0008 extends O_0009 {
     }
 
     @Override // p_0095.O_0009, p_0095.O_0001, org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
-    public void doStart() {
+    public void doStart() throws Throwable {
         ThreadLocal threadLocal = f1980O_0010;
         try {
             O_0008 o_0008 = (O_0008) threadLocal.get();

@@ -29,5 +29,5 @@ public interface DataSource extends DataReader {
     Uri getUri();
 
     @UnstableApi
-    long open(DataSpec dataSpec);
+    long open(DataSpec dataSpec) throws AssetDataSourceException, DataSourceException, FileDataSourceException, IOException, UdpDataSourceException, O_0001, ContentDataSourceException, RawResourceDataSourceException;
 }

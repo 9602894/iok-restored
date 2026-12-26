@@ -253,7 +253,7 @@ public abstract class MediaBrowserServiceCompat extends Service {
         }
 
         @Override // androidx.media.MediaBrowserServiceCompatApi21.ServiceCompatProxy
-        public void onLoadChildren(String str, final MediaBrowserServiceCompatApi21.ResultWrapper<List<Parcel>> resultWrapper) {
+        public void onLoadChildren(String str, final MediaBrowserServiceCompatApi21.ResultWrapper<List<Parcel>> resultWrapper) throws RemoteException {
             MediaBrowserServiceCompat.this.onLoadChildren(str, new Result<List<MediaBrowserCompat.MediaItem>>(str) { // from class: androidx.media.MediaBrowserServiceCompat.MediaBrowserServiceImplApi21.2
                 @Override // androidx.media.MediaBrowserServiceCompat.Result
                 public void detach() {
@@ -784,9 +784,9 @@ public abstract class MediaBrowserServiceCompat extends Service {
     public interface ServiceCallbacks {
         IBinder asBinder();
 
-        void onConnect(String str, MediaSessionCompat.Token token, Bundle bundle);
+        void onConnect(String str, MediaSessionCompat.Token token, Bundle bundle) throws RemoteException;
 
-        void onConnectFailed();
+        void onConnectFailed() throws RemoteException;
 
         void onLoadChildren(String str, List<MediaBrowserCompat.MediaItem> list, Bundle bundle, Bundle bundle2);
     }

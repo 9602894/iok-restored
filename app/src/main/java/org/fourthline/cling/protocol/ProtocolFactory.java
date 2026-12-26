@@ -20,9 +20,9 @@ import org.fourthline.cling.protocol.sync.SendingUnsubscribe;
 
 /* JADX INFO: loaded from: classes2.dex */
 public interface ProtocolFactory {
-    ReceivingAsync createReceivingAsync(IncomingDatagramMessage incomingDatagramMessage);
+    ReceivingAsync createReceivingAsync(IncomingDatagramMessage incomingDatagramMessage) throws ProtocolCreationException;
 
-    ReceivingSync createReceivingSync(StreamRequestMessage streamRequestMessage);
+    ReceivingSync createReceivingSync(StreamRequestMessage streamRequestMessage) throws ProtocolCreationException;
 
     SendingAction createSendingAction(ActionInvocation actionInvocation, URL url);
 
@@ -36,7 +36,7 @@ public interface ProtocolFactory {
 
     SendingSearch createSendingSearch(UpnpHeader upnpHeader, int i);
 
-    SendingSubscribe createSendingSubscribe(RemoteGENASubscription remoteGENASubscription);
+    SendingSubscribe createSendingSubscribe(RemoteGENASubscription remoteGENASubscription) throws ProtocolCreationException;
 
     SendingUnsubscribe createSendingUnsubscribe(RemoteGENASubscription remoteGENASubscription);
 

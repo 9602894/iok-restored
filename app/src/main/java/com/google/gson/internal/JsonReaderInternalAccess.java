@@ -6,5 +6,5 @@ import com.google.gson.stream.JsonReader;
 public abstract class JsonReaderInternalAccess {
     public static JsonReaderInternalAccess INSTANCE;
 
-    public abstract void promoteNameToValue(JsonReader jsonReader);
+    public abstract void promoteNameToValue(JsonReader jsonReader) throws IOException;
 }

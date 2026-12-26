@@ -1160,7 +1160,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         this.mediaCrypto = null;
     }
 
-    public boolean maybeInitializeProcessingPipeline(Format format) {
+    public boolean maybeInitializeProcessingPipeline(Format format) throws ExoPlaybackException {
         return true;
     }
 
@@ -1268,7 +1268,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         }
     }
 
-    public void onOutputFormatChanged(Format format, @Nullable MediaFormat mediaFormat) {
+    public void onOutputFormatChanged(Format format, @Nullable MediaFormat mediaFormat) throws androidx.media3.exoplayer.ExoPlaybackException {
     }
 
     public void onOutputStreamOffsetUsChanged(long j) {
@@ -1394,7 +1394,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         throw new UnsupportedOperationException("Method not decompiled: androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.onStreamChanged(androidx.media3.common.Format[], long, long, androidx.media3.exoplayer.source.MediaSource$MediaPeriodId):void");
     }
 
-    public abstract boolean processOutputBuffer(long j, long j2, @Nullable MediaCodecAdapter mediaCodecAdapter, @Nullable ByteBuffer byteBuffer, int i, int i2, int i3, long j3, boolean z, boolean z2, Format format);
+    public abstract boolean processOutputBuffer(long j, long j2, @Nullable MediaCodecAdapter mediaCodecAdapter, @Nullable ByteBuffer byteBuffer, int i, int i2, int i3, long j3, boolean z, boolean z2, Format format) throws androidx.media3.exoplayer.ExoPlaybackException;
 
     public void releaseCodec() {
         try {
@@ -1432,7 +1432,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
     }
 
     @Override // androidx.media3.exoplayer.Renderer
-    public void render(long j, long j2) {
+    public void render(long j, long j2) throws ExoPlaybackException {
         boolean z = false;
         if (this.pendingOutputEndOfStream) {
             this.pendingOutputEndOfStream = false;
@@ -1487,7 +1487,7 @@ public abstract class MediaCodecRenderer extends BaseRenderer {
         }
     }
 
-    public void renderToEndOfStream() {
+    public void renderToEndOfStream() throws androidx.media3.exoplayer.ExoPlaybackException {
     }
 
     @CallSuper

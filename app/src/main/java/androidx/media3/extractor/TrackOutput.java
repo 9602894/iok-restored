@@ -58,7 +58,7 @@ public interface TrackOutput {
 
     void format(Format format);
 
-    int sampleData(DataReader dataReader, int i, boolean z);
+    int sampleData(DataReader dataReader, int i, boolean z) throws EOFException;
 
     int sampleData(DataReader dataReader, int i, boolean z, int i2);
 

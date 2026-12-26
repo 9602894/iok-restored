@@ -188,7 +188,7 @@ class CachedContentIndex {
         }
 
         @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
-        public void storeFully(HashMap<String, CachedContent> map) throws DatabaseIOException {
+        public void storeFully(HashMap<String, CachedContent> map) throws DatabaseIOException, Throwable {
             try {
                 SQLiteDatabase writableDatabase = this.databaseProvider.getWritableDatabase();
                 writableDatabase.beginTransactionNonExclusive();
@@ -209,7 +209,7 @@ class CachedContentIndex {
         }
 
         @Override // androidx.media3.datasource.cache.CachedContentIndex.Storage
-        public void storeIncremental(HashMap<String, CachedContent> map) throws DatabaseIOException {
+        public void storeIncremental(HashMap<String, CachedContent> map) throws DatabaseIOException, Throwable {
             if (this.pendingUpdates.size() == 0) {
                 return;
             }

@@ -22,7 +22,7 @@ abstract class TagPayloadReader {
         return parseHeader(parsableByteArray) && parsePayload(parsableByteArray, j);
     }
 
-    public abstract boolean parseHeader(ParsableByteArray parsableByteArray);
+    public abstract boolean parseHeader(ParsableByteArray parsableByteArray) throws UnsupportedFormatException;
 
     public abstract boolean parsePayload(ParsableByteArray parsableByteArray, long j);
 

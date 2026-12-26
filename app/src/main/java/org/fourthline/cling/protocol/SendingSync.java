@@ -19,7 +19,7 @@ public abstract class SendingSync<IN extends StreamRequestMessage, OUT extends S
         this.outputMessage = (OUT) executeSync();
     }
 
-    public abstract OUT executeSync();
+    public abstract OUT executeSync() throws RouterException;
 
     public IN getInputMessage() {
         return this.inputMessage;

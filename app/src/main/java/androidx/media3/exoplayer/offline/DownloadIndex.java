@@ -9,7 +9,7 @@ import androidx.media3.common.util.UnstableApi;
 @UnstableApi
 public interface DownloadIndex {
     @Nullable
-    Download getDownload(String str);
+    Download getDownload(String str) throws DatabaseIOException;
 
-    DownloadCursor getDownloads(int... iArr);
+    DownloadCursor getDownloads(int... iArr) throws DatabaseIOException;
 }

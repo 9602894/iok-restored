@@ -81,7 +81,7 @@ public abstract class O_0001 implements O_0008 {
         this._listeners.add(o_0009);
     }
 
-    public void doStart() {
+    public void doStart() throws KeyStoreException {
     }
 
     public void doStop() {

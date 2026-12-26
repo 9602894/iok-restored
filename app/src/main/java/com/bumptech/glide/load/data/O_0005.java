@@ -6,7 +6,7 @@ public interface O_0005 {
 
     void O_0002();
 
-    void O_0006(com.bumptech.glide.O_0008 o_0008, O_0006 o_0006);
+    void O_0006(com.bumptech.glide.O_0008 o_0008, O_0006 o_0006) throws Throwable;
 
     void cancel();
 

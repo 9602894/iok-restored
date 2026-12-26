@@ -109,7 +109,7 @@ public abstract class O_0009 extends O_0002 {
     }
 
     @Override // p_0095.O_0001, org.eclipse.jetty.util.component.O_0003, org.eclipse.jetty.util.component.O_0001
-    public void doStart() {
+    public void doStart() throws Throwable {
         org.eclipse.jetty.util.component.O_0008 o_0008 = this.f1979O_0005;
         if (o_0008 != null) {
             ((org.eclipse.jetty.util.component.O_0001) o_0008).start();

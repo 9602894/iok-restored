@@ -31,7 +31,7 @@ public class b {
     private static boolean h;
     private static boolean i;
 
-    public static String a() {
+    public static String a() throws Exception {
         BufferedReader bufferedReader;
         InputStreamReader inputStreamReader;
         String strB = "os.arch";

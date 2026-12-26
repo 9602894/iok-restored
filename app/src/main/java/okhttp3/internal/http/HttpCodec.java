@@ -19,7 +19,7 @@ public interface HttpCodec {
 
     ResponseBody openResponseBody(Response response);
 
-    Response.Builder readResponseHeaders(boolean z);
+    Response.Builder readResponseHeaders(boolean z) throws IOException, ProtocolException;
 
     void writeRequestHeaders(Request request);
 }

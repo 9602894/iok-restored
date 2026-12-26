@@ -8,7 +8,7 @@ import org.fourthline.cling.transport.spi.StreamClientConfiguration;
 public interface StreamClient<C extends StreamClientConfiguration> {
     C getConfiguration();
 
-    StreamResponseMessage sendRequest(StreamRequestMessage streamRequestMessage);
+    StreamResponseMessage sendRequest(StreamRequestMessage streamRequestMessage) throws Throwable;
 
     void stop();
 }
