@@ -845,7 +845,7 @@ public abstract class IntObjectMap<V> {
                         if (i3 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(Integer.valueOf(i8), obj));
+                        sbO_0019.append(function2.invoke(Integer.valueOf(i8), (V) obj));
                         i3++;
                     }
                     j >>= 8;
@@ -907,7 +907,7 @@ public abstract class IntObjectMap<V> {
                         if (i3 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(Integer.valueOf(i7), obj));
+                        sbO_0019.append(function2.invoke(Integer.valueOf(i7), (V) obj));
                         i3++;
                     }
                     j >>= 8;
@@ -965,7 +965,7 @@ public abstract class IntObjectMap<V> {
                         if (i2 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(Integer.valueOf(i6), obj));
+                        sbO_0019.append(function2.invoke(Integer.valueOf(i6), (V) obj));
                         i2++;
                     }
                     j >>= 8;
@@ -1022,7 +1022,7 @@ public abstract class IntObjectMap<V> {
                         if (i2 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(Integer.valueOf(i6), obj));
+                        sbO_0019.append(function2.invoke(Integer.valueOf(i6), (V) obj));
                         i2++;
                     }
                     j >>= 8;
@@ -1080,7 +1080,7 @@ public abstract class IntObjectMap<V> {
                         if (i2 != 0) {
                             sb.append(separator);
                         }
-                        sb.append(transform.invoke(Integer.valueOf(i6), obj));
+                        sb.append(transform.invoke(Integer.valueOf(i6), (V) obj));
                         i2++;
                     }
                     j >>= 8;
@@ -1137,7 +1137,7 @@ public abstract class IntObjectMap<V> {
                         if (i2 != 0) {
                             sb.append((CharSequence) ", ");
                         }
-                        sb.append(transform.invoke(Integer.valueOf(i6), obj));
+                        sb.append(transform.invoke(Integer.valueOf(i6), (V) obj));
                         i2++;
                     }
                     j >>= 8;

@@ -29,9 +29,9 @@ public class DetailsOverviewRowPresenter extends RowPresenter {
     private boolean mIsStyleLarge = true;
 
     public class ActionsItemBridgeAdapter extends ItemBridgeAdapter {
-        ViewHolder mViewHolder;
+        DetailsOverviewRowPresenter.ViewHolder mViewHolder;
 
-        public ActionsItemBridgeAdapter(ViewHolder viewHolder) {
+        public ActionsItemBridgeAdapter(DetailsOverviewRowPresenter.ViewHolder viewHolder) {
             this.mViewHolder = viewHolder;
         }
 
@@ -53,7 +53,7 @@ public class DetailsOverviewRowPresenter extends RowPresenter {
                         BaseOnItemViewClickedListener onItemViewClickedListener = ActionsItemBridgeAdapter.this.mViewHolder.getOnItemViewClickedListener();
                         Presenter.ViewHolder viewHolder2 = viewHolder.getViewHolder();
                         Object item = viewHolder.getItem();
-                        ViewHolder viewHolder3 = ActionsItemBridgeAdapter.this.mViewHolder;
+                        DetailsOverviewRowPresenter.ViewHolder viewHolder3 = ActionsItemBridgeAdapter.this.mViewHolder;
                         onItemViewClickedListener.onItemClicked(viewHolder2, item, viewHolder3, viewHolder3.getRow());
                     }
                     OnActionClickedListener onActionClickedListener = DetailsOverviewRowPresenter.this.mActionClickedListener;

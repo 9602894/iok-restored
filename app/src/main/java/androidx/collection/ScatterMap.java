@@ -183,7 +183,7 @@ public abstract class ScatterMap<K, V> {
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
                         int i4 = (i << 3) + i3;
-                        if (!predicate.invoke((K) objArr[i4], objArr2[i4]).booleanValue()) {
+                        if (!predicate.invoke((K) objArr[i4], (V) objArr2[i4]).booleanValue()) {
                             return false;
                         }
                     }
@@ -435,7 +435,7 @@ public abstract class ScatterMap<K, V> {
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
                         int i4 = (i << 3) + i3;
-                        block.invoke((K) objArr[i4], objArr2[i4]);
+                        block.invoke((K) objArr[i4], (V) objArr2[i4]);
                     }
                     j >>= 8;
                 }
@@ -759,7 +759,7 @@ public abstract class ScatterMap<K, V> {
                     for (int i3 = 0; i3 < i2; i3++) {
                         if ((255 & j) < 128) {
                             int i4 = (i << 3) + i3;
-                            if (predicate.invoke((K) objArr[i4], objArr2[i4]).booleanValue()) {
+                            if (predicate.invoke((K) objArr[i4], (V) objArr2[i4]).booleanValue()) {
                                 return true;
                             }
                         }
@@ -795,7 +795,7 @@ public abstract class ScatterMap<K, V> {
                     for (int i5 = 0; i5 < i4; i5++) {
                         if ((255 & j) < 128) {
                             int i6 = (i2 << 3) + i5;
-                            if (predicate.invoke((K) objArr[i6], objArr2[i6]).booleanValue()) {
+                            if (predicate.invoke((K) objArr[i6], (V) objArr2[i6]).booleanValue()) {
                                 i3++;
                             }
                         }
@@ -887,7 +887,7 @@ public abstract class ScatterMap<K, V> {
                             sbO_0018.append('=');
                             sbO_0018.append(obj2);
                         } else {
-                            sbO_0018.append(function2.invoke(obj, obj2));
+                            sbO_0018.append(function2.invoke((K) obj, obj2));
                         }
                         i3++;
                     }

@@ -362,7 +362,7 @@ public final class MutableScatterMap<K, V> extends ScatterMap<K, V> {
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
                         int i4 = (i << 3) + i3;
-                        if (predicate.invoke((K) this.keys[i4], this.values[i4]).booleanValue()) {
+                        if (predicate.invoke((K) this.keys[i4], (V) this.values[i4]).booleanValue()) {
                             removeValueAt(i4);
                         }
                     }

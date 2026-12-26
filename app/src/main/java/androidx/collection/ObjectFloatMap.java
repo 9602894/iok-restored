@@ -738,7 +738,7 @@ public abstract class ObjectFloatMap<K> {
                         if (i3 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(obj, Float.valueOf(f)));
+                        sbO_0019.append(function2.invoke((K) obj, Float.valueOf(f)));
                         i3++;
                     }
                     j >>= 8;
@@ -800,7 +800,7 @@ public abstract class ObjectFloatMap<K> {
                         if (i3 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(obj, Float.valueOf(f)));
+                        sbO_0019.append(function2.invoke((K) obj, Float.valueOf(f)));
                         i3++;
                     }
                     j >>= 8;
@@ -858,7 +858,7 @@ public abstract class ObjectFloatMap<K> {
                         if (i2 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(obj, Float.valueOf(f)));
+                        sbO_0019.append(function2.invoke((K) obj, Float.valueOf(f)));
                         i2++;
                     }
                     j >>= 8;
@@ -915,7 +915,7 @@ public abstract class ObjectFloatMap<K> {
                         if (i2 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(obj, Float.valueOf(f)));
+                        sbO_0019.append(function2.invoke((K) obj, Float.valueOf(f)));
                         i2++;
                     }
                     j >>= 8;
@@ -973,7 +973,7 @@ public abstract class ObjectFloatMap<K> {
                         if (i2 != 0) {
                             sb.append(separator);
                         }
-                        sb.append(transform.invoke(obj, Float.valueOf(f)));
+                        sb.append(transform.invoke((K) obj, Float.valueOf(f)));
                         i2++;
                     }
                     j >>= 8;
@@ -1030,7 +1030,7 @@ public abstract class ObjectFloatMap<K> {
                         if (i2 != 0) {
                             sb.append((CharSequence) ", ");
                         }
-                        sb.append(transform.invoke(obj, Float.valueOf(f)));
+                        sb.append(transform.invoke((K) obj, Float.valueOf(f)));
                         i2++;
                     }
                     j >>= 8;

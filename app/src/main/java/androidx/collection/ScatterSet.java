@@ -341,7 +341,7 @@ public abstract class ScatterSet<E> {
                 for (int i3 = 0; i3 < i2; i3++) {
                     if ((255 & j) < 128) {
                         var r12 = (Object) objArr[(i << 3) + i3];
-                        if (predicate.invoke(r12).booleanValue()) {
+                        if (predicate.invoke((E) r12).booleanValue()) {
                             return (E) (r12);
                         }
                     }
@@ -605,7 +605,7 @@ public abstract class ScatterSet<E> {
                     for (int i3 = 0; i3 < i2; i3++) {
                         if ((255 & j) < 128) {
                             var r12 = (Object) objArr[(i << 3) + i3];
-                            if (predicate.invoke(r12).booleanValue()) {
+                            if (predicate.invoke((E) r12).booleanValue()) {
                                 return (E) (r12);
                             }
                         }
@@ -655,7 +655,7 @@ public abstract class ScatterSet<E> {
                         if (function1 == null) {
                             sbO_0018.append(obj);
                         } else {
-                            sbO_0018.append(function1.invoke(obj));
+                            sbO_0018.append(function1.invoke((E) obj));
                         }
                         i3++;
                         i4 = 8;

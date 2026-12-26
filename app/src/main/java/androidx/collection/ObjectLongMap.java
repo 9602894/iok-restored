@@ -744,7 +744,7 @@ public abstract class ObjectLongMap<K> {
                         if (i3 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(obj, Long.valueOf(j2)));
+                        sbO_0019.append(function2.invoke((K) obj, Long.valueOf(j2)));
                         i3++;
                     }
                     j >>= 8;
@@ -806,7 +806,7 @@ public abstract class ObjectLongMap<K> {
                         if (i3 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(obj, Long.valueOf(j2)));
+                        sbO_0019.append(function2.invoke((K) obj, Long.valueOf(j2)));
                         i3++;
                     }
                     j >>= 8;
@@ -864,7 +864,7 @@ public abstract class ObjectLongMap<K> {
                         if (i2 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(obj, Long.valueOf(j2)));
+                        sbO_0019.append(function2.invoke((K) obj, Long.valueOf(j2)));
                         i2++;
                     }
                     j >>= 8;
@@ -921,7 +921,7 @@ public abstract class ObjectLongMap<K> {
                         if (i2 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(obj, Long.valueOf(j2)));
+                        sbO_0019.append(function2.invoke((K) obj, Long.valueOf(j2)));
                         i2++;
                     }
                     j >>= 8;
@@ -979,7 +979,7 @@ public abstract class ObjectLongMap<K> {
                         if (i2 != 0) {
                             sb.append(separator);
                         }
-                        sb.append(transform.invoke(obj, Long.valueOf(j2)));
+                        sb.append(transform.invoke((K) obj, Long.valueOf(j2)));
                         i2++;
                     }
                     j >>= 8;
@@ -1036,7 +1036,7 @@ public abstract class ObjectLongMap<K> {
                         if (i2 != 0) {
                             sb.append((CharSequence) ", ");
                         }
-                        sb.append(transform.invoke(obj, Long.valueOf(j2)));
+                        sb.append(transform.invoke((K) obj, Long.valueOf(j2)));
                         i2++;
                     }
                     j >>= 8;

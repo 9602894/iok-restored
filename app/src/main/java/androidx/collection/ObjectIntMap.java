@@ -733,7 +733,7 @@ public abstract class ObjectIntMap<K> {
                         if (i3 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(obj, Integer.valueOf(i8)));
+                        sbO_0019.append(function2.invoke((K) obj, Integer.valueOf(i8)));
                         i3++;
                     }
                     j >>= 8;
@@ -795,7 +795,7 @@ public abstract class ObjectIntMap<K> {
                         if (i3 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(obj, Integer.valueOf(i7)));
+                        sbO_0019.append(function2.invoke((K) obj, Integer.valueOf(i7)));
                         i3++;
                     }
                     j >>= 8;
@@ -853,7 +853,7 @@ public abstract class ObjectIntMap<K> {
                         if (i2 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(obj, Integer.valueOf(i6)));
+                        sbO_0019.append(function2.invoke((K) obj, Integer.valueOf(i6)));
                         i2++;
                     }
                     j >>= 8;
@@ -910,7 +910,7 @@ public abstract class ObjectIntMap<K> {
                         if (i2 != 0) {
                             sbO_0019.append(separator);
                         }
-                        sbO_0019.append(function2.invoke(obj, Integer.valueOf(i6)));
+                        sbO_0019.append(function2.invoke((K) obj, Integer.valueOf(i6)));
                         i2++;
                     }
                     j >>= 8;
@@ -968,7 +968,7 @@ public abstract class ObjectIntMap<K> {
                         if (i2 != 0) {
                             sb.append(separator);
                         }
-                        sb.append(transform.invoke(obj, Integer.valueOf(i6)));
+                        sb.append(transform.invoke((K) obj, Integer.valueOf(i6)));
                         i2++;
                     }
                     j >>= 8;
@@ -1025,7 +1025,7 @@ public abstract class ObjectIntMap<K> {
                         if (i2 != 0) {
                             sb.append((CharSequence) ", ");
                         }
-                        sb.append(transform.invoke(obj, Integer.valueOf(i6)));
+                        sb.append(transform.invoke((K) obj, Integer.valueOf(i6)));
                         i2++;
                     }
                     j >>= 8;

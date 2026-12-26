@@ -33,9 +33,9 @@ public class FullWidthDetailsOverviewRowPresenter extends RowPresenter {
     private boolean mParticipatingEntranceTransition;
 
     public class ActionsItemBridgeAdapter extends ItemBridgeAdapter {
-        ViewHolder mViewHolder;
+        FullWidthDetailsOverviewRowPresenter.ViewHolder mViewHolder;
 
-        public ActionsItemBridgeAdapter(ViewHolder viewHolder) {
+        public ActionsItemBridgeAdapter(FullWidthDetailsOverviewRowPresenter.ViewHolder viewHolder) {
             this.mViewHolder = viewHolder;
         }
 
@@ -57,7 +57,7 @@ public class FullWidthDetailsOverviewRowPresenter extends RowPresenter {
                         BaseOnItemViewClickedListener onItemViewClickedListener = ActionsItemBridgeAdapter.this.mViewHolder.getOnItemViewClickedListener();
                         Presenter.ViewHolder viewHolder2 = viewHolder.getViewHolder();
                         Object item = viewHolder.getItem();
-                        ViewHolder viewHolder3 = ActionsItemBridgeAdapter.this.mViewHolder;
+                        FullWidthDetailsOverviewRowPresenter.ViewHolder viewHolder3 = ActionsItemBridgeAdapter.this.mViewHolder;
                         onItemViewClickedListener.onItemClicked(viewHolder2, item, viewHolder3, viewHolder3.getRow());
                     }
                     OnActionClickedListener onActionClickedListener = FullWidthDetailsOverviewRowPresenter.this.mActionClickedListener;

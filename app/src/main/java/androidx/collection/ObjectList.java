@@ -421,7 +421,7 @@ public abstract class ObjectList<E> {
         int i = this._size;
         for (int i2 = 0; i2 < i; i2++) {
             var r3 = (Object) objArr[i2];
-            if (predicate.invoke(r3).booleanValue()) {
+            if (predicate.invoke((E) r3).booleanValue()) {
                 return (E) (r3);
             }
         }
@@ -462,7 +462,7 @@ public abstract class ObjectList<E> {
                 return null;
             }
             r2 = (Object) objArr[i];
-        } while (!predicate.invoke(r2).booleanValue());
+        } while (!predicate.invoke((E) r2).booleanValue());
         return (E) (r2);
     }
 
@@ -473,7 +473,7 @@ public abstract class ObjectList<E> {
         int i = this._size;
         for (int i2 = 0; i2 < i; i2++) {
             var r3 = (Object) objArr[i2];
-            if (predicate.invoke(r3).booleanValue()) {
+            if (predicate.invoke((E) r3).booleanValue()) {
                 return (E) (r3);
             }
         }
@@ -518,7 +518,7 @@ public abstract class ObjectList<E> {
             } else {
                 throw new NoSuchElementException("ObjectList contains no element matching the predicate.");
             }
-        } while (!predicate.invoke(r2).booleanValue());
+        } while (!predicate.invoke((E) r2).booleanValue());
         return (E) (r2);
     }
 
@@ -563,7 +563,7 @@ public abstract class ObjectList<E> {
             if (function1 == null) {
                 sbO_0018.append(obj);
             } else {
-                sbO_0018.append(function1.invoke(obj));
+                sbO_0018.append(function1.invoke((E) obj));
             }
         }
         sbO_0018.append(charSequence);
