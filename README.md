@@ -23,6 +23,17 @@ jadx 反编译输出：5936 个 Java 文件、合并后的资源、assets 与 ar
   `try { ... } catch (Throwable __wrapE) { throw new RuntimeException(__wrapE); }`
   包裹或恢复方法 `throws` 声明。本地 `javac`（JDK 17 + android-35）
   全量编译已清零（0 errors）。
+- **桌面代码排除与 compileOnly stub**：Actions 首次构建暴露了桌面
+  JDK 类在 Android bootclasspath 不存在的问题（`javax.swing`、
+  `java.awt.event`、`sun.misc.Unsafe`、`com.sun.net.httpserver`）。
+  Cling/Seamless 的 Swing/AWT 桌面演示代码（`org/seamless/swing/**`、
+  `cling/support/shared/**` 中除 `AbstractMap` 外的文件、
+  `cling/support/contentdirectory/ui/**`）保留在仓库中，但通过
+  `sourceSets` exclude 不参与 Android 构建（已核查 Android 代码无
+  引用）。`sun.misc.Unsafe` 与 `com.sun.net.httpserver` 以
+  compileOnly stub 提供（源码在 `app/stubs-src/`，编译进
+  `app/libs/compile-stubs.jar`，不打包进 APK；运行时分别使用
+  Android 系统类与 Android 版 UPnP 配置）。
 - **构建配置**：compileSdk 35（原 Manifest 为 35），minSdk 21，
   targetSdk 29 保持不变，Java 17，JDK 脱糖。库代码全部以反编译源码
   形式包含在 `app/src/main/java`，仅注解类库与脱糖运行时为外部
@@ -48,6 +59,9 @@ GitHub Actions 工作流 `.github/workflows/build.yml` 会在 push 与手动
   功能缺失（如 tvbox 的部分 dialog）。
 - 个别缺失的反编译方法以返回 `null` 的 stub 补齐（如 p_0023 中
   部分 JS 桥接方法）；部分修复为按上下文推断，未经字节码逐一确认。
-- 构建状态以 Actions 最新运行为准；本地 javac 清零不等于 dex/
-  desugar/打包必然成功。
+- 构建状态以 Actions 最新运行为准。本地已用 android-35
+  bootclasspath 模拟验证（ECJ `--release 17` + 无桌面模块的系统
+  映像、javac 17、javac `-bootclasspath android.jar` 三路全量
+  编译，桌面类缺失错误已清零），但 dex/desugar/打包仍以
+  Actions 结果为准。
 - 仅包含 arm64-v8a 原生库，与原包一致。

@@ -3,12 +3,11 @@ package com.google.common.util.concurrent;
 import com.google.common.collect.O_0160;
 import java.util.concurrent.Delayed;
 import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 /* JADX INFO: loaded from: classes2.dex */
-public final class O_0050 extends O_0160 implements ScheduledFuture, O_0032, Future {
+public final class O_0050 extends O_0160 implements ScheduledFuture<Object>, O_0032<Object> {
 
     /* JADX INFO: renamed from: O_0001, reason: collision with root package name */
     public final O_0016 f3783O_0001;
@@ -37,11 +36,6 @@ public final class O_0050 extends O_0160 implements ScheduledFuture, O_0032, Fut
             this.f3784O_0002.cancel(z);
         }
         return zO_0001;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return compareTo((Delayed) obj);
     }
 
     public final int compareTo(Delayed delayed) {

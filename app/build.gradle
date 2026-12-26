@@ -49,6 +49,35 @@ android {
         buildConfig false
     }
 
+    sourceSets {
+        main {
+            java {
+                // Desktop Swing/AWT demo code from the unpack (Cling/Seamless
+                // desktop support). javax.swing / java.awt.event do not exist
+                // on Android, and nothing in the Android code references
+                // these classes (verified by grep; the only externally
+                // referenced class in cling/support/shared is AbstractMap,
+                // which is kept). Sources stay in the repo for traceability
+                // but are excluded from the Android build.
+                exclude 'org/seamless/swing/**'
+                exclude 'org/fourthline/cling/support/contentdirectory/ui/**'
+                exclude 'org/fourthline/cling/support/shared/log/**'
+                exclude 'org/fourthline/cling/support/shared/AWTExceptionHandler.java'
+                exclude 'org/fourthline/cling/support/shared/CenterWindow.java'
+                exclude 'org/fourthline/cling/support/shared/CoreLogCategories.java'
+                exclude 'org/fourthline/cling/support/shared/Main.java'
+                exclude 'org/fourthline/cling/support/shared/MainController.java'
+                exclude 'org/fourthline/cling/support/shared/NewPlatformApple.java'
+                exclude 'org/fourthline/cling/support/shared/PlatformApple.java'
+                exclude 'org/fourthline/cling/support/shared/ShutdownHandler.java'
+                exclude 'org/fourthline/cling/support/shared/TextExpand.java'
+                exclude 'org/fourthline/cling/support/shared/TextExpandDialog.java'
+                exclude 'org/fourthline/cling/support/shared/TextExpandEvent.java'
+                exclude 'org/fourthline/cling/support/shared/View.java'
+            }
+        }
+    }
+
     packaging {
         resources {
             excludes += [
@@ -89,7 +118,9 @@ dependencies {
     compileOnly 'org.jetbrains:annotations:24.1.0'
     compileOnly 'com.google.j2objc:j2objc-annotations:3.0.0'
     compileOnly 'org.jetbrains.kotlin:kotlin-annotations-jvm:2.0.21'
-    // Compile-time stubs for hidden Android runtime classes (sun.net.*).
+    // Compile-time stubs for classes missing from android.jar
+    // (sun.misc.Unsafe, com.sun.net.httpserver, sun.net.*, java.awt.*);
+    // sources in app/stubs-src, compileOnly so never packaged.
     compileOnly 'org.conscrypt:conscrypt-android:2.5.2'
     compileOnly files('libs/compile-stubs.jar')
 }
