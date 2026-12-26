@@ -587,87 +587,9 @@ public class App extends MultiDexApplication implements Runnable {
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۢۥۢۧ, reason: not valid java name and contains not printable characters */
     public static ArrayList m52() {
-        String str;
-        String str2;
-        ArrayList arrayList = null;
-        ArrayList arrayList2 = null;
-        int iM221 = C0014.m221("۟ۥۢ");
-        while (true) {
-            switch (iM221) {
-                case 1746814:
-                case 1750780:
-                    if ((C0016.f9 ^ (C0015.f6 % 4416)) >= 0) {
-                        str2 = "ۡۤۡ";
-                        iM221 = C0016.m643(str2);
-                    } else {
-                        iM221 = C0013.f2 + C0013.f2 + 1749618;
-                    }
-                    break;
-                case 1746876:
-                    if (C0017.m696() <= 0) {
-                        str = "ۣۤۡ";
-                        iM221 = C0014.m221(str);
-                    } else {
-                        str2 = "ۣۦۣ";
-                        iM221 = C0016.m643(str2);
-                    }
-                    break;
-                case 1748830:
-                    return arrayList2;
-                case 1749792:
-                    if (C0016.m649() >= 0) {
-                        C0014.m223();
-                        arrayList2 = null;
-                        iM221 = C0013.m152("ۣۦۣ");
-                    } else {
-                        arrayList2 = null;
-                        iM221 = C0015.m552("ۦۦۢ");
-                    }
-                    break;
-                case 1750688:
-                    str = "ۢۦۤ";
-                    iM221 = C0014.m221(str);
-                    break;
-                case 1750752:
-                    ArrayList arrayList3 = O_0008.f1603O_0002;
-                    iM221 = (-1247385) ^ (C0015.f6 * C0017.f10);
-                    arrayList = arrayList3;
-                    break;
-                case 1751780:
-                    if (C0015.f6 - (C0016.f9 ^ 8569) >= 0) {
-                        C0014.f3 = 78;
-                        str = "ۧۥۧ";
-                        iM221 = C0014.m221(str);
-                    } else {
-                        iM221 = (C0015.f6 * C0014.f3) + 2183201;
-                    }
-                    break;
-                case 1752554:
-                    if (C0016.m649() >= 0) {
-                        C0014.f3 = 7;
-                        arrayList2 = arrayList;
-                        iM221 = C0013.m152("ۤۨۨ");
-                    } else {
-                        arrayList2 = arrayList;
-                        iM221 = (C0017.f10 / C0017.f10) + 1748829;
-                    }
-                    break;
-                case 1753634:
-                    if ((C0015.f6 | (C0016.f9 + 2543)) >= 0) {
-                        C0015.m553();
-                        iM221 = C0013.m152("ۢۦۤ");
-                    } else {
-                        iM221 = C0015.f6 + C0013.f2 + 1747983;
-                    }
-                    break;
-                case 1753663:
-                    str = "ۣۤۡ";
-                    iM221 = C0014.m221(str);
-                    break;
-                default:
-                    return arrayList2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return O_0008.f1603O_0002;
     }
 
     /* JADX WARN: Code duplicated, block: B:41:0x006c A[SYNTHETIC] */
@@ -815,78 +737,9 @@ public class App extends MultiDexApplication implements Runnable {
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۣ۟۠۠ۧ, reason: not valid java name and contains not printable characters */
     public static DnsOverHttps m55() {
-        DnsOverHttps dnsOverHttps;
-        String str;
-        DnsOverHttps dnsOverHttps2 = null;
-        DnsOverHttps dnsOverHttps3 = null;
-        int iM552 = C0015.m552("ۣ۟۟");
-        while (true) {
-            switch (iM552) {
-                case 56482:
-                case 1747713:
-                    if (C0016.m649() >= 0) {
-                        C0013.f2 = 30;
-                        iM552 = C0014.m221("ۣۦۦ");
-                    } else {
-                        iM552 = (C0016.f9 * C0016.f9) + 1559236;
-                    }
-                    break;
-                case 1746971:
-                    if (C0015.f6 * (C0016.f9 - 2684) <= 0) {
-                        C0014.f3 = 49;
-                        str = "۠ۤ";
-                    } else {
-                        str = "ۣ۟۟";
-                    }
-                    iM552 = C0016.m643(str);
-                    break;
-                case 1747803:
-                    iM552 = C0014.f3 - (C0015.f6 + 1459) >= 0 ? C0016.m643("ۤۧۥ") : (C0017.f10 % C0016.f9) + 1754185;
-                    break;
-                case 1748802:
-                    dnsOverHttps2 = O_0008.f1602O_0001;
-                    iM552 = C0017.f10 * (C0016.f9 * 4218) <= 0 ? C0015.m552("ۥۧ") : (C0015.f6 * C0013.f2) + 1446337;
-                    break;
-                case 1750531:
-                    if (C0013.m114() >= 0) {
-                        iM552 = C0017.f10 <= 0 ? C0016.m643("ۣ۟۟") : (C0017.f10 | C0015.f6) ^ (-1748801);
-                    } else if (C0014.f3 - (C0015.f6 + 1459) >= 0) {
-                    }
-                    break;
-                case 1751687:
-                    if (C0014.f3 * (C0014.f3 ^ (-3404)) >= 0) {
-                        C0015.m553();
-                        dnsOverHttps3 = dnsOverHttps2;
-                        iM552 = C0015.m552("۟ۨۤ");
-                    } else {
-                        dnsOverHttps = dnsOverHttps2;
-                        iM552 = C0016.m643("ۧۦۧ");
-                        dnsOverHttps3 = dnsOverHttps;
-                    }
-                    break;
-                case 1753507:
-                    if (C0015.f6 / (C0015.f6 + 9163) != 0) {
-                        C0015.f6 = 39;
-                        dnsOverHttps = dnsOverHttps3;
-                        iM552 = C0016.m643("ۧۦۧ");
-                        dnsOverHttps3 = dnsOverHttps;
-                    } else {
-                        iM552 = (C0013.f2 - C0014.f3) + 1748670;
-                    }
-                    break;
-                case 1754378:
-                    dnsOverHttps3 = null;
-                    iM552 = (C0016.f9 - C0014.f3) + 1753628;
-                    break;
-                case 1754564:
-                    iM552 = C0016.m649() >= 0 ? C0013.m152("۠ۤ۟") : C0014.m221("ۧ۟ۢ");
-                    break;
-                case 1754600:
-                    return dnsOverHttps3;
-                default:
-                    return dnsOverHttps3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return O_0008.f1602O_0001;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
@@ -1121,68 +974,9 @@ public class App extends MultiDexApplication implements Runnable {
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۥۡ۟ۡ, reason: not valid java name and contains not printable characters */
     public static O_0002 m60() {
-        String str;
-        String str2;
-        int iM221 = C0014.m221("ۡۢۦ");
-        O_0002 o_0002 = null;
-        O_0002 o_00022 = null;
-        while (true) {
-            switch (iM221) {
-                case 1746757:
-                    return o_00022;
-                case 1746784:
-                    str2 = C0017.f10 % (C0014.f3 % 3708) <= 0 ? "ۦۣۤ" : "ۡۢۦ";
-                    iM221 = C0014.m221(str2);
-                    break;
-                case 1746944:
-                    iM221 = C0014.m221("ۡۦۥ");
-                    break;
-                case 1748709:
-                    if (C0017.m696() < 0) {
-                        iM221 = C0014.m221("ۡۦۥ");
-                    } else {
-                        str2 = "ۥۨۥ";
-                        iM221 = C0014.m221(str2);
-                    }
-                    break;
-                case 1748832:
-                    iM221 = (C0013.f2 + C0015.f6) ^ (-1751738);
-                    break;
-                case 1748863:
-                    if (C0013.f2 - (C0014.f3 % (-5943)) >= 0) {
-                        C0013.m114();
-                    } else {
-                        iM221 = (C0017.f10 * C0013.f2) + 2077887;
-                    }
-                    break;
-                case 1749821:
-                case 1754413:
-                    iM221 = (C0016.f9 + C0013.f2) ^ 1746805;
-                    break;
-                case 1752617:
-                    str = "ۡۧۥ";
-                    o_00022 = null;
-                    iM221 = C0016.m643(str);
-                    break;
-                case 1752738:
-                    o_0002 = p_0064.O_0001.f1615O_0001;
-                    iM221 = (C0013.f2 | (C0016.f9 % (-1764))) >= 0 ? C0014.m221("ۢۧۢ") : C0015.m552("ۣۨ۠");
-                    break;
-                case 1755371:
-                    if (C0016.f9 - (C0017.f10 ^ (-8731)) <= 0) {
-                        C0015.f6 = 2;
-                        str = "ۡۢۦ";
-                        o_00022 = o_0002;
-                        iM221 = C0016.m643(str);
-                    } else {
-                        iM221 = C0013.f2 + C0015.f6 + 1747926;
-                        o_00022 = o_0002;
-                    }
-                    break;
-                default:
-                    return o_00022;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return p_0064.O_0001.f1615O_0001;
     }
 
     /* JADX INFO: renamed from: ۟ۥۣۡۤ, reason: not valid java name and contains not printable characters */
@@ -3052,94 +2846,9 @@ public class App extends MultiDexApplication implements Runnable {
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۦ۟۟۠, reason: contains not printable characters */
     public static ArrayList m84() {
-        String str;
-        String str2;
-        String str3;
-        int iM643 = C0016.m643("ۣۥۢ");
-        ArrayList arrayList = null;
-        ArrayList arrayList2 = null;
-        while (true) {
-            switch (iM643) {
-                case 56505:
-                    if ((C0013.f2 | (C0016.f9 - 3840)) >= 0) {
-                        C0015.m553();
-                        iM643 = C0013.m152("ۣۨۨ");
-                        arrayList2 = arrayList;
-                    } else {
-                        iM643 = (C0015.f6 % C0016.f9) + 1748269;
-                        arrayList2 = arrayList;
-                    }
-                    break;
-                case 1747683:
-                    iM643 = C0014.m221("ۢۦۢ");
-                    break;
-                case 1747835:
-                    if (C0014.m223() <= 0) {
-                        C0017.m696();
-                        iM643 = C0013.m152("ۢۦۢ");
-                        arrayList2 = null;
-                    } else {
-                        str = "ۧ۠ۤ";
-                        arrayList2 = null;
-                        iM643 = C0017.m657(str);
-                    }
-                    break;
-                case 1747936:
-                    return arrayList2;
-                case 1749790:
-                    if (C0013.f2 >= 0) {
-                        C0017.m696();
-                        iM643 = C0016.m643("ۣ۠۠");
-                    } else {
-                        iM643 = C0013.m152("۠ۥ۠");
-                    }
-                    break;
-                case 1750720:
-                    if (C0014.m223() <= 0) {
-                        iM643 = C0014.m221("ۢۦۢ");
-                    } else if (C0013.m114() <= 0) {
-                        C0014.f3 = 67;
-                        str3 = "ۥۡۥ";
-                        iM643 = C0016.m643(str3);
-                    } else {
-                        iM643 = (C0015.f6 - C0017.f10) + 1757215;
-                    }
-                    break;
-                case 1752521:
-                case 1755337:
-                    if (C0013.m114() <= 0) {
-                        C0016.m649();
-                        str = "۠ۦ۟";
-                        iM643 = C0017.m657(str);
-                    } else {
-                        iM643 = (C0013.f2 / C0014.f3) + 1747936;
-                    }
-                    break;
-                case 1754411:
-                    iM643 = C0015.f6 >= 0 ? C0015.m552("۠ۨۨ") : C0014.m221("ۨ۟۠");
-                    break;
-                case 1754501:
-                    if (C0015.f6 >= 0) {
-                        C0013.f2 = 85;
-                        str2 = "۠ۡ۠";
-                    } else {
-                        str2 = "ۣۥۢ";
-                    }
-                    iM643 = C0014.m221(str2);
-                    break;
-                case 1755619:
-                    arrayList = O_0060.f3306O_0003;
-                    if (C0013.m114() > 0) {
-                        str3 = "ۦ۟";
-                        iM643 = C0016.m643(str3);
-                    } else {
-                        iM643 = C0013.m152("۠ۥ۠");
-                    }
-                    break;
-                default:
-                    return arrayList2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return O_0060.f3306O_0003;
     }
 
     /* JADX WARN: Code duplicated, block: B:47:0x00a0 A[SYNTHETIC] */
