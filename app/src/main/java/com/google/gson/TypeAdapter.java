@@ -13,7 +13,7 @@ import java.io.Writer;
 
 /* JADX INFO: loaded from: classes2.dex */
 public abstract class TypeAdapter<T> {
-    public final T fromJson(Reader reader) {
+    public final T fromJson(Reader reader) throws IOException {
         return read(new JsonReader(reader));
     }
 
@@ -47,9 +47,9 @@ public abstract class TypeAdapter<T> {
         };
     }
 
-    public abstract T read(JsonReader jsonReader);
+    public abstract T read(JsonReader jsonReader) throws IOException;
 
-    public final void toJson(Writer writer, T t) {
+    public final void toJson(Writer writer, T t) throws IOException {
         write(new JsonWriter(writer), t);
     }
 
@@ -63,7 +63,7 @@ public abstract class TypeAdapter<T> {
         }
     }
 
-    public abstract void write(JsonWriter jsonWriter, T t);
+    public abstract void write(JsonWriter jsonWriter, T t) throws IOException;
 
     public final T fromJson(String str) {
         return fromJson(new StringReader(str));

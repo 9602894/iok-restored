@@ -187,13 +187,13 @@ public class ArrayMap<K, V> extends SimpleArrayMap<K, V> implements Map<K, V> {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.collection.SimpleArrayMap, java.util.Map
     public boolean containsKey(@Nullable Object obj) {
-        return (K) (super.containsKey(obj));
+        return super.containsKey(obj);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     @Override // androidx.collection.SimpleArrayMap, java.util.Map
     public boolean containsValue(@Nullable Object obj) {
-        return (V) (super.containsValue(obj));
+        return super.containsValue(obj);
     }
 
     @Override // java.util.Map

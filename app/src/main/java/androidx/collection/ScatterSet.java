@@ -42,7 +42,7 @@ public abstract class ScatterSet<E> {
 
         @Override // java.util.Set, java.util.Collection
         public boolean contains(Object obj) {
-            return (E) (ScatterSet.this.contains(obj));
+            return ScatterSet.this.contains(obj);
         }
 
         @Override // java.util.Set, java.util.Collection

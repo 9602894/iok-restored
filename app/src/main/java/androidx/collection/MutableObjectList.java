@@ -112,7 +112,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
 
         @Override // java.util.List, java.util.Collection
         public boolean contains(Object obj) {
-            return (T) (this.objectList.contains(obj));
+            return this.objectList.contains(obj);
         }
 
         @Override // java.util.List, java.util.Collection
@@ -133,7 +133,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
 
         @Override // java.util.List
         public int indexOf(Object obj) {
-            return (T) (this.objectList.indexOf(obj));
+            return this.objectList.indexOf(obj);
         }
 
         @Override // java.util.List, java.util.Collection
@@ -148,7 +148,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
 
         @Override // java.util.List
         public int lastIndexOf(Object obj) {
-            return (T) (this.objectList.lastIndexOf(obj));
+            return this.objectList.lastIndexOf(obj);
         }
 
         @Override // java.util.List
@@ -210,7 +210,7 @@ public final class MutableObjectList<E> extends ObjectList<E> {
 
         @Override // java.util.List, java.util.Collection
         public boolean remove(Object obj) {
-            return (T) (this.objectList.remove(obj));
+            return this.objectList.remove(obj);
         }
 
         @Override // java.util.List, java.util.Collection

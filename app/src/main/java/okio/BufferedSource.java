@@ -1,5 +1,7 @@
 package okio;
 
+import java.io.IOException;
+
 import java.io.InputStream;
 import java.nio.channels.ReadableByteChannel;
 import java.nio.charset.Charset;
@@ -7,88 +9,88 @@ import javax.annotation.Nullable;
 
 /* JADX INFO: loaded from: classes2.dex */
 public interface BufferedSource extends Source, ReadableByteChannel {
-    Buffer buffer();
+    Buffer buffer() throws IOException;
 
-    boolean exhausted();
+    boolean exhausted() throws IOException;
 
-    long indexOf(byte b);
+    long indexOf(byte b) throws IOException;
 
-    long indexOf(byte b, long j);
+    long indexOf(byte b, long j) throws IOException;
 
-    long indexOf(byte b, long j, long j2);
+    long indexOf(byte b, long j, long j2) throws IOException;
 
-    long indexOf(ByteString byteString);
+    long indexOf(ByteString byteString) throws IOException;
 
-    long indexOf(ByteString byteString, long j);
+    long indexOf(ByteString byteString, long j) throws IOException;
 
-    long indexOfElement(ByteString byteString);
+    long indexOfElement(ByteString byteString) throws IOException;
 
-    long indexOfElement(ByteString byteString, long j);
+    long indexOfElement(ByteString byteString, long j) throws IOException;
 
-    InputStream inputStream();
+    InputStream inputStream() throws IOException;
 
-    boolean rangeEquals(long j, ByteString byteString);
+    boolean rangeEquals(long j, ByteString byteString) throws IOException;
 
-    boolean rangeEquals(long j, ByteString byteString, int i, int i2);
+    boolean rangeEquals(long j, ByteString byteString, int i, int i2) throws IOException;
 
-    int read(byte[] bArr);
+    int read(byte[] bArr) throws IOException;
 
-    int read(byte[] bArr, int i, int i2);
+    int read(byte[] bArr, int i, int i2) throws IOException;
 
-    long readAll(Sink sink);
+    long readAll(Sink sink) throws IOException;
 
-    byte readByte();
+    byte readByte() throws IOException;
 
-    byte[] readByteArray();
+    byte[] readByteArray() throws IOException;
 
-    byte[] readByteArray(long j);
+    byte[] readByteArray(long j) throws IOException;
 
-    ByteString readByteString();
+    ByteString readByteString() throws IOException;
 
-    ByteString readByteString(long j);
+    ByteString readByteString(long j) throws IOException;
 
-    long readDecimalLong();
+    long readDecimalLong() throws IOException;
 
-    void readFully(Buffer buffer, long j);
+    void readFully(Buffer buffer, long j) throws IOException;
 
-    void readFully(byte[] bArr);
+    void readFully(byte[] bArr) throws IOException;
 
-    long readHexadecimalUnsignedLong();
+    long readHexadecimalUnsignedLong() throws IOException;
 
-    int readInt();
+    int readInt() throws IOException;
 
-    int readIntLe();
+    int readIntLe() throws IOException;
 
-    long readLong();
+    long readLong() throws IOException;
 
-    long readLongLe();
+    long readLongLe() throws IOException;
 
-    short readShort();
+    short readShort() throws IOException;
 
-    short readShortLe();
+    short readShortLe() throws IOException;
 
-    String readString(long j, Charset charset);
+    String readString(long j, Charset charset) throws IOException;
 
-    String readString(Charset charset);
+    String readString(Charset charset) throws IOException;
 
-    String readUtf8();
+    String readUtf8() throws IOException;
 
-    String readUtf8(long j);
+    String readUtf8(long j) throws IOException;
 
-    int readUtf8CodePoint();
+    int readUtf8CodePoint() throws IOException;
 
     @Nullable
-    String readUtf8Line();
+    String readUtf8Line() throws IOException;
 
-    String readUtf8LineStrict();
+    String readUtf8LineStrict() throws IOException;
 
-    String readUtf8LineStrict(long j);
+    String readUtf8LineStrict(long j) throws IOException;
 
-    boolean request(long j);
+    boolean request(long j) throws IOException;
 
-    void require(long j);
+    void require(long j) throws IOException;
 
-    int select(Options options);
+    int select(Options options) throws IOException;
 
-    void skip(long j);
+    void skip(long j) throws IOException;
 }

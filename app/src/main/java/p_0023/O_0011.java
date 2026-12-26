@@ -1532,7 +1532,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields3 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields3.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -2450,7 +2450,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields4 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields4.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -3368,7 +3368,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields5 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields5.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -4286,7 +4286,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields6 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields6.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -5204,7 +5204,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields7 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields7.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -6122,7 +6122,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields8 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields8.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -7040,7 +7040,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields9 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields9.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -7958,7 +7958,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields10 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields10.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -8876,7 +8876,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields11 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields11.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -9794,7 +9794,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields12 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields12.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -10712,7 +10712,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields13 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields13.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -11630,7 +11630,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields14 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields14.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -12548,7 +12548,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields15 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields15.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -13466,7 +13466,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields16 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields16.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -14384,7 +14384,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields17 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields17.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -15302,7 +15302,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields18 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields18.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -16220,7 +16220,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields19 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields19.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -17138,7 +17138,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields110 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields110.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -18056,7 +18056,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields111 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields111.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -18974,7 +18974,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields112 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields112.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -19892,7 +19892,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields113 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields113.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -20810,7 +20810,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields114 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields114.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -21728,7 +21728,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields115 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields115.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -22646,7 +22646,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields116 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields116.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -23564,7 +23564,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields117 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields117.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -24482,7 +24482,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields118 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields118.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -25400,7 +25400,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields119 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields119.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -26318,7 +26318,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields1110 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields1110.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
@@ -27236,7 +27236,7 @@ public abstract class O_0011 {
                                                 }
                                                 Map<String, List<String>> headerFields1111 = httpURLConnection.getHeaderFields();
                                                 jSONObject = new JSONObject();
-                                                for (Map.Entry<String, List<String>> entry2 : headerFields2.entrySet()) {
+                                                for (Map.Entry<String, List<String>> entry2 : headerFields1111.entrySet()) {
                                                     key = entry2.getKey();
                                                     value = entry2.getValue();
                                                     if (key != null) {
