@@ -371,6 +371,28 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
             this.f3069O_0003 = (CustomRecyclerView) viewInflate.findViewById(R.id.mFirstGroupGridView);
             this.f3070O_0006 = (CustomRecyclerView) viewInflate.findViewById(R.id.mGroupGridView);
         }
+        if (this.f3099O_0035 != null) {
+            if (this.f3071O_0005 == null) this.f3071O_0005 = (CustomRecyclerView) this.f3099O_0035.findViewById(R.id.mChannelGridView);
+            if (this.f3072O_0009 == null) this.f3072O_0009 = (CustomRecyclerView) this.f3099O_0035.findViewById(R.id.mEpgDateGridView);
+            if (this.f3073O_0008 == null) this.f3073O_0008 = (CustomRecyclerView) this.f3099O_0035.findViewById(R.id.mEpgInfoGridView);
+            if (this.f3074O_0010 == null) this.f3074O_0010 = (LinearLayout) this.f3099O_0035.findViewById(R.id.mDivLeft);
+            if (this.f3075O_0007 == null) this.f3075O_0007 = (LinearLayout) this.f3099O_0035.findViewById(R.id.mDivRight);
+            if (this.f3076O_0012 == null) this.f3076O_0012 = (LinearLayout) this.f3099O_0035.findViewById(R.id.mGroupEpgLayout);
+            if (this.f3077O_0014 == null) this.f3077O_0014 = (LinearLayout) this.f3099O_0035.findViewById(R.id.mShortcutsMenuLayout);
+            if (this.f3078O_0013 == null) this.f3078O_0013 = (LinearLayout) this.f3099O_0035.findViewById(R.id.mShortcutsMenuHeight);
+            if (this.f3079O_0004 == null) this.f3079O_0004 = (LinearLayout) this.f3099O_0035.findViewById(R.id.mLargeChannelGroupLeftLayout);
+            if (this.f3080O_0011 == null) this.f3080O_0011 = (LinearLayout) this.f3099O_0035.findViewById(R.id.mChannelGroupLeftLayout);
+            if (this.f3081O_0015 == null) this.f3081O_0015 = (LinearLayout) this.f3099O_0035.findViewById(R.id.mChannelLayout);
+            if (this.f3082O_0016 == null) this.f3082O_0016 = (LinearLayout) this.f3099O_0035.findViewById(R.id.mGroupEPGtext);
+            if (this.f3083O_0017 == null) this.f3083O_0017 = (LinearLayout) this.f3099O_0035.findViewById(R.id.mEmptyChannelLayout);
+            if (this.f3084O_0022 == null) this.f3084O_0022 = (LinearLayout) this.f3099O_0035.findViewById(R.id.mPasswordLayout);
+            if (this.f3085O_0018 == null) this.f3085O_0018 = (LinearLayout) this.f3099O_0035.findViewById(R.id.mDescChannelLayout);
+            if (this.f3086O_0021 == null) this.f3086O_0021 = (TextView) this.f3099O_0035.findViewById(R.id.mDescText);
+            if (this.f3087O_0019 == null) this.f3087O_0019 = (TextView) this.f3099O_0035.findViewById(R.id.epgText);
+            if (this.f3088O_0020 == null) this.f3088O_0020 = (TextView) this.f3099O_0035.findViewById(R.id.epgTime);
+            if (this.O_0040 == null) this.O_0040 = (EditText) this.f3099O_0035.findViewById(R.id.mPasswordEdit);
+            if (this.f3091O_0026 == null) this.f3091O_0026 = (TextView) this.f3099O_0035.findViewById(R.id.passwordOkButton);
+        }
         if (this.O_0029 == null) {
             p_0037.O_0017 o_0017 = new p_0037.O_0017();
             o_0017.setHasStableIds(true);
