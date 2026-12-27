@@ -2192,7 +2192,16 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
         String str35 = null;
         Iterator it = null;
         String str36 = null;
+        int __smGuard = 0;
         while (true) {
+            if (++__smGuard > 5000000) {
+                return;
+            }
+            if (__smGuard % 200000 == 0) {
+                // Flattened state machine may spin; yield CPU so the
+                // main thread is not starved into an input ANR.
+                try { Thread.sleep(20L); } catch (InterruptedException __e) { }
+            }
             switch (iM643) {
                 case 56288:
                     C0017.m721(file4);
