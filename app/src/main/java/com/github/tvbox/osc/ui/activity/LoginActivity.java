@@ -1541,13 +1541,7 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
         String strM592 = null;
         p_0080.O_0010 o_0010 = null;
         String str25 = null;
-        int __smDbg = 0;
         while (true) {
-            if (__smDbg < 300) { __smDbg++;
-                Log.e("SMDBG", "init #" + __smDbg + " state=" + iM152
-                        + " f2=" + C0013.f2 + " f3=" + C0014.f3 + " f6=" + C0015.f6
-                        + " f9=" + C0016.f9 + " f10=" + C0017.f10);
-            }
             switch (iM152) {
                 case 56320:
                     if (C0017.f10 <= 0) {
@@ -1961,7 +1955,12 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
                         o_00102.f2103O_0002 = new MutableLiveData();
                         o_0010 = o_00102;
                         iM152 = (C0015.f6 + C0013.f2) ^ (-1748783);
-                    } else if ((C0015.f6 ^ (C0014.f3 + 9629)) >= 0) {
+                    } else {
+                        // Holder already exists (activity recreated, e.g.
+                        // rotation): skip creation/assignment and go
+                        // straight to observing it. The decompiled empty
+                        // else-if spun here forever (ANR on recreate).
+                        iM152 = 1754626;
                     }
                     break;
                 case 1753445:
