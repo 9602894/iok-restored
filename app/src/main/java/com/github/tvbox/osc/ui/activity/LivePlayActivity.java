@@ -12043,7 +12043,11 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         LinearLayout linearLayout = null;
         int iM643 = C0016.m643("ۦۣ۠");
         int i2 = 0;
+        int __smGuard = 0;
         while (true) {
+            if (++__smGuard > 200000) {
+                return super.dispatchKeyEvent(keyEvent);
+            }
             switch (iM643) {
                 case 56319:
                     if (C0016.f9 + (C0013.f2 * 5374) >= 0) {
