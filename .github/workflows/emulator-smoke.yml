@@ -11,10 +11,12 @@ name: Emulator Smoke Test
 #  - smoke-x86-java: builds a native-lib-free variant (-PsmokeX86)
 #    and runs it on a fast KVM x86_64 emulator. This validates the
 #    Java startup path (the state-machine flash-crash fix).
-#  - smoke-arm64: builds the real arm64 APK and runs it on an
-#    arm64-v8a emulator image (full CPU emulation on the x86
-#    runner, hence slow and a long timeout). This validates the
-#    exact shipped APK including native libs.
+#  - smoke-arm64: builds the real arm64 APK and runs it on a
+#    google_apis_playstore x86_64 image, which ships an ARM
+#    translation layer. (Full arm64 emulation on the x86 runner
+#    never finished booting: run 52033683179 timed out after
+#    45 minutes waiting for sys.boot_completed.) This validates
+#    the exact shipped APK including native libs, via translation.
 
 on:
   push:
@@ -85,7 +87,7 @@ jobs:
 
   smoke-arm64:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -105,17 +107,23 @@ jobs:
       - name: Build debug APK (real arm64 APK)
         run: ./gradlew assembleDebug --stacktrace
 
-      - name: Run emulator smoke test (arm64-v8a, full emulation)
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run emulator smoke test (arm64 APK via ARM translation)
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
-          target: google_apis
-          arch: arm64-v8a
+          api-level: 33
+          target: google_apis_playstore
+          arch: x86_64
+          profile: pixel_6
           force-avd-creation: false
-          emulator-boot-timeout: 2700
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -memory 2048
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           disable-animations: true
-          script: SMOKE_WAIT=180 bash ci/smoke.sh
+          script: SMOKE_WAIT=120 bash ci/smoke.sh
 
       - name: Upload smoke logs (arm64)
         if: always()
