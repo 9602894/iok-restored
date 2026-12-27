@@ -350,6 +350,63 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
     /* JADX WARN: Code duplicated, block: B:264:0x043a A[SYNTHETIC] */
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x001d. Please report as an issue. */
     public O_0015(LivePlayActivity livePlayActivity) {
+        __ctorImpl(livePlayActivity);
+        __ensureEssential(livePlayActivity);
+    }
+
+    // The flattened constructor state machine can exit early (default
+    // return) when opaque-predicate globals have changed, leaving
+    // adapters/views null and crashing LivePlayActivity. Fill in the
+    // essential fields the constructor was supposed to set.
+    private void __ensureEssential(LivePlayActivity livePlayActivity) {
+        if (this.f3067O_0001 == null) {
+            this.f3067O_0001 = livePlayActivity;
+        }
+        if (this.f3099O_0035 == null) {
+            View viewInflate = LayoutInflater.from(livePlayActivity)
+                    .inflate(R.layout.dialog_channel_group, (ViewGroup) null);
+            this.f3099O_0035 = viewInflate;
+            this.f3102O_0061 = (LinearLayout) viewInflate.findViewById(R.id.mPoPuLayout);
+            this.f3068O_0002 = (CustomRecyclerView) viewInflate.findViewById(R.id.mShortcutsMenuGridView);
+            this.f3069O_0003 = (CustomRecyclerView) viewInflate.findViewById(R.id.mFirstGroupGridView);
+            this.f3070O_0006 = (CustomRecyclerView) viewInflate.findViewById(R.id.mGroupGridView);
+        }
+        if (this.O_0029 == null) {
+            p_0037.O_0017 o_0017 = new p_0037.O_0017();
+            o_0017.setHasStableIds(true);
+            this.O_0029 = o_0017;
+            if (this.f3069O_0003 != null) {
+                this.f3069O_0003.setAdapter(o_0017);
+            }
+        }
+        if (this.f3093O_0030 == null) {
+            p_0037.O_0021 o_0021 = new p_0037.O_0021();
+            o_0021.f1135O_0001 = new ArrayList();
+            o_0021.setHasStableIds(true);
+            this.f3093O_0030 = o_0021;
+        }
+        if (this.f3092O_0028 == null) {
+            this.f3092O_0028 = new O_0113();
+        }
+        if (this.f3094O_0038 == null) {
+            this.f3094O_0038 = new p_0037.O_0025();
+        }
+        if (this.f3095O_0041 == null) {
+            this.f3095O_0041 = new p_0037.O_0030();
+        }
+        if (this.f3096O_0055 == null) {
+            this.f3096O_0055 = new p_0037.O_0026();
+        }
+        if (this.f3098O_0032 == null) {
+            this.f3098O_0032 = new Handler();
+        }
+        if (this.f3103O_0083 == null) {
+            this.f3103O_0083 = (p_0023.O_0006) new ViewModelProvider(livePlayActivity)
+                    .get(p_0023.O_0006.class);
+        }
+    }
+
+    private void __ctorImpl(LivePlayActivity livePlayActivity) {
         String str;
         String str2;
         String str3;
