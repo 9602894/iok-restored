@@ -1705,220 +1705,57 @@ public final class O_0018 {
     }
 
     public final int O_0002() {
-        String str;
-        int i = 0;
-        int iM657 = C0017.m657("ۣۢ");
-        while (true) {
-            switch (iM657) {
-                case 56385:
-                    i = this.f1448O_0010;
-                    if (C0014.f3 - (C0016.f9 ^ 3452) >= 0) {
-                        C0017.m696();
-                    }
-                    iM657 = C0017.m657("ۤۢۦ");
-                    break;
-                case 1747901:
-                    if (C0013.m114() <= 0) {
-                        C0014.m223();
-                        str = "ۦۥ۟";
-                    } else {
-                        str = "ۣۢ";
-                    }
-                    iM657 = C0013.m152(str);
-                    break;
-                case 1751592:
-                    return ((Integer) Hawk.get("安全DNS", Integer.valueOf(i))).intValue();
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Integer) Hawk.get("安全DNS", Integer.valueOf(this.f1448O_0010))).intValue();
     }
 
     public final int O_0003() {
-        String str = null;
-        int i = 0;
-        int iM552 = C0015.m552("ۢۢۦ");
-        while (true) {
-            switch (iM552) {
-                case 1747872:
-                    if (C0013.f2 < 0) {
-                        str = "ۢۢۦ";
-                    } else {
-                        C0014.f3 = 44;
-                        str = "۠۠ۨ";
-                    }
-                    break;
-                case 1749670:
-                    i = this.f1450O_0012;
-                    if (C0014.m223() > 0) {
-                        str = "ۣۤۥ";
-                    } else {
-                        C0016.f9 = 68;
-                        iM552 = C0015.m552("۠ۦۦ");
-                    }
-                    break;
-                case 1750692:
-                    return ((Integer) Hawk.get("EPG缓存设置", Integer.valueOf(i))).intValue();
-                default:
-                    continue;
-            }
-            iM552 = C0015.m552(str);
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Integer) Hawk.get("EPG缓存设置", Integer.valueOf(this.f1450O_0012))).intValue();
     }
 
     public final int O_0006() {
-        int i = 0;
-        int iM221 = C0014.m221("ۦۨۢ");
-        while (true) {
-            switch (iM221) {
-                case 1747806:
-                    return ((Integer) Hawk.get("EPG展示", Integer.valueOf(i))).intValue();
-                case 1750816:
-                    iM221 = (C0017.f10 ^ C0015.f6) + 1753748;
-                    break;
-                case 1753696:
-                    i = this.f1455O_0015;
-                    iM221 = C0014.f3 > 0 ? C0016.m643("۠ۤۢ") : C0015.m552("ۣۨۥ");
-                    break;
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Integer) Hawk.get("EPG展示", Integer.valueOf(this.f1455O_0015))).intValue();
     }
 
     public final int O_0005() {
-        int i = 0;
-        int iM657 = C0017.m657("ۣ۠ۥ");
-        while (true) {
-            switch (iM657) {
-                case 1747649:
-                    return ((Integer) Hawk.get("本地分组", Integer.valueOf(i))).intValue();
-                case 1750568:
-                    i = this.f1457O_0017;
-                    if ((C0014.f3 ^ (C0013.f2 * (-9066))) > 0) {
-                        iM657 = (C0013.f2 | C0014.f3) ^ (-1747786);
-                    } else {
-                        C0014.m223();
-                        iM657 = C0013.m152("ۦۡۡ");
-                    }
-                    break;
-                case 1753478:
-                    iM657 = C0013.f2 - (C0016.f9 / 8837) < 0 ? (C0016.f9 | C0017.f10) + 1749609 : C0014.m221("۠ۢ");
-                    break;
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Integer) Hawk.get("本地分组", Integer.valueOf(this.f1457O_0017))).intValue();
     }
 
     public final int O_0008() {
-        String str;
-        int i = 0;
-        int iM152 = C0013.m152("ۨۡ۠");
-        while (true) {
-            switch (iM152) {
-                case 1747896:
-                    return ((Integer) Hawk.get("列表宽度", Integer.valueOf(i))).intValue();
-                case 1752519:
-                    if (C0013.f2 - (C0016.f9 % (-1533)) < 0) {
-                        str = "ۨۡ۠";
-                    } else {
-                        C0014.f3 = 89;
-                        str = "ۤۡ";
-                    }
-                    break;
-                case 1755399:
-                    i = this.f1461O_0019;
-                    str = "۠ۧ۟";
-                    break;
-                default:
-                    continue;
-            }
-            iM152 = C0013.m152(str);
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Integer) Hawk.get("列表宽度", Integer.valueOf(this.f1461O_0019))).intValue();
     }
 
     public final int O_0010() {
-        int i = 0;
-        int iM152 = C0013.m152("ۥ۟۟");
-        while (true) {
-            switch (iM152) {
-                case 1747840:
-                    iM152 = (C0014.f3 ^ C0014.f3) ^ 1752453;
-                    break;
-                case 1749826:
-                    return ((Integer) Hawk.get("超时换源", Integer.valueOf(i))).intValue();
-                case 1752453:
-                    i = this.f1444O_0006;
-                    if (C0017.f10 <= 0) {
-                        C0014.f3 = 27;
-                    }
-                    iM152 = C0015.m552("ۢۧۧ");
-                    break;
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Integer) Hawk.get("超时换源", Integer.valueOf(this.f1444O_0006))).intValue();
     }
 
     public final int O_0007() {
-        int i = 0;
-        int iM221 = C0014.m221("ۥۤ۠");
-        while (true) {
-            switch (iM221) {
-                case 1752522:
-                    return ((Integer) Hawk.get("导航栏模式", Integer.valueOf(i))).intValue();
-                case 1752609:
-                    i = this.f1454O_0011;
-                    iM221 = (C0017.f10 / C0013.f2) + 1752524;
-                    break;
-                case 1752732:
-                    iM221 = C0014.m221("ۥۤ۠");
-                    break;
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Integer) Hawk.get("导航栏模式", Integer.valueOf(this.f1454O_0011))).intValue();
     }
 
     public final int O_0012() {
-        String str = null;
-        int i = 0;
-        int iM643 = C0016.m643("ۦۧۧ");
-        while (true) {
-            switch (iM643) {
-                case 1750659:
-                    if (C0014.f3 > 0) {
-                        str = "ۦۧۧ";
-                    } else {
-                        C0016.f9 = 97;
-                        str = "ۨۤۨ";
-                    }
-                    break;
-                case 1750782:
-                    return ((Integer) Hawk.get("回放方式", Integer.valueOf(i))).intValue();
-                case 1753670:
-                    i = this.f1447O_0008;
-                    if (C0013.f2 / (C0013.f2 + 942) == 0) {
-                        str = "ۣۧۢ";
-                    } else {
-                        C0015.f6 = 11;
-                        iM643 = C0016.m643("ۦۧۧ");
-                    }
-                    break;
-                default:
-                    continue;
-            }
-            iM643 = C0015.m552(str);
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Integer) Hawk.get("回放方式", Integer.valueOf(this.f1447O_0008))).intValue();
     }
 
     public final int O_0014() {
-        int i = 0;
-        int iM152 = C0013.m152("ۣ۟ۢ");
-        while (true) {
-            switch (iM152) {
-                case 1746814:
-                    i = this.f1449O_0007;
-                    iM152 = C0013.f2 < 0 ? (C0017.f10 - C0014.f3) + 1749350 : C0017.m657("۠ۤۦ");
-                    break;
-                case 1747810:
-                    iM152 = C0016.m643("ۣ۟ۢ");
-                    break;
-                case 1749608:
-                    return ((Integer) Hawk.get("断线重连", Integer.valueOf(i))).intValue();
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Integer) Hawk.get("断线重连", Integer.valueOf(this.f1449O_0007))).intValue();
     }
 
     public final int O_0013() {
@@ -2035,22 +1872,9 @@ public final class O_0018 {
     }
 
     public final int O_0015() {
-        int iM552 = C0015.m552("ۤۤۦ");
-        int i = 0;
-        while (true) {
-            switch (iM552) {
-                case 1748647:
-                    return ((Integer) Hawk.get("XML时区", Integer.valueOf(i))).intValue();
-                case 1751654:
-                    int i2 = this.f1459O_0018;
-                    iM552 = 1747742 + (C0014.f3 ^ C0016.f9);
-                    i = i2;
-                    break;
-                case 1752739:
-                    iM552 = C0016.m643(C0015.f6 % (C0016.f9 ^ (-3778)) >= 0 ? "ۤۧ۠" : "ۤۤۦ");
-                    break;
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Integer) Hawk.get("XML时区", Integer.valueOf(this.f1459O_0018))).intValue();
     }
 
     /* JADX WARN: Code duplicated, block: B:61:0x00ff A[SYNTHETIC] */
@@ -2164,95 +1988,27 @@ public final class O_0018 {
     }
 
     public final boolean O_0017() {
-        boolean z = false;
-        int iM152 = C0013.m152("ۧ۠۟");
-        while (true) {
-            switch (iM152) {
-                case 1753607:
-                    if (C0014.f3 > 0) {
-                        iM152 = (C0013.f2 / C0014.f3) + 1754406;
-                    } else {
-                        C0015.f6 = 41;
-                        iM152 = C0014.m221("ۡ۠");
-                    }
-                    break;
-                case 1754406:
-                    z = this.f1489O_0063;
-                    iM152 = C0016.f9 + C0016.f9 + 1754576;
-                    break;
-                case 1755460:
-                    return ((Boolean) Hawk.get("底部DESC", Boolean.valueOf(z))).booleanValue();
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("底部DESC", Boolean.valueOf(this.f1489O_0063))).booleanValue();
     }
 
     public final boolean O_0022() {
-        boolean z = false;
-        int iM657 = C0017.m657("۟ۥۨ");
-        while (true) {
-            switch (iM657) {
-                case 1746882:
-                    z = this.f1470O_0055;
-                    if (C0015.f6 >= 0) {
-                        C0016.m649();
-                    }
-                    iM657 = C0015.m552("ۣۧ۠");
-                    break;
-                case 1750780:
-                    return ((Boolean) Hawk.get("关闭EPG", Boolean.valueOf(z))).booleanValue();
-                case 1752485:
-                    if (C0013.f2 < 0) {
-                        iM657 = (C0016.f9 + C0014.f3) ^ 1745967;
-                    } else {
-                        C0013.f2 = 33;
-                        iM657 = C0013.m152("ۡۢۡ");
-                    }
-                    break;
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("关闭EPG", Boolean.valueOf(this.f1470O_0055))).booleanValue();
     }
 
     public final boolean O_0018() {
-        int iM643 = C0016.m643("ۡۢ۟");
-        boolean z = false;
-        while (true) {
-            switch (iM643) {
-                case 1747781:
-                    iM643 = C0013.m152(C0013.m114() <= 0 ? "ۡ۟ۨ" : "ۡۢ۟");
-                    break;
-                case 1748702:
-                    boolean z2 = this.f1493O_0060;
-                    if (C0015.f6 + (C0014.f3 % (-339)) < 0) {
-                        iM643 = 1756161 + (C0015.f6 - C0017.f10);
-                        z = z2;
-                    } else {
-                        C0017.f10 = 62;
-                        iM643 = C0017.m657("ۣ۠ۨ");
-                        z = z2;
-                    }
-                    break;
-                case 1754565:
-                    return ((Boolean) Hawk.get("逐行扫描", Boolean.valueOf(z))).booleanValue();
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("逐行扫描", Boolean.valueOf(this.f1493O_0060))).booleanValue();
     }
 
     public final boolean O_0021() {
-        boolean z = false;
-        int iM552 = C0015.m552("ۧۡۦ");
-        while (true) {
-            switch (iM552) {
-                case 1750695:
-                    iM552 = C0015.f6 / (C0016.f9 * (-7713)) == 0 ? (C0015.f6 * C0015.f6) ^ 1306493 : C0017.m657("ۧۤ");
-                    break;
-                case 1754414:
-                    return ((Boolean) Hawk.get("列表DESC", Boolean.valueOf(z))).booleanValue();
-                case 1754444:
-                    z = this.f1488O_0076;
-                    iM552 = C0017.f10 * (C0016.f9 * (-8371)) > 0 ? (C0013.f2 ^ C0013.f2) ^ 1754414 : C0016.m643("ۣۤۨ");
-                    break;
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("列表DESC", Boolean.valueOf(this.f1488O_0076))).booleanValue();
     }
 
     /* JADX WARN: Code duplicated, block: B:65:0x00a4 A[SYNTHETIC] */
@@ -2364,97 +2120,27 @@ public final class O_0018 {
     }
 
     public final boolean O_0020() {
-        String str;
-        int iM221 = C0014.m221("ۥۤۥ");
-        boolean z = false;
-        while (true) {
-            switch (iM221) {
-                case 1748827:
-                    return ((Boolean) Hawk.get("关闭收藏", Boolean.valueOf(z))).booleanValue();
-                case 1752614:
-                    boolean z2 = this.f1471O_0043;
-                    iM221 = 1749221 + (C0013.f2 % C0015.f6);
-                    z = z2;
-                    break;
-                case 1754409:
-                    if (C0015.f6 + (C0015.f6 / 632) >= 0) {
-                        C0015.m553();
-                        str = "ۣ۠۠";
-                    } else {
-                        str = "ۥۤۥ";
-                    }
-                    iM221 = C0016.m643(str);
-                    break;
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("关闭收藏", Boolean.valueOf(this.f1471O_0043))).booleanValue();
     }
 
     public final boolean O_0025() {
-        boolean z = false;
-        int iM221 = C0014.m221("ۡۤ۟");
-        while (true) {
-            switch (iM221) {
-                case 56539:
-                    iM221 = (C0017.f10 * C0013.f2) + 2072238;
-                    break;
-                case 1748764:
-                    z = this.f1472O_0032;
-                    iM221 = (C0017.f10 % C0016.f9) + 1749225;
-                    break;
-                case 1749604:
-                    return ((Boolean) Hawk.get("隐藏序号", Boolean.valueOf(z))).booleanValue();
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("隐藏序号", Boolean.valueOf(this.f1472O_0032))).booleanValue();
     }
 
     public final boolean O_0031() {
-        boolean z = false;
-        int iM552 = C0015.m552("ۣ۠۟");
-        while (true) {
-            switch (iM552) {
-                case 1748767:
-                    if (C0013.m114() > 0) {
-                        iM552 = C0013.m152("ۣ۠۟");
-                    } else {
-                        C0015.f6 = 69;
-                        iM552 = C0013.m152("ۧ۟ۢ");
-                    }
-                    break;
-                case 1750562:
-                    z = this.f1482O_0084;
-                    iM552 = (C0014.f3 ^ C0015.f6) + 1752858;
-                    break;
-                case 1752548:
-                    return ((Boolean) Hawk.get("底部图标", Boolean.valueOf(z))).booleanValue();
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("底部图标", Boolean.valueOf(this.f1482O_0084))).booleanValue();
     }
 
     public final boolean O_0040() {
-        String str;
-        boolean z = false;
-        int iM643 = C0016.m643("ۥۦۦ");
-        while (true) {
-            switch (iM643) {
-                case 1748647:
-                    return ((Boolean) Hawk.get("列表图标", Boolean.valueOf(z))).booleanValue();
-                case 1748891:
-                    if (C0017.f10 > 0) {
-                        str = "ۥۦۦ";
-                    } else {
-                        C0016.m649();
-                        str = "ۡۢۥ";
-                    }
-                    break;
-                case 1752677:
-                    z = this.f1481O_0070;
-                    str = "ۡ۠ۦ";
-                    break;
-                default:
-                    continue;
-            }
-            iM643 = C0013.m152(str);
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("列表图标", Boolean.valueOf(this.f1481O_0070))).booleanValue();
     }
 
     /* JADX WARN: Code duplicated, block: B:68:0x002d A[SYNTHETIC] */
@@ -2580,171 +2266,45 @@ public final class O_0018 {
     }
 
     public final boolean O_0028() {
-        boolean z = false;
-        int iM221 = C0014.m221("۟ۨۧ");
-        while (true) {
-            switch (iM221) {
-                case 1746974:
-                    z = this.f1465O_0026;
-                    iM221 = (C0013.f2 + C0017.f10) ^ 1754179;
-                    break;
-                case 1749575:
-                    iM221 = (C0014.f3 * C0016.f9) + 1498128;
-                    break;
-                case 1754600:
-                    return ((Boolean) Hawk.get("换台反转", Boolean.valueOf(z))).booleanValue();
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("换台反转", Boolean.valueOf(this.f1465O_0026))).booleanValue();
     }
 
     public final boolean O_0029() {
-        boolean z = false;
-        int iM643 = C0016.m643("ۣۡ۟");
-        while (true) {
-            switch (iM643) {
-                case 1750593:
-                    boolean z2 = this.f1466O_0028;
-                    if (C0014.f3 / (C0015.f6 ^ 663) >= 0) {
-                        C0014.f3 = 23;
-                    }
-                    iM643 = C0014.m221("ۨۨ۠");
-                    z = z2;
-                    break;
-                case 1752672:
-                    if ((C0016.f9 ^ (C0017.f10 / (-5009))) > 0) {
-                        iM643 = (C0015.f6 % C0015.f6) ^ 1750593;
-                    } else {
-                        C0017.m696();
-                        iM643 = C0014.m221("ۣۡۨ");
-                    }
-                    break;
-                case 1755616:
-                    return ((Boolean) Hawk.get("跨选分类", Boolean.valueOf(z))).booleanValue();
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("跨选分类", Boolean.valueOf(this.f1466O_0028))).booleanValue();
     }
 
     public final boolean O_0030() {
-        boolean z = false;
-        int iM552 = C0015.m552("ۨۤۡ");
-        while (true) {
-            switch (iM552) {
-                case 1747873:
-                    return ((Boolean) Hawk.get("显示时间", Boolean.valueOf(z))).booleanValue();
-                case 1751684:
-                    iM552 = (C0017.f10 / C0014.f3) ^ 1755492;
-                    break;
-                case 1755493:
-                    z = this.f1464O_0031;
-                    iM552 = (C0014.f3 + C0015.f6) ^ (-1747827);
-                    break;
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("显示时间", Boolean.valueOf(this.f1464O_0031))).booleanValue();
     }
 
     public final boolean O_0038() {
-        boolean z = false;
-        int iM152 = C0013.m152("ۡۢۨ");
-        while (true) {
-            switch (iM152) {
-                case 1746721:
-                    return ((Boolean) Hawk.get("记忆进度", Boolean.valueOf(z))).booleanValue();
-                case 1748711:
-                    z = this.f1479O_0086;
-                    if (C0016.f9 > 0) {
-                        iM152 = (C0014.f3 / C0015.f6) + 1746721;
-                    } else {
-                        C0013.f2 = 59;
-                        iM152 = C0013.m152("ۥۣۨ");
-                    }
-                    break;
-                case 1752586:
-                    if (C0016.m649() < 0) {
-                        iM152 = (C0013.f2 ^ C0015.f6) + 1748056;
-                    } else {
-                        C0015.m553();
-                        iM152 = C0015.m552("ۧۡۤ");
-                    }
-                    break;
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("记忆进度", Boolean.valueOf(this.f1479O_0086))).booleanValue();
     }
 
     public final boolean O_0041() {
-        boolean z = false;
-        int iM657 = C0017.m657("ۤۦۢ");
-        while (true) {
-            switch (iM657) {
-                case 1746911:
-                    iM657 = (C0017.f10 - C0017.f10) + 1751712;
-                    break;
-                case 1751492:
-                    return ((Boolean) Hawk.get("记忆解码", Boolean.valueOf(z))).booleanValue();
-                case 1751712:
-                    z = this.f1474O_0053;
-                    if (C0015.f6 < 0) {
-                        iM657 = C0014.m221("ۤ۟۟");
-                    } else {
-                        C0017.f10 = 80;
-                        iM657 = C0016.m643("ۤۦۢ");
-                    }
-                    break;
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("记忆解码", Boolean.valueOf(this.f1474O_0053))).booleanValue();
     }
 
     public final boolean O_0055() {
-        boolean z = false;
-        int iM221 = C0014.m221("ۤۦۧ");
-        while (true) {
-            switch (iM221) {
-                case 1749821:
-                    if (C0016.f9 + (C0016.f9 / 1181) > 0) {
-                        iM221 = (C0015.f6 % C0014.f3) ^ (-1751671);
-                    } else {
-                        C0013.m114();
-                        iM221 = C0014.m221("۠ۦ");
-                    }
-                    break;
-                case 1751717:
-                    z = this.f1475O_0050;
-                    if (C0014.f3 - (C0015.f6 | (-6922)) <= 0) {
-                        C0014.m223();
-                    }
-                    iM221 = C0015.m552("ۨۢۦ");
-                    break;
-                case 1755436:
-                    return ((Boolean) Hawk.get("快捷菜单", Boolean.valueOf(z))).booleanValue();
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("快捷菜单", Boolean.valueOf(this.f1475O_0050))).booleanValue();
     }
 
     public final boolean O_0043() {
-        boolean z = false;
-        int iM657 = C0017.m657("ۥۧۦ");
-        while (true) {
-            switch (iM657) {
-                case 1749605:
-                    if (C0014.f3 + (C0016.f9 - 5779) < 0) {
-                        iM657 = (C0015.f6 % C0016.f9) + 1753041;
-                    } else {
-                        C0013.f2 = 45;
-                        iM657 = C0016.m643("ۧۡۤ");
-                    }
-                    break;
-                case 1752518:
-                    return ((Boolean) Hawk.get("开启时移", Boolean.valueOf(z))).booleanValue();
-                case 1752708:
-                    z = this.f1476O_0061;
-                    if (C0016.f9 / (C0016.f9 ^ (-4830)) == 0) {
-                        iM657 = (C0015.f6 * C0017.f10) + 2388793;
-                    } else {
-                        C0017.f10 = 7;
-                        iM657 = C0013.m152("ۥۧۦ");
-                    }
-                    break;
-            }
-        }
+        // Hawk config getter; decompiled state machine could spin
+        // forever when opaque-predicate globals changed.
+        return ((Boolean) Hawk.get("开启时移", Boolean.valueOf(this.f1476O_0061))).booleanValue();
     }
 
     public final void O_0053() {
