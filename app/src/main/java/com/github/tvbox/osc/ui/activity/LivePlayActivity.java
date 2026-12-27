@@ -9365,7 +9365,11 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
         int i4 = 0;
         int i5 = 0;
         int i6 = 0;
+        int __smGuard = 0;
         while (true) {
+            if (++__smGuard > 100000) {
+                return;
+            }
             switch (iM552) {
                 case 56319:
                 case 1755434:
@@ -9443,9 +9447,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1747654:
-                    if (C0017.f10 <= 0) {
-                    }
-                    break;
+                    // Decompiled empty case spun forever (input ANR).
+                    return;
                 case 1747713:
                 case 1747718:
                     if (C0015.f6 * (C0014.f3 + 9878) >= 0) {
@@ -9597,9 +9600,8 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
                     }
                     break;
                 case 1753421:
-                    if (C0016.m649() >= 0) {
-                    }
-                    break;
+                    // Decompiled empty case spun forever (input ANR).
+                    return;
                 case 1753539:
                     popupWindowM650 = C0016.m650(C0013.m142());
                     if (popupWindowM650 == null) {
