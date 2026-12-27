@@ -2003,33 +2003,12 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
     }
 
     public static ArrayList O_0013(int i, int i2) {
-        int iM221 = C0014.m221("۠۠۠");
-        while (true) {
-            switch (iM221) {
-                case 1746820:
-                    return p_0051.O_0001.O_0002().O_0005(i, i2);
-                case 1747680:
-                    if (O_0004(i, i2)) {
-                        iM221 = (C0016.f9 * C0014.f3) ^ 1641858;
-                    }
-                    break;
-                case 1750626:
-                    if (C0014.m223() <= 0) {
-                        iM221 = C0016.m643("۟ۥۢ");
-                    } else {
-                        iM221 = (C0015.f6 / C0017.f10) + 1747680;
-                        continue;
-                    }
-                    break;
-                case 1752491:
-                    break;
-                case 1753484:
-                    return new ArrayList();
-                default:
-                    continue;
-            }
-            iM221 = (C0015.f6 - C0016.f9) ^ (-1745733);
+        // Direct version; flattened state machine spun on the main
+        // thread (input ANR in LivePlayActivity).
+        if (O_0004(i, i2)) {
+            return p_0051.O_0001.O_0002().O_0005(i, i2);
         }
+        return new ArrayList();
     }
 
     /* JADX WARN: Code duplicated, block: B:154:0x004f A[SYNTHETIC] */
@@ -2038,279 +2017,28 @@ public final class O_0015 implements View.OnClickListener, View.OnKeyListener, V
     /* JADX WARN: Code duplicated, block: B:163:0x0240 A[SYNTHETIC] */
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0010. Please report as an issue. */
     public static boolean O_0004(int i, int i2) {
-        String str;
-        boolean z;
-        String str2;
-        String str3;
-        String str4 = null;
-        String str5;
-        ArrayList arrayList = null;
-        p_0033.O_0005 o_0005 = null;
-        p_0033.O_0005 o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1 = null;
-        boolean z2 = false;
-        boolean z3 = false;
-        boolean z4 = false;
-        int iM552 = C0015.m552("۠ۢۥ");
-        while (true) {
-            switch (iM552) {
-                case 56416:
-                    if (C0017.f10 + (C0017.f10 / 8624) <= 0) {
-                        C0016.f9 = 5;
-                        o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1 = null;
-                        iM552 = C0014.m221("ۤۢۡ");
-                    } else {
-                        o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1 = null;
-                        iM552 = C0015.m552("۠ۧۥ");
-                    }
-                    break;
-                case 1746688:
-                case 1749578:
-                    if (C0016.m649() >= 0) {
-                        C0017.f10 = 88;
-                        iM552 = C0016.m643("۟ۤۦ");
-                    } else {
-                        iM552 = (C0017.f10 / C0015.f6) + 1753570;
-                    }
-                    break;
-                case 1746842:
-                    return z4;
-                case 1746913:
-                    iM552 = (C0015.f6 | C0016.f9) + 1749219;
-                    break;
-                case 1747649:
-                    str = "ۦۤۧ";
-                    o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1 = o_0005;
-                    iM552 = C0017.m657(str);
-                    break;
-                case 1747747:
-                    ArrayList arrayListO_0006 = p_0051.O_0001.O_0002().O_0006(i);
-                    if (C0013.f2 - (C0017.f10 * (-9711)) <= 0) {
-                        C0013.m114();
-                        iM552 = C0016.m643("ۢ۠ۡ");
-                        arrayList = arrayListO_0006;
-                    } else {
-                        iM552 = C0014.m221("ۡ۟ۥ");
-                        arrayList = arrayListO_0006;
-                    }
-                    break;
-                case 1747778:
-                    if (o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1.f930O_0021) {
-                        str4 = "ۨۢۥ";
-                    } else if ((C0015.f6 | C0016.f9 | TbsListener.ErrorCode.NONEEDDOWNLOAD_OTHER_PROCESS_DOWNLOADING) >= 0) {
-                        C0015.f6 = 34;
-                        str4 = "۟۟";
-                    } else {
-                        iM552 = (C0015.f6 | C0016.f9) + 1749224;
-                    }
-                    iM552 = C0017.m657(str4);
-                    break;
-                case 1747902:
-                    if (o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1 != null) {
-                        if (C0016.f9 <= 0) {
-                            C0013.f2 = 53;
-                            iM552 = C0016.m643("ۡ۟ۥ");
-                        } else {
-                            iM552 = (C0016.f9 - C0013.f2) + 1751871;
-                        }
-                    } else if (C0016.m649() >= 0) {
-                        C0017.f10 = 88;
-                        iM552 = C0016.m643("۟ۤۦ");
-                    } else {
-                        iM552 = (C0017.f10 / C0015.f6) + 1753570;
-                    }
-                    break;
-                case 1747931:
-                    p_0033.O_0005 o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo2 = (p_0033.O_0005) arrayList.get(i2);
-                    if (C0014.m223() > 0) {
-                        o_0005 = o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo2;
-                        str3 = "۠۟۠";
-                        iM552 = C0016.m643(str3);
-                    } else {
-                        C0013.f2 = 21;
-                        o_0005 = o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo2;
-                        iM552 = C0013.m152("ۡۥۦ");
-                    }
-                    break;
-                case 1748615:
-                    if (i == -1) {
-                        iM552 = (C0015.f6 | C0016.f9) + 1749219;
-                    } else if ((C0013.f2 ^ (C0017.f10 - 9677)) <= 0) {
-                        iM552 = C0016.m643("ۣۣۨ");
-                    } else {
-                        z = z4;
-                        iM552 = C0014.m221("ۨ۟ۡ");
-                        z4 = z;
-                    }
-                    break;
-                case 1748678:
-                    if ((C0015.f6 | C0016.f9 | TbsListener.ErrorCode.NONEEDDOWNLOAD_OTHER_PROCESS_DOWNLOADING) >= 0) {
-                        C0015.f6 = 34;
-                        str4 = "۟۟";
-                        iM552 = C0017.m657(str4);
-                    } else {
-                        iM552 = (C0015.f6 | C0016.f9) + 1749224;
-                    }
-                    break;
-                case 1748702:
-                    if (C0015.m553() < 0) {
-                        iM552 = C0016.m643("ۣۣ");
-                    } else {
-                        C0013.m114();
-                        iM552 = C0017.m657("ۣ۠ۨ");
-                    }
-                    break;
-                case 1748707:
-                    z3 = true;
-                    str3 = "ۢ۠ۡ";
-                    iM552 = C0016.m643(str3);
-                    break;
-                case 1748801:
-                    if (!((Boolean) Hawk.get("关闭密码", Boolean.valueOf(z2))).booleanValue()) {
-                        if (C0016.f9 <= 0) {
-                            C0015.f6 = 64;
-                            str3 = "۠۟۠";
-                        } else {
-                            str3 = "ۣ۠ۥ";
-                        }
-                        iM552 = C0016.m643(str3);
-                    } else if (C0016.m649() >= 0) {
-                        C0017.f10 = 88;
-                        iM552 = C0016.m643("۟ۤۦ");
-                    } else {
-                        iM552 = (C0017.f10 / C0015.f6) + 1753570;
-                    }
-                    break;
-                case 1748802:
-                    if (arrayList.size() <= i2) {
-                        iM552 = (C0015.f6 | C0016.f9) + 1749219;
-                    } else if (C0017.f10 > 0) {
-                        iM552 = C0017.m657("ۣ۠ۨ");
-                    } else {
-                        C0017.m696();
-                        iM552 = C0015.m552("۠ۧۥ");
-                    }
-                    break;
-                case 1748827:
-                case 1751777:
-                    if (C0014.f3 <= 0) {
-                        C0013.m114();
-                        iM552 = C0016.m643("ۥۦۨ");
-                    } else {
-                        iM552 = (C0014.f3 * C0015.f6) + 2183167;
-                    }
-                    break;
-                case 1749603:
-                    if (C0013.m114() <= 0) {
-                        C0016.f9 = 16;
-                        z = z3;
-                        iM552 = C0014.m221("ۨ۟ۡ");
-                        z4 = z;
-                    } else {
-                        z4 = z3;
-                        iM552 = (C0017.f10 | C0013.f2) + 1755599;
-                    }
-                    break;
-                case 1749794:
-                    if (C0015.m553() >= 0) {
-                        C0014.f3 = 41;
-                        z4 = false;
-                        iM552 = C0016.m643("۟۟۠");
-                    } else {
-                        z4 = false;
-                        iM552 = (C0014.f3 / C0015.f6) + 1746842;
-                    }
-                    break;
-                case 1750814:
-                case 1752584:
-                    if (C0017.f10 * (C0017.f10 | 9264) <= 0) {
-                        C0017.f10 = 70;
-                        str2 = "ۡۤۥ";
-                        iM552 = C0016.m643(str2);
-                    } else {
-                        iM552 = C0014.m221("۠ۧۥ");
-                    }
-                    break;
-                case 1751587:
-                    if (C0014.m223() <= 0) {
-                        C0017.m696();
-                        str5 = "ۣ۟ۤ";
-                    } else {
-                        str5 = "۠ۢۥ";
-                    }
-                    iM552 = C0013.m152(str5);
-                    break;
-                case 1751771:
-                    boolean z5 = p_0023.O_0018.O_0004().O_0029;
-                    if (C0016.f9 <= 0) {
-                        C0017.m696();
-                        iM552 = C0017.m657("ۦۤ۟");
-                        z2 = z5;
-                    } else {
-                        iM552 = 1748801 ^ (C0013.f2 / C0014.f3);
-                        z2 = z5;
-                    }
-                    break;
-                case 1752707:
-                    if (TextUtils.isEmpty(o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1.f913O_0003)) {
-                        if (C0016.m649() >= 0) {
-                            C0017.f10 = 88;
-                            iM552 = C0016.m643("۟ۤۦ");
-                        } else {
-                            iM552 = (C0017.f10 / C0015.f6) + 1753570;
-                        }
-                    } else if (C0015.f6 >= 0) {
-                        C0016.m649();
-                        iM552 = C0013.m152("ۣ۠ۥ");
-                    } else {
-                        iM552 = (C0014.f3 * C0013.f2) + 1973593;
-                    }
-                    break;
-                case 1753569:
-                    if (C0013.m114() <= 0) {
-                        C0014.f3 = 24;
-                        iM552 = C0014.m221("ۣۨۡ");
-                    } else {
-                        str2 = "ۢۦۦ";
-                        iM552 = C0016.m643(str2);
-                    }
-                    break;
-                case 1753577:
-                    str2 = "ۣۣۨ";
-                    iM552 = C0016.m643(str2);
-                    break;
-                case 1755338:
-                    if (i2 == -1) {
-                        iM552 = (C0015.f6 | C0016.f9) + 1749219;
-                    } else if (C0013.m114() <= 0) {
-                        C0015.f6 = 28;
-                        iM552 = C0014.m221("۟ۤ۟");
-                    } else {
-                        iM552 = C0013.m152("ۡۥۦ");
-                    }
-                    break;
-                case 1755435:
-                    if (C0017.f10 > 0) {
-                        str2 = "۟۟۠";
-                        iM552 = C0016.m643(str2);
-                    } else {
-                        C0013.m114();
-                        str = "ۦۤۧ";
-                        iM552 = C0017.m657(str);
-                    }
-                    break;
-                case 1755462:
-                    if ((C0013.f2 ^ (C0017.f10 % 455)) < 0) {
-                        str4 = "ۡۦ۠";
-                        iM552 = C0017.m657(str4);
-                    } else {
-                        C0014.f3 = 26;
-                        iM552 = C0016.m643("ۣۣ");
-                    }
-                    break;
-                default:
-                    return z4;
-            }
+        // Whether the channel group at (i, i2) may be shown: valid
+        // indices and not password-locked (or password disabled/empty).
+        // Direct version; flattened state machine could spin.
+        if (i < 0 || i2 < 0) {
+            return false;
         }
+        ArrayList arrayList = p_0051.O_0001.O_0002().O_0006(i);
+        if (arrayList == null || arrayList.size() <= i2) {
+            return false;
+        }
+        p_0033.O_0005 o_0005 = (p_0033.O_0005) arrayList.get(i2);
+        if (o_0005 == null) {
+            return false;
+        }
+        if (!o_0005.f930O_0021) {
+            return true;
+        }
+        boolean z = p_0023.O_0018.O_0004().O_0029;
+        if (((Boolean) Hawk.get("关闭密码", Boolean.valueOf(z))).booleanValue()) {
+            return true;
+        }
+        return TextUtils.isEmpty(o_0005.f913O_0003);
     }
 
     /* JADX WARN: Code duplicated, block: B:27:0x005b A[SYNTHETIC] */
