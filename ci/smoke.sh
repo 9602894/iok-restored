@@ -103,6 +103,11 @@ if ! grep -q "mCurrentFocus=Window{.*$PKG" focus.txt 2>/dev/null; then
   grep -E 'mCurrentFocus|topResumedActivity' focus.txt || true
   CRASHED=1
 fi
+if grep -q "ANR in $PKG" logcat.txt 2>/dev/null; then
+  echo "SMOKE FAIL: ANR for $PKG in logcat (main thread stuck / input timeout)"
+  grep -n -E "ANR in $PKG|Input dispatching timed out" logcat.txt | head
+  CRASHED=1
+fi
 if grep -q "Application Not Responding: $PKG" focus.txt 2>/dev/null; then
   echo "SMOKE FAIL: ANR dialog for $PKG (main thread stuck)"
   CRASHED=1
