@@ -11,12 +11,14 @@ name: Emulator Smoke Test
 #  - smoke-x86-java: builds a native-lib-free variant (-PsmokeX86)
 #    and runs it on a fast KVM x86_64 emulator. This validates the
 #    Java startup path (the state-machine flash-crash fix).
-#  - smoke-arm64: builds the real arm64 APK and runs it on a
-#    google_apis_playstore x86_64 image, which ships an ARM
-#    translation layer. (Full arm64 emulation on the x86 runner
-#    never finished booting: run 52033683179 timed out after
-#    45 minutes waiting for sys.boot_completed.) This validates
-#    the exact shipped APK including native libs, via translation.
+#  - smoke-arm64: builds the real arm64 APK and tries to run it.
+#    Known environment limits (non-blocking, continue-on-error):
+#    full arm64 emulation never booted (run 52033683179, 45min
+#    boot timeout) and the google_apis_playstore x86_64 image
+#    still rejects the arm64-only APK (run 52039057731,
+#    INSTALL_FAILED_NO_MATCHING_ABIS). Native-lib startup therefore
+#    still needs a real arm64 device; the Java startup path is
+#    validated by smoke-x86-java.
 
 on:
   push:
@@ -88,6 +90,7 @@ jobs:
   smoke-arm64:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    continue-on-error: true
     steps:
       - name: Checkout
         uses: actions/checkout@v4
