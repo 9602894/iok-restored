@@ -281,114 +281,9 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۣۣ۟ۡۢ, reason: not valid java name and contains not printable characters */
     public static ReentrantLock m497(Object obj) {
-        String str;
-        ReentrantLock reentrantLock;
-        ReentrantLock reentrantLock2;
-        ReentrantLock reentrantLock3;
-        String str2;
-        String str3;
-        ReentrantLock reentrantLock4 = null;
-        ReentrantLock reentrantLock5 = null;
-        int iM552 = C0015.m552("ۣۢۧ");
-        while (true) {
-            switch (iM552) {
-                case 56506:
-                case 1755528:
-                    iM552 = (C0014.f3 ^ C0016.f9) ^ 1746999;
-                    break;
-                case 1746880:
-                    if (C0013.f2 >= 0) {
-                        C0017.f10 = 68;
-                    }
-                    reentrantLock5 = reentrantLock4;
-                    iM552 = C0016.m643("۠ۧۥ");
-                    break;
-                case 1747902:
-                    return reentrantLock5;
-                case 1749665:
-                    if ((C0016.f9 ^ (C0015.f6 / 8965)) <= 0) {
-                        C0014.m223();
-                        str = "ۣۧۢ";
-                    } else {
-                        str = "ۣۢۧ";
-                    }
-                    iM552 = C0017.m657(str);
-                    break;
-                case 1749702:
-                    if (C0013.m114() < 0) {
-                        if (C0014.f3 <= 0) {
-                            str = "ۣۧۤ";
-                            iM552 = C0017.m657(str);
-                        } else {
-                            C0015.f6 = 37;
-                            str3 = "ۦۢۡ";
-                            iM552 = C0015.m552(str3);
-                        }
-                    } else if ((C0015.f6 ^ (C0017.f10 / 2482)) < 0) {
-                        reentrantLock2 = reentrantLock5;
-                        str2 = "ۨۧۡ";
-                        reentrantLock3 = reentrantLock2;
-                        int iM221 = C0014.m221(str2);
-                        reentrantLock5 = reentrantLock3;
-                        iM552 = iM221;
-                    } else {
-                        C0015.f6 = 85;
-                        reentrantLock = reentrantLock4;
-                        reentrantLock4 = reentrantLock;
-                        iM552 = C0016.m643("۟ۥۦ");
-                    }
-                    break;
-                case 1749732:
-                    if (C0014.f3 <= 0) {
-                        str = "ۣۧۤ";
-                        iM552 = C0017.m657(str);
-                    } else {
-                        C0015.f6 = 37;
-                        str3 = "ۦۢۡ";
-                        iM552 = C0015.m552(str3);
-                    }
-                    break;
-                case 1751778:
-                    if (C0017.f10 - (C0015.f6 + 8587) >= 0) {
-                        C0016.m649();
-                        reentrantLock2 = null;
-                        str2 = "ۨۧۡ";
-                        reentrantLock3 = reentrantLock2;
-                    } else {
-                        str2 = "ۧۤۤ";
-                        reentrantLock3 = null;
-                    }
-                    int iM222 = C0014.m221(str2);
-                    reentrantLock5 = reentrantLock3;
-                    iM552 = iM222;
-                    break;
-                case 1754504:
-                    str3 = "ۤۨۦ";
-                    iM552 = C0015.m552(str3);
-                    break;
-                case 1754535:
-                    if (C0017.f10 * C0015.f6 * 3038 >= 0) {
-                        C0016.f9 = 76;
-                        iM552 = C0017.m657("ۤۨۦ");
-                    } else {
-                        iM552 = (C0016.f9 ^ C0014.f3) + 55601;
-                    }
-                    break;
-                case 1755586:
-                    reentrantLock = ((O_0008) obj).f1381O_0001;
-                    if (C0016.m649() >= 0) {
-                        C0017.f10 = 41;
-                        reentrantLock4 = reentrantLock;
-                        iM552 = C0015.m552("ۧۤۤ");
-                    } else {
-                        reentrantLock4 = reentrantLock;
-                        iM552 = C0016.m643("۟ۥۦ");
-                    }
-                    break;
-                default:
-                    return reentrantLock5;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0008) obj).f1381O_0001;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
@@ -414,105 +309,9 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۣ۟ۦۧۦ, reason: not valid java name and contains not printable characters */
     public static Context m500(Object obj) {
-        String str;
-        Context context;
-        String str2;
-        int iM552 = C0015.m552("ۣۤۧ");
-        Context context2 = null;
-        Context context3 = null;
-        while (true) {
-            switch (iM552) {
-                case 1746689:
-                    if ((C0016.f9 ^ (C0017.f10 - 7272)) >= 0) {
-                        C0015.m553();
-                        iM552 = C0014.m221("ۣۤۦ");
-                    } else {
-                        str2 = "ۦۥۣ";
-                        context = context2;
-                        iM552 = C0017.m657(str2);
-                        context2 = context;
-                    }
-                    break;
-                case 1747772:
-                    if (C0013.f2 + (C0017.f10 | 5355) <= 0) {
-                        C0016.m649();
-                    }
-                    iM552 = C0014.m221("ۥۧ۟");
-                    context3 = null;
-                    break;
-                case 1749761:
-                case 1754531:
-                    if (C0017.f10 - (C0016.f9 + 2186) >= 0) {
-                        C0014.f3 = 23;
-                        str = "۟ۢ۟";
-                    } else {
-                        str = "ۣۨۨ";
-                    }
-                    iM552 = C0013.m152(str);
-                    break;
-                case 1750688:
-                    if (C0013.f2 >= 0) {
-                        iM552 = C0017.m657("ۧۤ۠");
-                        context3 = context2;
-                    } else {
-                        str2 = "ۣۨۨ";
-                        context = context2;
-                        context3 = context2;
-                        iM552 = C0017.m657(str2);
-                        context2 = context;
-                    }
-                    break;
-                case 1750819:
-                    return context3;
-                case 1751624:
-                    if (C0017.m696() >= 0) {
-                        if ((C0015.f6 | (C0014.f3 / (-5413))) >= 0) {
-                            C0014.m223();
-                            iM552 = C0017.m657("ۣۤۡ");
-                        } else {
-                            iM552 = (C0015.f6 | C0015.f6) + 1753329;
-                        }
-                    } else if ((C0016.f9 ^ (C0017.f10 - 7272)) >= 0) {
-                        C0015.m553();
-                        iM552 = C0014.m221("ۣۤۦ");
-                    } else {
-                        str2 = "ۦۥۣ";
-                        context = context2;
-                        iM552 = C0017.m657(str2);
-                        context2 = context;
-                    }
-                    break;
-                case 1752554:
-                    context = ((O_0022) obj).f2881O_0002;
-                    str2 = "ۣۤۡ";
-                    iM552 = C0017.m657(str2);
-                    context2 = context;
-                    break;
-                case 1752701:
-                    iM552 = C0014.f3 / (C0016.f9 ^ 1885) != 0 ? C0014.m221("ۣۨۨ") : (C0014.f3 ^ C0017.f10) + 1749499;
-                    break;
-                case 1753546:
-                    if (C0014.f3 + (C0016.f9 % (-1163)) <= 0) {
-                        str2 = "ۦۣۢ";
-                        context = context2;
-                        iM552 = C0017.m657(str2);
-                        context2 = context;
-                    } else {
-                        iM552 = (C0017.f10 * C0017.f10) + 1077583;
-                    }
-                    break;
-                case 1753604:
-                    if ((C0017.f10 ^ (C0015.f6 % (-2782))) >= 0) {
-                        C0013.m114();
-                        iM552 = C0013.m152("ۥۢۧ");
-                    } else {
-                        iM552 = (C0017.f10 | C0014.f3) ^ 1746955;
-                    }
-                    break;
-                default:
-                    return context3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0022) obj).f2881O_0002;
     }
 
     /* JADX WARN: Code duplicated, block: B:52:0x0043 A[SYNTHETIC] */
@@ -567,91 +366,9 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۥۤۢۦ, reason: not valid java name and contains not printable characters */
     public static LruCache m506(Object obj) {
-        String str;
-        String str2;
-        LruCache lruCache = null;
-        LruCache lruCache2 = null;
-        int iM643 = C0016.m643("ۢ۟ۨ");
-        while (true) {
-            switch (iM643) {
-                case 56417:
-                    lruCache2 = null;
-                    iM643 = (C0017.f10 | C0016.f9) + 1747840;
-                    break;
-                case 1747902:
-                    if (C0016.f9 % (C0014.f3 - 311) <= 0) {
-                        C0015.f6 = 61;
-                        str = "۟ۢۥ";
-                        iM643 = C0014.m221(str);
-                    } else {
-                        iM643 = (C0014.f3 ^ C0015.f6) + 1749889;
-                    }
-                    break;
-                case 1747904:
-                case 1754476:
-                    str = "ۣۡۡ";
-                    iM643 = C0014.m221(str);
-                    break;
-                case 1748799:
-                    if (C0014.f3 % (C0017.f10 * 1525) <= 0) {
-                        C0017.f10 = 89;
-                        iM643 = C0014.m221("ۥۦۢ");
-                    } else {
-                        str2 = "۠ۧۧ";
-                        iM643 = C0015.m552(str2);
-                    }
-                    break;
-                case 1749579:
-                    if (C0014.m223() < 0) {
-                        str = "ۤۢۥ";
-                        iM643 = C0014.m221(str);
-                    } else if (C0014.f3 - (C0015.f6 | (-2594)) <= 0) {
-                        C0016.m649();
-                        str2 = "ۣۤ";
-                        iM643 = C0015.m552(str2);
-                    } else {
-                        iM643 = (C0015.f6 % C0015.f6) + 1750534;
-                    }
-                    break;
-                case 1750534:
-                    LruCache lruCache3 = ((O_0008) obj).f1382O_0002;
-                    if ((C0013.f2 ^ (C0017.f10 % 248)) >= 0) {
-                        C0017.m696();
-                        iM643 = C0017.m657("ۣ۟ۢ");
-                        lruCache = lruCache3;
-                    } else {
-                        iM643 = C0016.m643("ۣۨ۟");
-                        lruCache = lruCache3;
-                    }
-                    break;
-                case 1750595:
-                    return lruCache2;
-                case 1750810:
-                    if (C0015.f6 >= 0) {
-                        C0017.f10 = 27;
-                        lruCache2 = lruCache;
-                        iM643 = C0017.m657("ۧۢۧ");
-                    } else {
-                        lruCache2 = lruCache;
-                        iM643 = C0013.f2 + C0014.f3 + 1750426;
-                    }
-                    break;
-                case 1751591:
-                    if (C0017.f10 <= 0) {
-                        iM643 = C0014.m221("ۤۢۥ");
-                    } else {
-                        str2 = "ۣۤ";
-                        iM643 = C0015.m552(str2);
-                    }
-                    break;
-                case 1752673:
-                    str = "ۤۢۥ";
-                    iM643 = C0014.m221(str);
-                    break;
-                default:
-                    return lruCache2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0008) obj).f1382O_0002;
     }
 
     /* JADX WARN: Code duplicated, block: B:46:0x0095 A[SYNTHETIC] */
@@ -848,88 +565,9 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۢۧۤ۠, reason: not valid java name and contains not printable characters */
     public static String m527(Object obj) {
-        String str;
-        String str2;
-        String str3;
-        int iM643 = C0016.m643("ۡۤۦ");
-        String str4 = null;
-        String str5 = null;
-        while (true) {
-            switch (iM643) {
-                case 56576:
-                    if ((C0013.f2 ^ (C0014.f3 / 8261)) >= 0) {
-                        C0013.m114();
-                        str3 = "۠ۧۨ";
-                    } else {
-                        str3 = "ۢۧۧ";
-                    }
-                    iM643 = C0014.m221(str3);
-                    break;
-                case 1747652:
-                case 1755466:
-                    if (C0015.f6 >= 0) {
-                        C0014.f3 = 49;
-                        str = "ۣ۟";
-                        iM643 = C0015.m552(str);
-                    } else {
-                        iM643 = (C0017.f10 - C0016.f9) + 1747278;
-                    }
-                    break;
-                case 1747657:
-                    return str5;
-                case 1748771:
-                    if (C0017.m696() <= 0) {
-                        if ((C0013.f2 ^ (C0014.f3 / 8261)) >= 0) {
-                            C0013.m114();
-                            str3 = "۠ۧۨ";
-                        } else {
-                            str3 = "ۢۧۧ";
-                        }
-                        iM643 = C0014.m221(str3);
-                    } else {
-                        str = "ۣۢۥ";
-                        iM643 = C0015.m552(str);
-                    }
-                    break;
-                case 1749700:
-                    str4 = ((p_0023.O_0001) obj).f1346O_0001;
-                    if (C0015.f6 >= 0) {
-                        C0013.f2 = 67;
-                        str2 = "ۣۢۥ";
-                    } else {
-                        str2 = "ۢۥۡ";
-                    }
-                    iM643 = C0017.m657(str2);
-                    break;
-                case 1749758:
-                    if (C0013.f2 >= 0) {
-                        C0015.f6 = 89;
-                        iM643 = C0013.m152("ۣ۠۟");
-                        str5 = str4;
-                    } else {
-                        str = "۠۟ۨ";
-                        str5 = str4;
-                        iM643 = C0015.m552(str);
-                    }
-                    break;
-                case 1749826:
-                    iM643 = (C0017.f10 - C0017.f10) ^ 1751532;
-                    break;
-                case 1751532:
-                    iM643 = (C0013.f2 % C0015.f6) + 1754956;
-                    str5 = null;
-                    break;
-                case 1753547:
-                    iM643 = (C0014.f3 % C0013.f2) + 1748602;
-                    break;
-                case 1754562:
-                    str = "ۣۨۥ";
-                    iM643 = C0015.m552(str);
-                    break;
-                default:
-                    return str5;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0023.O_0001) obj).f1346O_0001;
     }
 
     /* JADX WARN: Code duplicated, block: B:63:0x00c7 A[SYNTHETIC] */
@@ -937,78 +575,9 @@ public class LoginActivity extends O_0001 implements Handler.Callback, Runnable 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۣۧۤ, reason: not valid java name and contains not printable characters */
     public static O_0002 m528(Object obj) {
-        O_0002 o_0002;
-        String str;
-        O_0002 o_00022 = null;
-        O_0002 o_00023 = null;
-        int iM221 = C0014.m221("ۣۤۡ");
-        while (true) {
-            switch (iM221) {
-                case 56443:
-                    iM221 = C0014.f3 * (C0013.f2 % 8785) >= 0 ? C0014.m221("ۣۤۡ") : C0013.m152("ۣۤ۟");
-                    break;
-                case 56538:
-                    iM221 = C0015.f6 >= 0 ? C0015.m552("ۥۦۣ") : (C0013.f2 - C0013.f2) + 1751494;
-                    break;
-                case 1749632:
-                    return o_00023;
-                case 1750688:
-                    if (C0017.m696() <= 0) {
-                        iM221 = (C0017.f10 | (C0017.f10 * 3044)) <= 0 ? C0016.m643("۠ۢۨ") : (C0015.f6 / C0013.f2) ^ 56539;
-                    } else if (C0016.f9 / (C0014.f3 | 1430) == 0) {
-                        str = "ۥۦۣ";
-                        iM221 = C0016.m643(str);
-                    } else {
-                        C0017.m696();
-                        o_0002 = o_00022;
-                        iM221 = C0016.m643("ۦۢۢ");
-                        o_00022 = o_0002;
-                    }
-                    break;
-                case 1751494:
-                    if (C0015.m553() >= 0) {
-                        o_00023 = null;
-                        iM221 = C0013.m152("ۤ۟ۡ");
-                    } else {
-                        o_00023 = null;
-                        iM221 = (C0014.f3 / C0013.f2) ^ (-56444);
-                    }
-                    break;
-                case 1751496:
-                case 1753514:
-                    if ((C0017.f10 ^ (C0013.f2 + TbsListener.ErrorCode.DECOUPLE_TPATCH_INSTALL_SUCCESS)) >= 0) {
-                        C0015.m553();
-                        str = "ۡۡۤ";
-                        iM221 = C0016.m643(str);
-                    } else {
-                        iM221 = C0014.f3 + C0013.f2 + 1749463;
-                    }
-                    break;
-                case 1752674:
-                    o_0002 = ((O_0022) obj).f2880O_0001;
-                    iM221 = C0016.m643("ۦۢۢ");
-                    o_00022 = o_0002;
-                    break;
-                case 1753510:
-                    o_00023 = o_00022;
-                    iM221 = C0015.m552(C0013.m114() <= 0 ? "ۧۧ۠" : "ۢۡ۟");
-                    break;
-                case 1754624:
-                    if (C0014.m223() <= 0) {
-                        C0016.m649();
-                        iM221 = C0016.m643("ۣۢۦ");
-                    } else {
-                        iM221 = (C0015.f6 % C0017.f10) + 1751463;
-                    }
-                    break;
-                case 1755401:
-                    if ((C0017.f10 | (C0017.f10 * 3044)) <= 0) {
-                    }
-                    break;
-                default:
-                    return o_00023;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0022) obj).f2880O_0001;
     }
 
     /* JADX WARN: Code duplicated, block: B:51:0x0073 A[SYNTHETIC] */

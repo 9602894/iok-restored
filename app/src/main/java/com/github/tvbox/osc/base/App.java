@@ -59,84 +59,9 @@ public class App extends MultiDexApplication implements Runnable {
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟۟ۥ۠, reason: not valid java name and contains not printable characters */
     public static ConnectionSpec m46() {
-        String str;
-        String str2;
-        ConnectionSpec connectionSpec = null;
-        ConnectionSpec connectionSpec2 = null;
-        int iM657 = C0017.m657("ۡۢۧ");
-        while (true) {
-            switch (iM657) {
-                case 1747871:
-                    connectionSpec2 = connectionSpec;
-                    iM657 = (C0015.f6 | C0016.f9) ^ (-1749350);
-                    break;
-                case 1747874:
-                    iM657 = (C0015.f6 / C0017.f10) + 1748710;
-                    break;
-                case 1747904:
-                case 1755344:
-                    if (C0015.m553() >= 0) {
-                        C0014.f3 = 71;
-                        iM657 = C0015.m552("ۥۥۢ");
-                    } else {
-                        iM657 = C0017.m657("ۢۨۧ");
-                    }
-                    break;
-                case 1748710:
-                    if (C0013.m114() > 0) {
-                        if (C0016.f9 * (C0013.f2 + 6451) <= 0) {
-                            C0017.f10 = 63;
-                        }
-                        iM657 = C0014.m221("ۨۨۦ");
-                    } else {
-                        if ((C0015.f6 | (C0014.f3 ^ (-642))) >= 0) {
-                            str2 = "۟ۤۧ";
-                        } else {
-                            str2 = "ۤۤۢ";
-                        }
-                        iM657 = C0015.m552(str2);
-                    }
-                    break;
-                case 1748826:
-                    connectionSpec2 = null;
-                    iM657 = (C0015.f6 + C0014.f3) ^ (-1749997);
-                    break;
-                case 1749823:
-                    if (C0015.m553() >= 0) {
-                        C0013.m114();
-                        str = "۠ۦۨ";
-                        iM657 = C0016.m643(str);
-                    } else {
-                        iM657 = (C0013.f2 ^ C0017.f10) + 1756045;
-                    }
-                    break;
-                case 1749857:
-                    return connectionSpec2;
-                case 1751648:
-                    if ((C0015.f6 | (C0014.f3 ^ (-642))) >= 0) {
-                        str2 = "۟ۤۧ";
-                    } else {
-                        str2 = "ۤۤۢ";
-                    }
-                    iM657 = C0015.m552(str2);
-                    break;
-                case 1751650:
-                    if (C0017.f10 * (C0016.f9 % (-1517)) <= 0) {
-                        iM657 = C0015.m552("۠ۦۥ");
-                    } else {
-                        str = "ۡۦ۟";
-                        iM657 = C0016.m643(str);
-                    }
-                    break;
-                case 1755622:
-                    ConnectionSpec connectionSpec3 = ConnectionSpec.MODERN_TLS;
-                    iM657 = 1747872 + (C0017.f10 / C0015.f6);
-                    connectionSpec = connectionSpec3;
-                    break;
-                default:
-                    return connectionSpec2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ConnectionSpec.MODERN_TLS;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
@@ -272,89 +197,9 @@ public class App extends MultiDexApplication implements Runnable {
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۥۣۢۢ, reason: not valid java name and contains not printable characters */
     public static p_0046.O_0001 m62() {
-        p_0046.O_0001 o_0001;
-        String str;
-        p_0046.O_0001 o_00012 = null;
-        p_0046.O_0001 o_00013 = null;
-        int iM643 = C0016.m643("ۡۥ۠");
-        while (true) {
-            switch (iM643) {
-                case 56297:
-                    if (C0013.f2 >= 0) {
-                        C0016.m649();
-                        str = "ۥۦۧ";
-                    } else {
-                        str = "ۡۥ۠";
-                    }
-                    iM643 = C0013.m152(str);
-                    break;
-                case 1746785:
-                    if (C0017.f10 <= 0) {
-                        o_0001 = null;
-                        iM643 = C0017.m657("۟ۢۤ");
-                        o_00013 = o_0001;
-                    } else {
-                        o_00013 = null;
-                        iM643 = C0013.f2 + C0014.f3 + 1755235;
-                    }
-                    break;
-                case 1747681:
-                case 1747808:
-                    str = "ۡۨۧ";
-                    iM643 = C0013.m152(str);
-                    break;
-                case 1747900:
-                    if (C0015.f6 - (C0017.f10 | TbsReaderView.ReaderCallback.READER_PLUGIN_SO_ERR) >= 0) {
-                        C0016.m649();
-                    }
-                    o_00013 = o_00012;
-                    iM643 = C0013.m152("ۡۨۧ");
-                    break;
-                case 1748796:
-                    if (C0013.m114() >= 0) {
-                        iM643 = C0017.m696() <= 0 ? C0013.m152("۟ۨ") : C0013.f2 + C0014.f3 + 1755451;
-                    } else {
-                        iM643 = C0013.f2 >= 0 ? C0015.m552("ۣ۠ۤ") : (C0015.f6 - C0014.f3) + 1750944;
-                    }
-                    break;
-                case 1748896:
-                    return o_00013;
-                case 1749606:
-                    if (C0015.m553() >= 0) {
-                        C0017.m696();
-                        iM643 = C0013.m152("ۨۨۤ");
-                    } else {
-                        o_0001 = o_00013;
-                        iM643 = C0017.m657("۟ۢۤ");
-                        o_00013 = o_0001;
-                    }
-                    break;
-                case 1750751:
-                    if (C0013.f2 >= 0) {
-                    }
-                    break;
-                case 1755404:
-                    if (C0014.f3 <= 0) {
-                        C0014.m223();
-                        iM643 = C0017.m657("ۣۦۢ");
-                    } else {
-                        iM643 = (C0014.f3 % C0013.f2) + 1747512;
-                    }
-                    break;
-                case 1755620:
-                    p_0046.O_0001 o_00014 = p_0046.O_0001.NONE;
-                    if (C0017.f10 <= 0) {
-                        iM643 = C0015.m552("ۨۡۥ");
-                        o_00012 = o_00014;
-                    } else {
-                        iM643 = C0014.m221("ۣ۠ۧ");
-                        o_00012 = o_00014;
-                    }
-                    break;
-                default:
-                    return o_00013;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return p_0046.O_0001.NONE;
     }
 
     /* JADX WARN: Code duplicated, block: B:50:0x003f A[SYNTHETIC] */
@@ -392,92 +237,9 @@ public class App extends MultiDexApplication implements Runnable {
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۣ۠۟ۡ, reason: not valid java name and contains not printable characters */
     public static ConnectionSpec m66() {
-        String str;
-        ConnectionSpec connectionSpec;
-        String str2;
-        ConnectionSpec connectionSpec2 = null;
-        ConnectionSpec connectionSpec3 = null;
-        int iM221 = C0014.m221("ۣۤ");
-        while (true) {
-            switch (iM221) {
-                case 56417:
-                    if (C0015.m553() < 0) {
-                        str = "۟ۤ۠";
-                        iM221 = C0014.m221(str);
-                    } else if (C0014.f3 - (C0015.f6 % 2321) <= 0) {
-                        iM221 = C0014.m221("ۣۦۤ");
-                    } else {
-                        str2 = "ۣۣ۠";
-                        iM221 = C0014.m221(str2);
-                    }
-                    break;
-                case 1746780:
-                    if (C0013.m114() <= 0) {
-                        connectionSpec = connectionSpec2;
-                        iM221 = C0017.m657("ۥۧ۠");
-                        connectionSpec3 = connectionSpec;
-                    } else {
-                        connectionSpec3 = connectionSpec2;
-                        iM221 = (C0016.f9 % C0015.f6) ^ 1754129;
-                    }
-                    break;
-                case 1746843:
-                    connectionSpec2 = ConnectionSpec.RESTRICTED_TLS;
-                    if (C0014.m223() <= 0) {
-                        C0015.m553();
-                        iM221 = C0014.m221("۠ۢۨ");
-                    } else {
-                        iM221 = (C0013.f2 ^ C0013.f2) + 1746780;
-                    }
-                    break;
-                case 1746940:
-                case 1747750:
-                    if (C0014.f3 % (C0016.f9 + 8348) <= 0) {
-                        str2 = "ۨ۠ۧ";
-                        iM221 = C0014.m221(str2);
-                    } else {
-                        iM221 = (C0015.f6 ^ C0013.f2) + 1753884;
-                    }
-                    break;
-                case 1748833:
-                    if (C0013.m114() <= 0) {
-                        C0017.f10 = 75;
-                        str = "ۥۢ";
-                    } else {
-                        str = "ۣۤ";
-                    }
-                    iM221 = C0014.m221(str);
-                    break;
-                case 1750566:
-                    if (C0013.f2 >= 0) {
-                        C0015.f6 = 45;
-                        iM221 = C0013.m152("۟ۧۤ");
-                    } else {
-                        iM221 = (C0015.f6 / C0015.f6) + 1752612;
-                    }
-                    break;
-                case 1752613:
-                    connectionSpec = null;
-                    iM221 = C0017.m657("ۥۧ۠");
-                    connectionSpec3 = connectionSpec;
-                    break;
-                case 1752702:
-                    iM221 = (C0015.f6 * C0017.f10) + 2383215;
-                    break;
-                case 1754539:
-                    return connectionSpec3;
-                case 1755340:
-                    if (C0014.f3 - (C0015.f6 % 2321) <= 0) {
-                        iM221 = C0014.m221("ۣۦۤ");
-                    } else {
-                        str2 = "ۣۣ۠";
-                        iM221 = C0014.m221(str2);
-                    }
-                    break;
-                default:
-                    return connectionSpec3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ConnectionSpec.RESTRICTED_TLS;
     }
 
     /* JADX WARN: Code duplicated, block: B:35:0x005f A[SYNTHETIC] */
@@ -557,97 +319,9 @@ public class App extends MultiDexApplication implements Runnable {
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۣۡۨۦ, reason: not valid java name and contains not printable characters */
     public static ConnectionSpec m75() {
-        String str;
-        String str2;
-        ConnectionSpec connectionSpec;
-        String str3;
-        int iM657 = C0017.m657("ۣۢ۟");
-        ConnectionSpec connectionSpec2 = null;
-        ConnectionSpec connectionSpec3 = null;
-        while (true) {
-            switch (iM657) {
-                case 56320:
-                    if (C0017.f10 % (C0016.f9 % 8236) <= 0) {
-                        C0015.f6 = 83;
-                        str3 = "ۢۤۧ";
-                        connectionSpec = connectionSpec2;
-                        connectionSpec3 = connectionSpec2;
-                        iM657 = C0016.m643(str3);
-                        connectionSpec2 = connectionSpec;
-                    } else {
-                        iM657 = C0016.m643("ۥۣۥ");
-                        connectionSpec3 = connectionSpec2;
-                    }
-                    break;
-                case 1747903:
-                    if (C0017.m696() <= 0) {
-                        C0015.m553();
-                        str = "۠۠";
-                    } else {
-                        str = "ۦۧۤ";
-                    }
-                    iM657 = C0015.m552(str);
-                    connectionSpec3 = null;
-                    break;
-                case 1748676:
-                case 1749733:
-                    if (C0015.f6 * (C0016.f9 - 3010) <= 0) {
-                        C0016.f9 = 87;
-                        str2 = "ۢ۟ۥ";
-                    } else {
-                        str2 = "ۥۣۥ";
-                    }
-                    iM657 = C0013.m152(str2);
-                    break;
-                case 1749668:
-                    iM657 = (C0016.f9 - C0016.f9) ^ 1749694;
-                    break;
-                case 1749694:
-                    if (C0013.m114() >= 0) {
-                        if (C0017.f10 - (C0013.f2 - 2033) <= 0) {
-                            C0017.m696();
-                            iM657 = C0013.m152("ۦ۠ۨ");
-                        } else {
-                            iM657 = C0015.m552("ۣ۟ۡ");
-                        }
-                    } else if (C0013.f2 / (C0017.f10 + 8834) != 0) {
-                        C0013.m114();
-                        iM657 = C0016.m643("ۤۨ۟");
-                    } else {
-                        iM657 = (C0014.f3 % C0016.f9) + 1753333;
-                    }
-                    break;
-                case 1750533:
-                    connectionSpec = ConnectionSpec.CLEARTEXT;
-                    str3 = "۠۠";
-                    iM657 = C0016.m643(str3);
-                    connectionSpec2 = connectionSpec;
-                    break;
-                case 1751590:
-                    if (C0013.f2 / (C0017.f10 + 8834) != 0) {
-                        C0013.m114();
-                        iM657 = C0016.m643("ۤۨ۟");
-                    } else {
-                        iM657 = (C0014.f3 % C0016.f9) + 1753333;
-                    }
-                    break;
-                case 1752583:
-                    return connectionSpec3;
-                case 1753454:
-                    iM657 = C0015.m552("۠ۧۦ");
-                    break;
-                case 1753667:
-                    if (C0015.m553() >= 0) {
-                        C0015.f6 = 40;
-                        iM657 = C0015.m552("ۣ۟ۡ");
-                    } else {
-                        iM657 = (C0014.f3 % C0014.f3) + 1748676;
-                    }
-                    break;
-                default:
-                    return connectionSpec3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ConnectionSpec.CLEARTEXT;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
@@ -711,66 +385,9 @@ public class App extends MultiDexApplication implements Runnable {
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۥۢۤۥ, reason: contains not printable characters */
     public static Subunits m83() {
-        String str;
-        int iM221 = C0014.m221("۟ۢ");
-        Subunits subunits = null;
-        Subunits subunits2 = null;
-        while (true) {
-            switch (iM221) {
-                case 56291:
-                    iM221 = C0015.m553() < 0 ? C0015.m552(C0017.m696() <= 0 ? "۟ۢۡ" : "ۤۧ۠") : (C0015.f6 % C0014.f3) ^ (-1755551);
-                    break;
-                case 56353:
-                    iM221 = (C0015.f6 % C0016.f9) + 1754894;
-                    subunits2 = subunits;
-                    break;
-                case 1746782:
-                    return subunits2;
-                case 1746874:
-                    if (C0014.f3 / (C0013.f2 % 4668) >= 0) {
-                        C0017.f10 = 82;
-                        str = "۠ۢۧ";
-                    } else {
-                        str = "۟ۢ";
-                    }
-                    iM221 = C0013.m152(str);
-                    break;
-                case 1748737:
-                case 1752733:
-                    str = "ۧۥ۟";
-                    iM221 = C0013.m152(str);
-                    break;
-                case 1749796:
-                    if (C0014.f3 <= 0) {
-                        iM221 = C0015.m552("۟ۥ۠");
-                        subunits2 = null;
-                    } else {
-                        iM221 = (C0016.f9 ^ C0016.f9) + 1753701;
-                        subunits2 = null;
-                    }
-                    break;
-                case 1751741:
-                    subunits = Subunits.MM;
-                    if (C0017.m696() > 0) {
-                        str = "ۡۢ";
-                        iM221 = C0013.m152(str);
-                    } else {
-                        C0014.f3 = 84;
-                        iM221 = C0016.m643("ۢۦۨ");
-                    }
-                    break;
-                case 1753701:
-                    iM221 = (C0014.f3 | (C0016.f9 + (-6389))) >= 0 ? C0015.m552("ۡۢ") : (C0013.f2 * C0017.f10) + 2076207;
-                    break;
-                case 1754561:
-                    return subunits2;
-                case 1755469:
-                    iM221 = C0016.m643("ۢۦۨ");
-                    break;
-                default:
-                    return subunits2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return Subunits.MM;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
@@ -814,102 +431,9 @@ public class App extends MultiDexApplication implements Runnable {
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۦۤۧۢ, reason: contains not printable characters */
     public static ConnectionSpec m88() {
-        String str;
-        String str2;
-        String str3;
-        ConnectionSpec connectionSpec = null;
-        ConnectionSpec connectionSpec2 = null;
-        int iM643 = C0016.m643("ۢ۟ۧ");
-        while (true) {
-            switch (iM643) {
-                case 1746881:
-                    if (C0013.f2 >= 0) {
-                        connectionSpec2 = connectionSpec;
-                        iM643 = C0016.m643("ۥۦۧ");
-                    } else {
-                        connectionSpec2 = connectionSpec;
-                        iM643 = (C0015.f6 % C0016.f9) + 1755954;
-                    }
-                    break;
-                case 1749578:
-                    if (C0017.m696() > 0) {
-                        iM643 = C0013.m152(C0017.f10 <= 0 ? "ۥۣ۟" : "ۥۦۧ");
-                    } else if ((C0014.f3 ^ (C0013.f2 / (-3648))) > 0) {
-                        C0013.m114();
-                        str = "۟ۢۢ";
-                        iM643 = C0015.m552(str);
-                    } else {
-                        str2 = "ۤۦۨ";
-                        iM643 = C0017.m657(str2);
-                    }
-                    break;
-                case 1751495:
-                    if (C0015.f6 % (C0016.f9 % 313) >= 0) {
-                        C0013.f2 = 74;
-                        connectionSpec2 = null;
-                        iM643 = C0017.m657("ۨۨۥ");
-                    } else {
-                        connectionSpec2 = null;
-                        iM643 = (C0017.f10 / C0015.f6) + 1755625;
-                    }
-                    break;
-                case 1751653:
-                    if ((C0016.f9 | (C0014.f3 % 1182)) <= 0) {
-                        C0014.m223();
-                        str2 = "ۣ۟ۢ";
-                        iM643 = C0017.m657(str2);
-                    } else {
-                        iM643 = C0015.f6 + C0017.f10 + 1749532;
-                    }
-                    break;
-                case 1751718:
-                    if (C0013.m114() <= 0) {
-                        C0016.f9 = 20;
-                        iM643 = C0013.m152("ۤۦۨ");
-                    } else {
-                        iM643 = C0013.m152("ۤ۟ۢ");
-                    }
-                    break;
-                case 1752457:
-                    if ((C0014.f3 ^ (C0013.f2 / (-3648))) > 0) {
-                        str2 = "ۤۦۨ";
-                        iM643 = C0017.m657(str2);
-                    } else {
-                        C0013.m114();
-                        str = "۟ۢۢ";
-                        iM643 = C0015.m552(str);
-                    }
-                    break;
-                case 1752551:
-                case 1755525:
-                    if (C0016.f9 / (C0017.f10 * (-2040)) != 0) {
-                        C0017.m696();
-                        str3 = "ۡ۠ۥ";
-                    } else {
-                        str3 = "ۨۨۥ";
-                    }
-                    iM643 = C0013.m152(str3);
-                    break;
-                case 1752678:
-                    ConnectionSpec connectionSpec3 = ConnectionSpec.COMPATIBLE_TLS;
-                    iM643 = 2089431 + (C0016.f9 * C0015.f6);
-                    connectionSpec = connectionSpec3;
-                    break;
-                case 1755621:
-                    return connectionSpec2;
-                case 1755624:
-                    if ((C0017.f10 | (C0015.f6 + 1244)) <= 0) {
-                        C0016.f9 = 53;
-                        iM643 = C0013.m152("ۨۥۢ");
-                    } else {
-                        str = "ۥۢۤ";
-                        iM643 = C0015.m552(str);
-                    }
-                    break;
-                default:
-                    return connectionSpec2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ConnectionSpec.COMPATIBLE_TLS;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */

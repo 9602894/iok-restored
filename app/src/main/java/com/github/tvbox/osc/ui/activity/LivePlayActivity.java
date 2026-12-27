@@ -2032,74 +2032,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۣ۟۟۠ۥ, reason: not valid java name and contains not printable characters */
     public static int m277(Object obj) {
-        String str;
-        int i = 0;
-        int iM643 = C0016.m643("ۧۢۤ");
-        int i2 = 0;
-        while (true) {
-            switch (iM643) {
-                case 56355:
-                    if (C0013.m114() <= 0) {
-                        C0015.f6 = 91;
-                        iM643 = C0014.m221("ۡۨۤ");
-                        i2 = 0;
-                    } else {
-                        iM643 = (C0016.f9 | C0013.f2) ^ (-1746845);
-                        i2 = 0;
-                    }
-                    break;
-                case 1746845:
-                    str = "ۤۢۦ";
-                    iM643 = C0017.m657(str);
-                    break;
-                case 1748893:
-                    iM643 = (C0016.f9 - C0016.f9) + 1754473;
-                    break;
-                case 1749695:
-                    if (C0013.m114() <= 0) {
-                        iM643 = C0016.m643("ۦۦۣ");
-                        i2 = i;
-                    } else {
-                        iM643 = (C0014.f3 - C0013.f2) ^ 1755746;
-                        i2 = i;
-                    }
-                    break;
-                case 1751592:
-                case 1753635:
-                    if (C0015.m553() >= 0) {
-                        str = "ۡۢۨ";
-                        iM643 = C0017.m657(str);
-                    } else {
-                        iM643 = (C0014.f3 % C0013.f2) + 1755446;
-                    }
-                    break;
-                case 1752586:
-                    iM643 = (C0014.f3 + C0017.f10) ^ 55627;
-                    break;
-                case 1754441:
-                    int i3 = ((O_0025) obj).f1148O_0006;
-                    if (C0016.f9 <= 0) {
-                    }
-                    iM643 = C0017.m657("ۣۢ۠");
-                    i = i3;
-                    break;
-                case 1754473:
-                    if (C0014.m223() <= 0) {
-                        iM643 = (C0014.f3 + C0016.f9) ^ 1752551;
-                    } else {
-                        str = "ۣۧۡ";
-                        iM643 = C0017.m657(str);
-                    }
-                    break;
-                case 1755341:
-                    iM643 = (C0014.f3 + C0016.f9) ^ 1752551;
-                    break;
-                case 1755615:
-                    return i2;
-                default:
-                    return i2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0025) obj).f1148O_0006;
     }
 
     /* JADX INFO: renamed from: ۟۟۠ۥۤ, reason: not valid java name and contains not printable characters */
@@ -2149,82 +2084,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟۟ۦ, reason: not valid java name and contains not printable characters */
     public static boolean m283(Object obj) {
-        String str;
-        String str2;
-        int iM221 = C0014.m221("ۧ۟ۤ");
-        boolean z = false;
-        boolean z2 = false;
-        while (true) {
-            switch (iM221) {
-                case 1746780:
-                    if (C0017.f10 <= 0) {
-                        str2 = "ۤۢۢ";
-                        iM221 = C0013.m152(str2);
-                    } else {
-                        iM221 = C0014.m221("ۥ۠ۧ");
-                    }
-                    break;
-                case 1747834:
-                    if (C0015.f6 + (C0013.f2 - 8619) >= 0) {
-                        C0014.m223();
-                        iM221 = C0015.m552("ۢۥۥ");
-                        z2 = z;
-                    } else {
-                        iM221 = C0013.f2 + C0015.f6 + 1750776;
-                        z2 = z;
-                    }
-                    break;
-                case 1749607:
-                    return z2;
-                case 1749760:
-                    z = ((O_0014) obj).f1097O_0003;
-                    if (C0017.m696() <= 0) {
-                        C0014.f3 = 63;
-                        str = "ۢ۠ۥ";
-                        iM221 = C0014.m221(str);
-                    } else {
-                        iM221 = (C0017.f10 + C0013.f2) ^ 1747665;
-                    }
-                    break;
-                case 1749762:
-                case 1753570:
-                    iM221 = (C0017.f10 % C0017.f10) ^ 1749607;
-                    break;
-                case 1751748:
-                    str = "ۦۤ۠";
-                    iM221 = C0014.m221(str);
-                    break;
-                case 1752492:
-                    if (C0015.f6 >= 0) {
-                        C0017.m696();
-                        iM221 = C0016.m643("ۧۨۢ");
-                    } else {
-                        str = "ۧۨۢ";
-                        iM221 = C0014.m221(str);
-                    }
-                    break;
-                case 1754380:
-                    if (C0015.m553() < 0) {
-                        iM221 = C0016.f9 + C0017.f10 + 1748497;
-                    } else if (C0017.f10 <= 0) {
-                        str2 = "ۤۢۢ";
-                        iM221 = C0013.m152(str2);
-                    } else {
-                        iM221 = C0014.m221("ۥ۠ۧ");
-                    }
-                    break;
-                case 1754530:
-                    iM221 = C0015.m552("ۧ۟ۤ");
-                    break;
-                case 1754657:
-                    str2 = "ۤۧۧ";
-                    z2 = false;
-                    iM221 = C0013.m152(str2);
-                    break;
-                default:
-                    return z2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0014) obj).f1097O_0003;
     }
 
     /* JADX WARN: Code duplicated, block: B:57:0x00cd A[SYNTHETIC] */
@@ -2232,90 +2094,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟۟ۦۢ۟, reason: not valid java name and contains not printable characters */
     public static int m284(Object obj) {
-        int i;
-        String str;
-        String str2 = null;
-        int i2 = 0;
-        int iM552 = C0015.m552("ۤ۟ۦ");
-        int i3 = 0;
-        while (true) {
-            switch (iM552) {
-                case 1747712:
-                    iM552 = C0017.m696() <= 0 ? C0013.m152("ۧ۟ۧ") : (C0014.f3 - C0015.f6) + 1752109;
-                    break;
-                case 1747743:
-                    return i3;
-                case 1750783:
-                    if (C0014.f3 - (C0015.f6 ^ (-8972)) >= 0) {
-                        C0015.f6 = 49;
-                        i = 0;
-                        iM552 = C0013.m152("۠ۢۡ");
-                        i3 = i;
-                    } else {
-                        iM552 = (C0015.f6 | C0015.f6) + 1748487;
-                        i3 = 0;
-                    }
-                    break;
-                case 1751499:
-                    if (C0017.m696() <= 0) {
-                        if (C0013.f2 - (C0013.f2 - 2269) <= 0) {
-                            C0015.m553();
-                            str2 = "ۥۢ۠";
-                        } else {
-                            iM552 = (C0013.f2 / C0014.f3) + 1752741;
-                        }
-                    } else if (C0016.f9 + (C0014.f3 * 6590) <= 0) {
-                        C0017.f10 = 20;
-                        iM552 = C0013.m152("ۣۣۧ");
-                    } else {
-                        str2 = "ۦۦۧ";
-                    }
-                    iM552 = C0014.m221(str2);
-                    break;
-                case 1751531:
-                case 1753447:
-                    if (C0013.f2 + (C0016.f9 * (-41)) >= 0) {
-                        C0016.m649();
-                        iM552 = C0014.m221("ۧ۠ۢ");
-                    } else {
-                        iM552 = (C0015.f6 * C0017.f10) + 2384018;
-                    }
-                    break;
-                case 1752741:
-                    iM552 = C0013.m152("ۣۣۧ");
-                    break;
-                case 1753539:
-                    if (C0013.f2 - (C0013.f2 - 2269) <= 0) {
-                        C0015.m553();
-                        str2 = "ۥۢ۠";
-                        iM552 = C0014.m221(str2);
-                    } else {
-                        iM552 = (C0013.f2 / C0014.f3) + 1752741;
-                    }
-                    break;
-                case 1753639:
-                    i2 = ((p_0033.O_0009) obj).f940O_0002;
-                    if (C0016.f9 * (C0017.f10 % 1446) <= 0) {
-                        C0015.f6 = 15;
-                        iM552 = C0015.m552("ۦۣ۠");
-                    } else {
-                        str = "ۨۢۤ";
-                        iM552 = C0016.m643(str);
-                    }
-                    break;
-                case 1754383:
-                    str = C0015.m553() >= 0 ? "ۣۢۥ" : "ۤ۟ۦ";
-                    iM552 = C0016.m643(str);
-                    break;
-                case 1755434:
-                    i = i2;
-                    iM552 = C0013.m152("۠ۢۡ");
-                    i3 = i;
-                    break;
-                default:
-                    return i3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0033.O_0009) obj).f940O_0002;
     }
 
     /* JADX INFO: renamed from: ۣ۟۟ۧۤ, reason: not valid java name and contains not printable characters */
@@ -2328,86 +2109,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟۟ۨۦۦ, reason: not valid java name and contains not printable characters */
     public static HashMap m286(Object obj) {
-        String str;
-        String str2;
-        HashMap map = null;
-        HashMap map2 = null;
-        int iM552 = C0015.m552("ۤ۠ۦ");
-        while (true) {
-            switch (iM552) {
-                case 1748704:
-                case 1754500:
-                    str2 = "ۣۧۡ";
-                    iM552 = C0013.m152(str2);
-                    break;
-                case 1750534:
-                    if (C0014.m223() <= 0) {
-                        C0016.m649();
-                        str2 = "ۦۧ۟";
-                        iM552 = C0013.m152(str2);
-                    } else {
-                        iM552 = (C0014.f3 / C0017.f10) ^ 1751530;
-                    }
-                    break;
-                case 1750655:
-                    HashMap map3 = ((p_0033.O_0009) obj).f950O_0013;
-                    if (C0017.f10 <= 0) {
-                        C0015.m553();
-                    }
-                    iM552 = C0013.m152("ۥۨۨ");
-                    map = map3;
-                    break;
-                case 1751530:
-                    if (C0017.m696() <= 0) {
-                        iM552 = (C0014.f3 ^ C0013.f2) ^ (-1751546);
-                    } else if (C0017.f10 - (C0016.f9 % (-1196)) <= 0) {
-                        C0015.f6 = 59;
-                        iM552 = C0014.m221("ۨۢ۠");
-                    } else {
-                        iM552 = (C0015.f6 % C0013.f2) + 1751036;
-                    }
-                    break;
-                case 1751619:
-                    if (C0016.f9 / (C0014.f3 | (-3403)) != 0) {
-                        str = "ۡۢۡ";
-                        iM552 = C0017.m657(str);
-                    } else {
-                        iM552 = (C0015.f6 / C0016.f9) ^ (-1755431);
-                    }
-                    break;
-                case 1752741:
-                    if (C0016.f9 - (C0015.f6 + 4724) >= 0) {
-                        C0013.m114();
-                        map2 = map;
-                        iM552 = C0016.m643("ۣۤۢ");
-                    } else {
-                        map2 = map;
-                        iM552 = C0016.m643("ۣۧۡ");
-                    }
-                    break;
-                case 1753477:
-                    iM552 = (C0014.f3 ^ C0013.f2) ^ (-1751546);
-                    break;
-                case 1754501:
-                    return map2;
-                case 1754592:
-                    iM552 = (C0016.f9 ^ C0015.f6) + 1755201;
-                    break;
-                case 1755430:
-                    if (C0013.f2 % (C0014.f3 * 1585) >= 0) {
-                        C0015.m553();
-                        map2 = null;
-                        iM552 = C0017.m657("ۤ۠ۦ");
-                    } else {
-                        str = "ۧۦ۟";
-                        map2 = null;
-                        iM552 = C0017.m657(str);
-                    }
-                    break;
-                default:
-                    return map2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0033.O_0009) obj).f950O_0013;
     }
 
     /* JADX WARN: Code duplicated, block: B:18:0x0051  */
@@ -2415,99 +2119,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟۠۟ۡۢ, reason: not valid java name and contains not printable characters */
     public static String m287(Object obj) {
-        String str;
-        String str2;
-        String str3;
-        int iM152 = C0013.m152("ۨۡ۟");
-        String str4 = null;
-        String str5 = null;
-        while (true) {
-            switch (iM152) {
-                case 56449:
-                    if (C0014.f3 <= 0) {
-                        C0015.f6 = 13;
-                        iM152 = C0015.m552("ۥۤۤ");
-                    } else {
-                        iM152 = (C0014.f3 ^ C0016.f9) + 1753751;
-                    }
-                    break;
-                case 56536:
-                    if (C0015.f6 - (C0016.f9 ^ 1382) >= 0) {
-                        str = "ۢۨۢ";
-                        str5 = null;
-                        iM152 = C0017.m657(str);
-                    } else {
-                        iM152 = (C0016.f9 * C0015.f6) ^ (-386709);
-                        str5 = null;
-                    }
-                    break;
-                case 1746908:
-                    return str5;
-                case 1747872:
-                    str4 = ((p_0033.O_0003) obj).f900O_0009;
-                    if ((C0014.f3 ^ (C0014.f3 + 4381)) <= 0) {
-                        C0017.f10 = 91;
-                        iM152 = C0016.m643("ۧ۟");
-                    } else {
-                        iM152 = C0017.m657("ۧۢۢ");
-                    }
-                    break;
-                case 1748765:
-                    iM152 = (C0013.f2 | C0017.f10) ^ (-56401);
-                    break;
-                case 1749852:
-                    if (C0016.f9 * (C0015.f6 + TbsReaderView.ReaderCallback.READER_PLUGIN_COMMAND_TEXT_FIND_CLEAR) <= 0) {
-                        C0015.f6 = 96;
-                        str3 = "ۣۢۨ";
-                    } else {
-                        str3 = "ۡۤ۠";
-                    }
-                    iM152 = C0016.m643(str3);
-                    break;
-                case 1752613:
-                    if ((C0015.f6 | (C0013.f2 ^ 700)) >= 0) {
-                        C0015.f6 = 39;
-                        str2 = "ۣۡۦ";
-                        iM152 = C0015.m552(str2);
-                    } else {
-                        iM152 = C0015.m552("ۨۡ۟");
-                    }
-                    break;
-                case 1753453:
-                case 1754656:
-                    if ((C0016.f9 | (C0013.f2 + 1687)) <= 0) {
-                        C0017.m696();
-                        iM152 = C0016.m643("ۣ۟ۡ");
-                    } else {
-                        str2 = "۟ۦۣ";
-                        iM152 = C0015.m552(str2);
-                    }
-                    break;
-                case 1754471:
-                    str = "۟ۦۣ";
-                    str5 = str4;
-                    iM152 = C0017.m657(str);
-                    break;
-                case 1755398:
-                    if (C0014.m223() < 0) {
-                        if (C0016.f9 * (C0015.f6 + TbsReaderView.ReaderCallback.READER_PLUGIN_COMMAND_TEXT_FIND_CLEAR) <= 0) {
-                            C0015.f6 = 96;
-                            str3 = "ۣۢۨ";
-                        } else {
-                            str3 = "ۡۤ۠";
-                        }
-                        iM152 = C0016.m643(str3);
-                    } else if (C0017.f10 % (C0013.f2 ^ (-7409)) > 0) {
-                        str = "۠ۦۦ";
-                        iM152 = C0017.m657(str);
-                    } else {
-                        iM152 = C0017.m657("ۧۢۢ");
-                    }
-                    break;
-                default:
-                    return str5;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0033.O_0003) obj).f900O_0009;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
@@ -2531,76 +2145,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟۠ۡ۠ۦ, reason: not valid java name and contains not printable characters */
     public static p_0007.O_0009 m290(Object obj) {
-        String str;
-        String str2;
-        int iM221 = C0014.m221("ۣۤۤ");
-        p_0007.O_0009 o_0009 = null;
-        p_0007.O_0009 o_00092 = null;
-        while (true) {
-            switch (iM221) {
-                case 1746905:
-                    if (C0017.m696() <= 0) {
-                        C0013.m114();
-                        str2 = "۟ۨۤ";
-                    } else {
-                        str2 = "ۢ۠۠";
-                    }
-                    iM221 = C0013.m152(str2);
-                    break;
-                case 1746966:
-                    if (C0014.m223() <= 0) {
-                        C0013.f2 = 55;
-                        iM221 = C0017.m657("ۥۥۦ");
-                        o_00092 = o_0009;
-                    } else {
-                        iM221 = C0016.f9 + C0016.f9 + 1746087;
-                        o_00092 = o_0009;
-                    }
-                    break;
-                case 1746971:
-                    return o_00092;
-                case 1747774:
-                    iM221 = (C0013.f2 % C0014.f3) + 1753908;
-                    break;
-                case 1748702:
-                case 1749602:
-                    iM221 = (C0015.f6 / C0017.f10) + 1746971;
-                    break;
-                case 1748733:
-                    iM221 = (C0016.f9 ^ C0014.f3) + 1746000;
-                    o_00092 = null;
-                    break;
-                case 1751651:
-                    if (C0014.m223() < 0) {
-                        iM221 = (C0013.f2 % C0014.f3) + 1753908;
-                    } else if (C0015.f6 + (C0015.f6 * (-3280)) <= 0) {
-                        str = "ۣۡ۟";
-                        iM221 = C0017.m657(str);
-                    } else {
-                        iM221 = (C0013.f2 / C0016.f9) ^ 1752646;
-                    }
-                    break;
-                case 1751709:
-                    iM221 = (C0016.f9 | C0015.f6) + 1752168;
-                    break;
-                case 1752646:
-                    o_0009 = ((O_0030) obj).f1543O_0003;
-                    if (C0013.m114() <= 0) {
-                        C0013.m114();
-                        iM221 = C0014.m221("ۡۢ۟");
-                    } else {
-                        str = "۟ۨ۟";
-                        iM221 = C0017.m657(str);
-                    }
-                    break;
-                case 1753514:
-                    str = "ۣۡ۟";
-                    iM221 = C0017.m657(str);
-                    break;
-                default:
-                    return o_00092;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0030) obj).f1543O_0003;
     }
 
     /* JADX WARN: Code duplicated, block: B:51:0x0045 A[SYNTHETIC] */
@@ -2618,63 +2165,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟۠ۡۧ, reason: not valid java name and contains not printable characters */
     public static Object m292(Object obj) {
-        String str;
-        int iM643 = C0016.m643("ۥۣۡ");
-        Object obj2 = null;
-        Object obj3 = null;
-        while (true) {
-            switch (iM643) {
-                case 1747834:
-                    return obj3;
-                case 1748891:
-                    iM643 = C0017.m696() <= 0 ? C0016.m643("ۥ۠ۡ") : (C0015.f6 ^ C0014.f3) + 1755714;
-                    break;
-                case 1748897:
-                    iM643 = C0013.m114() <= 0 ? C0014.m221("ۡۧۥ") : (C0015.f6 ^ C0016.f9) + 1753280;
-                    break;
-                case 1749699:
-                case 1755404:
-                    iM643 = (C0014.f3 / C0016.f9) + 1747833;
-                    break;
-                case 1750536:
-                    str = "ۤۥ۟";
-                    iM643 = C0016.m643(str);
-                    break;
-                case 1751678:
-                    iM643 = (C0017.f10 | C0017.f10) + 1748070;
-                    obj3 = null;
-                    break;
-                case 1752486:
-                    obj2 = ((p_0015.O_0008) obj).f233O_0003;
-                    iM643 = (C0017.f10 * C0014.f3) + 1292161;
-                    break;
-                case 1752579:
-                    if (C0014.m223() < 0) {
-                        iM643 = C0015.m553() >= 0 ? C0017.m657("ۡ۟۟") : (C0016.f9 | C0015.f6) + 1751053;
-                    } else if (C0015.f6 >= 0) {
-                        C0014.f3 = 71;
-                        iM643 = C0013.m152("ۧۤ۠");
-                    }
-                    break;
-                case 1754384:
-                    if (C0016.m649() >= 0) {
-                        C0016.f9 = 17;
-                        str = "ۤۥ۟";
-                        obj3 = obj2;
-                        iM643 = C0016.m643(str);
-                    } else {
-                        iM643 = (C0014.f3 * C0017.f10) ^ 1943285;
-                        obj3 = obj2;
-                    }
-                    break;
-                case 1754531:
-                    if (C0015.m553() >= 0) {
-                    }
-                    break;
-                default:
-                    return obj3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0015.O_0008) obj).f233O_0003;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
@@ -2688,90 +2181,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟۠ۢۢ۠, reason: not valid java name and contains not printable characters */
     public static EncodeHintType m294() {
-        String str;
-        EncodeHintType encodeHintType;
-        EncodeHintType encodeHintType2 = null;
-        EncodeHintType encodeHintType3 = null;
-        int iM152 = C0013.m152("ۨۨ۠");
-        while (true) {
-            switch (iM152) {
-                case 1746780:
-                    return encodeHintType3;
-                case 1746848:
-                    if ((C0017.f10 ^ (C0014.f3 % (-5946))) <= 0) {
-                        C0017.m696();
-                        encodeHintType3 = null;
-                        iM152 = C0014.m221("ۨ۟ۦ");
-                    } else {
-                        str = "ۥۣۤ";
-                        encodeHintType3 = null;
-                        iM152 = C0017.m657(str);
-                    }
-                    break;
-                case 1747865:
-                    if (C0016.m649() >= 0) {
-                        C0016.f9 = 22;
-                        encodeHintType = encodeHintType2;
-                        encodeHintType3 = encodeHintType2;
-                        iM152 = C0014.m221("۠ۦ۟");
-                        encodeHintType2 = encodeHintType;
-                    } else {
-                        encodeHintType3 = encodeHintType2;
-                        iM152 = C0017.m657("۟ۢ۟");
-                    }
-                    break;
-                case 1748617:
-                    iM152 = C0015.f6 >= 0 ? C0013.m152("ۨۤۦ") : C0016.m643("۟ۤۥ");
-                    break;
-                case 1748675:
-                case 1755465:
-                    if (C0013.f2 >= 0) {
-                        C0014.m223();
-                        str = "ۧۥۨ";
-                        iM152 = C0017.m657(str);
-                    } else {
-                        iM152 = C0017.m657("۟ۢ۟");
-                    }
-                    break;
-                case 1752582:
-                    iM152 = C0013.m152("ۣۨۤ");
-                    break;
-                case 1753513:
-                    iM152 = (C0013.f2 / C0013.f2) + 1748616;
-                    break;
-                case 1755343:
-                    encodeHintType = EncodeHintType.CHARACTER_SET;
-                    if (C0015.f6 * (C0013.f2 / 8810) != 0) {
-                        C0015.m553();
-                        iM152 = C0017.m657("ۦۢۥ");
-                        encodeHintType2 = encodeHintType;
-                    } else {
-                        iM152 = C0014.m221("۠ۦ۟");
-                        encodeHintType2 = encodeHintType;
-                    }
-                    break;
-                case 1755498:
-                    if ((C0017.f10 | (C0017.f10 - 4058)) >= 0) {
-                        C0013.m114();
-                        iM152 = C0017.m657("ۧۥ");
-                    } else {
-                        iM152 = (C0017.f10 - C0015.f6) + 1754020;
-                    }
-                    break;
-                case 1755616:
-                    if (C0015.m553() > 0) {
-                        iM152 = (C0013.f2 / C0013.f2) + 1748616;
-                    } else if (C0014.f3 <= 0) {
-                        C0014.m223();
-                        iM152 = C0017.m657("۟ۤۥ");
-                    } else {
-                        iM152 = (C0015.f6 % C0015.f6) + 1755343;
-                    }
-                    break;
-                default:
-                    return encodeHintType3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return EncodeHintType.CHARACTER_SET;
     }
 
     /* JADX WARN: Code duplicated, block: B:50:0x0059 A[SYNTHETIC] */
@@ -2779,91 +2191,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟۠ۢۧۡ, reason: not valid java name and contains not printable characters */
     public static String m295(Object obj) {
-        String str;
-        int iM552 = C0015.m552("ۣ۠ۡ");
-        String str2 = null;
-        String str3 = null;
-        while (true) {
-            switch (iM552) {
-                case 1746692:
-                    str2 = ((p_0033.O_0003) obj).f897O_0003;
-                    if (C0014.f3 <= 0) {
-                        C0014.f3 = 60;
-                        iM552 = C0016.m643("ۨۡۨ");
-                    } else {
-                        iM552 = C0014.f3 + C0014.f3 + 1747613;
-                    }
-                    break;
-                case 1746694:
-                    if (C0016.f9 % (C0017.f10 + 7084) <= 0) {
-                        C0014.f3 = 27;
-                        str = "۟ۡ";
-                    } else {
-                        str = "ۣ۠ۡ";
-                    }
-                    iM552 = C0013.m152(str);
-                    break;
-                case 1746875:
-                case 1753449:
-                    str = "ۢ۟ۥ";
-                    iM552 = C0013.m152(str);
-                    break;
-                case 1746913:
-                    if (C0016.f9 * (C0015.f6 % 8360) >= 0) {
-                        C0016.f9 = 80;
-                        iM552 = C0015.m552("ۧ۟۠");
-                    } else {
-                        iM552 = C0014.f3 + C0014.f3 + 1752385;
-                    }
-                    break;
-                case 1748739:
-                    if (C0013.m114() <= 0) {
-                        C0013.m114();
-                        iM552 = C0015.m552("ۦۨ۠");
-                        str3 = str2;
-                    } else {
-                        str = "ۢ۟ۥ";
-                        str3 = str2;
-                        iM552 = C0013.m152(str);
-                    }
-                    break;
-                case 1749576:
-                    return str3;
-                case 1750564:
-                    if (C0015.m553() <= 0) {
-                        iM552 = (C0015.f6 % C0014.f3) ^ (-1746904);
-                    } else if (C0016.f9 * (C0015.f6 % 8360) >= 0) {
-                        C0016.f9 = 80;
-                        iM552 = C0015.m552("ۧ۟۠");
-                    } else {
-                        iM552 = C0014.f3 + C0014.f3 + 1752385;
-                    }
-                    break;
-                case 1753511:
-                    if (C0013.f2 * (C0015.f6 + 8735) >= 0) {
-                        C0017.m696();
-                        iM552 = C0015.m552("۟۟ۦ");
-                    } else {
-                        iM552 = C0016.m643("ۨۡۨ");
-                    }
-                    break;
-                case 1753694:
-                    iM552 = (C0014.f3 | C0017.f10) + 1746052;
-                    break;
-                case 1755407:
-                    if (C0016.f9 / (C0014.f3 ^ (-5534)) != 0) {
-                        C0013.f2 = 72;
-                        iM552 = C0013.m152("ۢ۟ۥ");
-                        str3 = null;
-                    } else {
-                        iM552 = (C0015.f6 / C0013.f2) + 1753693;
-                        str3 = null;
-                    }
-                    break;
-                default:
-                    return str3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0033.O_0003) obj).f897O_0003;
     }
 
     /* JADX INFO: renamed from: ۣ۟۠ۦ۠, reason: not valid java name and contains not printable characters */
@@ -2876,73 +2206,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۣ۟۠ۧ, reason: not valid java name and contains not printable characters */
     public static String m297(Object obj) {
-        String str;
-        String str2;
-        String str3;
-        String str4 = null;
-        String str5 = null;
-        int iM643 = C0016.m643("ۨۨۦ");
-        while (true) {
-            switch (iM643) {
-                case 1747682:
-                    iM643 = (C0016.f9 - C0017.f10) + 1755872;
-                    break;
-                case 1747778:
-                    str = C0013.f2 >= 0 ? "ۡۤ" : "ۨۨۦ";
-                    iM643 = C0014.m221(str);
-                    break;
-                case 1747871:
-                    str4 = ((O_0005) obj).f936O_0028;
-                    iM643 = (C0014.f3 ^ C0013.f2) + 1749728;
-                    break;
-                case 1748613:
-                    str3 = "ۡۢ۟";
-                    iM643 = C0017.m657(str3);
-                    break;
-                case 1748702:
-                    str = "ۣۦۨ";
-                    iM643 = C0014.m221(str);
-                    break;
-                case 1748773:
-                    str2 = str4;
-                    iM643 = C0014.m221("ۥۣۤ");
-                    str5 = str2;
-                    break;
-                case 1750757:
-                    if (C0015.m553() >= 0) {
-                        C0013.m114();
-                        str2 = null;
-                        iM643 = C0014.m221("ۥۣۤ");
-                        str5 = str2;
-                    } else {
-                        str5 = null;
-                        iM643 = C0013.f2 + C0014.f3 + 1747513;
-                    }
-                    break;
-                case 1752582:
-                    return str5;
-                case 1753635:
-                case 1755493:
-                    if (C0013.f2 * (C0013.f2 ^ 7565) <= 0) {
-                        C0014.f3 = 61;
-                        str3 = "ۤۢۦ";
-                        iM643 = C0017.m657(str3);
-                    } else {
-                        iM643 = (C0014.f3 - C0013.f2) + 1751625;
-                    }
-                    break;
-                case 1755622:
-                    if (C0014.m223() >= 0) {
-                        iM643 = C0014.f3 <= 0 ? C0017.m657("ۡۤۨ") : (C0013.f2 ^ C0016.f9) ^ (-1747885);
-                    } else {
-                        str3 = "ۡۢ۟";
-                        iM643 = C0017.m657(str3);
-                    }
-                    break;
-                default:
-                    return str5;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0005) obj).f936O_0028;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
@@ -3043,77 +2309,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۡۡۧۥ, reason: not valid java name and contains not printable characters */
     public static p_0037.O_0010 m308(Object obj) {
-        String str;
-        String str2;
-        int iM657 = C0017.m657("ۣۥۧ");
-        p_0037.O_0010 o_0010 = null;
-        p_0037.O_0010 o_00102 = null;
-        while (true) {
-            switch (iM657) {
-                case 56576:
-                    return o_00102;
-                case 1746787:
-                case 1747744:
-                    if (C0017.m696() <= 0) {
-                        C0017.f10 = 90;
-                        str = "ۤۤۨ";
-                        iM657 = C0014.m221(str);
-                    } else {
-                        iM657 = (C0014.f3 - C0014.f3) + 56576;
-                    }
-                    break;
-                case 1747932:
-                    iM657 = C0016.f9 + C0014.f3 + 1745782;
-                    break;
-                case 1748642:
-                    str = "ۡۤ۠";
-                    iM657 = C0014.m221(str);
-                    break;
-                case 1748765:
-                    iM657 = (C0015.f6 % C0015.f6) + 1747932;
-                    o_00102 = null;
-                    break;
-                case 1749698:
-                    iM657 = (C0014.f3 / C0015.f6) + 1750725;
-                    break;
-                case 1750626:
-                    str2 = "ۨۨ";
-                    o_00102 = o_0010;
-                    iM657 = C0015.m552(str2);
-                    break;
-                case 1750725:
-                    if (C0015.m553() >= 0) {
-                        if (C0016.m649() >= 0) {
-                            C0014.m223();
-                            str2 = "ۡۥۧ";
-                        } else {
-                            str2 = "ۡ۠ۡ";
-                        }
-                        iM657 = C0015.m552(str2);
-                    } else if (C0015.f6 - (C0015.f6 ^ (-4815)) >= 0) {
-                        C0014.f3 = 50;
-                        iM657 = C0015.m552("ۡۤ۠");
-                    } else {
-                        iM657 = C0014.f3 + C0017.f10 + 1751100;
-                    }
-                    break;
-                case 1750815:
-                    if (C0016.m649() >= 0) {
-                        C0014.m223();
-                        str2 = "ۡۥۧ";
-                    } else {
-                        str2 = "ۡ۠ۡ";
-                    }
-                    iM657 = C0015.m552(str2);
-                    break;
-                case 1752484:
-                    o_0010 = ((O_0022) obj).f3114O_0001;
-                    iM657 = (C0015.f6 ^ C0013.f2) + 1749971;
-                    break;
-                default:
-                    return o_00102;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0022) obj).f3114O_0001;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
@@ -3169,110 +2367,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۡۧ۟ۤ, reason: not valid java name and contains not printable characters */
     public static String m314(Object obj) {
-        String str;
-        String str2;
-        String str3;
-        Object obj2;
-        String str4;
-        int iM643 = C0016.m643("ۦۨۢ");
-        String str5 = null;
-        String str6 = null;
-        while (true) {
-            switch (iM643) {
-                case 56289:
-                    if (C0015.f6 >= 0) {
-                        C0017.f10 = 51;
-                        str2 = "ۣۦ";
-                    } else {
-                        str2 = "ۦۨۢ";
-                    }
-                    iM643 = C0014.m221(str2);
-                    break;
-                case 56514:
-                    iM643 = (C0014.f3 / C0016.f9) + 1750565;
-                    break;
-                case 1746719:
-                    iM643 = (C0015.f6 - C0016.f9) ^ (-55299);
-                    str6 = null;
-                    break;
-                case 1747811:
-                    if (C0016.f9 / (C0014.f3 ^ 4045) == 0) {
-                        str2 = "ۣۥ۟";
-                        str6 = str5;
-                        iM643 = C0014.m221(str2);
-                    } else {
-                        C0015.m553();
-                        str3 = str5;
-                        obj2 = "ۣۨۤ";
-                        str4 = str3;
-                        iM643 = C0014.m221(obj2);
-                        str6 = str4;
-                    }
-                    break;
-                case 1747841:
-                    if (C0017.f10 <= 0) {
-                        C0015.f6 = 7;
-                        iM643 = C0017.m657("ۨۡۧ");
-                    } else {
-                        obj2 = "۟۠۠";
-                        str4 = str6;
-                        iM643 = C0014.m221(obj2);
-                        str6 = str4;
-                    }
-                    break;
-                case 1748860:
-                case 1750566:
-                    if (C0017.f10 * C0015.f6 * 5533 > 0) {
-                        str2 = "ۣۥ۟";
-                        iM643 = C0014.m221(str2);
-                    } else {
-                        str = "ۣۧۥ";
-                        iM643 = C0014.m221(str);
-                    }
-                    break;
-                case 1750717:
-                    return str6;
-                case 1750815:
-                    str5 = ((p_0033.O_0009) obj).f942O_0006;
-                    if (C0017.f10 / (C0015.f6 | (-7419)) >= 0) {
-                        C0017.m696();
-                        iM643 = C0016.m643("ۦۨ");
-                    } else {
-                        str = "۠ۤۧ";
-                        iM643 = C0014.m221(str);
-                    }
-                    break;
-                case 1753696:
-                    if (C0013.m114() > 0) {
-                        if (C0016.f9 <= 0) {
-                            C0013.m114();
-                            iM643 = C0014.m221("۠ۥۦ");
-                        } else {
-                            str3 = str6;
-                            obj2 = "ۣۨۤ";
-                            str4 = str3;
-                            iM643 = C0014.m221(obj2);
-                            str6 = str4;
-                        }
-                    } else if (C0013.f2 % (C0015.f6 % 1776) >= 0) {
-                        C0017.m696();
-                        iM643 = C0013.m152("ۧ۟ۤ");
-                    } else {
-                        iM643 = (C0015.f6 * C0013.f2) + 1442491;
-                    }
-                    break;
-                case 1755406:
-                    if (C0013.f2 % (C0015.f6 % 1776) >= 0) {
-                        C0017.m696();
-                        iM643 = C0013.m152("ۧ۟ۤ");
-                    } else {
-                        iM643 = (C0015.f6 * C0013.f2) + 1442491;
-                    }
-                    break;
-                default:
-                    return str6;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0033.O_0009) obj).f942O_0006;
     }
 
     /* JADX INFO: renamed from: ۟ۡۧۧ۟, reason: not valid java name and contains not printable characters */
@@ -3287,82 +2384,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۣ۟ۡۨۢ, reason: not valid java name and contains not printable characters */
     public static String m316(Object obj) {
-        String str;
-        String str2;
-        String str3;
-        int iM643 = C0016.m643("ۢۧۡ");
-        String str4 = null;
-        String str5 = null;
-        while (true) {
-            switch (iM643) {
-                case 1746786:
-                case 1748892:
-                    if (C0015.f6 >= 0) {
-                        C0014.f3 = 70;
-                        str3 = "ۦۨۨ";
-                    } else {
-                        str3 = "ۦۡۨ";
-                    }
-                    iM643 = C0014.m221(str3);
-                    break;
-                case 1747684:
-                    str4 = ((O_0005) obj).f935O_0026;
-                    str2 = "ۣۣ۟";
-                    iM643 = C0013.m152(str2);
-                    break;
-                case 1747749:
-                    iM643 = C0016.m649() >= 0 ? C0014.m221("ۣۡۨ") : C0016.f9 + C0017.f10 + 1745523;
-                    break;
-                case 1747870:
-                    if (C0013.f2 / (C0014.f3 | (-4541)) != 0) {
-                        C0016.f9 = 92;
-                        str2 = "۟ۢۥ";
-                        str5 = null;
-                        iM643 = C0013.m152(str2);
-                    } else {
-                        iM643 = (C0015.f6 / C0016.f9) + 1747750;
-                        str5 = null;
-                    }
-                    break;
-                case 1749794:
-                    if (C0014.m223() <= 0) {
-                        str = "ۢۦۦ";
-                        iM643 = C0015.m552(str);
-                    } else {
-                        iM643 = C0013.m152("۠ۦۤ");
-                    }
-                    break;
-                case 1749820:
-                    if (C0015.m553() <= 0) {
-                        iM643 = C0015.f6 - (C0015.f6 ^ (-3626)) >= 0 ? C0013.m152("ۣۣ۟") : (C0015.f6 ^ C0016.f9) + 1748385;
-                    } else {
-                        iM643 = C0015.m553() >= 0 ? C0015.m552("ۤ۟ۧ") : (C0016.f9 / C0015.f6) + 1749794;
-                    }
-                    break;
-                case 1750535:
-                    if (C0015.f6 % (C0017.f10 * (-605)) >= 0) {
-                        C0013.f2 = 33;
-                        iM643 = C0017.m657("ۣۧۡ");
-                        str5 = str4;
-                    } else {
-                        str = "ۦۡۨ";
-                        str5 = str4;
-                        iM643 = C0015.m552(str);
-                    }
-                    break;
-                case 1752549:
-                    iM643 = C0016.m643("ۢۧۡ");
-                    break;
-                case 1753485:
-                    return str5;
-                case 1754441:
-                    if (C0015.m553() >= 0) {
-                    }
-                    break;
-                default:
-                    return str5;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0005) obj).f935O_0026;
     }
 
     /* JADX INFO: renamed from: ۟ۢ۟ۤۨ, reason: not valid java name and contains not printable characters */
@@ -3460,65 +2484,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
 
     /* JADX INFO: renamed from: ۣ۟۠ۢۡ, reason: not valid java name and contains not printable characters */
     public static IndicatorSeekBar m327(Object obj) {
-        String str;
-        IndicatorSeekBar indicatorSeekBar = null;
-        IndicatorSeekBar indicatorSeekBar2 = null;
-        int iM152 = C0013.m152("ۣۨۨ");
-        while (true) {
-            switch (iM152) {
-                case 56296:
-                    if (C0013.f2 >= 0) {
-                        C0016.m649();
-                        str = "ۣۨۨ";
-                    } else {
-                        str = "ۣ۠۠";
-                    }
-                    iM152 = C0013.m152(str);
-                    continue;
-                case 56358:
-                    if (C0017.f10 % (C0013.f2 | 5734) <= 0) {
-                    }
-                    indicatorSeekBar2 = indicatorSeekBar;
-                    iM152 = C0015.m552("ۣۡۦ");
-                    continue;
-                case 1746753:
-                    IndicatorSeekBar indicatorSeekBar3 = ((O_0033) obj).f3255O_0007;
-                    if (C0013.m114() <= 0) {
-                        C0013.f2 = 62;
-                    }
-                    iM152 = C0013.m152("ۡۧ");
-                    indicatorSeekBar = indicatorSeekBar3;
-                    continue;
-                case 1747773:
-                case 1751495:
-                    iM152 = (C0014.f3 * C0013.f2) + 1970562;
-                    continue;
-                case 1747808:
-                    break;
-                case 1748740:
-                    return indicatorSeekBar2;
-                case 1750531:
-                    iM152 = (C0014.f3 - C0016.f9) + 1750698;
-                    continue;
-                case 1750661:
-                    iM152 = (C0015.f6 ^ C0013.f2) + 1752954;
-                    continue;
-                case 1750819:
-                    if (C0017.m696() >= 0) {
-                        iM152 = C0014.f3 <= 0 ? C0015.m552("ۣ۠۠") : (C0014.f3 * C0015.f6) + 2183078;
-                    }
-                    break;
-                case 1753609:
-                    if (C0015.f6 / (C0014.f3 ^ 4768) != 0) {
-                    }
-                    indicatorSeekBar2 = null;
-                    iM152 = C0015.m552("۟ۧ");
-                    continue;
-                default:
-                    continue;
-            }
-            iM152 = C0017.f10 * (C0014.f3 / (-612)) != 0 ? C0016.m643("ۣۤ۠") : C0017.m657("ۣۣۥ");
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0033) obj).f3255O_0007;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0006. Please report as an issue. */
@@ -3568,73 +2536,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۣ۟ۥ۠ۥ, reason: not valid java name and contains not printable characters */
     public static String m333(Object obj) {
-        String str;
-        String str2;
-        String str3;
-        int iM552 = C0015.m552("ۥ۠ۧ");
-        String str4 = null;
-        String str5 = null;
-        while (true) {
-            switch (iM552) {
-                case 1747653:
-                    str3 = "۠ۨۤ";
-                    str5 = null;
-                    iM552 = C0014.m221(str3);
-                    break;
-                case 1747932:
-                    str = "ۢۡۨ";
-                    iM552 = C0013.m152(str);
-                    break;
-                case 1748833:
-                    iM552 = (C0016.f9 * C0013.f2) + 1925889;
-                    break;
-                case 1749641:
-                case 1754446:
-                    iM552 = C0016.m649() >= 0 ? C0015.m552("ۤ۠ۦ") : (C0015.f6 | C0013.f2) + 1752960;
-                    break;
-                case 1750626:
-                    iM552 = (C0017.f10 | C0016.f9) + 1751744;
-                    str5 = str4;
-                    break;
-                case 1750753:
-                    str4 = ((p_0033.O_0003) obj).f899O_0005;
-                    if (C0015.f6 - (C0013.f2 + 3507) >= 0) {
-                        str2 = "۠ۨۤ";
-                        iM552 = C0014.m221(str2);
-                    } else {
-                        iM552 = (C0013.f2 * C0015.f6) ^ 1973924;
-                    }
-                    break;
-                case 1751741:
-                    iM552 = (C0015.f6 % C0015.f6) + 1747653;
-                    break;
-                case 1752492:
-                    if (C0013.m114() <= 0) {
-                        iM552 = (C0016.f9 * C0013.f2) + 1925889;
-                    } else if ((C0013.f2 | (C0013.f2 ^ 6553)) < 0) {
-                        str2 = "ۣۦۤ";
-                        iM552 = C0014.m221(str2);
-                    } else {
-                        C0014.m223();
-                        str3 = "ۨۡۥ";
-                        iM552 = C0014.m221(str3);
-                    }
-                    break;
-                case 1752703:
-                    return str5;
-                case 1755404:
-                    if (C0013.f2 >= 0) {
-                        C0014.m223();
-                        str = "ۡۨۡ";
-                        iM552 = C0013.m152(str);
-                    } else {
-                        iM552 = C0013.f2 + C0016.f9 + 1752444;
-                    }
-                    break;
-                default:
-                    return str5;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0033.O_0003) obj).f899O_0005;
     }
 
     /* JADX WARN: Code duplicated, block: B:37:0x0074 A[SYNTHETIC] */
@@ -3678,84 +2582,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۣ۟ۦۨۤ, reason: not valid java name and contains not printable characters */
     public static Object m338(Object obj) {
-        String str;
-        Object obj2 = null;
-        Object obj3 = null;
-        int iM643 = C0016.m643("ۧۥۧ");
-        while (true) {
-            switch (iM643) {
-                case 56385:
-                    iM643 = C0013.f2 % (C0014.f3 | 7245) >= 0 ? C0013.m152("ۧۥۢ") : (C0014.f3 / C0016.f9) + 1749789;
-                    break;
-                case 1747713:
-                    obj3 = obj2;
-                    iM643 = (C0015.f6 % C0014.f3) ^ (-1755547);
-                    break;
-                case 1747779:
-                    if (C0015.f6 >= 0) {
-                    }
-                    obj3 = null;
-                    iM643 = C0013.m152("ۣۢ");
-                    break;
-                case 1749573:
-                    if ((C0014.f3 ^ (C0017.f10 ^ (-5438))) >= 0) {
-                        C0015.m553();
-                    }
-                    iM643 = C0014.m221("ۣ۠ۦ");
-                    break;
-                case 1749790:
-                case 1752670:
-                    if (C0016.f9 <= 0) {
-                        iM643 = C0016.m643("ۣۤۡ");
-                    } else {
-                        str = "ۣۨۤ";
-                        iM643 = C0017.m657(str);
-                    }
-                    break;
-                case 1753603:
-                    Object obj4 = ((p_0007.O_0009) obj).f83O_0003;
-                    if ((C0014.f3 | (C0013.f2 / 1392)) <= 0) {
-                        iM643 = C0014.m221("ۢۦۢ");
-                        obj2 = obj4;
-                    } else {
-                        iM643 = 2383988 + (C0017.f10 * C0015.f6);
-                        obj2 = obj4;
-                    }
-                    break;
-                case 1754564:
-                    if (C0016.m649() >= 0) {
-                        C0015.m553();
-                        iM643 = C0014.m221("ۧۢۨ");
-                    } else {
-                        iM643 = (C0014.f3 * C0016.f9) + 1500727;
-                    }
-                    break;
-                case 1754566:
-                    if (C0016.f9 % (C0014.f3 * 8707) <= 0) {
-                        str = "ۧۨۦ";
-                        iM643 = C0017.m657(str);
-                    } else {
-                        iM643 = C0014.m221("ۧۥۧ");
-                    }
-                    break;
-                case 1754569:
-                    if (C0014.m223() > 0) {
-                        if (C0013.f2 - (C0015.f6 * 2598) <= 0) {
-                        }
-                        iM643 = C0016.m643("ۦۥۢ");
-                    } else if (C0016.m649() >= 0) {
-                        C0015.m553();
-                        iM643 = C0014.m221("ۧۢۨ");
-                    } else {
-                        iM643 = (C0014.f3 * C0016.f9) + 1500727;
-                    }
-                    break;
-                case 1755465:
-                    return obj3;
-                default:
-                    return obj3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0007.O_0009) obj).f83O_0003;
     }
 
     /* JADX WARN: Code duplicated, block: B:33:0x00aa  */
@@ -3806,99 +2635,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۣ۟ۤ۟ۢ, reason: not valid java name and contains not printable characters */
     public static O_0001 m344(Object obj) {
-        String str;
-        String str2;
-        String str3;
-        String str4;
-        int iM643 = C0016.m643("ۣۤۢ");
-        O_0001 o_0001 = null;
-        O_0001 o_00012 = null;
-        while (true) {
-            switch (iM643) {
-                case 56475:
-                    o_0001 = ((O_0001) obj).f2955O_0001;
-                    if (C0015.m553() >= 0) {
-                        str4 = "ۤۨۦ";
-                        iM643 = C0015.m552(str4);
-                    } else {
-                        iM643 = (C0017.f10 * C0014.f3) + 1286481;
-                    }
-                    break;
-                case 1747657:
-                    str2 = "ۤۨۦ";
-                    iM643 = C0016.m643(str2);
-                    break;
-                case 1748679:
-                    if (C0017.f10 - (C0017.f10 + 3011) >= 0) {
-                        str3 = "ۧۡۡ";
-                        iM643 = C0016.m643(str3);
-                    } else {
-                        iM643 = C0017.m657("ۣۤۢ");
-                    }
-                    break;
-                case 1748704:
-                    if (C0015.f6 / (C0015.f6 * (-3031)) != 0) {
-                        iM643 = C0014.m221("ۡۤۧ");
-                        o_00012 = o_0001;
-                    } else {
-                        o_00012 = o_0001;
-                        str = "ۦۦۧ";
-                        iM643 = C0015.m552(str);
-                    }
-                    break;
-                case 1748772:
-                    if (C0016.f9 <= 0) {
-                        C0016.f9 = 82;
-                        iM643 = C0016.m643("ۦۨۥ");
-                    } else {
-                        str2 = "ۤۧۦ";
-                        iM643 = C0016.m643(str2);
-                    }
-                    break;
-                case 1751619:
-                    if (C0015.m553() < 0) {
-                        iM643 = (C0016.f9 ^ C0013.f2) + 56527;
-                    } else {
-                        str2 = "ۤۨۦ";
-                        iM643 = C0016.m643(str2);
-                    }
-                    break;
-                case 1751747:
-                case 1752583:
-                    if ((C0013.f2 ^ (C0016.f9 - 9594)) > 0) {
-                        str3 = "ۦۦۧ";
-                        iM643 = C0016.m643(str3);
-                    } else {
-                        str2 = "ۣۨۥ";
-                        iM643 = C0016.m643(str2);
-                    }
-                    break;
-                case 1751778:
-                    if (C0013.m114() <= 0) {
-                        C0013.f2 = 27;
-                        str = "ۦۦۧ";
-                    } else {
-                        str = "ۦۨۥ";
-                    }
-                    iM643 = C0015.m552(str);
-                    break;
-                case 1753639:
-                    return o_00012;
-                case 1753699:
-                    if (C0015.f6 % (C0016.f9 ^ 3859) >= 0) {
-                        C0013.m114();
-                        iM643 = C0013.m152("ۡۡۧ");
-                        o_00012 = null;
-                    } else {
-                        str4 = "ۡۤۧ";
-                        o_00012 = null;
-                        iM643 = C0015.m552(str4);
-                    }
-                    break;
-                default:
-                    return o_00012;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0001) obj).f2955O_0001;
     }
 
     /* JADX WARN: Code duplicated, block: B:65:0x00af A[SYNTHETIC] */
@@ -3955,81 +2694,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۤۥ۟ۡ, reason: not valid java name and contains not printable characters */
     public static O_0002 m351(Object obj) {
-        String str;
-        String str2;
-        int iM552 = C0015.m552("ۦۡۧ");
-        O_0002 o_0002 = null;
-        O_0002 o_00022 = null;
-        while (true) {
-            switch (iM552) {
-                case 56325:
-                    return o_00022;
-                case 1746880:
-                    str2 = "ۢۧۥ";
-                    iM552 = C0016.m643(str2);
-                    break;
-                case 1747932:
-                    if (C0017.f10 + (C0015.f6 ^ 3927) >= 0) {
-                        C0014.f3 = 19;
-                        iM552 = C0016.m643("ۢۡۧ");
-                        o_00022 = null;
-                    } else {
-                        str = "ۢۡۧ";
-                        o_00022 = null;
-                        iM552 = C0015.m552(str);
-                    }
-                    break;
-                case 1748645:
-                    iM552 = (C0017.f10 | C0014.f3) ^ 57138;
-                    o_00022 = o_0002;
-                    break;
-                case 1749640:
-                    iM552 = C0013.f2 >= 0 ? C0013.m152("ۤ۠ۨ") : (C0014.f3 % C0015.f6) ^ 1750230;
-                    break;
-                case 1749824:
-                    if (C0017.f10 <= 0) {
-                        C0014.f3 = 26;
-                        iM552 = C0016.m643("ۢۧۧ");
-                    } else {
-                        iM552 = (C0014.f3 - C0013.f2) ^ 1747041;
-                    }
-                    break;
-                case 1749826:
-                    if (C0014.f3 <= 0) {
-                        C0017.m696();
-                        str = "۟ۤۦ";
-                        iM552 = C0015.m552(str);
-                    } else {
-                        iM552 = (C0015.f6 / C0013.f2) + 1753483;
-                    }
-                    break;
-                case 1750757:
-                case 1751532:
-                    if (C0014.m223() > 0) {
-                        str = "۠ۥ";
-                        iM552 = C0015.m552(str);
-                    } else {
-                        str2 = "ۣ۟ۧ";
-                        iM552 = C0016.m643(str2);
-                    }
-                    break;
-                case 1753484:
-                    if (C0015.m553() < 0) {
-                        iM552 = C0016.m643("ۣۣۧ");
-                    } else {
-                        str2 = "ۢۧۥ";
-                        iM552 = C0016.m643(str2);
-                    }
-                    break;
-                case 1754503:
-                    o_0002 = ((O_0022) obj).f3117O_0006;
-                    str = "ۡ۠ۤ";
-                    iM552 = C0015.m552(str);
-                    break;
-                default:
-                    return o_00022;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0022) obj).f3117O_0006;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
@@ -4055,111 +2722,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۥ۟ۡۨ, reason: not valid java name and contains not printable characters */
     public static HashMap m354(Object obj) {
-        String str;
-        HashMap map;
-        String str2;
-        String str3;
-        HashMap map2;
-        String str4;
-        int iM552 = C0015.m552("ۣ۠۠");
-        HashMap map3 = null;
-        HashMap map4 = null;
-        while (true) {
-            switch (iM552) {
-                case 1747773:
-                    if (C0017.m696() <= 0) {
-                        if (C0015.f6 * (C0013.f2 - 1840) <= 0) {
-                            str4 = "ۢۢۧ";
-                        } else {
-                            str4 = "ۨۧۧ";
-                        }
-                        iM552 = C0017.m657(str4);
-                    } else if ((C0014.f3 ^ (C0014.f3 | (-5386))) >= 0) {
-                        map = map4;
-                        str3 = "ۤۥ۠";
-                        map2 = map;
-                        iM552 = C0016.m643(str3);
-                        map4 = map2;
-                    } else {
-                        iM552 = (C0013.f2 / C0015.f6) + 1754443;
-                    }
-                    break;
-                case 1747865:
-                    if (C0015.f6 >= 0) {
-                        iM552 = C0013.m152("ۧۡۥ");
-                    } else {
-                        str = "ۤ۠ۢ";
-                        iM552 = C0016.m643(str);
-                    }
-                    break;
-                case 1749670:
-                    if ((C0014.f3 | (C0014.f3 % (-5133))) <= 0) {
-                        C0016.m649();
-                        iM552 = C0016.m643("ۤۢۥ");
-                        map4 = null;
-                    } else {
-                        str3 = "۠ۦ۟";
-                        map2 = null;
-                        iM552 = C0016.m643(str3);
-                        map4 = map2;
-                    }
-                    break;
-                case 1751526:
-                case 1751591:
-                    iM552 = C0015.m552("ۤۥ۠");
-                    break;
-                case 1751679:
-                    return map4;
-                case 1751709:
-                    if (C0017.m696() <= 0) {
-                        iM552 = C0016.m643("ۤ۠ۢ");
-                        map4 = map3;
-                    } else {
-                        map = map3;
-                        str3 = "ۤۥ۠";
-                        map2 = map;
-                        iM552 = C0016.m643(str3);
-                        map4 = map2;
-                    }
-                    break;
-                case 1754443:
-                    map3 = ((p_0080.O_0006) obj).f2080O_0002;
-                    if (C0013.m114() <= 0) {
-                        str = "ۢۢۦ";
-                        iM552 = C0016.m643(str);
-                    } else {
-                        iM552 = (C0013.f2 % C0014.f3) + 1752103;
-                    }
-                    break;
-                case 1754593:
-                    if ((C0015.f6 ^ (C0014.f3 + 9420)) >= 0) {
-                        str2 = "ۣۢۢ";
-                        iM552 = C0014.m221(str2);
-                    } else {
-                        iM552 = (C0015.f6 * C0015.f6) ^ 1278220;
-                    }
-                    break;
-                case 1754625:
-                    if (C0015.f6 * (C0013.f2 - 1840) <= 0) {
-                        str4 = "ۢۢۧ";
-                    } else {
-                        str4 = "ۨۧۧ";
-                    }
-                    iM552 = C0017.m657(str4);
-                    break;
-                case 1755592:
-                    if (C0013.f2 % (C0015.f6 * (-7445)) >= 0) {
-                        C0016.m649();
-                        iM552 = C0015.m552("۠ۦ۟");
-                    } else {
-                        str2 = "ۢۢۦ";
-                        iM552 = C0014.m221(str2);
-                    }
-                    break;
-                default:
-                    return map4;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0080.O_0006) obj).f2080O_0002;
     }
 
     /* JADX WARN: Code duplicated, block: B:45:0x008a A[SYNTHETIC] */
@@ -4167,89 +2732,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۥ۟ۢۢ, reason: not valid java name and contains not printable characters */
     public static App m355(Object obj) {
-        String str;
-        String str2;
-        String str3;
-        int iM552 = C0015.m552("۠۟ۤ");
-        App app = null;
-        App app2 = null;
-        while (true) {
-            switch (iM552) {
-                case 1746850:
-                    if (C0017.f10 <= 0) {
-                        str3 = "ۢۨۦ";
-                        iM552 = C0013.m152(str3);
-                    } else {
-                        iM552 = (C0015.f6 | C0016.f9) + 1753938;
-                    }
-                    break;
-                case 1746943:
-                case 1748703:
-                    str2 = "ۣ۟ۦ";
-                    iM552 = C0015.m552(str2);
-                    break;
-                case 1746968:
-                    app = ((p_0042.O_0005) obj).f1063O_0007;
-                    str3 = "ۦۦۡ";
-                    iM552 = C0013.m152(str3);
-                    break;
-                case 1747653:
-                    if (C0015.m553() <= 0) {
-                        if (C0016.m649() >= 0) {
-                            iM552 = C0016.m643("ۢۦ۠");
-                        } else {
-                            str = "۟ۨۡ";
-                            iM552 = C0016.m643(str);
-                        }
-                    } else if (C0017.f10 <= 0) {
-                        str3 = "ۢۨۦ";
-                        iM552 = C0013.m152(str3);
-                    } else {
-                        iM552 = (C0015.f6 | C0016.f9) + 1753938;
-                    }
-                    break;
-                case 1747780:
-                    iM552 = (C0014.f3 / C0015.f6) + 1746943;
-                    break;
-                case 1747868:
-                    if (C0015.f6 >= 0) {
-                        C0015.f6 = 20;
-                        iM552 = C0013.m152("۠۟ۤ");
-                        app2 = null;
-                    } else {
-                        str2 = "ۣ۠ۧ";
-                        app2 = null;
-                        iM552 = C0015.m552(str2);
-                    }
-                    break;
-                case 1749788:
-                    if (C0014.f3 + (C0016.f9 / 6768) <= 0) {
-                        C0016.f9 = 82;
-                        str2 = "ۥۣ۠";
-                    } else {
-                        str2 = "۠۟ۤ";
-                    }
-                    iM552 = C0015.m552(str2);
-                    break;
-                case 1750538:
-                    return app2;
-                case 1753421:
-                    if (C0016.f9 <= 0) {
-                        C0016.m649();
-                        str = "ۦ۟ۦ";
-                    } else {
-                        str = "۠ۦۢ";
-                    }
-                    iM552 = C0016.m643(str);
-                    break;
-                case 1753633:
-                    iM552 = (C0015.f6 - C0013.f2) + 1750919;
-                    app2 = app;
-                    break;
-                default:
-                    return app2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0042.O_0005) obj).f1063O_0007;
     }
 
     /* JADX WARN: Code duplicated, block: B:51:0x007d A[SYNTHETIC] */
@@ -4277,100 +2762,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000d. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۥ۠ۦۢ, reason: not valid java name and contains not printable characters */
     public static String m358(Object obj) {
-        String str;
-        String str2 = null;
-        String str3 = null;
-        int iM221 = C0014.m221("ۡۥۧ");
-        while (true) {
-            switch (iM221) {
-                case 56383:
-                    String str4 = ((p_0033.O_0003) obj).f898O_0006;
-                    if (C0015.f6 >= 0) {
-                        C0016.f9 = 67;
-                        iM221 = C0016.m643("ۧ۠ۧ");
-                        str2 = str4;
-                    } else {
-                        iM221 = 1756178 + C0015.f6 + C0015.f6;
-                        str2 = str4;
-                    }
-                    break;
-                case 1747841:
-                    if (C0013.m114() <= 0) {
-                        C0016.m649();
-                        iM221 = C0013.m152("ۧۧۤ");
-                    } else {
-                        str = "ۧ۟ۧ";
-                        iM221 = C0014.m221(str);
-                    }
-                    break;
-                case 1748803:
-                    if (C0013.m114() > 0) {
-                        if (C0014.f3 - (C0013.f2 + 9016) >= 0) {
-                            C0017.f10 = 26;
-                            iM221 = C0015.m552("ۨ۟ۢ");
-                        } else {
-                            iM221 = (C0015.f6 % C0013.f2) + 56764;
-                        }
-                    } else if (C0017.m696() <= 0) {
-                        C0015.m553();
-                        iM221 = C0016.m643("ۨۥۢ");
-                    } else {
-                        iM221 = (C0014.f3 * C0017.f10) ^ 1948460;
-                    }
-                    break;
-                case 1750691:
-                    iM221 = C0015.m552("ۨ۟ۢ");
-                    break;
-                case 1750788:
-                    return str3;
-                case 1752462:
-                    if (C0015.f6 * (C0014.f3 | (-6928)) <= 0) {
-                        C0015.f6 = 97;
-                        iM221 = C0015.m552("ۥۦۥ");
-                    } else {
-                        iM221 = (C0016.f9 * C0014.f3) + 1499957;
-                    }
-                    break;
-                case 1752517:
-                    if (C0017.m696() <= 0) {
-                        C0015.m553();
-                        iM221 = C0016.m643("ۨۥۢ");
-                    } else {
-                        iM221 = (C0014.f3 * C0017.f10) ^ 1948460;
-                    }
-                    break;
-                case 1754383:
-                case 1754414:
-                    if (C0017.f10 <= 0) {
-                        str = "۠ۡۦ";
-                        iM221 = C0014.m221(str);
-                    } else {
-                        iM221 = (C0016.f9 / C0017.f10) ^ 1750788;
-                    }
-                    break;
-                case 1754628:
-                    if (C0017.f10 <= 0) {
-                        C0017.m696();
-                        str3 = str2;
-                        iM221 = C0016.m643("ۣۤۤ");
-                    } else {
-                        str3 = str2;
-                        iM221 = (C0016.f9 - C0016.f9) ^ 1750788;
-                    }
-                    break;
-                case 1755339:
-                    if ((C0015.f6 ^ (C0013.f2 / 3873)) >= 0) {
-                        str3 = null;
-                        iM221 = C0014.m221("ۥۡۡ");
-                    } else {
-                        str3 = null;
-                        iM221 = (C0017.f10 - C0013.f2) + 1746626;
-                    }
-                    break;
-                default:
-                    return str3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0033.O_0003) obj).f898O_0006;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
@@ -4415,97 +2809,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۥۣۥۤ, reason: not valid java name and contains not printable characters */
     public static String m363(Object obj) {
-        Object obj2;
-        String str;
-        String str2;
-        String str3;
-        String str4 = null;
-        String str5 = null;
-        int iM221 = C0014.m221("ۡ۟۟");
-        while (true) {
-            switch (iM221) {
-                case 56449:
-                    str3 = "ۢۢۧ";
-                    iM221 = C0015.m552(str3);
-                    break;
-                case 1748609:
-                    if (C0015.m553() <= 0) {
-                        iM221 = (C0015.f6 | C0016.f9) ^ (-1752135);
-                    } else {
-                        str3 = "ۢۢۧ";
-                        iM221 = C0015.m552(str3);
-                    }
-                    break;
-                case 1748646:
-                    return str5;
-                case 1749671:
-                    iM221 = C0016.m643("ۥ۟۠");
-                    break;
-                case 1749821:
-                    str2 = str4;
-                    str5 = str4;
-                    obj2 = "ۡ۠ۥ";
-                    str = str2;
-                    str4 = str;
-                    iM221 = C0014.m221(obj2);
-                    break;
-                case 1751496:
-                case 1755369:
-                    if (C0013.f2 >= 0) {
-                        C0015.m553();
-                        iM221 = C0015.m552("ۦ۟ۨ");
-                    } else {
-                        iM221 = (C0016.f9 / C0013.f2) + 1748647;
-                    }
-                    break;
-                case 1751748:
-                    if (C0015.f6 * (C0017.f10 / 7121) != 0) {
-                        C0013.f2 = 62;
-                        iM221 = C0014.m221("ۧ۟ۢ");
-                    } else {
-                        obj2 = "ۣۤ۟";
-                        str = str4;
-                        str4 = str;
-                        iM221 = C0014.m221(obj2);
-                    }
-                    break;
-                case 1752454:
-                    if (C0017.f10 + (C0017.f10 * 5821) <= 0) {
-                        str5 = null;
-                        iM221 = C0013.m152("ۢۧۢ");
-                    } else {
-                        obj2 = "ۤۧۧ";
-                        str = str4;
-                        str5 = null;
-                        str4 = str;
-                        iM221 = C0014.m221(obj2);
-                    }
-                    break;
-                case 1752642:
-                    str2 = ((O_0005) obj).f920O_0012;
-                    if (C0016.m649() >= 0) {
-                        C0015.m553();
-                        obj2 = "ۡ۠ۥ";
-                        str = str2;
-                        str4 = str;
-                        iM221 = C0014.m221(obj2);
-                    } else {
-                        iM221 = (-1749824) ^ (C0017.f10 | C0015.f6);
-                        str4 = str2;
-                    }
-                    break;
-                case 1754378:
-                    if (C0013.m114() <= 0) {
-                        str3 = "ۣۨۢ";
-                        iM221 = C0015.m552(str3);
-                    } else {
-                        iM221 = (C0015.f6 ^ C0015.f6) + 1748609;
-                    }
-                    break;
-                default:
-                    return str5;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0005) obj).f920O_0012;
     }
 
     /* JADX WARN: Code duplicated, block: B:59:0x005c A[SYNTHETIC] */
@@ -4557,78 +2863,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۥۨۡۢ, reason: not valid java name and contains not printable characters */
     public static Device m369(Object obj) {
-        String str;
-        String str2;
-        int iM221 = C0014.m221("۟ۡ");
-        Device device = null;
-        Device device2 = null;
-        while (true) {
-            switch (iM221) {
-                case 56290:
-                    if (C0014.m223() < 0) {
-                        iM221 = (C0014.f3 + C0014.f3) ^ 1750766;
-                    } else if ((C0014.f3 ^ (C0015.f6 ^ 6081)) >= 0) {
-                        C0016.f9 = 63;
-                        iM221 = C0015.m552("۟ۥۥ");
-                    } else {
-                        iM221 = C0015.f6 + C0017.f10 + 1748726;
-                    }
-                    break;
-                case 56475:
-                case 1748863:
-                    if (C0015.f6 / (C0017.f10 % (-1544)) != 0) {
-                        C0016.f9 = 83;
-                        iM221 = C0013.m152("ۦۨ۠");
-                    } else {
-                        iM221 = (C0013.f2 * C0013.f2) + 1593593;
-                    }
-                    break;
-                case 1746879:
-                    iM221 = (C0014.f3 * C0017.f10) ^ 513645;
-                    break;
-                case 1747649:
-                    if (C0013.f2 >= 0) {
-                        C0014.f3 = 52;
-                        str = "ۥ۠";
-                        device2 = null;
-                        iM221 = C0013.m152(str);
-                    } else {
-                        iM221 = C0014.f3 + C0016.f9 + 1748603;
-                        device2 = null;
-                    }
-                    break;
-                case 1748772:
-                    device = ((O_0022) obj).f3118O_0005;
-                    iM221 = (C0013.f2 % C0013.f2) + 1751686;
-                    break;
-                case 1748829:
-                    return device2;
-                case 1749608:
-                    str2 = "ۡۧۥ";
-                    iM221 = C0017.m657(str2);
-                    break;
-                case 1749640:
-                    str = "۠۟۠";
-                    iM221 = C0013.m152(str);
-                    break;
-                case 1751686:
-                    if (C0017.f10 <= 0) {
-                        C0016.m649();
-                        str2 = "ۡۤۧ";
-                        device2 = device;
-                        iM221 = C0017.m657(str2);
-                    } else {
-                        iM221 = C0013.f2 + C0015.f6 + 1749998;
-                        device2 = device;
-                    }
-                    break;
-                case 1754415:
-                    iM221 = (C0014.f3 + C0014.f3) ^ 1750766;
-                    break;
-                default:
-                    return device2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0022) obj).f3118O_0005;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
@@ -4660,71 +2897,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۦۦۤ۟, reason: not valid java name and contains not printable characters */
     public static int m373(Object obj) {
-        String str = null;
-        int iM152 = C0013.m152("ۢۤۡ");
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            switch (iM152) {
-                case 56320:
-                    if (C0017.f10 <= 0) {
-                        iM152 = C0017.m657("ۣ۟۟");
-                        i2 = i;
-                    } else {
-                        iM152 = (C0013.f2 / C0013.f2) + 1748863;
-                        i2 = i;
-                    }
-                    break;
-                case 56449:
-                    i = ((p_0033.O_0009) obj).f941O_0003;
-                    iM152 = C0017.f10 <= 0 ? C0013.m152("ۡۧۧ") : C0013.m152("۠۠");
-                    break;
-                case 1746690:
-                case 1754506:
-                    iM152 = (C0013.f2 * C0015.f6) ^ 1967942;
-                    break;
-                case 1746691:
-                    iM152 = (C0014.f3 | C0013.f2) ^ (-1754246);
-                    break;
-                case 1748864:
-                    return i2;
-                case 1748865:
-                    if (C0017.f10 / (C0016.f9 * 5116) != 0) {
-                        C0014.f3 = 26;
-                        str = "ۦۣۣ";
-                    } else {
-                        str = "ۢۤۡ";
-                    }
-                    iM152 = C0013.m152(str);
-                    break;
-                case 1749727:
-                    if (C0017.m696() >= 0) {
-                        iM152 = C0015.m552(C0013.f2 + (C0014.f3 + (-5782)) >= 0 ? "ۧۤ۟" : "ۤۥ");
-                    } else {
-                        iM152 = (C0014.f3 | C0013.f2) ^ (-1754246);
-                    }
-                    break;
-                case 1754381:
-                    iM152 = C0016.m643(str);
-                    break;
-                case 1754413:
-                    if (C0014.f3 <= 0) {
-                        C0015.f6 = 59;
-                        iM152 = C0013.m152("ۧ۟ۥ");
-                        i2 = 0;
-                    } else {
-                        iM152 = C0013.m152("ۧۤ۟");
-                        i2 = 0;
-                    }
-                    break;
-                case 1754530:
-                    String str2 = C0014.f3 <= 0 ? "ۧ۠ۦ" : "ۣۧۦ";
-                    iM152 = C0016.m643(str2);
-                    break;
-                default:
-                    return i2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0033.O_0009) obj).f941O_0003;
     }
 
     /* JADX WARN: Code duplicated, block: B:39:0x003a A[SYNTHETIC] */
@@ -4742,87 +2917,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۦۧۧۥ, reason: not valid java name and contains not printable characters */
     public static O_0007 m375(Object obj) {
-        String str;
-        String str2;
-        String str3;
-        int iM657 = C0017.m657("ۦۨ۠");
-        O_0007 o_0007 = null;
-        O_0007 o000000ooO00OO0OoOO0OO0o00000oo000oo0oO1 = null;
-        O_0007 o000000ooO00OO0OoOO0OO0o00000oo000oo0oO2 = null;
-        while (true) {
-            switch (iM657) {
-                case 56446:
-                    return o000000ooO00OO0OoOO0OO0o00000oo000oo0oO2;
-                case 1747928:
-                    if (C0014.f3 % (C0014.f3 % 6276) != 0) {
-                        C0016.m649();
-                        iM657 = C0016.m643("ۧۨۥ");
-                        o000000ooO00OO0OoOO0OO0o00000oo000oo0oO2 = o000000ooO00OO0OoOO0OO0o00000oo000oo0oO1;
-                    } else {
-                        str3 = "ۤۢ";
-                        o000000ooO00OO0OoOO0OO0o00000oo000oo0oO2 = o000000ooO00OO0OoOO0OO0o00000oo000oo0oO1;
-                        iM657 = C0017.m657(str3);
-                    }
-                    break;
-                case 1749603:
-                    iM657 = C0015.m553() >= 0 ? C0017.m657("ۦۨ۠") : (C0017.f10 * C0013.f2) ^ (-1989946);
-                    break;
-                case 1749672:
-                case 1754660:
-                    iM657 = (C0013.f2 / C0013.f2) + 56445;
-                    break;
-                case 1750624:
-                    o000000ooO00OO0OoOO0OO0o00000oo000oo0oO1 = ((p_0080.O_0006) obj).f2094O_0016;
-                    iM657 = (C0013.f2 | (C0013.f2 + 6302)) >= 0 ? C0017.m657("ۣۢ۟") : (C0015.f6 + C0017.f10) ^ 1747958;
-                    break;
-                case 1752555:
-                    o_0007 = null;
-                    iM657 = C0017.m657("ۦۣۢ");
-                    break;
-                case 1753511:
-                    if ((C0014.f3 | (C0013.f2 - 2244)) >= 0) {
-                        C0016.m649();
-                        str3 = "ۨۥۤ";
-                        o000000ooO00OO0OoOO0OO0o00000oo000oo0oO2 = o_0007;
-                        iM657 = C0017.m657(str3);
-                    } else {
-                        iM657 = (C0014.f3 | C0014.f3) ^ 1749072;
-                        o000000ooO00OO0OoOO0OO0o00000oo000oo0oO2 = o_0007;
-                    }
-                    break;
-                case 1753670:
-                    if (C0013.f2 / (C0016.f9 + 8133) != 0) {
-                        str = "ۣۤۤ";
-                    } else {
-                        str = "ۥۢۨ";
-                    }
-                    iM657 = C0016.m643(str);
-                    break;
-                case 1753694:
-                    if (C0014.m223() < 0) {
-                        if (C0013.f2 / (C0016.f9 + 8133) != 0) {
-                            str = "ۣۤۤ";
-                        } else {
-                            str = "ۥۢۨ";
-                        }
-                        iM657 = C0016.m643(str);
-                    } else if (C0014.f3 <= 0) {
-                        iM657 = C0017.m657("ۦۣۢ");
-                    }
-                    break;
-                case 1755527:
-                    if (C0017.f10 <= 0) {
-                        C0017.m696();
-                        str2 = "ۡۧۧ";
-                    } else {
-                        str2 = "ۦۨ۠";
-                    }
-                    iM657 = C0017.m657(str2);
-                    break;
-                default:
-                    return o000000ooO00OO0OoOO0OO0o00000oo000oo0oO2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0080.O_0006) obj).f2094O_0016;
     }
 
     /* JADX WARN: Code duplicated, block: B:46:0x003f A[SYNTHETIC] */
@@ -4830,77 +2927,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۦۨۡۦ, reason: not valid java name and contains not printable characters */
     public static ArrayList m376(Object obj) {
-        String str;
-        ArrayList arrayList = null;
-        ArrayList arrayList2 = null;
-        int iM552 = C0015.m552("ۥۦ۟");
-        while (true) {
-            switch (iM552) {
-                case 56506:
-                    if (C0015.f6 >= 0) {
-                        C0016.m649();
-                    } else {
-                        iM552 = (C0017.f10 * C0016.f9) + 1383808;
-                    }
-                    break;
-                case 1746690:
-                case 1747683:
-                    if (C0015.f6 >= 0) {
-                        C0014.f3 = 88;
-                        iM552 = C0016.m643("۟ۢۨ");
-                    } else {
-                        iM552 = (C0017.f10 * C0014.f3) ^ 1952777;
-                    }
-                    break;
-                case 1749570:
-                    iM552 = C0016.f9 <= 0 ? C0017.m657("ۢ۟۟") : C0013.m152("ۦۢۧ");
-                    break;
-                case 1750691:
-                    ArrayList arrayList3 = ((p_0051.O_0001) obj).f880O_0001;
-                    iM552 = 1754812 + (C0014.f3 % C0015.f6);
-                    arrayList = arrayList3;
-                    break;
-                case 1752547:
-                    iM552 = (C0017.f10 * C0015.f6) + 2388945;
-                    break;
-                case 1752648:
-                    if (C0016.f9 <= 0) {
-                        str = "ۨۤۤ";
-                        iM552 = C0013.m152(str);
-                    } else {
-                        iM552 = (C0013.f2 ^ C0013.f2) + 1749570;
-                    }
-                    break;
-                case 1752670:
-                    if (C0015.m553() < 0) {
-                        if (C0013.m114() <= 0) {
-                            C0016.m649();
-                            iM552 = C0015.m552("ۣ۠۠");
-                        } else {
-                            str = "ۣۤۤ";
-                            iM552 = C0013.m152(str);
-                        }
-                    } else if (C0016.f9 <= 0) {
-                        str = "ۨۤۤ";
-                        iM552 = C0013.m152(str);
-                    } else {
-                        iM552 = (C0013.f2 ^ C0013.f2) + 1749570;
-                    }
-                    break;
-                case 1753478:
-                    return arrayList2;
-                case 1753515:
-                    arrayList2 = null;
-                    iM552 = (C0016.f9 * C0016.f9) ^ 141214;
-                    break;
-                case 1755375:
-                    arrayList2 = arrayList;
-                    iM552 = C0017.m657("ۦۡۡ");
-                    break;
-                default:
-                    return arrayList2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0051.O_0001) obj).f880O_0001;
     }
 
     /* JADX WARN: Code duplicated, block: B:51:0x0090 A[SYNTHETIC] */
@@ -4980,82 +3009,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۣ۟ۧ۟ۨ, reason: not valid java name and contains not printable characters */
     public static WebSocket m379(Object obj) {
-        String str;
-        int iM657 = C0017.m657("ۣ۠۟");
-        WebSocket webSocket = null;
-        WebSocket webSocket2 = null;
-        while (true) {
-            switch (iM657) {
-                case 56324:
-                    if (C0013.f2 >= 0) {
-                        C0016.f9 = 59;
-                        str = "۟ۤۦ";
-                        webSocket2 = null;
-                    } else {
-                        str = "ۤ۟ۤ";
-                        webSocket2 = null;
-                    }
-                    iM657 = C0016.m643(str);
-                    break;
-                case 56476:
-                    if (C0015.f6 + C0014.f3 + 5603 <= 0) {
-                        C0016.m649();
-                        iM657 = C0013.m152("ۣۢۦ");
-                    } else {
-                        iM657 = (C0017.f10 ^ C0017.f10) ^ 1747772;
-                    }
-                    break;
-                case 1746849:
-                    if (C0014.f3 / (C0014.f3 % (-1580)) <= 0) {
-                        C0013.f2 = 98;
-                        iM657 = C0016.m643("ۡۡۡ");
-                    } else {
-                        str = "۠ۤ";
-                        iM657 = C0016.m643(str);
-                    }
-                    break;
-                case 1747772:
-                    iM657 = C0013.m114() > 0 ? (C0017.f10 ^ C0013.f2) ^ (-1748353) : (C0017.f10 + C0014.f3) ^ 1745609;
-                    break;
-                case 1748673:
-                    return webSocket2;
-                case 1748796:
-                    webSocket = ((O_0028) obj).f1534O_0001;
-                    iM657 = C0013.m152(C0015.f6 >= 0 ? "ۡۥ۠" : "ۣۢۡ");
-                    break;
-                case 1749636:
-                    if (C0014.f3 - (C0015.f6 - 5283) <= 0) {
-                        C0016.m649();
-                        iM657 = C0015.m552("ۨۨۥ");
-                        webSocket2 = webSocket;
-                    } else {
-                        iM657 = (C0014.f3 | C0014.f3) + 1748110;
-                        webSocket2 = webSocket;
-                    }
-                    break;
-                case 1750664:
-                    return webSocket2;
-                case 1751497:
-                    if (C0017.f10 <= 0) {
-                        C0013.m114();
-                        iM657 = C0016.m643("ۣۢۡ");
-                    } else {
-                        iM657 = (C0017.f10 ^ C0015.f6) ^ (-1752576);
-                    }
-                    break;
-                case 1752524:
-                case 1755621:
-                    if ((C0014.f3 | C0013.f2 | 4047) >= 0) {
-                        C0016.f9 = 63;
-                        iM657 = C0016.m643("ۤۢۤ");
-                    } else {
-                        iM657 = C0016.f9 + C0015.f6 + 1749006;
-                    }
-                    break;
-                default:
-                    return webSocket2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0028) obj).f1534O_0001;
     }
 
     /* JADX WARN: Code duplicated, block: B:37:0x0047 A[SYNTHETIC] */
@@ -5083,159 +3039,17 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۧۥۦۨ, reason: not valid java name and contains not printable characters */
     public static com.android.cast.dlna.dmr.service.O_0002 m382(Object obj) {
-        String str;
-        String str2;
-        int iM657 = C0017.m657("ۥۣۥ");
-        com.android.cast.dlna.dmr.service.O_0002 o_0002 = null;
-        com.android.cast.dlna.dmr.service.O_0002 o_00022 = null;
-        while (true) {
-            switch (iM657) {
-                case 1746688:
-                    o_0002 = ((DLNARendererService) obj).f2807O_0003;
-                    if (C0016.f9 <= 0) {
-                        C0015.f6 = 21;
-                    }
-                    iM657 = C0013.m152("ۨ۟ۤ");
-                    break;
-                case 1748859:
-                case 1749606:
-                    if (C0015.f6 - (C0017.f10 ^ 4514) >= 0) {
-                        C0014.f3 = 30;
-                        iM657 = C0017.m657("ۥۦ۟");
-                    } else {
-                        iM657 = (C0017.f10 % C0013.f2) + 1753542;
-                    }
-                    break;
-                case 1749633:
-                    iM657 = (C0014.f3 ^ (C0016.f9 | 7144)) <= 0 ? C0013.m152("ۧۦۤ") : (C0016.f9 / C0013.f2) + 1748860;
-                    break;
-                case 1749638:
-                    if (C0015.f6 * (C0016.f9 | 695) >= 0) {
-                        C0015.m553();
-                        iM657 = C0016.m643("ۥۣۥ");
-                        o_00022 = null;
-                    } else {
-                        iM657 = C0017.m657("ۢۡ۠");
-                        o_00022 = null;
-                    }
-                    break;
-                case 1750656:
-                    if ((C0013.f2 ^ (C0016.f9 / 4406)) >= 0) {
-                        C0016.f9 = 43;
-                        str2 = "ۡۧۤ";
-                    } else {
-                        str2 = "ۨۤ۠";
-                    }
-                    iM657 = C0014.m221(str2);
-                    break;
-                case 1752583:
-                    if (C0013.m114() < 0) {
-                        if ((C0013.f2 ^ (C0016.f9 / 4406)) >= 0) {
-                            C0016.f9 = 43;
-                            str2 = "ۡۧۤ";
-                        } else {
-                            str2 = "ۨۤ۠";
-                        }
-                        iM657 = C0014.m221(str2);
-                    } else {
-                        str = "۟۟۠";
-                        iM657 = C0015.m552(str);
-                    }
-                    break;
-                case 1753575:
-                    return o_00022;
-                case 1754597:
-                    iM657 = (C0013.f2 - C0017.f10) + 1753798;
-                    break;
-                case 1755341:
-                    str2 = "ۦۤۥ";
-                    o_00022 = o_0002;
-                    iM657 = C0014.m221(str2);
-                    break;
-                case 1755492:
-                    if (C0017.f10 * (C0013.f2 % 1080) >= 0) {
-                        str = "ۢ۠ۤ";
-                        iM657 = C0015.m552(str);
-                    } else {
-                        iM657 = C0013.f2 + C0014.f3 + 1749469;
-                    }
-                    break;
-                default:
-                    return o_00022;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((DLNARendererService) obj).f2807O_0003;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۧۧ۠ۤ, reason: not valid java name and contains not printable characters */
     public static int m383(Object obj) {
-        int i;
-        int i2 = 0;
-        int iM552 = C0015.m552("۠ۡ");
-        int i3 = 0;
-        while (true) {
-            switch (iM552) {
-                case 56321:
-                    iM552 = C0015.m553() <= 0 ? C0017.m657("۠۠ۨ") : (C0017.f10 | C0014.f3) + 1749901;
-                    break;
-                case 1746695:
-                    if (C0015.f6 >= 0) {
-                        C0015.f6 = 66;
-                        iM552 = C0017.m657("ۥۡۧ");
-                    } else {
-                        iM552 = (C0014.f3 - C0016.f9) ^ 56440;
-                    }
-                    break;
-                case 1746754:
-                    if ((C0016.f9 | (C0013.f2 % 3501)) >= 0) {
-                        iM552 = C0015.m552("ۣۦۣ");
-                        i3 = i2;
-                    } else {
-                        i = i2;
-                        iM552 = C0013.m152("ۧۨۦ");
-                        i3 = i;
-                    }
-                    break;
-                case 1747688:
-                    i2 = ((p_0033.O_0009) obj).f946O_0010;
-                    iM552 = C0016.f9 * (C0015.f6 % 488) >= 0 ? C0014.m221("۠۠ۨ") : (C0016.f9 / C0014.f3) ^ 1746754;
-                    break;
-                case 1748736:
-                case 1750752:
-                    if (C0015.f6 + (C0013.f2 % (-1213)) >= 0) {
-                        C0014.m223();
-                        iM552 = C0017.m657("۟ۡۧ");
-                    } else {
-                        iM552 = (C0016.f9 | C0014.f3) + 1753706;
-                    }
-                    break;
-                case 1750691:
-                    iM552 = (C0016.f9 * C0016.f9) + 1553372;
-                    break;
-                case 1750724:
-                    if (C0013.f2 - (C0013.f2 % 5076) != 0) {
-                        C0014.m223();
-                    }
-                    iM552 = C0013.m152("ۤ۠ۤ");
-                    break;
-                case 1751528:
-                    if (C0013.m114() <= 0) {
-                        i = 0;
-                        iM552 = C0013.m152("ۧۨۦ");
-                        i3 = i;
-                    } else {
-                        iM552 = C0016.m643("ۣۤۤ");
-                        i3 = 0;
-                    }
-                    break;
-                case 1752586:
-                    return i3;
-                case 1754661:
-                    return i3;
-                default:
-                    return i3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0033.O_0009) obj).f946O_0010;
     }
 
     /* JADX WARN: Code duplicated, block: B:58:0x004b A[SYNTHETIC] */
@@ -5243,111 +3057,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۟ۨ۟۟, reason: not valid java name and contains not printable characters */
     public static int m384(Object obj) {
-        Object obj2;
-        int i;
-        String str;
-        int i2;
-        String str2;
-        int iM221 = C0014.m221("ۥ۠ۨ");
-        int i3 = 0;
-        int i4 = 0;
-        while (true) {
-            switch (iM221) {
-                case 56482:
-                    return i4;
-                case 1746814:
-                case 1755401:
-                    iM221 = (C0015.f6 / C0013.f2) + 56481;
-                    break;
-                case 1746820:
-                    if (C0013.f2 >= 0) {
-                        C0016.f9 = 30;
-                        str2 = "ۡ۟ۥ";
-                        iM221 = C0013.m152(str2);
-                    } else {
-                        iM221 = (C0014.f3 + C0017.f10) ^ 1751237;
-                    }
-                    break;
-                case 1746970:
-                    str = "ۤۥ۠";
-                    i4 = 0;
-                    iM221 = C0017.m657(str);
-                    break;
-                case 1747685:
-                    if ((C0017.f10 ^ (C0017.f10 + 6684)) <= 0) {
-                        C0017.m696();
-                        iM221 = C0014.m221("۠۟ۦ");
-                    } else {
-                        str2 = "ۦۥۢ";
-                        iM221 = C0013.m152(str2);
-                    }
-                    break;
-                case 1749858:
-                    if (C0017.f10 <= 0) {
-                        C0016.f9 = 8;
-                        iM221 = C0016.m643("۠۠ۥ");
-                        i4 = i3;
-                    } else {
-                        i2 = i3;
-                        obj2 = "ۥۧ";
-                        i = i2;
-                        iM221 = C0015.m552(obj2);
-                        i4 = i;
-                    }
-                    break;
-                case 1750756:
-                    i3 = ((p_0033.O_0009) obj).f945O_0008;
-                    if (C0017.f10 * (C0016.f9 + 4178) > 0) {
-                        obj2 = "ۢۨۨ";
-                        i = i4;
-                        iM221 = C0015.m552(obj2);
-                        i4 = i;
-                    } else {
-                        C0014.m223();
-                        str = "ۤۥ۠";
-                        iM221 = C0017.m657(str);
-                    }
-                    break;
-                case 1751679:
-                    if (C0014.m223() <= 0) {
-                        C0017.m696();
-                        iM221 = C0017.m657("ۢۨۨ");
-                    } else {
-                        str2 = "ۣ۟ۢ";
-                        iM221 = C0013.m152(str2);
-                    }
-                    break;
-                case 1752493:
-                    if (C0017.m696() > 0) {
-                        if (C0016.f9 % (C0014.f3 * 3944) <= 0) {
-                            C0013.f2 = 78;
-                            iM221 = C0014.m221("ۨۡۢ");
-                        } else {
-                            iM221 = C0014.m221("ۣۦۧ");
-                        }
-                    } else if ((C0017.f10 ^ (C0017.f10 + 6684)) <= 0) {
-                        C0017.m696();
-                        iM221 = C0014.m221("۠۟ۦ");
-                    } else {
-                        str2 = "ۦۥۢ";
-                        iM221 = C0013.m152(str2);
-                    }
-                    break;
-                case 1753603:
-                    if (C0017.m696() <= 0) {
-                        i2 = i4;
-                        obj2 = "ۥۧ";
-                        i = i2;
-                        iM221 = C0015.m552(obj2);
-                        i4 = i;
-                    } else {
-                        iM221 = (C0016.f9 % C0015.f6) + 1746528;
-                    }
-                    break;
-                default:
-                    return i4;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0033.O_0009) obj).f945O_0008;
     }
 
     /* JADX INFO: renamed from: ۟ۨۦۣ, reason: not valid java name and contains not printable characters */
@@ -5442,103 +3154,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۠ۥۦ, reason: not valid java name and contains not printable characters */
     public static LivePlayActivity m395(Object obj) {
-        String str;
-        String str2;
-        LivePlayActivity livePlayActivity;
-        String str3;
-        String str4;
-        int iM152 = C0013.m152("ۧۦۦ");
-        LivePlayActivity livePlayActivity2 = null;
-        LivePlayActivity livePlayActivity3 = null;
-        while (true) {
-            switch (iM152) {
-                case 56537:
-                case 1746881:
-                    if ((C0013.f2 ^ (C0016.f9 / (-7265))) >= 0) {
-                        C0016.m649();
-                        iM152 = C0017.m657("ۣۨۧ");
-                    } else {
-                        iM152 = (C0016.f9 / C0017.f10) ^ 1746693;
-                    }
-                    break;
-                case 56543:
-                    livePlayActivity = ((p_0023.O_0015) obj).f1425O_0001;
-                    if (C0014.f3 <= 0) {
-                        str2 = "۟۟ۥ";
-                        iM152 = C0013.m152(str2);
-                        livePlayActivity2 = livePlayActivity;
-                    } else {
-                        iM152 = (C0017.f10 % C0014.f3) + 1747616;
-                        livePlayActivity2 = livePlayActivity;
-                    }
-                    break;
-                case 1746693:
-                    return livePlayActivity3;
-                case 1747874:
-                    if ((C0017.f10 ^ (C0013.f2 ^ (-9921))) <= 0) {
-                        C0013.f2 = 74;
-                        iM152 = C0016.m643("ۣ۟ۤ");
-                        livePlayActivity3 = livePlayActivity2;
-                    } else {
-                        str2 = "۟۟ۥ";
-                        livePlayActivity = livePlayActivity2;
-                        livePlayActivity3 = livePlayActivity2;
-                        iM152 = C0013.m152(str2);
-                        livePlayActivity2 = livePlayActivity;
-                    }
-                    break;
-                case 1749605:
-                    if (C0016.f9 + (C0016.f9 - 4898) < 0) {
-                        str4 = "ۣ۟ۦ";
-                        livePlayActivity3 = null;
-                        iM152 = C0014.m221(str4);
-                    } else {
-                        C0013.m114();
-                        str = "ۧۦۥ";
-                        livePlayActivity3 = null;
-                        iM152 = C0014.m221(str);
-                    }
-                    break;
-                case 1750536:
-                    str3 = "ۧۦۥ";
-                    iM152 = C0013.m152(str3);
-                    break;
-                case 1750538:
-                    iM152 = C0014.m223() <= 0 ? C0016.m643("ۧ۠ۥ") : (C0016.f9 ^ C0013.f2) + 1746933;
-                    break;
-                case 1754412:
-                    if (C0016.f9 % (C0015.f6 | 9855) <= 0) {
-                        C0015.m553();
-                        str3 = "ۨ۠ۧ";
-                        iM152 = C0013.m152(str3);
-                    } else {
-                        iM152 = (C0014.f3 % C0013.f2) ^ 1754446;
-                    }
-                    break;
-                case 1754598:
-                    if (C0013.f2 + C0017.f10 + 3763 <= 0) {
-                        str4 = "ۧ۠";
-                        iM152 = C0014.m221(str4);
-                    } else {
-                        iM152 = (C0014.f3 % C0015.f6) + 1749042;
-                    }
-                    break;
-                case 1754599:
-                    if (C0015.m553() >= 0) {
-                        str3 = "ۧۦۥ";
-                        iM152 = C0013.m152(str3);
-                    } else if (C0017.m696() <= 0) {
-                        C0014.f3 = 50;
-                        iM152 = C0016.m643("۠ۦۨ");
-                    } else {
-                        str = "ۧۦ";
-                        iM152 = C0014.m221(str);
-                    }
-                    break;
-                default:
-                    return livePlayActivity3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0023.O_0015) obj).f1425O_0001;
     }
 
     /* JADX WARN: Code duplicated, block: B:50:0x002f A[SYNTHETIC] */
@@ -5572,79 +3190,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۡۡ۠ۤ, reason: not valid java name and contains not printable characters */
     public static Object m399(Object obj) {
-        String str;
-        Object obj2;
-        String str2;
-        int iM152 = C0013.m152("۟۟ۦ");
-        Object obj3 = null;
-        Object obj4 = null;
-        while (true) {
-            switch (iM152) {
-                case 56350:
-                    return obj4;
-                case 1746694:
-                    if (C0014.m223() < 0) {
-                        iM152 = (C0013.f2 % C0016.f9) + 1752884;
-                    } else {
-                        str2 = "ۦۦۢ";
-                        iM152 = C0017.m657(str2);
-                    }
-                    break;
-                case 1746720:
-                    iM152 = C0014.m221("۟۟ۦ");
-                    break;
-                case 1748769:
-                    if (C0014.f3 <= 0) {
-                        C0013.m114();
-                        str2 = "ۢۢۥ";
-                        obj4 = null;
-                        iM152 = C0017.m657(str2);
-                    } else {
-                        iM152 = (C0014.f3 ^ C0015.f6) + 1755743;
-                        obj4 = null;
-                    }
-                    break;
-                case 1749570:
-                    iM152 = (C0013.f2 % C0016.f9) + 1752884;
-                    break;
-                case 1749640:
-                case 1753697:
-                    iM152 = C0016.m643("ۡ۟");
-                    break;
-                case 1749669:
-                    str = "ۡ۟";
-                    obj2 = obj3;
-                    obj4 = obj3;
-                    iM152 = C0015.m552(str);
-                    obj3 = obj2;
-                    break;
-                case 1752490:
-                    iM152 = (C0016.f9 - C0014.f3) ^ (-1748826);
-                    break;
-                case 1753634:
-                    obj2 = ((p_0042.O_0001) obj).f1055O_0002;
-                    if (C0014.f3 <= 0) {
-                        C0015.f6 = 79;
-                        str = "ۡ۟";
-                        iM152 = C0015.m552(str);
-                        obj3 = obj2;
-                    } else {
-                        iM152 = (C0016.f9 / C0014.f3) + 1749669;
-                        obj3 = obj2;
-                    }
-                    break;
-                case 1755433:
-                    if ((C0015.f6 | (C0015.f6 ^ 1906)) >= 0) {
-                        C0013.m114();
-                        iM152 = C0013.m152("ۦۣۨ");
-                    } else {
-                        iM152 = C0017.f10 + C0013.f2 + 1749213;
-                    }
-                    break;
-                default:
-                    return obj4;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0042.O_0001) obj).f1055O_0002;
     }
 
     /* JADX WARN: Code duplicated, block: B:55:0x0078 A[SYNTHETIC] */
@@ -5652,83 +3200,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۡۢۢۨ, reason: not valid java name and contains not printable characters */
     public static String m400(Object obj) {
-        String str;
-        String str2;
-        String str3;
-        String str4 = null;
-        String str5 = null;
-        int iM152 = C0013.m152("ۣ۠ۡ");
-        while (true) {
-            switch (iM152) {
-                case 1746850:
-                case 1751585:
-                    iM152 = C0014.m221("۠ۦۡ");
-                    break;
-                case 1746873:
-                    if (C0017.m696() <= 0) {
-                        C0015.f6 = 54;
-                        str = "ۦ۠ۤ";
-                    } else {
-                        str = "ۣ۠ۡ";
-                    }
-                    iM152 = C0017.m657(str);
-                    break;
-                case 1746972:
-                    iM152 = C0014.m221((C0013.f2 ^ (C0015.f6 / 4012)) >= 0 ? "ۤۢ۟" : "ۣۤۥ");
-                    break;
-                case 1747714:
-                    if (C0015.m553() <= 0) {
-                        str2 = "ۣۦ۟";
-                        iM152 = C0014.m221(str2);
-                    } else if (C0014.f3 * (C0015.f6 ^ (-1299)) <= 0) {
-                        str3 = "ۣۧ۟";
-                        iM152 = C0013.m152(str3);
-                    } else {
-                        iM152 = (C0016.f9 % C0015.f6) + 1746530;
-                    }
-                    break;
-                case 1747867:
-                    return str5;
-                case 1749760:
-                    iM152 = C0016.f9 <= 0 ? C0013.m152("۟ۥ۟") : C0014.m221("۟ۤۧ");
-                    break;
-                case 1749827:
-                    if (C0016.f9 + (C0014.f3 / 3645) <= 0) {
-                        str5 = str4;
-                        iM152 = C0017.m657("ۢۧۨ");
-                    } else {
-                        str5 = str4;
-                        iM152 = (C0016.f9 - C0016.f9) + 1747867;
-                    }
-                    break;
-                case 1750748:
-                    String str6 = ((O_0005) obj).f922O_0013;
-                    iM152 = 1633575 ^ (C0013.f2 * C0013.f2);
-                    str4 = str6;
-                    break;
-                case 1751622:
-                    if (C0015.f6 * (C0017.f10 / 1266) == 0) {
-                        str3 = "ۢۥۣ";
-                        str5 = null;
-                        iM152 = C0013.m152(str3);
-                    } else {
-                        str2 = "۟ۤۧ";
-                        str5 = null;
-                        iM152 = C0014.m221(str2);
-                    }
-                    break;
-                case 1752674:
-                    if (C0014.f3 * (C0015.f6 ^ (-1299)) <= 0) {
-                        str3 = "ۣۧ۟";
-                        iM152 = C0013.m152(str3);
-                    } else {
-                        iM152 = (C0016.f9 % C0015.f6) + 1746530;
-                    }
-                    break;
-                default:
-                    return str5;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0005) obj).f922O_0013;
     }
 
     /* JADX INFO: renamed from: ۣۡۦۧ, reason: not valid java name and contains not printable characters */
@@ -5779,85 +3253,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۡۧۨۡ, reason: not valid java name and contains not printable characters */
     public static ConcurrentHashMap m406(Object obj) {
-        String str;
-        ConcurrentHashMap concurrentHashMap = null;
-        ConcurrentHashMap concurrentHashMap2 = null;
-        int iM221 = C0014.m221("ۥۤۥ");
-        while (true) {
-            switch (iM221) {
-                case 56510:
-                    if (C0016.f9 <= 0) {
-                        C0014.f3 = 54;
-                        str = "ۡ۠۠";
-                        iM221 = C0016.m643(str);
-                    } else {
-                        iM221 = (C0016.f9 * C0017.f10) + 1389732;
-                    }
-                    break;
-                case 1747808:
-                    iM221 = (C0015.f6 * C0016.f9) ^ (-2064535);
-                    break;
-                case 1748677:
-                    if (C0015.f6 >= 0) {
-                        C0014.m223();
-                        concurrentHashMap2 = concurrentHashMap;
-                        iM221 = C0013.m152("ۡۡۥ");
-                    } else {
-                        concurrentHashMap2 = concurrentHashMap;
-                        iM221 = C0015.m552("ۢۧۥ");
-                    }
-                    break;
-                case 1748707:
-                    str = "ۣۤۧ";
-                    iM221 = C0016.m643(str);
-                    break;
-                case 1748735:
-                    if (C0014.m223() <= 0) {
-                        C0015.m553();
-                        concurrentHashMap2 = null;
-                        iM221 = C0015.m552("ۣۤۧ");
-                    } else {
-                        concurrentHashMap2 = null;
-                        iM221 = C0015.m552("۠ۤۤ");
-                    }
-                    break;
-                case 1749824:
-                    return concurrentHashMap2;
-                case 1751494:
-                    ConcurrentHashMap concurrentHashMap3 = ((O_0030) obj).f1541O_0001;
-                    if (C0016.f9 - (C0014.f3 | 6511) >= 0) {
-                        C0014.f3 = 62;
-                        iM221 = C0017.m657("ۦ۟ۥ");
-                        concurrentHashMap = concurrentHashMap3;
-                    } else {
-                        iM221 = (-1748090) ^ (C0016.f9 ^ C0015.f6);
-                        concurrentHashMap = concurrentHashMap3;
-                    }
-                    break;
-                case 1751624:
-                    iM221 = C0013.m152("ۣۡۡ");
-                    break;
-                case 1751683:
-                case 1753420:
-                    if (C0015.f6 * (C0014.f3 | (-658)) <= 0) {
-                        C0014.f3 = 92;
-                        iM221 = C0015.m552("ۣۧ۠");
-                    } else {
-                        iM221 = (C0017.f10 % C0017.f10) ^ 1749824;
-                    }
-                    break;
-                case 1752614:
-                    if (C0013.m114() >= 0) {
-                        iM221 = (C0014.f3 ^ C0016.f9) + 1750589;
-                    } else {
-                        str = "ۣۤۧ";
-                        iM221 = C0016.m643(str);
-                    }
-                    break;
-                default:
-                    return concurrentHashMap2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0030) obj).f1541O_0001;
     }
 
     /* JADX WARN: Code duplicated, block: B:34:0x0054 A[SYNTHETIC] */
@@ -5873,78 +3271,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۢ۟۟ۡ, reason: not valid java name and contains not printable characters */
     public static String m408(Object obj) {
-        String str;
-        String str2;
-        String str3 = null;
-        String str4 = null;
-        int iM643 = C0016.m643("ۡ۠");
-        while (true) {
-            switch (iM643) {
-                case 56351:
-                    if (C0014.m223() > 0) {
-                        iM643 = C0013.m152("ۦۢ۠");
-                    } else {
-                        str2 = "ۢۤۦ";
-                        iM643 = C0016.m643(str2);
-                    }
-                    break;
-                case 1746696:
-                    str4 = null;
-                    iM643 = C0014.f3 + C0013.f2 + 1746585;
-                    break;
-                case 1746754:
-                    str = "ۧۢ۠";
-                    iM643 = C0016.m643(str);
-                    break;
-                case 1747655:
-                    if (C0017.m696() <= 0) {
-                        C0015.m553();
-                        str4 = str3;
-                        iM643 = C0016.m643("ۡ۠");
-                    } else {
-                        str4 = str3;
-                        iM643 = (C0013.f2 % C0015.f6) + 1750096;
-                    }
-                    break;
-                case 1748833:
-                case 1754469:
-                    if (C0017.f10 - (C0017.f10 % (-1035)) == 0) {
-                        str = "ۣۢۧ";
-                        iM643 = C0016.m643(str);
-                    } else {
-                        C0013.f2 = 75;
-                        str2 = "ۣۨۤ";
-                        iM643 = C0016.m643(str2);
-                    }
-                    break;
-                case 1748893:
-                    str = C0013.f2 >= 0 ? "۠ۤ۟" : "ۡ۠";
-                    iM643 = C0016.m643(str);
-                    break;
-                case 1749702:
-                    return str4;
-                case 1749732:
-                    iM643 = C0013.f2 + C0015.f6 + 1747865;
-                    break;
-                case 1753508:
-                    String str5 = ((O_0005) obj).f921O_0014;
-                    if (C0016.f9 + (C0015.f6 * (-4754)) <= 0) {
-                        C0016.f9 = 99;
-                        iM643 = C0016.m643("ۡۦۦ");
-                        str3 = str5;
-                    } else {
-                        iM643 = 1747792 + (C0017.f10 | C0013.f2);
-                        str3 = str5;
-                    }
-                    break;
-                case 1754384:
-                    str2 = "ۢۤۦ";
-                    iM643 = C0016.m643(str2);
-                    break;
-                default:
-                    return str4;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0005) obj).f921O_0014;
     }
 
     /* JADX WARN: Code duplicated, block: B:42:0x0046 A[SYNTHETIC] */
@@ -6029,103 +3358,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۢۥۧۢ, reason: not valid java name and contains not printable characters */
     public static ArrayList m417(Object obj) {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        Object obj2;
-        String str;
-        ArrayList arrayList3 = null;
-        ArrayList arrayList4 = null;
-        int iM152 = C0013.m152("۠۠ۢ");
-        while (true) {
-            switch (iM152) {
-                case 56511:
-                    return arrayList4;
-                case 1746908:
-                    if (C0014.m223() <= 0) {
-                        C0013.f2 = 80;
-                        arrayList = arrayList3;
-                        obj2 = "ۣ۟۠";
-                        arrayList2 = arrayList;
-                    } else {
-                        obj2 = "ۨ۟ۤ";
-                        arrayList2 = arrayList3;
-                    }
-                    arrayList3 = arrayList2;
-                    iM152 = C0013.m152(obj2);
-                    break;
-                case 1747679:
-                    if ((C0015.f6 ^ (C0013.f2 % (-8987))) <= 0) {
-                        C0014.m223();
-                        str = "ۢۦۦ";
-                    } else {
-                        str = "۟ۦۣ";
-                    }
-                    iM152 = C0015.m552(str);
-                    break;
-                case 1747682:
-                    if (C0013.m114() >= 0) {
-                        iM152 = C0014.m221("ۣۧۨ");
-                    } else {
-                        if ((C0015.f6 ^ (C0013.f2 % (-8987))) <= 0) {
-                            C0014.m223();
-                            str = "ۢۦۦ";
-                        } else {
-                            str = "۟ۦۣ";
-                        }
-                        iM152 = C0015.m552(str);
-                    }
-                    break;
-                case 1750532:
-                    if (C0017.m696() <= 0) {
-                        C0013.m114();
-                        arrayList4 = arrayList3;
-                        iM152 = C0014.m221("۠۠ۢ");
-                    } else {
-                        arrayList4 = arrayList3;
-                        iM152 = (C0013.f2 ^ C0014.f3) ^ (-57094);
-                    }
-                    break;
-                case 1752608:
-                case 1754596:
-                    if (C0013.m114() <= 0) {
-                        C0014.m223();
-                        iM152 = C0015.m552("ۣۧ۠");
-                    } else {
-                        iM152 = (C0017.f10 * C0017.f10) - 617530;
-                    }
-                    break;
-                case 1752648:
-                    iM152 = (C0017.f10 / C0013.f2) + 1747684;
-                    break;
-                case 1754508:
-                    arrayList = ((p_0037.O_0010) obj).f1112O_0001;
-                    if (C0014.f3 <= 0) {
-                        C0013.m114();
-                        iM152 = C0014.m221("ۨ۟ۤ");
-                        arrayList3 = arrayList;
-                    } else {
-                        obj2 = "ۣ۟۠";
-                        arrayList2 = arrayList;
-                        arrayList3 = arrayList2;
-                        iM152 = C0013.m152(obj2);
-                    }
-                    break;
-                case 1754570:
-                    iM152 = (C0013.f2 / C0016.f9) + 1754596;
-                    break;
-                case 1755341:
-                    if (C0013.m114() <= 0) {
-                        arrayList4 = null;
-                        iM152 = C0014.m221("۟ۦۣ");
-                    } else {
-                        arrayList4 = null;
-                        iM152 = (C0013.f2 * C0017.f10) + 2078044;
-                    }
-                    break;
-                default:
-                    return arrayList4;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0037.O_0010) obj).f1112O_0001;
     }
 
     /* JADX WARN: Code duplicated, block: B:28:0x005b A[SYNTHETIC] */
@@ -6163,86 +3398,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۢۨۨ۠, reason: not valid java name and contains not printable characters */
     public static TextView m421(Object obj) {
-        String str;
-        String str2;
-        TextView textView = null;
-        TextView textView2 = null;
-        int iM552 = C0015.m552("ۦۢۥ");
-        while (true) {
-            switch (iM552) {
-                case 56540:
-                    TextView textView3 = ((O_0033) obj).f3254O_0010;
-                    iM552 = 1746464 + (C0017.f10 ^ C0014.f3);
-                    textView = textView3;
-                    break;
-                case 1746726:
-                    if (C0014.f3 <= 0) {
-                        C0013.f2 = 72;
-                        str2 = "ۨۢۦ";
-                    } else {
-                        str2 = "ۧۢ۟";
-                    }
-                    textView2 = textView;
-                    iM552 = C0016.m643(str2);
-                    break;
-                case 1747809:
-                    if (C0017.f10 * C0015.f6 * (-2464) <= 0) {
-                        C0014.m223();
-                        str = "ۦۢۥ";
-                        iM552 = C0015.m552(str);
-                    } else {
-                        iM552 = C0015.f6 + C0015.f6 + 1756986;
-                    }
-                    break;
-                case 1749856:
-                    iM552 = C0016.m643(C0016.f9 <= 0 ? "ۣۧۦ" : "ۦۢۥ");
-                    break;
-                case 1751741:
-                case 1755438:
-                    iM552 = (C0015.f6 | C0014.f3) ^ (-1754209);
-                    break;
-                case 1752732:
-                    if (C0013.m114() <= 0) {
-                        C0016.f9 = 59;
-                        iM552 = C0017.m657("ۨۢۨ");
-                    } else {
-                        iM552 = (C0014.f3 / C0013.f2) + 1751742;
-                    }
-                    break;
-                case 1753513:
-                    if (C0017.m696() >= 0) {
-                        iM552 = C0013.m152("ۣۧ");
-                    } else if (C0016.f9 <= 0) {
-                        C0017.f10 = 49;
-                        iM552 = C0013.m152("ۡ۠ۡ");
-                    } else {
-                        iM552 = (C0014.f3 % C0015.f6) + 1747246;
-                    }
-                    break;
-                case 1754468:
-                    return textView2;
-                case 1754504:
-                    if (C0016.f9 <= 0) {
-                        C0017.f10 = 49;
-                        iM552 = C0013.m152("ۡ۠ۡ");
-                    } else {
-                        iM552 = (C0014.f3 % C0015.f6) + 1747246;
-                    }
-                    break;
-                case 1755436:
-                    if (C0016.f9 <= 0) {
-                        textView2 = null;
-                        iM552 = C0017.m657("۠ۤۥ");
-                    } else {
-                        str = "ۥۨ۟";
-                        textView2 = null;
-                        iM552 = C0015.m552(str);
-                    }
-                    break;
-                default:
-                    return textView2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0033) obj).f3254O_0010;
     }
 
     /* JADX WARN: Code duplicated, block: B:10:0x002c  */
@@ -6250,88 +3408,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۣ۠ۢ۟, reason: not valid java name and contains not printable characters */
     public static O_0005 m422(Object obj) {
-        String str;
-        String str2;
-        O_0005 o_0005 = null;
-        O_0005 o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1 = null;
-        int iM657 = C0017.m657("ۣۢۥ");
-        while (true) {
-            switch (iM657) {
-                case 56357:
-                    o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1 = o_0005;
-                    iM657 = C0013.m152("ۧۧۤ");
-                    break;
-                case 1746721:
-                case 1747719:
-                    if (C0016.f9 * C0013.f2 * (-7599) <= 0) {
-                        C0015.m553();
-                        iM657 = C0017.m657("ۦ۟۠");
-                    } else {
-                        iM657 = C0017.f10 + C0015.f6 + 1754582;
-                    }
-                    break;
-                case 1746937:
-                    if ((C0015.f6 | (C0017.f10 / (-5670))) >= 0) {
-                        C0013.f2 = 72;
-                        str2 = "ۥۢ۟";
-                    } else {
-                        str2 = "ۣۡۢ";
-                    }
-                    iM657 = C0013.m152(str2);
-                    break;
-                case 1747807:
-                    if (C0013.m114() <= 0) {
-                        C0016.m649();
-                        str = "ۣۡۦ";
-                    } else {
-                        str = "ۣۢۥ";
-                    }
-                    iM657 = C0017.m657(str);
-                    break;
-                case 1750596:
-                    iM657 = C0014.f3 <= 0 ? C0016.m643("ۣۢۥ") : C0016.m643("ۧۢ۟");
-                    break;
-                case 1750630:
-                    if (C0014.m223() < 0) {
-                        if ((C0015.f6 | (C0017.f10 / (-5670))) >= 0) {
-                            C0013.f2 = 72;
-                            str2 = "ۥۢ۟";
-                        } else {
-                            str2 = "ۣۡۢ";
-                        }
-                        iM657 = C0013.m152(str2);
-                    } else if (C0017.f10 - (C0014.f3 / (-4971)) <= 0) {
-                        C0013.m114();
-                        iM657 = C0017.m657("ۣ۠ۤ");
-                    } else {
-                        iM657 = C0014.f3 + C0017.f10 + 1754045;
-                    }
-                    break;
-                case 1754468:
-                    o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1 = null;
-                    iM657 = (C0016.f9 % C0013.f2) + 1755511;
-                    break;
-                case 1754628:
-                    return o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1;
-                case 1755429:
-                    O_0005 o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo2 = ((p_0033.O_0009) obj).f954O_0016;
-                    if ((C0015.f6 ^ (C0015.f6 / 7465)) >= 0) {
-                        C0016.m649();
-                        iM657 = C0017.m657("ۧۧۤ");
-                        o_0005 = o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo2;
-                    } else {
-                        iM657 = 56735 ^ (C0016.f9 % C0014.f3);
-                        o_0005 = o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo2;
-                    }
-                    break;
-                case 1755559:
-                    str = "۠ۡۨ";
-                    iM657 = C0017.m657(str);
-                    break;
-                default:
-                    return o000000o0ooOOOOoO0OO0000OOOoo0oo0OOOOoo1;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0033.O_0009) obj).f954O_0016;
     }
 
     /* JADX INFO: renamed from: ۣۡۤۦ, reason: not valid java name and contains not printable characters */
@@ -6346,71 +3425,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۣۣۢ۟, reason: not valid java name and contains not printable characters */
     public static Object m424(Object obj) {
-        String str;
-        Object obj2 = null;
-        Object obj3 = null;
-        int iM643 = C0016.m643("۠۠ۡ");
-        while (true) {
-            switch (iM643) {
-                case 1746850:
-                    return obj3;
-                case 1746971:
-                case 1748860:
-                    iM643 = C0016.m643((C0016.f9 | (C0014.f3 % 5898)) <= 0 ? "ۨ۟ۧ" : "۟ۤۧ");
-                    break;
-                case 1747681:
-                    if (C0015.m553() >= 0) {
-                        iM643 = C0013.f2 + (C0014.f3 | (-2662)) >= 0 ? C0017.m657("ۦۣۢ") : C0013.f2 + C0015.f6 + 1751888;
-                    } else if (C0013.f2 >= 0) {
-                        C0013.f2 = 40;
-                        iM643 = C0017.m657("ۣۥۡ");
-                    } else {
-                        iM643 = C0014.f3 + C0013.f2 + 1752565;
-                    }
-                    break;
-                case 1748679:
-                    if ((C0014.f3 | (C0014.f3 * 1057)) <= 0) {
-                        C0014.m223();
-                        obj3 = null;
-                        iM643 = C0013.m152("ۡۧۢ");
-                    } else {
-                        obj3 = null;
-                        iM643 = (C0015.f6 * C0015.f6) + 1154807;
-                    }
-                    break;
-                case 1748706:
-                    str = C0014.m223() <= 0 ? "ۤ۠۟" : "۠۠ۡ";
-                    iM643 = C0017.m657(str);
-                    break;
-                case 1748857:
-                    obj3 = obj2;
-                    iM643 = (C0013.f2 % C0016.f9) ^ (-1746476);
-                    break;
-                case 1750719:
-                    if (C0014.f3 <= 0) {
-                        C0015.f6 = 23;
-                        iM643 = C0017.m657("ۡۡۧ");
-                    } else {
-                        str = "ۡۡۧ";
-                        iM643 = C0017.m657(str);
-                    }
-                    break;
-                case 1750810:
-                    if (C0013.f2 + (C0014.f3 | (-2662)) >= 0) {
-                    }
-                    break;
-                case 1752734:
-                    Object obj4 = ((p_0007.O_0009) obj).f82O_0002;
-                    iM643 = (-1574715) ^ (C0013.f2 * C0016.f9);
-                    obj2 = obj4;
-                    break;
-                case 1755432:
-                    iM643 = (C0014.f3 * C0017.f10) ^ 1942932;
-                    break;
-                default:
-                    return obj3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0007.O_0009) obj).f82O_0002;
     }
 
     /* JADX WARN: Code duplicated, block: B:61:0x00c9 A[SYNTHETIC] */
@@ -6418,86 +3435,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۣۥۣۣ, reason: not valid java name and contains not printable characters */
     public static com.bumptech.glide.O_0002 m425(Object obj) {
-        String str;
-        String str2;
-        int iM552 = C0015.m552("ۤۢ");
-        com.bumptech.glide.O_0002 o_0002 = null;
-        com.bumptech.glide.O_0002 o_00022 = null;
-        while (true) {
-            switch (iM552) {
-                case 56387:
-                    o_0002 = ((com.bumptech.glide.O_0022) obj).f2880O_0001;
-                    if (C0015.f6 >= 0) {
-                        C0013.f2 = 56;
-                        iM552 = C0015.m552("ۣۨ۟");
-                    } else {
-                        iM552 = (C0016.f9 - C0017.f10) + 1751906;
-                    }
-                    break;
-                case 56446:
-                    if (C0013.m114() > 0) {
-                        if (C0017.m696() <= 0) {
-                            C0013.m114();
-                            iM552 = C0017.m657("ۢۧۦ");
-                        } else {
-                            str2 = "ۢۥ";
-                            iM552 = C0017.m657(str2);
-                        }
-                    } else if (C0013.f2 >= 0) {
-                        str = "۟ۦ۟";
-                        iM552 = C0016.m643(str);
-                    } else {
-                        iM552 = C0016.f9 + C0014.f3 + 1750582;
-                    }
-                    break;
-                case 56509:
-                    return o_00022;
-                case 56573:
-                    if ((C0013.f2 ^ (C0017.f10 - 2172)) <= 0) {
-                        C0013.f2 = 55;
-                        iM552 = C0015.m552("ۡۨۤ");
-                        o_00022 = null;
-                    } else {
-                        iM552 = (C0017.f10 / C0017.f10) + 1749824;
-                        o_00022 = null;
-                    }
-                    break;
-                case 1748893:
-                case 1755460:
-                    iM552 = C0013.m114() <= 0 ? C0015.m552("ۡ۟۟") : (C0016.f9 | C0015.f6) ^ (-57018);
-                    break;
-                case 1749825:
-                    if ((C0014.f3 | (C0014.f3 ^ 6964)) <= 0) {
-                        C0017.m696();
-                        str2 = "ۧۥۢ";
-                        iM552 = C0017.m657(str2);
-                    } else {
-                        iM552 = (C0017.f10 / C0014.f3) + 1755459;
-                    }
-                    break;
-                case 1751527:
-                    str = "ۦۣ";
-                    o_00022 = o_0002;
-                    iM552 = C0016.m643(str);
-                    break;
-                case 1751559:
-                    iM552 = (C0014.f3 | C0015.f6) + 56707;
-                    break;
-                case 1751587:
-                    iM552 = C0014.m223() <= 0 ? C0013.m152("ۤۢۡ") : C0015.m552("ۨۥ");
-                    break;
-                case 1754564:
-                    if (C0013.f2 >= 0) {
-                        str = "۟ۦ۟";
-                        iM552 = C0016.m643(str);
-                    } else {
-                        iM552 = C0016.f9 + C0014.f3 + 1750582;
-                    }
-                    break;
-                default:
-                    return o_00022;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((com.bumptech.glide.O_0022) obj).f2880O_0001;
     }
 
     /* JADX WARN: Code duplicated, block: B:49:0x005b A[SYNTHETIC] */
@@ -6505,88 +3445,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۣۦۨ, reason: not valid java name and contains not printable characters */
     public static Context m426(Object obj) {
-        String str;
-        String str2;
-        int iM552 = C0015.m552("ۣۨۡ");
-        Context context = null;
-        Context context2 = null;
-        while (true) {
-            switch (iM552) {
-                case 56571:
-                    if (C0016.f9 <= 0) {
-                        C0013.m114();
-                    }
-                    iM552 = C0014.m221("ۥۡۧ");
-                    context2 = context;
-                    break;
-                case 1746912:
-                    if (C0013.f2 >= 0) {
-                        C0017.m696();
-                        iM552 = C0013.m152("۟ۦۧ");
-                    } else {
-                        iM552 = (C0017.f10 ^ C0015.f6) + 1749878;
-                    }
-                    break;
-                case 1748770:
-                case 1754501:
-                    str = "ۥۡۧ";
-                    iM552 = C0013.m152(str);
-                    break;
-                case 1749826:
-                    iM552 = (C0015.f6 % C0017.f10) ^ (-1750438);
-                    context2 = null;
-                    break;
-                case 1750533:
-                    context = ((com.bumptech.glide.O_0022) obj).f2881O_0002;
-                    if ((C0015.f6 ^ (C0016.f9 - 9380)) <= 0) {
-                        C0013.m114();
-                        iM552 = C0013.m152("ۣۧۡ");
-                    } else {
-                        str2 = "ۣۨ";
-                        iM552 = C0013.m152(str2);
-                    }
-                    break;
-                case 1750691:
-                    iM552 = (C0015.f6 / C0016.f9) ^ (-1754502);
-                    break;
-                case 1750812:
-                    if (C0017.m696() >= 0) {
-                        if (C0017.m696() <= 0) {
-                        }
-                        str2 = "ۣ۟ۡ";
-                        iM552 = C0013.m152(str2);
-                    } else if (C0017.m696() <= 0) {
-                        C0016.f9 = 77;
-                        iM552 = C0015.m552("ۨ۟ۦ");
-                    } else {
-                        str = "۟ۦۧ";
-                        iM552 = C0013.m152(str);
-                    }
-                    break;
-                case 1752522:
-                    if (C0017.m696() <= 0) {
-                        C0016.f9 = 77;
-                        iM552 = C0015.m552("ۨ۟ۦ");
-                    } else {
-                        str = "۟ۦۧ";
-                        iM552 = C0013.m152(str);
-                    }
-                    break;
-                case 1752523:
-                    return context2;
-                case 1755497:
-                    if ((C0013.f2 ^ (C0016.f9 - 6329)) <= 0) {
-                        C0014.m223();
-                        str = "ۧ۠ۧ";
-                        iM552 = C0013.m152(str);
-                    } else {
-                        iM552 = (C0017.f10 ^ C0015.f6) + 1750864;
-                    }
-                    break;
-                default:
-                    return context2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((com.bumptech.glide.O_0022) obj).f2881O_0002;
     }
 
     /* JADX WARN: Code duplicated, block: B:48:0x0043 A[SYNTHETIC] */
@@ -6594,99 +3455,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۣۧۡۧ, reason: not valid java name and contains not printable characters */
     public static String m427(Object obj) {
-        String str;
-        String str2;
-        String str3;
-        String str4 = null;
-        String str5 = null;
-        int iM152 = C0013.m152("ۣۤۢ");
-        while (true) {
-            switch (iM152) {
-                case 56513:
-                    str3 = "ۤۢۤ";
-                    iM152 = C0017.m657(str3);
-                    break;
-                case 1747656:
-                case 1751590:
-                    if (C0017.f10 * (C0017.f10 + 4306) <= 0) {
-                        C0013.m114();
-                        iM152 = C0015.m552("ۦۢ۟");
-                    } else {
-                        iM152 = (C0015.f6 - C0016.f9) + 1756713;
-                    }
-                    break;
-                case 1747810:
-                    iM152 = C0013.m152("ۣۤۢ");
-                    break;
-                case 1748641:
-                    if ((C0016.f9 ^ (C0017.f10 % (-6965))) <= 0) {
-                        C0015.m553();
-                        str = "ۣۤۢ";
-                        iM152 = C0015.m552(str);
-                    } else {
-                        iM152 = (C0015.f6 * C0016.f9) + 2097149;
-                    }
-                    break;
-                case 1750689:
-                    if (C0015.m553() > 0) {
-                        if (C0013.f2 >= 0) {
-                            C0014.m223();
-                            str3 = "ۦۣ۟";
-                            iM152 = C0017.m657(str3);
-                        } else {
-                            iM152 = C0015.f6 + C0013.f2 + 1749810;
-                        }
-                    } else if (C0014.f3 - (C0015.f6 + 1979) < 0) {
-                        str = "ۤۧۡ";
-                        iM152 = C0015.m552(str);
-                    } else {
-                        C0014.f3 = 2;
-                        str2 = str5;
-                        iM152 = C0014.m221("ۨۤۤ");
-                        str5 = str2;
-                    }
-                    break;
-                case 1751742:
-                    str4 = ((O_0005) obj).f924O_0011;
-                    str = "ۧۤۡ";
-                    iM152 = C0015.m552(str);
-                    break;
-                case 1752610:
-                    if (C0013.f2 >= 0) {
-                        C0014.m223();
-                        str3 = "ۦۣ۟";
-                        iM152 = C0017.m657(str3);
-                    } else {
-                        iM152 = C0015.f6 + C0013.f2 + 1749810;
-                    }
-                    break;
-                case 1754532:
-                    if (C0016.f9 <= 0) {
-                        C0015.f6 = 87;
-                        str5 = str4;
-                        iM152 = C0016.m643("۠ۤۦ");
-                    } else {
-                        str2 = str4;
-                        iM152 = C0014.m221("ۨۤۤ");
-                        str5 = str2;
-                    }
-                    break;
-                case 1754599:
-                    if (C0014.f3 <= 0) {
-                        C0015.f6 = 24;
-                        str5 = null;
-                        iM152 = C0015.m552("ۡ۠۠");
-                    } else {
-                        str5 = null;
-                        iM152 = (C0014.f3 ^ C0015.f6) + 56823;
-                    }
-                    break;
-                case 1755496:
-                    return str5;
-                default:
-                    return str5;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0005) obj).f924O_0011;
     }
 
     /* JADX WARN: Code duplicated, block: B:27:0x008e  */
@@ -6745,92 +3516,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۤۢۢۦ, reason: not valid java name and contains not printable characters */
     public static Object m434(Object obj) {
-        String str;
-        String str2;
-        String str3 = null;
-        int iM552 = C0015.m552("ۥۨۢ");
-        Object obj2 = null;
-        Object obj3 = null;
-        while (true) {
-            switch (iM552) {
-                case 1746937:
-                    if (C0015.f6 >= 0) {
-                        C0014.f3 = 70;
-                        str = "ۨۧۢ";
-                    } else {
-                        str = "ۥۨۢ";
-                    }
-                    iM552 = C0016.m643(str);
-                    break;
-                case 1746970:
-                    if (C0015.f6 + (C0016.f9 % 8282) >= 0) {
-                        iM552 = C0013.m152("۠۟ۡ");
-                    } else {
-                        str3 = "ۥۣۡ";
-                        iM552 = C0016.m643(str3);
-                    }
-                    break;
-                case 1747650:
-                case 1752519:
-                    iM552 = (C0013.f2 % C0016.f9) + 1749133;
-                    break;
-                case 1748678:
-                    if ((C0017.f10 | (C0014.f3 * (-3213))) >= 0) {
-                        C0013.f2 = 2;
-                        iM552 = C0013.m152("ۡۡۦ");
-                    } else {
-                        iM552 = C0013.f2 + C0016.f9 + 1750553;
-                    }
-                    break;
-                case 1748739:
-                    return obj3;
-                case 1750601:
-                    if (C0013.f2 >= 0) {
-                        C0016.m649();
-                        iM552 = C0017.m657("ۣۡۥ");
-                        obj3 = null;
-                    } else {
-                        str2 = "ۣ۟ۨ";
-                        obj3 = null;
-                        iM552 = C0016.m643(str2);
-                    }
-                    break;
-                case 1751523:
-                    iM552 = (C0013.f2 * C0013.f2) ^ 1634663;
-                    obj3 = obj2;
-                    break;
-                case 1752518:
-                    if (C0013.f2 * (C0017.f10 % (-5214)) >= 0) {
-                        str3 = "ۣۨۤ";
-                        iM552 = C0016.m643(str3);
-                    } else {
-                        iM552 = (C0014.f3 | C0016.f9) + 1747723;
-                    }
-                    break;
-                case 1752735:
-                    if (C0015.m553() <= 0) {
-                        str3 = "ۦۥۤ";
-                    } else if (C0013.f2 * (C0017.f10 % (-5214)) >= 0) {
-                        str3 = "ۣۨۤ";
-                    } else {
-                        iM552 = (C0014.f3 | C0016.f9) + 1747723;
-                    }
-                    iM552 = C0016.m643(str3);
-                    break;
-                case 1753605:
-                    obj2 = ((p_0015.O_0008) obj).f234O_0006;
-                    if ((C0013.f2 ^ (C0015.f6 / 6402)) < 0) {
-                        str = "ۤ۠۟";
-                        iM552 = C0016.m643(str);
-                    } else {
-                        str2 = "ۥۣۡ";
-                        iM552 = C0016.m643(str2);
-                    }
-                    break;
-                default:
-                    return obj3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0015.O_0008) obj).f234O_0006;
     }
 
     /* JADX WARN: Code duplicated, block: B:43:0x008d A[SYNTHETIC] */
@@ -6848,94 +3536,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۤۧۤ۠, reason: not valid java name and contains not printable characters */
     public static Date m436(Object obj) {
-        Date date;
-        Object obj2;
-        Date date2;
-        String str;
-        int iM643 = C0016.m643("ۥۦ۟");
-        Date date3 = null;
-        Date date4 = null;
-        Date date5 = null;
-        while (true) {
-            switch (iM643) {
-                case 56320:
-                case 1752489:
-                    iM643 = C0015.m553() >= 0 ? C0013.m152("ۢۨۤ") : (C0015.f6 % C0013.f2) ^ (-56733);
-                    break;
-                case 56544:
-                    return date5;
-                case 1747717:
-                    if (C0013.m114() <= 0) {
-                        C0014.f3 = 64;
-                        str = "۠ۨۢ";
-                    } else {
-                        str = "ۥۦ۟";
-                    }
-                    iM643 = C0014.m221(str);
-                    break;
-                case 1749827:
-                    if ((C0013.f2 ^ (C0015.f6 * (-6755))) >= 0) {
-                        C0015.f6 = 10;
-                        iM643 = C0016.m643("ۦۢۢ");
-                    } else {
-                        iM643 = (C0016.f9 ^ C0014.f3) + 55415;
-                    }
-                    break;
-                case 1750594:
-                    date4 = ((p_0033.O_0008) obj).f959O_0006;
-                    if (C0015.f6 * (C0014.f3 % 7877) >= 0) {
-                        C0015.m553();
-                        iM643 = C0017.m657("ۢۧۨ");
-                    } else {
-                        obj2 = "ۧۢۢ";
-                        date2 = date3;
-                        iM643 = C0014.m221(obj2);
-                        date3 = date2;
-                    }
-                    break;
-                case 1751625:
-                    date = null;
-                    obj2 = "ۧۨۤ";
-                    date2 = date;
-                    iM643 = C0014.m221(obj2);
-                    date3 = date2;
-                    break;
-                case 1752670:
-                    if (C0013.m114() <= 0) {
-                        iM643 = C0017.f10 / (C0016.f9 + (-4456)) != 0 ? C0017.m657("ۣ۟ۦ") : C0014.m221("ۣۤۨ");
-                    } else if (C0015.f6 >= 0) {
-                        C0013.f2 = 62;
-                        date = date3;
-                        obj2 = "ۧۨۤ";
-                        date2 = date;
-                        iM643 = C0014.m221(obj2);
-                        date3 = date2;
-                    } else {
-                        iM643 = (C0017.f10 % C0014.f3) + 1750336;
-                    }
-                    break;
-                case 1753510:
-                    if (C0017.f10 / (C0016.f9 + (-4456)) != 0) {
-                    }
-                    break;
-                case 1754471:
-                    iM643 = (C0016.f9 + C0014.f3) ^ 57101;
-                    date5 = date4;
-                    break;
-                case 1754659:
-                    if (C0014.m223() <= 0) {
-                        C0016.m649();
-                        iM643 = C0014.m221("ۥ۠ۤ");
-                        date5 = date3;
-                    } else {
-                        iM643 = (C0016.f9 ^ C0013.f2) + 1749879;
-                        date5 = date3;
-                    }
-                    break;
-                default:
-                    return date5;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0033.O_0008) obj).f959O_0006;
     }
 
     /* JADX WARN: Code duplicated, block: B:42:0x007a A[SYNTHETIC] */
@@ -7018,97 +3621,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۤۨۤ۠, reason: not valid java name and contains not printable characters */
     public static ArrayList m439(Object obj) {
-        String str;
-        String str2;
-        Object obj2;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        int iM643 = C0016.m643("ۤ۠ۢ");
-        ArrayList arrayList3 = null;
-        ArrayList arrayList4 = null;
-        while (true) {
-            switch (iM643) {
-                case 56387:
-                    if (C0017.f10 + (C0013.f2 - 7271) >= 0) {
-                        iM643 = C0015.m552("۠ۢۤ");
-                        arrayList4 = arrayList3;
-                    } else {
-                        arrayList2 = arrayList3;
-                        obj2 = "ۣۢۨ";
-                        arrayList = arrayList2;
-                        iM643 = C0015.m552(obj2);
-                        arrayList4 = arrayList;
-                    }
-                    break;
-                case 1746913:
-                    if (C0014.f3 <= 0) {
-                        C0013.f2 = 45;
-                        arrayList2 = arrayList4;
-                        obj2 = "ۣۢۨ";
-                        arrayList = arrayList2;
-                    } else {
-                        obj2 = "ۦۦۨ";
-                        arrayList = arrayList4;
-                    }
-                    iM643 = C0015.m552(obj2);
-                    arrayList4 = arrayList;
-                    break;
-                case 1747746:
-                case 1753640:
-                    iM643 = C0016.f9 / (C0017.f10 % (-7985)) != 0 ? C0017.m657("ۦۡ") : C0013.f2 + C0013.f2 + 1751421;
-                    break;
-                case 1748645:
-                    str2 = "۟ۦۨ";
-                    arrayList4 = null;
-                    iM643 = C0015.m552(str2);
-                    break;
-                case 1750633:
-                    return arrayList4;
-                case 1750725:
-                    arrayList3 = ((p_0037.O_0030) obj).f1163O_0001;
-                    iM643 = (C0017.f10 ^ C0017.f10) + 56387;
-                    break;
-                case 1751526:
-                    if (C0015.m553() <= 0) {
-                        iM643 = C0017.m696() <= 0 ? C0015.m552("ۧۤۦ") : (C0017.f10 - C0015.f6) + 1749129;
-                    } else if ((C0016.f9 | (C0015.f6 / (-9520))) <= 0) {
-                        C0014.m223();
-                        str = "۟ۢۧ";
-                        iM643 = C0014.m221(str);
-                    } else {
-                        iM643 = C0017.m657("ۥۦۢ");
-                    }
-                    break;
-                case 1752457:
-                    if ((C0017.f10 | (C0013.f2 + 9249)) <= 0) {
-                        C0015.m553();
-                        str2 = "ۣۢۢ";
-                    } else {
-                        str2 = "ۤ۠ۢ";
-                    }
-                    iM643 = C0015.m552(str2);
-                    break;
-                case 1752673:
-                    if (C0017.f10 / (C0015.f6 + 5838) != 0) {
-                        iM643 = C0014.m221("ۥۦۢ");
-                    } else {
-                        str = "ۡ۠ۤ";
-                        iM643 = C0014.m221(str);
-                    }
-                    break;
-                case 1754537:
-                    if ((C0016.f9 | (C0015.f6 / (-9520))) <= 0) {
-                        C0014.m223();
-                        str = "۟ۢۧ";
-                        iM643 = C0014.m221(str);
-                    } else {
-                        iM643 = C0017.m657("ۥۦۢ");
-                    }
-                    break;
-                default:
-                    return arrayList4;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0037.O_0030) obj).f1163O_0001;
     }
 
     /* JADX WARN: Code duplicated, block: B:54:0x007c A[SYNTHETIC] */
@@ -7126,87 +3641,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۥ۠ۦۤ, reason: contains not printable characters */
     public static O_0013 m441(Object obj) {
-        String str;
-        String str2;
-        O_0013 o_0013 = null;
-        O_0013 o_00132 = null;
-        int iM152 = C0013.m152("ۣۥۣ");
-        while (true) {
-            switch (iM152) {
-                case 56443:
-                    o_00132 = o_0013;
-                    iM152 = (C0014.f3 % C0015.f6) + 1752080;
-                    break;
-                case 1746750:
-                case 1747718:
-                    str2 = "ۥۥۣ";
-                    iM152 = C0016.m643(str2);
-                    break;
-                case 1748643:
-                    O_0013 o_00133 = ((com.bumptech.glide.O_0002) obj).f2836O_0005;
-                    iM152 = C0014.m221("ۤ۟");
-                    o_0013 = o_00133;
-                    break;
-                case 1750721:
-                    if (C0014.m223() > 0) {
-                        if (C0013.f2 >= 0) {
-                            C0017.f10 = 30;
-                            iM152 = C0013.m152("ۤ۟");
-                        } else {
-                            iM152 = (C0014.f3 + C0016.f9) ^ 1748302;
-                        }
-                    } else if (C0016.m649() >= 0) {
-                        C0015.f6 = 78;
-                        iM152 = C0013.m152("۠ۥۨ");
-                    } else {
-                        iM152 = (C0014.f3 / C0017.f10) + 1753451;
-                    }
-                    break;
-                case 1751589:
-                    if (C0016.m649() >= 0) {
-                        C0015.f6 = 78;
-                        iM152 = C0013.m152("۠ۥۨ");
-                    } else {
-                        iM152 = (C0014.f3 / C0017.f10) + 1753451;
-                    }
-                    break;
-                case 1752461:
-                    if (C0013.f2 + (C0016.f9 / (-9655)) >= 0) {
-                        str = "ۨۥۡ";
-                        o_00132 = null;
-                    } else {
-                        str = "ۣۧۥ";
-                        o_00132 = null;
-                    }
-                    iM152 = C0016.m643(str);
-                    break;
-                case 1752643:
-                    return o_00132;
-                case 1753451:
-                    str = "ۥ۟ۧ";
-                    iM152 = C0016.m643(str);
-                    break;
-                case 1754505:
-                    if (C0013.f2 * (C0017.f10 / (-5600)) != 0) {
-                        C0014.f3 = 23;
-                        iM152 = C0015.m552("ۡ۠ۢ");
-                    } else {
-                        iM152 = (C0014.f3 | C0017.f10) + 1746895;
-                    }
-                    break;
-                case 1755524:
-                    if (C0016.f9 - (C0016.f9 | 8154) >= 0) {
-                        C0013.f2 = 83;
-                        str2 = "ۦۤۥ";
-                        iM152 = C0016.m643(str2);
-                    } else {
-                        iM152 = (C0013.f2 * C0016.f9) ^ (-1580675);
-                    }
-                    break;
-                default:
-                    return o_00132;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((com.bumptech.glide.O_0002) obj).f2836O_0005;
     }
 
     /* JADX WARN: Code duplicated, block: B:43:0x0064 A[SYNTHETIC] */
@@ -7232,92 +3669,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۥۤۥۦ, reason: contains not printable characters */
     public static EncodeHintType m444() {
-        EncodeHintType encodeHintType;
-        String str;
-        EncodeHintType encodeHintType2;
-        int iM657 = C0017.m657("ۣۦۢ");
-        EncodeHintType encodeHintType3 = null;
-        EncodeHintType encodeHintType4 = null;
-        while (true) {
-            switch (iM657) {
-                case 56512:
-                    if (C0017.f10 * C0014.f3 * 2618 <= 0) {
-                        C0015.f6 = 55;
-                        iM657 = C0016.m643("ۣۤ۟");
-                        encodeHintType4 = null;
-                    } else {
-                        iM657 = 1747803 ^ (C0016.f9 - C0016.f9);
-                        encodeHintType4 = null;
-                    }
-                    break;
-                case 1747803:
-                    iM657 = C0016.m643("ۧۧۢ");
-                    break;
-                case 1747927:
-                    return encodeHintType4;
-                case 1750751:
-                    iM657 = C0014.m223() >= 0 ? C0016.f9 <= 0 ? C0015.m552("ۧۧۢ") : C0013.m152("ۥۧ۠") : (C0017.f10 - C0013.f2) + 1750401;
-                    break;
-                case 1751616:
-                    if ((C0016.f9 ^ (C0013.f2 % (-7291))) < 0) {
-                        iM657 = C0017.m657("ۦۦ");
-                    }
-                    break;
-                case 1752578:
-                    if (C0017.f10 * (C0017.f10 + 1204) > 0) {
-                        str = "۠ۨ۟";
-                        encodeHintType = encodeHintType3;
-                        encodeHintType2 = encodeHintType3;
-                        iM657 = C0016.m643(str);
-                        encodeHintType3 = encodeHintType;
-                        encodeHintType4 = encodeHintType2;
-                    } else {
-                        C0015.f6 = 93;
-                        encodeHintType4 = encodeHintType3;
-                        iM657 = C0017.m657("ۦۦ");
-                    }
-                    break;
-                case 1752702:
-                    encodeHintType = EncodeHintType.MARGIN;
-                    if (C0015.m553() >= 0) {
-                        iM657 = C0017.m657("ۥۣ۠");
-                        encodeHintType3 = encodeHintType;
-                    } else {
-                        str = "ۥۣ۠";
-                        encodeHintType2 = encodeHintType4;
-                        iM657 = C0016.m643(str);
-                        encodeHintType3 = encodeHintType;
-                        encodeHintType4 = encodeHintType2;
-                    }
-                    break;
-                case 1754377:
-                    if (C0014.f3 <= 0) {
-                        C0016.f9 = 69;
-                        iM657 = C0015.m552("ۦۣۥ");
-                    } else {
-                        iM657 = C0016.m643("ۣۦۢ");
-                    }
-                    break;
-                case 1754593:
-                    return encodeHintType4;
-                case 1754626:
-                case 1755345:
-                    if (C0017.f10 <= 0) {
-                        C0014.f3 = 38;
-                        str = "ۣۦ";
-                        encodeHintType = encodeHintType3;
-                        encodeHintType2 = encodeHintType4;
-                        iM657 = C0016.m643(str);
-                        encodeHintType3 = encodeHintType;
-                        encodeHintType4 = encodeHintType2;
-                    } else {
-                        iM657 = (C0016.f9 - C0017.f10) + 1748306;
-                    }
-                    break;
-                default:
-                    return encodeHintType4;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return EncodeHintType.MARGIN;
     }
 
     /* JADX WARN: Code duplicated, block: B:56:0x0083 A[SYNTHETIC] */
@@ -7345,98 +3699,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۥۧۢۤ, reason: contains not printable characters */
     public static com.github.tvbox.osc.ui.dialog.O_0003 m447(Object obj) {
-        String str;
-        String str2;
-        com.github.tvbox.osc.ui.dialog.O_0003 o_0003 = null;
-        com.github.tvbox.osc.ui.dialog.O_0003 o_00032 = null;
-        int iM152 = C0013.m152("ۦۧۨ");
-        while (true) {
-            switch (iM152) {
-                case 1746845:
-                case 1750625:
-                    if (C0016.m649() >= 0) {
-                        C0016.m649();
-                        iM152 = C0013.m152("ۦۦۤ");
-                    } else {
-                        iM152 = C0016.f9 + C0014.f3 + 1751730;
-                    }
-                    break;
-                case 1751558:
-                    o_00032 = o_0003;
-                    iM152 = C0013.m152("ۥۨۢ");
-                    break;
-                case 1752524:
-                    if (C0013.f2 >= 0) {
-                        C0016.f9 = 25;
-                        str2 = "ۢۨۦ";
-                    } else {
-                        str2 = "ۨۨۨ";
-                    }
-                    iM152 = C0015.m552(str2);
-                    break;
-                case 1752584:
-                    if (C0014.f3 / (C0015.f6 % 6029) != 0) {
-                        C0014.f3 = 41;
-                        iM152 = C0013.m152("ۡ۠ۢ");
-                    } else {
-                        iM152 = (C0014.f3 ^ C0017.f10) + 1753409;
-                    }
-                    break;
-                case 1752735:
-                    return o_00032;
-                case 1753512:
-                    com.github.tvbox.osc.ui.dialog.O_0003 o_00033 = ((p_0080.O_0015) obj).f2125O_0001;
-                    if (C0013.f2 >= 0) {
-                        iM152 = C0016.m643("ۥۨۢ");
-                        o_0003 = o_00033;
-                    } else {
-                        iM152 = 1993775 ^ (C0014.f3 * C0014.f3);
-                        o_0003 = o_00033;
-                    }
-                    break;
-                case 1753671:
-                    if (C0015.m553() >= 0) {
-                        if (C0013.f2 >= 0) {
-                            C0016.f9 = 25;
-                            str2 = "ۢۨۦ";
-                        } else {
-                            str2 = "ۨۨۨ";
-                        }
-                        iM152 = C0015.m552(str2);
-                    } else if (C0015.f6 * (C0017.f10 + 6030) >= 0) {
-                        C0017.f10 = 34;
-                        str = "ۨۧۥ";
-                        iM152 = C0015.m552(str);
-                    } else {
-                        iM152 = (C0013.f2 ^ C0017.f10) + 1754213;
-                    }
-                    break;
-                case 1755527:
-                    if (C0013.f2 + (C0014.f3 / (-8266)) >= 0) {
-                        C0015.f6 = 64;
-                        o_00032 = null;
-                        iM152 = C0016.m643("ۨۨۨ");
-                    } else {
-                        str = "ۨۧۥ";
-                        o_00032 = null;
-                        iM152 = C0015.m552(str);
-                    }
-                    break;
-                case 1755590:
-                    iM152 = (C0017.f10 | C0013.f2) ^ (-1746710);
-                    break;
-                case 1755624:
-                    if (C0013.f2 >= 0) {
-                        C0014.f3 = 56;
-                        iM152 = C0017.m657("ۣۢ۠");
-                    } else {
-                        iM152 = C0017.f10 + C0017.f10 + 1753885;
-                    }
-                    break;
-                default:
-                    return o_00032;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0080.O_0015) obj).f2125O_0001;
     }
 
     /* JADX WARN: Code duplicated, block: B:53:0x00d8 A[SYNTHETIC] */
@@ -7462,72 +3727,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۦ۠ۢ۠, reason: contains not printable characters */
     public static HashMap m450(Object obj) {
-        String str;
-        String str2;
-        String str3;
-        int iM152 = C0013.m152("ۡ۟ۦ");
-        HashMap map = null;
-        HashMap map2 = null;
-        while (true) {
-            switch (iM152) {
-                case 1746879:
-                case 1754659:
-                    if (C0013.f2 >= 0) {
-                        C0017.m696();
-                        str2 = "ۨۧۡ";
-                        iM152 = C0016.m643(str2);
-                    } else {
-                        iM152 = C0013.m152("ۧۥۡ");
-                    }
-                    break;
-                case 1748616:
-                    if (C0014.m223() > 0) {
-                        iM152 = C0016.m643("ۨۢۦ");
-                    } else {
-                        str2 = "ۨۦ۠";
-                        iM152 = C0016.m643(str2);
-                    }
-                    break;
-                case 1749699:
-                    if (C0017.f10 % (C0013.f2 * 9703) <= 0) {
-                        C0015.f6 = 89;
-                        str3 = "ۦ۟ۧ";
-                    } else {
-                        str3 = "ۧۨۤ";
-                    }
-                    iM152 = C0013.m152(str3);
-                    break;
-                case 1750570:
-                    str2 = "ۨۦ۠";
-                    iM152 = C0016.m643(str2);
-                    break;
-                case 1753422:
-                    iM152 = C0016.m643("ۣۢۤ");
-                    map2 = null;
-                    break;
-                case 1753578:
-                    iM152 = (C0016.f9 * C0016.f9) + 1553252;
-                    break;
-                case 1754563:
-                    return map2;
-                case 1755436:
-                    map = ((p_0080.O_0006) obj).f2079O_0001;
-                    str = C0016.m649() >= 0 ? "ۣ۠ۧ" : "ۨۤۡ";
-                    iM152 = C0017.m657(str);
-                    break;
-                case 1755493:
-                    str2 = "ۧۥۡ";
-                    map2 = map;
-                    iM152 = C0016.m643(str2);
-                    break;
-                case 1755554:
-                    str = "ۦ۟ۧ";
-                    iM152 = C0017.m657(str);
-                    break;
-                default:
-                    return map2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0080.O_0006) obj).f2079O_0001;
     }
 
     /* JADX WARN: Code duplicated, block: B:49:0x0046 A[SYNTHETIC] */
@@ -7545,105 +3747,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۦۢ۟ۢ, reason: contains not printable characters */
     public static ImageView m452(Object obj) {
-        String str;
-        String str2;
-        ImageView imageView;
-        String str3;
-        String str4;
-        String str5;
-        int iM552 = C0015.m552("۟ۡۤ");
-        ImageView imageView2 = null;
-        ImageView imageView3 = null;
-        while (true) {
-            switch (iM552) {
-                case 56352:
-                    if (C0016.f9 <= 0) {
-                        C0014.m223();
-                        str5 = "۟ۡۤ";
-                    } else {
-                        str5 = "ۦۥۤ";
-                    }
-                    iM552 = C0013.m152(str5);
-                    break;
-                case 56452:
-                case 1750626:
-                    if ((C0013.f2 ^ (C0014.f3 / 8516)) >= 0) {
-                        C0013.f2 = 34;
-                        str4 = "۠ۥۦ";
-                        iM552 = C0014.m221(str4);
-                    } else {
-                        iM552 = C0017.f10 + C0013.f2 + 56115;
-                    }
-                    break;
-                case 56542:
-                    return imageView3;
-                case 1746754:
-                    if (C0014.m223() >= 0) {
-                        str3 = "۟ۤۢ";
-                        iM552 = C0016.m643(str3);
-                    } else if ((C0016.f9 | (C0015.f6 % 4791)) >= 0) {
-                        str4 = "ۡۡ";
-                        iM552 = C0014.m221(str4);
-                    } else {
-                        C0017.m696();
-                        str2 = "ۥۥۣ";
-                        imageView = imageView2;
-                        iM552 = C0014.m221(str2);
-                        imageView2 = imageView;
-                    }
-                    break;
-                case 1746845:
-                    str2 = "۟ۥۥ";
-                    imageView = ((O_0022) obj).f3119O_0009;
-                    iM552 = C0014.m221(str2);
-                    imageView2 = imageView;
-                    break;
-                case 1746879:
-                    if ((C0015.f6 ^ (C0015.f6 / (-7636))) < 0) {
-                        str2 = "ۧۥ";
-                        imageView = imageView2;
-                        imageView3 = imageView2;
-                        iM552 = C0014.m221(str2);
-                        imageView2 = imageView;
-                    } else {
-                        str3 = "ۣۢۥ";
-                        imageView3 = imageView2;
-                        iM552 = C0016.m643(str3);
-                    }
-                    break;
-                case 1749700:
-                    if ((C0016.f9 | (C0015.f6 % 4791)) >= 0) {
-                        str4 = "ۡۡ";
-                        iM552 = C0014.m221(str4);
-                    } else {
-                        C0017.m696();
-                        str2 = "ۥۥۣ";
-                        imageView = imageView2;
-                        iM552 = C0014.m221(str2);
-                        imageView2 = imageView;
-                    }
-                    break;
-                case 1753605:
-                    iM552 = (C0017.f10 + C0016.f9) ^ 1756615;
-                    imageView3 = null;
-                    break;
-                case 1755342:
-                    if (C0016.m649() >= 0) {
-                        C0016.f9 = 71;
-                        str = "ۦۧۤ";
-                    } else {
-                        str = "۟ۡۤ";
-                    }
-                    iM552 = C0014.m221(str);
-                    break;
-                case 1755432:
-                    str = "ۤۨ";
-                    iM552 = C0014.m221(str);
-                    break;
-                default:
-                    return imageView3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0022) obj).f3119O_0009;
     }
 
     /* JADX WARN: Code duplicated, block: B:42:0x0029 A[SYNTHETIC] */
@@ -7686,91 +3792,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
 
     /* JADX INFO: renamed from: ۦۣۥۢ, reason: contains not printable characters */
     public static Object m457(Object obj) {
-        int iM152 = C0013.m152("ۧۨۤ");
-        Object obj2 = null;
-        Object obj3 = null;
-        while (true) {
-            switch (iM152) {
-                case 56480:
-                    if (C0013.m114() <= 0) {
-                        iM152 = C0015.m552("ۨۤۥ");
-                        obj3 = obj2;
-                    } else {
-                        iM152 = 1751983 + C0016.f9 + C0015.f6;
-                        obj3 = obj2;
-                        continue;
-                    }
-                    break;
-                case 1749788:
-                case 1753574:
-                    if ((C0016.f9 | (C0013.f2 + 990)) <= 0) {
-                        C0015.m553();
-                        iM152 = C0013.m152("ۨۢۥ");
-                    } else {
-                        iM152 = C0014.m221("ۤۤۢ");
-                        continue;
-                    }
-                    break;
-                case 1750753:
-                    if (C0014.f3 <= 0) {
-                        C0015.f6 = 79;
-                        iM152 = C0016.m643("ۣۦۤ");
-                    } else {
-                        iM152 = (C0013.f2 % C0017.f10) + 1750182;
-                        continue;
-                    }
-                    break;
-                case 1751560:
-                    obj2 = ((p_0015.O_0008) obj).f232O_0002;
-                    if (C0016.f9 + (C0015.f6 | (-388)) <= 0) {
-                        C0015.f6 = 36;
-                        iM152 = C0015.m552("ۧۨۤ");
-                    } else {
-                        iM152 = (C0014.f3 % C0015.f6) + 55917;
-                        continue;
-                    }
-                    break;
-                case 1751650:
-                    return obj3;
-                case 1753665:
-                    break;
-                case 1753693:
-                    if (C0014.f3 <= 0) {
-                        iM152 = C0013.m152("ۧۥ۠");
-                        obj3 = null;
-                    } else {
-                        iM152 = (-1749229) ^ (C0015.f6 + C0015.f6);
-                        obj3 = null;
-                        continue;
-                    }
-                    break;
-                case 1754562:
-                    iM152 = (C0015.f6 ^ C0013.f2) + 1754004;
-                    continue;
-                case 1754659:
-                    if (C0017.m696() > 0) {
-                        iM152 = (C0015.f6 / C0017.f10) + 1751560;
-                    }
-                    break;
-                case 1755497:
-                    if (C0016.f9 * (C0016.f9 - 5252) >= 0) {
-                        C0017.f10 = 14;
-                        iM152 = C0017.m657("ۦۧۢ");
-                    } else {
-                        iM152 = (C0016.f9 - C0014.f3) + 1753814;
-                        continue;
-                    }
-                    break;
-                default:
-                    continue;
-            }
-            if (C0013.f2 + C0013.f2 + 4874 <= 0) {
-                C0017.m696();
-                iM152 = C0017.m657("ۥۣۢ");
-            } else {
-                iM152 = (C0016.f9 / C0017.f10) + 1755497;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0015.O_0008) obj).f232O_0002;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0006. Please report as an issue. */
@@ -7786,104 +3810,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۦۤۧۥ, reason: contains not printable characters */
     public static PopupWindow m459(Object obj) {
-        PopupWindow popupWindow;
-        String str;
-        String str2;
-        String str3;
-        PopupWindow popupWindow2 = null;
-        PopupWindow popupWindow3 = null;
-        int iM643 = C0016.m643("ۤۡۧ");
-        while (true) {
-            switch (iM643) {
-                case 56539:
-                    if ((C0014.f3 ^ (C0014.f3 | 1986)) <= 0) {
-                        C0013.f2 = 59;
-                        popupWindow3 = popupWindow2;
-                    } else {
-                        popupWindow3 = popupWindow2;
-                        iM643 = (C0017.f10 / C0014.f3) + 1755401;
-                    }
-                    break;
-                case 1748672:
-                    popupWindow = ((O_0033) obj).f3252O_0009;
-                    if (C0017.f10 <= 0) {
-                        C0014.m223();
-                        iM643 = C0016.m643("ۥۣۡ");
-                        popupWindow2 = popupWindow;
-                    } else {
-                        iM643 = C0013.m152("ۧۢ");
-                        popupWindow2 = popupWindow;
-                    }
-                    break;
-                case 1750599:
-                case 1752519:
-                    iM643 = (C0013.f2 / C0015.f6) + 1755402;
-                    break;
-                case 1750810:
-                    if (C0014.f3 <= 0) {
-                        C0016.f9 = 28;
-                        str = "ۥۣۦ";
-                    } else {
-                        str = "ۣۡۥ";
-                    }
-                    iM643 = C0015.m552(str);
-                    break;
-                case 1751562:
-                    if (C0013.m114() < 0) {
-                        if (C0015.f6 >= 0) {
-                            C0013.m114();
-                            str3 = "ۣۣۧ";
-                        } else {
-                            str3 = "ۧۡۤ";
-                        }
-                        iM643 = C0016.m643(str3);
-                    } else if (C0016.f9 % (C0014.f3 * (-4859)) > 0) {
-                        str2 = "ۡۡ۠";
-                        iM643 = C0013.m152(str2);
-                    } else {
-                        C0013.f2 = 62;
-                        popupWindow = popupWindow2;
-                        iM643 = C0013.m152("ۧۢ");
-                        popupWindow2 = popupWindow;
-                    }
-                    break;
-                case 1751742:
-                    if (C0015.m553() >= 0) {
-                        C0015.m553();
-                        popupWindow3 = null;
-                        iM643 = C0015.m552("ۡۡ۠");
-                    } else {
-                        str2 = "ۣۨ۟";
-                        popupWindow3 = null;
-                        iM643 = C0013.m152(str2);
-                    }
-                    break;
-                case 1752584:
-                    if ((C0013.f2 ^ (C0016.f9 / (-4368))) >= 0) {
-                        str2 = "ۤۢۥ";
-                        iM643 = C0013.m152(str2);
-                    } else {
-                        iM643 = (C0013.f2 | C0016.f9) + 1751564;
-                    }
-                    break;
-                case 1753570:
-                    if (C0015.f6 >= 0) {
-                        C0013.m114();
-                        str3 = "ۣۣۧ";
-                    } else {
-                        str3 = "ۧۡۤ";
-                    }
-                    iM643 = C0016.m643(str3);
-                    break;
-                case 1754442:
-                    iM643 = C0016.m649() >= 0 ? C0017.m657("ۧۡۤ") : C0017.m657("ۤۧۡ");
-                    break;
-                case 1755402:
-                    return popupWindow3;
-                default:
-                    return popupWindow3;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((O_0033) obj).f3252O_0009;
     }
 
     /* JADX INFO: renamed from: ۦۥۢۥ, reason: contains not printable characters */
@@ -7898,92 +3827,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۦۥۨۨ, reason: contains not printable characters */
     public static LruCache m461(Object obj) {
-        String str;
-        String str2;
-        int iM152 = C0013.m152("۠ۢ۠");
-        LruCache lruCache = null;
-        LruCache lruCache2 = null;
-        while (true) {
-            switch (iM152) {
-                case 56387:
-                    if (C0017.f10 * (C0016.f9 | 4087) <= 0) {
-                        iM152 = C0013.m152("۟ۤۢ");
-                    } else {
-                        str = "ۢۧۥ";
-                        iM152 = C0016.m643(str);
-                    }
-                    break;
-                case 56505:
-                    iM152 = C0013.f2 * (C0013.f2 ^ (-5884)) >= 0 ? C0015.m552("ۥۥۥ") : (C0016.f9 % C0014.f3) ^ 1747458;
-                    break;
-                case 56509:
-                    if (C0015.f6 / (C0013.f2 * (-8854)) != 0) {
-                        C0014.f3 = 4;
-                        str = "ۤۧ۟";
-                        iM152 = C0016.m643(str);
-                    } else {
-                        iM152 = (C0016.f9 - C0013.f2) + 1746906;
-                    }
-                    break;
-                case 1747742:
-                    if (C0015.m553() <= 0) {
-                        if (C0015.f6 - (C0015.f6 + 5399) >= 0) {
-                            C0015.f6 = 96;
-                            iM152 = C0013.m152("ۦۢۦ");
-                        } else {
-                            iM152 = (C0017.f10 | C0016.f9) ^ 1752634;
-                        }
-                    } else if (C0017.f10 * (C0016.f9 | 4087) <= 0) {
-                        iM152 = C0013.m152("۟ۤۢ");
-                    } else {
-                        str = "ۢۧۥ";
-                        iM152 = C0016.m643(str);
-                    }
-                    break;
-                case 1747896:
-                case 1749633:
-                    if ((C0015.f6 ^ (C0016.f9 | 374)) >= 0) {
-                        C0017.f10 = 60;
-                        iM152 = C0016.m643("۠ۨۡ");
-                    } else {
-                        str = "ۦۢۦ";
-                        iM152 = C0016.m643(str);
-                    }
-                    break;
-                case 1749824:
-                    if (C0015.f6 >= 0) {
-                        str2 = "ۦ۟";
-                        iM152 = C0017.m657(str2);
-                    } else {
-                        iM152 = C0014.m221("ۣۦ۠");
-                    }
-                    break;
-                case 1750749:
-                    if (C0014.m223() <= 0) {
-                        C0015.f6 = 20;
-                        iM152 = C0014.m221("ۣۦ۠");
-                        lruCache2 = null;
-                    } else {
-                        lruCache2 = null;
-                        str2 = "ۦ۟";
-                        iM152 = C0017.m657(str2);
-                    }
-                    break;
-                case 1752453:
-                    lruCache = ((p_0023.O_0008) obj).f1382O_0002;
-                    iM152 = C0013.f2 >= 0 ? C0014.m221("ۢۥ") : (C0013.f2 ^ C0016.f9) + 1752697;
-                    break;
-                case 1752645:
-                    str2 = "ۦۢۦ";
-                    lruCache2 = lruCache;
-                    iM152 = C0017.m657(str2);
-                    break;
-                case 1753514:
-                    return lruCache2;
-                default:
-                    return lruCache2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0023.O_0008) obj).f1382O_0002;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
@@ -7997,82 +3843,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۦۧۨۤ, reason: contains not printable characters */
     public static boolean m463(Object obj) {
-        String str;
-        boolean z = false;
-        boolean z2 = false;
-        int iM657 = C0017.m657("ۣۣۧ");
-        while (true) {
-            switch (iM657) {
-                case 56293:
-                    z2 = false;
-                    iM657 = (C0014.f3 * C0016.f9) + 1501842;
-                    break;
-                case 56324:
-                    z2 = z;
-                    iM657 = (C0015.f6 ^ C0013.f2) ^ 1749455;
-                    break;
-                case 56350:
-                case 1748741:
-                    if (C0017.f10 * (C0013.f2 ^ (-4421)) <= 0) {
-                        C0013.f2 = 42;
-                        str = "ۦ۟ۤ";
-                        iM657 = C0017.m657(str);
-                    } else {
-                        iM657 = (C0016.f9 / C0013.f2) ^ (-1749825);
-                    }
-                    break;
-                case 1749824:
-                    return z2;
-                case 1750688:
-                    iM657 = C0016.m643(C0014.m223() <= 0 ? "ۣۣۧ" : "ۡ۟");
-                    break;
-                case 1751525:
-                    if ((C0017.f10 ^ (C0017.f10 * (-8527))) >= 0) {
-                        C0013.f2 = 74;
-                        iM657 = C0013.m152("ۢۧۥ");
-                    } else {
-                        iM657 = (C0014.f3 * C0016.f9) - 192553;
-                    }
-                    break;
-                case 1754503:
-                    if (C0015.m553() >= 0) {
-                        str = "ۤ۠ۡ";
-                        iM657 = C0017.m657(str);
-                    } else if (C0014.f3 <= 0) {
-                        C0015.f6 = 25;
-                        iM657 = C0016.m643("ۧۤۤ");
-                    } else {
-                        str = "ۧۧ۟";
-                        iM657 = C0017.m657(str);
-                    }
-                    break;
-                case 1754535:
-                    str = "ۤ۠ۡ";
-                    iM657 = C0017.m657(str);
-                    break;
-                case 1754623:
-                    boolean z3 = ((p_0042.O_0005) obj).f1064O_0012;
-                    if (C0016.f9 % (C0016.f9 % (-7975)) != 0) {
-                        C0015.f6 = 70;
-                        iM657 = C0017.m657("۟ۤ");
-                        z = z3;
-                    } else {
-                        iM657 = 56324 ^ (C0015.f6 - C0015.f6);
-                        z = z3;
-                    }
-                    break;
-                case 1755438:
-                    if (C0015.f6 >= 0) {
-                        C0013.m114();
-                        iM657 = C0015.m552("۠ۡۤ");
-                    } else {
-                        iM657 = (C0017.f10 / C0013.f2) ^ (-1754503);
-                    }
-                    break;
-                default:
-                    return z2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0042.O_0005) obj).f1064O_0012;
     }
 
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0006. Please report as an issue. */
@@ -8096,106 +3869,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x000a. Please report as an issue. */
     /* JADX INFO: renamed from: ۧۢۧۧ, reason: not valid java name and contains not printable characters */
     public static ReentrantLock m466(Object obj) {
-        ReentrantLock reentrantLock;
-        String str;
-        Object obj2;
-        ReentrantLock reentrantLock2;
-        ReentrantLock reentrantLock3 = null;
-        ReentrantLock reentrantLock4 = null;
-        int iM221 = C0014.m221("ۦۣۡ");
-        while (true) {
-            switch (iM221) {
-                case 56450:
-                    if ((C0017.f10 | (C0015.f6 * 5687)) >= 0) {
-                        C0013.f2 = 67;
-                        iM221 = C0013.m152("ۣۣۨ");
-                    } else {
-                        iM221 = (C0014.f3 - C0014.f3) + 1753480;
-                    }
-                    break;
-                case 56511:
-                    reentrantLock4 = reentrantLock3;
-                    iM221 = C0017.m657("ۧۨۡ");
-                    break;
-                case 1747933:
-                case 1754663:
-                    if ((C0017.f10 ^ (C0016.f9 / (-2911))) <= 0) {
-                        str = "۟ۨۡ";
-                        iM221 = C0013.m152(str);
-                    } else {
-                        iM221 = (C0016.f9 - C0013.f2) + 1753820;
-                    }
-                    break;
-                case 1749610:
-                    str = "ۣۤ۟";
-                    iM221 = C0013.m152(str);
-                    break;
-                case 1750686:
-                    if (C0015.f6 >= 0) {
-                        C0014.m223();
-                        iM221 = C0017.m657("ۢ۠ۨ");
-                    } else {
-                        obj2 = "ۥۨ۠";
-                        reentrantLock2 = reentrantLock3;
-                        reentrantLock3 = reentrantLock2;
-                        iM221 = C0014.m221(obj2);
-                    }
-                    break;
-                case 1752733:
-                    if (C0017.f10 <= 0) {
-                        C0016.m649();
-                        reentrantLock4 = null;
-                        iM221 = C0013.m152("ۧۨۨ");
-                    } else {
-                        reentrantLock = reentrantLock3;
-                        reentrantLock4 = null;
-                        obj2 = "ۨ۠ۧ";
-                        reentrantLock2 = reentrantLock;
-                        reentrantLock3 = reentrantLock2;
-                        iM221 = C0014.m221(obj2);
-                    }
-                    break;
-                case 1753480:
-                    if (C0014.m223() < 0) {
-                        str = "ۣۤ۟";
-                        iM221 = C0013.m152(str);
-                    } else if (C0014.f3 / (C0014.f3 - 5293) != 0) {
-                        C0013.m114();
-                        iM221 = C0015.m552("ۥۨ۠");
-                    } else {
-                        iM221 = (C0014.f3 | C0013.f2) ^ (-1755271);
-                    }
-                    break;
-                case 1754656:
-                    return reentrantLock4;
-                case 1755375:
-                    if (C0013.f2 * (C0014.f3 / 8082) != 0) {
-                        C0015.m553();
-                        iM221 = C0013.m152("ۧۨۡ");
-                    } else {
-                        obj2 = "۠ۨۥ";
-                        reentrantLock2 = reentrantLock3;
-                        reentrantLock3 = reentrantLock2;
-                        iM221 = C0014.m221(obj2);
-                    }
-                    break;
-                case 1755406:
-                    reentrantLock = ((p_0023.O_0008) obj).f1381O_0001;
-                    if ((C0015.f6 ^ (C0016.f9 / (-9642))) >= 0) {
-                        C0016.m649();
-                        obj2 = "ۨ۠ۧ";
-                        reentrantLock2 = reentrantLock;
-                        reentrantLock3 = reentrantLock2;
-                        iM221 = C0014.m221(obj2);
-                    } else {
-                        iM221 = 57347 + (C0013.f2 - C0016.f9);
-                        reentrantLock3 = reentrantLock;
-                    }
-                    break;
-                default:
-                    return reentrantLock4;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0023.O_0008) obj).f1381O_0001;
     }
 
     /* JADX WARN: Code duplicated, block: B:36:0x0086 A[SYNTHETIC] */
@@ -8337,86 +4013,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۨۦ۠ۥ, reason: not valid java name and contains not printable characters */
     public static BarcodeFormat m481() {
-        String str = null;
-        String str2;
-        int iM152 = C0013.m152("ۡۤۡ");
-        BarcodeFormat barcodeFormat = null;
-        BarcodeFormat barcodeFormat2 = null;
-        while (true) {
-            switch (iM152) {
-                case 1746817:
-                    barcodeFormat = BarcodeFormat.QR_CODE;
-                    if (C0015.f6 + (C0014.f3 - 5270) >= 0) {
-                        str2 = "ۡۤۡ";
-                        iM152 = C0017.m657(str2);
-                    } else {
-                        iM152 = (C0014.f3 | C0015.f6) + 1751908;
-                    }
-                    break;
-                case 1747781:
-                    if (C0017.m696() <= 0) {
-                        C0016.m649();
-                        iM152 = C0016.m643("ۣۦۤ");
-                        barcodeFormat2 = null;
-                    } else {
-                        iM152 = (C0015.f6 % C0013.f2) ^ (-1755359);
-                        barcodeFormat2 = null;
-                    }
-                    break;
-                case 1748766:
-                    if (C0013.m114() >= 0) {
-                        str = "ۣ۟ۥ";
-                    } else if (C0015.m553() >= 0) {
-                        C0017.m696();
-                        str = "ۨۤۤ";
-                    } else {
-                        iM152 = (C0015.f6 - C0014.f3) + 1756960;
-                    }
-                    iM152 = C0014.m221(str);
-                    break;
-                case 1750753:
-                case 1751586:
-                    iM152 = (C0017.f10 - C0015.f6) + 1752069;
-                    break;
-                case 1751647:
-                    iM152 = (C0016.f9 | C0013.f2) + 1753667;
-                    barcodeFormat2 = barcodeFormat;
-                    break;
-                case 1751678:
-                    if (C0015.m553() >= 0) {
-                        C0017.m696();
-                        str = "ۨۤۤ";
-                        iM152 = C0014.m221(str);
-                    } else {
-                        iM152 = (C0015.f6 - C0014.f3) + 1756960;
-                    }
-                    break;
-                case 1753665:
-                    return barcodeFormat2;
-                case 1755554:
-                    if ((C0016.f9 ^ (C0016.f9 | 9634)) <= 0) {
-                        iM152 = C0015.m552("ۣ۟ۥ");
-                    } else {
-                        str = "ۤۢ۠";
-                        iM152 = C0014.m221(str);
-                    }
-                    break;
-                case 1755586:
-                    iM152 = C0016.m643("ۡۤۡ");
-                    break;
-                case 1755622:
-                    if (C0016.f9 % (C0017.f10 ^ (-1461)) <= 0) {
-                        C0017.f10 = 54;
-                        iM152 = C0016.m643("ۤۥ۟");
-                    } else {
-                        str2 = "ۣ۠ۨ";
-                        iM152 = C0017.m657(str2);
-                    }
-                    break;
-                default:
-                    return barcodeFormat2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return BarcodeFormat.QR_CODE;
     }
 
     /* JADX WARN: Code duplicated, block: B:53:0x00ce A[SYNTHETIC] */
@@ -8424,90 +4023,9 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Failed to find 'out' block for switch in B:3:0x0009. Please report as an issue. */
     /* JADX INFO: renamed from: ۨۧ۠۟, reason: not valid java name and contains not printable characters */
     public static DLNARendererService m482(Object obj) {
-        String str;
-        String str2;
-        int iM657 = C0017.m657("ۥۢۢ");
-        DLNARendererService dLNARendererService = null;
-        DLNARendererService dLNARendererService2 = null;
-        while (true) {
-            switch (iM657) {
-                case 56351:
-                    iM657 = (C0016.f9 ^ C0013.f2) ^ (-1746981);
-                    break;
-                case 1746818:
-                    if (C0015.f6 % (C0017.f10 + 9619) >= 0) {
-                        C0017.m696();
-                        iM657 = C0014.m221("ۡۤۦ");
-                    } else {
-                        iM657 = (C0015.f6 / C0017.f10) ^ 1753670;
-                    }
-                    break;
-                case 1746967:
-                    if (C0014.m223() <= 0) {
-                        C0016.f9 = 28;
-                        iM657 = C0015.m552("ۨۤۦ");
-                        dLNARendererService2 = null;
-                    } else {
-                        str = "ۣ۟ۦ";
-                        dLNARendererService2 = null;
-                        iM657 = C0016.m643(str);
-                    }
-                    break;
-                case 1747680:
-                    if (C0016.f9 <= 0) {
-                        iM657 = C0017.m657("ۦۧۧ");
-                        dLNARendererService2 = dLNARendererService;
-                    } else {
-                        str2 = "ۦۣۧ";
-                        dLNARendererService2 = dLNARendererService;
-                        iM657 = C0013.m152(str2);
-                    }
-                    break;
-                case 1748771:
-                    if ((C0013.f2 | (C0013.f2 / 2701)) >= 0) {
-                        C0013.m114();
-                        iM657 = C0013.m152("ۡۥۤ");
-                    } else {
-                        iM657 = (C0017.f10 * C0017.f10) + 1078508;
-                    }
-                    break;
-                case 1751742:
-                    if (C0015.f6 + (C0013.f2 / (-4569)) >= 0) {
-                        str2 = "ۡۤۥ";
-                        iM657 = C0013.m152(str2);
-                    } else {
-                        iM657 = (C0017.f10 ^ C0016.f9) ^ 56976;
-                    }
-                    break;
-                case 1752549:
-                    if (C0014.m223() >= 0) {
-                        iM657 = C0016.f9 / (C0015.f6 + 2240) != 0 ? C0014.m221("ۥۢۢ") : C0015.m552("ۨۤۦ");
-                    } else if (C0015.f6 + (C0013.f2 / (-4569)) >= 0) {
-                        str2 = "ۡۤۥ";
-                        iM657 = C0013.m152(str2);
-                    } else {
-                        iM657 = (C0017.f10 ^ C0016.f9) ^ 56976;
-                    }
-                    break;
-                case 1752734:
-                case 1753670:
-                    if (C0015.f6 + (C0017.f10 ^ (-6708)) >= 0) {
-                        str = "ۧ۠۟";
-                        iM657 = C0016.m643(str);
-                    } else {
-                        iM657 = (C0015.f6 ^ C0017.f10) + 1753718;
-                    }
-                    break;
-                case 1753666:
-                    return dLNARendererService2;
-                case 1755498:
-                    dLNARendererService = ((p_0012.O_0002) obj).f100O_0001;
-                    iM657 = C0015.m552("۠۠۠");
-                    break;
-                default:
-                    return dLNARendererService2;
-            }
-        }
+        // Field getter; decompiled state machine could spin
+        // forever or return null (see LoginActivity.m491 ANR).
+        return ((p_0012.O_0002) obj).f100O_0001;
     }
 
     @Override // com.github.tvbox.osc.base.O_0001
