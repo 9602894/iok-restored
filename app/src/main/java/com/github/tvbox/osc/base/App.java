@@ -52,6 +52,11 @@ public class App extends MultiDexApplication implements Runnable {
         // Capture crashes that happen before App.onCreate installs the
         // app's own handler; writes crash.log, then chains onward.
         CrashLog.install(base);
+        // The flattened onCreate state machine may skip the state that
+        // publishes the App instance (case 1752583), leaving
+        // p_0042.O_0001.f1053O_0006 null and crashing LivePlayActivity
+        // when it builds its local server / QR code. Publish early.
+        p_0042.O_0001.f1053O_0006 = this;
     }
 
     /* JADX WARN: Code duplicated, block: B:11:0x0037  */
