@@ -45,6 +45,7 @@ import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import android.util.LruCache;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -12014,6 +12015,33 @@ public class LivePlayActivity extends O_0001 implements UrlChanged, O_0006, Serv
     /* JADX WARN: Code duplicated, block: B:644:0x0838 A[SYNTHETIC] */
     /* JADX WARN: Code duplicated, block: B:7:0x001c  */
     /* JADX WARN: Failed to find 'out' block for switch in B:12:0x0040. Please report as an issue. */
+    private long touchDownTimeMs;
+    private float touchDownX;
+    private float touchDownY;
+
+    // Touch fallback for phones (no remote MENU key): a single tap on
+    // the video surface synthesizes a MENU key press, which is how the
+    // settings menu is opened on TV. Taps on an open popup window go
+    // to that window, not here, so menu interaction is unaffected.
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        if (event.getAction() == MotionEvent.ACTION_DOWN) {
+            touchDownTimeMs = event.getEventTime();
+            touchDownX = event.getX();
+            touchDownY = event.getY();
+        } else if (event.getAction() == MotionEvent.ACTION_UP) {
+            long dt = event.getEventTime() - touchDownTimeMs;
+            float dx = event.getX() - touchDownX;
+            float dy = event.getY() - touchDownY;
+            if (dt < 300 && dx * dx + dy * dy < 2500) {
+                long now = android.os.SystemClock.uptimeMillis();
+                dispatchKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MENU, 0));
+                dispatchKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_MENU, 0));
+            }
+        }
+        return super.dispatchTouchEvent(event);
+    }
+
     @Override // androidx.appcompat.app.AppCompatActivity, androidx.core.app.ComponentActivity, android.app.Activity, android.view.Window.Callback
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
         String str;

@@ -390,6 +390,71 @@ public final class O_0001 implements Runnable {
                     return;
                 }
 
+            case 14:
+                com.bumptech.glide.O_0022 o_0022 = (com.bumptech.glide.O_0022) this.f216O_0002;
+                o_0022.f2882O_0003.O_0001(o_0022);
+                return;
+            case 15:
+                O_0051 o_0051 = (O_0051) this.f216O_0002;
+                PopupWindow popupWindow = o_0051.f3230O_0012;
+                if (popupWindow == null || !popupWindow.isShowing()) {
+                    return;
+                }
+                o_0051.f3230O_0012.dismiss();
+                return;
+            case 16:
+                O_0033 o_0033 = (O_0033) this.f216O_0002;
+                PopupWindow popupWindow2 = o_0033.f3252O_0009;
+                if (popupWindow2 == null || !popupWindow2.isShowing()) {
+                    return;
+                }
+                o_0033.f3252O_0009.dismiss();
+                return;
+            case 17:
+                O_0042 o_0042 = (O_0042) this.f216O_0002;
+                PopupWindow popupWindow3 = o_0042.f3292O_0011;
+                if (popupWindow3 == null || !popupWindow3.isShowing()) {
+                    return;
+                }
+                o_0042.f3292O_0011.dismiss();
+                return;
+            case 18:
+                O_0056 o_0056 = (O_0056) this.f216O_0002;
+                try {
+                    if (!Environment.getExternalStorageState().equals("mounted")) {
+                        return;
+                    }
+                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(o_0056.f3321O_0003).openConnection();
+                    httpURLConnection.connect();
+                    int contentLength = httpURLConnection.getContentLength();
+                    InputStream inputStream = httpURLConnection.getInputStream();
+                    File file = new File(O_0056.f3316O_0016);
+                    if (!file.exists()) {
+                        file.mkdir();
+                    }
+                    O_0056.f3317O_0017 = O_0056.f3316O_0016 + "ApkUpdate.apk";
+                    FileOutputStream fileOutputStream = new FileOutputStream(new File(O_0056.f3317O_0017));
+                    byte[] bArr = new byte[1024];
+                    int i2 = 0;
+                    while (true) {
+                        int i3 = inputStream.read(bArr);
+                        if (i3 <= 0) {
+                            o_0056.f3333O_0015.sendEmptyMessage(2);
+                            fileOutputStream.close();
+                            inputStream.close();
+                            return;
+                        }
+                        fileOutputStream.write(bArr, 0, i3);
+                        i2 += i3;
+                        if (contentLength > 0) {
+                            o_0056.f3322O_0006 = (int) ((i2 * 100L) / contentLength);
+                        }
+                        o_0056.f3333O_0015.sendEmptyMessage(1);
+                    }
+                } catch (Exception e20) {
+                    e20.printStackTrace();
+                    return;
+                }
             default:
                 ((com.lzy.okgo.request.base.O_0006) this.f216O_0002).getClass();
                 return;

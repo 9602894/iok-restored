@@ -61,12 +61,32 @@ if [ -s traces.txt ]; then echo "=== traces.txt head ==="; head -60 traces.txt; 
 
 # Wake the TV UI (channel list / menu) so the screenshot shows real
 # UI instead of the black video surface, then dump the view hierarchy.
+# DPAD_CENTER=23, MENU=82 (settings menu), also tap center for touch.
 adb shell input keyevent 23 >/dev/null 2>&1 || true
 sleep 2
 adb shell input keyevent 82 >/dev/null 2>&1 || true
 sleep 3
 adb shell uiautomator dump /sdcard/hierarchy.xml >/dev/null 2>&1 || true
 adb pull /sdcard/hierarchy.xml hierarchy.xml >/dev/null 2>&1 || true
+echo "=== hierarchy texts after MENU key ==="
+grep -o 'text="[^"]*"' hierarchy.xml 2>/dev/null | sort -u | head -40 || true
+if grep -qE '线路选择|播放设置|分类管理|订阅管理|显示设置|偏好设置|设置' hierarchy.xml 2>/dev/null; then
+  echo "MENU OK: settings menu texts present in hierarchy after MENU key"
+  MENU_OK=1
+else
+  echo "MENU WARN: no settings menu texts in hierarchy after MENU key (may need channel source / different key path)"
+  MENU_OK=0
+fi
+# Popup auto-dismiss timers fire ~10s after a menu/info popup shows;
+# a real-device crash (ClassCastException in the dismiss Runnable)
+# only appeared then. Wait past that window and re-check liveness.
+sleep 15
+PID2="$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r')"
+echo "pidof $PKG after keys+15s -> '${PID2:-<none>}'"
+adb shell uiautomator dump /sdcard/hierarchy2.xml >/dev/null 2>&1 || true
+adb pull /sdcard/hierarchy2.xml hierarchy2.xml >/dev/null 2>&1 || true
+echo "=== hierarchy texts after dismiss window ==="
+grep -o 'text="[^"]*"' hierarchy2.xml 2>/dev/null | sort -u | head -40 || true
 adb logcat -d > logcat.txt 2>/dev/null || true
 adb shell screencap -p /sdcard/smoke.png >/dev/null 2>&1 || true
 adb pull /sdcard/smoke.png smoke.png >/dev/null 2>&1 || true
@@ -88,6 +108,10 @@ echo "=== Fatal/crash lines in logcat ==="
 grep -n -E "FATAL EXCEPTION|AndroidRuntime|Process: $PKG|UnsatisfiedLinkError|NoClassDefFoundError|INSTALL_FAILED" logcat.txt | head -n 50 || true
 
 CRASHED=0
+if [ -z "${PID2:-}" ]; then
+  echo "SMOKE FAIL: process $PKG died after MENU key / popup dismiss window"
+  CRASHED=1
+fi
 if [ -z "${PID:-}" ]; then
   echo "SMOKE FAIL: process $PKG is not running ${SMOKE_WAIT:-20}s after launch (flash crash?)"
   CRASHED=1

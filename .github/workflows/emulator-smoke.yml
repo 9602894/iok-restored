@@ -85,6 +85,7 @@ jobs:
             traces.txt
             root.txt
             hierarchy.xml
+            hierarchy2.xml
           if-no-files-found: ignore
 
   smoke-arm64:
@@ -144,4 +145,5 @@ jobs:
             traces.txt
             root.txt
             hierarchy.xml
+            hierarchy2.xml
           if-no-files-found: ignore
