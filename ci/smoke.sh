@@ -59,6 +59,14 @@ fi
 cat root.txt
 if [ -s traces.txt ]; then echo "=== traces.txt head ==="; head -60 traces.txt; fi
 
+# Wake the TV UI (channel list / menu) so the screenshot shows real
+# UI instead of the black video surface, then dump the view hierarchy.
+adb shell input keyevent 23 >/dev/null 2>&1 || true
+sleep 2
+adb shell input keyevent 82 >/dev/null 2>&1 || true
+sleep 3
+adb shell uiautomator dump /sdcard/hierarchy.xml >/dev/null 2>&1 || true
+adb pull /sdcard/hierarchy.xml hierarchy.xml >/dev/null 2>&1 || true
 adb logcat -d > logcat.txt 2>/dev/null || true
 adb shell screencap -p /sdcard/smoke.png >/dev/null 2>&1 || true
 adb pull /sdcard/smoke.png smoke.png >/dev/null 2>&1 || true

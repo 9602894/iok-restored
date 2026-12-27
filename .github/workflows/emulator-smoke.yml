@@ -80,6 +80,7 @@ jobs:
             focus.txt
             traces.txt
             root.txt
+            hierarchy.xml
           if-no-files-found: ignore
 
   smoke-arm64:
@@ -131,4 +132,5 @@ jobs:
             focus.txt
             traces.txt
             root.txt
+            hierarchy.xml
           if-no-files-found: ignore
